@@ -1,4 +1,4 @@
-import { el, glide } from './dom.js'
+import { el } from './dom.js'
 import { alphabet, letterCards, nextSigns, readableShare, signsOf, splitWord } from './engine.js'
 import { still, wait, writeIn } from './ink.js'
 import { learnedSigns, shownSigns, streak } from './progress.js'
@@ -67,44 +67,45 @@ function openSpread(book, [{ fresh, known }]) {
       el('p', { class: 'foot' }, el('span', {}, book.english), el('span', {}, 'Page 1'))))
 }
 
-// One sentence as it looks before the book and after pages 1, 3 and 5. It plays
-// through once, and the reader can then move it back and forth.
-function growth(book, taught) {
-  const { lang } = book
-  const short = lang.slice(0, 2)
-  const sentences = book.pages[4].text.match(/[^.“”]+\./g).map((s) => s.trim())
-  const total = (s) => mixed(s, lang, taught.at(-1).known).syllables
-  const best = sentences.map((s) => [total(s).filter((x) => x.done).length / total(s).length, total(s).length, s])
-    .filter(([, n]) => n > 6).sort((a, b) => b[0] - a[0])[0][2]
-  const meaning = book.pages[4].translation.match(/[^.“”]+\./g)[sentences.indexOf(best)]
-  const stages = [['Before you start', new Set()], ['After page 1', taught[0].known], ['After page 3', taught[2].known], ['After page 5', taught[4].known]]
+// One sentence going from English letters to the script, a few letters at a time,
+// picked by the same code as the stories. It plays once it is on screen.
+const LINE = { text: 'చిరిగిన చొక్కా అయినా తొడుక్కో, కానీ ఒక మంచి పుస్తకం కొనుక్కో.', meaning: 'Wear a torn shirt if you must, but buy a good book.' }
 
+function growth(lang) {
   const line = el('p', { class: 'story' })
-  let shown = 0
-  function show(i) {
-    const { nodes, syllables } = mixed(best, lang, stages[Math.min(shown, i)][1])
-    line.replaceChildren(...nodes)
-    syllables.filter((s) => !s.done && s.signs.every((x) => stages[i][1].has(x)))
-      .forEach((s, n) => writeIn(s.syl, s.native, { lang: short, delay: n * 90 }))
-    buttons.forEach((b, n) => b.setAttribute('aria-pressed', n === i))
-    glide(steps, buttons[i])
-    shown = i
+  const all = new Set(signsOf(LINE.text, lang))
+  let syllables = []
+  let run = 0
+  function reset() {
+    const start = mixed(LINE.text, lang, new Set())
+    syllables = start.syllables
+    line.replaceChildren(...start.nodes)
+    setLines(line, syllables, all)
   }
-  let touched = false
-  const buttons = stages.map(([label], i) => el('button', { type: 'button', onclick: () => {
-    touched = true
-    show(i)
-  } }, label))
-  const steps = el('div', { class: 'steps', role: 'group', 'aria-label': 'How far into the book' }, ...buttons)
-  const panel = el('div', { class: 'growth' }, line, el('p', { class: 'meaning' }, meaning), steps)
-  show(0)
-  new ResizeObserver(() => glide(steps, buttons[shown])).observe(steps)
-  whenSeen(panel, async () => {
-    for (let i = 1; i < stages.length; i++) {
-      await wait(i === 1 ? 900 : 2000)
-      if (touched || !panel.isConnected) return
-      show(i)
+  async function play() {
+    const mine = ++run // a second press starts over
+    reset()
+    const known = new Set()
+    for (let fresh; (fresh = nextSigns(LINE.text, known, lang)).length;) {
+      await wait(1100)
+      if (mine !== run || !line.isConnected) return
+      fresh.forEach((s) => known.add(s))
+      syllables.filter((s) => !s.done && s.signs.every((x) => known.has(x))).forEach((s, n) => {
+        s.done = true
+        writeIn(s.syl, s.native, { lang: lang.slice(0, 2), delay: n * 70 })
+      })
     }
+  }
+  reset()
+  const panel = el('div', { class: 'growth' }, line, el('p', { class: 'meaning' }, LINE.meaning),
+    el('button', { class: 'action second', type: 'button', onclick: play }, 'Watch it again'))
+  document.fonts.load('1em Tiro', LINE.text).then(() => {
+    let width = 0
+    new ResizeObserver(([box]) => {
+      if (width !== box.contentRect.width) setLines(line, syllables, all)
+      width = box.contentRect.width
+    }).observe(line)
+    whenSeen(panel, play)
   })
   return panel
 }
@@ -203,19 +204,10 @@ export function home(root, books, state, { saves, today }) {
     el('section', { class: 'band wide', id: 'how' },
       el('div', { class: 'intro' },
         el('h2', {}, 'Watch one sentence change'),
-        el('p', {}, `This line is from the last page of ${book.english}. You learn up to four letters a page, and only the ones that page needs.`)),
-      growth(book, taught)),
+        el('p', {}, 'Every story here works like this. You learn up to four letters at a time, and the words fill in as you go.')),
+      growth(book.lang)),
 
-    el('section', { class: 'band wide tint', id: 'letters' },
-      el('div', { class: 'intro' },
-        el('h2', {}, known.size ? `You’ve met ${count(letters(known).length, 'letter')} so far` : `${letters(taught.at(-1).known).length} letters in the first story`),
-        el('p', {}, known.size
-          ? `The dark ones are yours. ${mastered ? `You’ve got ${mastered} of them right more than once.` : 'Get one right on two pages, or on a page and in a test, and it counts as learned.'}`
-          : 'You won’t memorise a chart. Each letter arrives inside a word you already know.')),
-      el('div', {}, board(book, taught, known),
-        el('a', { class: 'quiet more', href: `#/guide/${book.lang}` }, 'See all Telugu letters'))),
-
-    el('section', { class: 'band wide', id: 'stories' },
+    el('section', { class: 'band wide tint', id: 'stories' },
       el('div', { class: 'intro' },
         el('h2', {}, 'Stories'),
         el('p', {}, 'Selections from Pedda Bala Siksha, the classic Telugu primer, and Vemana’s verses are being prepared.')),
@@ -227,23 +219,22 @@ export function home(root, books, state, { saves, today }) {
         ].join(' ')) : null,
         saves ? null : el('p', { class: 'tally' }, 'This browser won’t let the app save. You’ll lose your place when you close the tab.'))),
 
-    el('section', { class: 'band wide tint', id: 'test' },
+    el('section', { class: 'band wide', id: 'test' },
       el('div', { class: 'intro' },
-        el('h2', {}, 'Test yourself'),
+        el('h2', {}, 'Practice'),
         el('p', {}, 'Short tests you can take whenever you like. Nothing is timed.')),
       tests(book, state.books[book.id], known, `#/${book.id}/${(state.books[book.id]?.page ?? 0) + 1}`)),
+
+    el('section', { class: 'band wide tint', id: 'letters' },
+      el('div', { class: 'intro' },
+        el('h2', {}, known.size ? `You’ve met ${count(letters(known).length, 'letter')} so far` : `${letters(taught.at(-1).known).length} letters in the first story`),
+        el('p', {}, known.size
+          ? `The dark ones are yours. ${mastered ? `You’ve got ${mastered} of them right more than once.` : 'Get one right on two pages, or on a page and in a test, and it counts as learned.'}`
+          : 'You won’t memorise a chart. Each letter arrives inside a word you already know.')),
+      el('div', {}, board(book, taught, known),
+        el('a', { class: 'quiet more', href: `#/guide/${book.lang}` }, 'See all Telugu letters'))),
 
     el('section', { class: 'band', id: 'faq' },
       el('div', { class: 'intro' }, el('h2', {}, 'FAQ')),
       el('div', {}, ...QUESTIONS.map(([q, a]) => el('details', {}, el('summary', {}, q), el('p', {}, a))))))
-}
-
-// The name in the footer changes the first time its meaning is opened.
-export function footerName() {
-  const name = document.querySelector('.site-foot .name')
-  if (!name.childElementCount) {
-    const parts = [['a', 'అ'], ['na', 'న'], ['ga', 'గ'], ['na', 'న'], ['ga', 'గా']].map(([roman, native]) => [el('span', { class: 'syl' }, roman), native])
-    name.replaceChildren(...parts.map(([syl]) => syl))
-    whenSeen(name, () => parts.forEach(([syl, native], i) => writeIn(syl, native, { delay: 300 + i * 240 })))
-  }
 }

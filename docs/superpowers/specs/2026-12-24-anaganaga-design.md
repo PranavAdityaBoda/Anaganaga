@@ -121,7 +121,7 @@ Questions for built-in books are written in advance with Sarvam 105B and checked
 3. A syllable appears in Telugu only when the reader has been introduced to every sign in it. All other syllables stay in English letters.
 4. Tapping a word plays it and shows its English-letter spelling and meaning.
 5. After each page there is a quick check: up to four syllables in Telugu, each with up to three spellings to choose from. The wrong choices differ by one sign that the reader has seen. Whole words are not used, because someone who speaks the language could pick the real word without reading it.
-6. A sign counts as learned after correct answers on two different pages, or on a page and in a test from "Test yourself". Only the sign that was confused is marked wrong. After two wrong answers in a row it goes back to English letters and is introduced again later.
+6. A sign counts as learned after correct answers on two different pages, or on a page and in a test from "Practice". Only the sign that was confused is marked wrong. After two wrong answers in a row it goes back to English letters and is introduced again later.
 7. The last page of a book suggests the next one, chosen by the highest "you can read" share.
 
 ### Visual design
@@ -144,7 +144,7 @@ The logo is an orange page with అ on it and one corner about to turn. It is al
 
 The header is solid white and stays at the top, so the page never shows through it. It gets shorter once the page scrolls, and an orange highlight slides to the section on screen. On phones the links are behind a Menu button.
 
-The home page has a hero, one sentence the reader can move between four points in the book, the letters the first story teaches, the stories, two tests, an FAQ and a small footer that explains the name when opened. The hero is an open book that teaches the four letters of page 1. The sentence and the letter board are worked out by the same code that chooses letters in the reader, so they always match the real book. There are no invented numbers, quotes or logos.
+The home page has a hero, one sentence that changes from English letters to Telugu, four letters at a time, the stories, two tests, the letters the first story teaches, an FAQ and a footer with the line that ends Telugu stories. The name has a page of its own. The hero is an open book that teaches the four letters of page 1. The sentence uses the same code that chooses letters in the reader, and so does the letter board, which always matches the real book. There are no invented numbers, quotes or logos.
 
 The letter change is the main animation. New letters arrive one at a time. For each one, the English letters lift away, the real letter is written in from left to right in pink, and the ink dries to dark. A page takes three to four seconds. Only the letter being written is pink. The hero, the changing sentence and the name in the footer use the same animation when they come into view. The hero text also fades in once. With reduced motion switched on, letters change at once and stay pink for two and a half seconds so the reader can find them.
 
@@ -171,7 +171,7 @@ People who speak a language but cannot read it notice this most on signs. So a b
 - **The full guide** at `#/guide/te-IN` shows every vowel, consonant and lower letter, built from the same table as the stories. Tapping a consonant shows it with each vowel. Letters the reader has met are orange.
 - The interface says "with each vowel" and never "mark", which readers found odd.
 
-### Test yourself
+### Practice
 
 A section on the home page has two tests to come back to. "Test my letters" asks up to eight questions on letters from any page, with missed and unlearned ones first. "Read the signs" opens the signs from a finished book. A right answer in a test counts the same as one on a page, so a letter is learned after one page and one test, or two pages.
 

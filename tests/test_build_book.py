@@ -60,3 +60,14 @@ def test_each_word_is_spoken_once_and_old_clips_are_removed(tmp_path, monkeypatc
     again = build_book.voice(["అమ్మ"], "te-IN", out)
     assert len(spoken) == 2  # nothing new to pay for
     assert [f.name for f in out.iterdir()] == [again["అమ్మ"]]
+
+
+def test_word_starts_survive_words_saaras_joined_or_misheard():
+    words = ["రవి", "ఉత్తరం", "తెరిచాడు"]
+    exact = [{"text": w, "start": i, "end": i + 1} for i, w in enumerate(words)]
+    assert build_book.word_starts(words, exact) == [0, 1, 2]
+    joined = [{"text": "రవిఉత్తరం", "start": 0, "end": 2}, {"text": "తెరిచాడు.", "start": 2, "end": 3}]
+    assert build_book.word_starts(words, joined)[2] == 2
+    missed = [exact[0], exact[2]]
+    starts = build_book.word_starts(words, missed)
+    assert starts == sorted(starts) and starts[2] == 2

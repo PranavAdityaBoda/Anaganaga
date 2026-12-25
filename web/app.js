@@ -1,9 +1,10 @@
 import { el } from './dom.js'
 import { guide } from './guide.js'
 import { updateHeader } from './header.js'
-import { footerName, home } from './home.js'
+import { home } from './home.js'
 import { still } from './ink.js'
 import { LANGS } from './languages.js'
+import { namePage, written } from './name.js'
 import { openBook } from './reader.js'
 import { shownSigns } from './progress.js'
 import { canSave, get, put } from './store.js'
@@ -30,7 +31,7 @@ function route() {
   document.body.classList.toggle('reading', !!book)
   if (book) {
     scrollTo(0, 0)
-    document.title = `${test ? 'Test yourself' : `${book.english}, page ${index + 1}`} | Anaganaga`
+    document.title = `${test ? 'Practice' : `${book.english}, page ${index + 1}`} | Anaganaga`
     openBook(root, book, index, state, { save, go, test })
     return root.focus({ preventScroll: true })
   }
@@ -38,6 +39,13 @@ function route() {
     scrollTo(0, 0)
     document.title = `${LANGS[page].name} letters | Anaganaga`
     guide(root, page, state, books)
+    updateHeader()
+    return root.focus({ preventScroll: true })
+  }
+  if (id === 'name') {
+    scrollTo(0, 0)
+    document.title = 'About | Anaganaga'
+    namePage(root, `#/${books[0].id}/${(state.books[books[0].id]?.page ?? 0) + 1}`)
     updateHeader()
     return root.focus({ preventScroll: true })
   }
@@ -72,6 +80,6 @@ try {
 if (books.length) {
   addEventListener('hashchange', turn)
   route()
-  footerName()
+  document.querySelector('.farewell').prepend(written('కథ కంచికి, మనం ఇంటికి.', { class: 'ending' }))
   navigator.storage?.persist?.()
 }

@@ -2,6 +2,8 @@
 
 Many of us can speak or understand a language like Telugu or Kannada but can't quite read it. We notice it on bus boards, shop signs and billboards, and in the books at home that we never open.
 
+**Try it: https://pranavadityaboda.github.io/Anaganaga/** (no account needed)
+
 Anaganaga helps you read it through stories. A book starts in English letters, and the real script replaces them a few letters at a time. You already know the words, so the letters are the only new part. Telugu comes first, then Hindi, then Kannada as a beta. The same method can work for other Indian scripts. In Telugu:
 
 ```
@@ -16,7 +18,7 @@ The aim is to read real books. Start with a short sample story, move on to selec
 
 Built for the Read More Books track of the [Sarvam Year-End Hackathon](https://www.sarvam.ai/year-end-hackathon), December 2026.
 
-> **Status: in progress, 25 December 2026.** One Telugu story, *Grandmother's letter*, works from start to finish on your own computer: changing letters, word sounds and meanings, the letter test, the questions and signs at the end, the letter guide, the streak and saved progress. A Telugu speaker has checked the story, the meanings and the signs. All four Sarvam products have been tested with real input: a microphone recording from Chrome, photos of a printed page, and the story text. The website is set up to publish on GitHub Pages but is not live yet. More books, Hindi, uploads and recording are not built yet.
+> **Status: in progress, 25 December 2026.** One Telugu story, *Grandmother's letter*, works from start to finish on the live site: changing letters, word sounds and meanings, listening to a whole page, the letter test, the questions and signs at the end, the letter guide, the streak and saved progress. A Telugu speaker has checked the story, the meanings and the signs. All four Sarvam products have been tested with real input: a microphone recording from Chrome, photos of a printed page, and the story text. They aren't all used in the app yet: recording your own stories (Saaras) and uploads (Document AI) are not built. More books and Hindi are next.
 
 ## What it does
 
@@ -29,7 +31,7 @@ Built for the Read More Books track of the [Sarvam Year-End Hackathon](https://w
 - **Record someone you know.** A parent, friend or colleague tells a story, and it becomes your reading text. Tapping a word plays that person saying it.
 - **Read real signs.** At the end of a book you read a bus board, a shop board, a billboard and a book cover. The words weren't in the story, but you have met all their letters.
 - **Look up a letter.** A pop-up on the reading page shows the letters you have met, and a guide shows every letter with each vowel.
-- **Test yourself.** Go back over your letters or read the signs again whenever you like.
+- **Practice.** Go back over your letters or read the signs again whenever you like.
 - **Remember what you read.** When you finish a book or come back to one, short questions bring back what you read. You can also save a short summary in your own words.
 
 ## Quick start
@@ -50,8 +52,8 @@ Every push to `main` runs the letter tests and publishes `web/` on GitHub Pages.
 
 | Product | Use |
 |---|---|
-| Saaras v4 | Turns a recorded story into text with the timing of each word |
-| Bulbul v4 Flash | Speaks words in the built-in books |
+| Saaras v4 | Times each word of the page audio, so words light up as they are read. Will also turn recorded stories into text |
+| Bulbul v4 Flash | Reads the words and pages of the built-in books |
 | Sarvam 105B | Provides word meanings and recall questions |
 | Document AI | Reads uploaded PDFs and page photos |
 

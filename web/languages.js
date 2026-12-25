@@ -9,6 +9,7 @@ const hint = (chars, note) => Object.fromEntries([...chars].map((c) => [c, note]
 export const LANGS = {
   'te-IN': {
     name: 'Telugu',
+    title: 'తెలుగు అక్షరాలు',
     base: 0x0c00,
     beta: false,
     consonants: consonants(

@@ -17,3 +17,7 @@ export function glide(box, item) {
   box.style.setProperty('--x', `${item.offsetLeft}px`)
   box.style.setProperty('--w', `${item.offsetWidth}px`)
 }
+
+// A heading in English and in its own script. One wipes into the other and back, once.
+export const twin = (english, native, lang) => el('span', { class: 'twin' },
+  el('span', {}, english), el('span', { lang, 'aria-hidden': 'true' }, native))

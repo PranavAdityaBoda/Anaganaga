@@ -11,6 +11,7 @@ import json
 import re
 import sys
 from concurrent.futures import ThreadPoolExecutor
+from difflib import SequenceMatcher
 from pathlib import Path
 
 from server import sarvam
@@ -91,27 +92,60 @@ def build(source: str, book_id: str, lang: str, fixes: dict) -> dict:
     return {"id": book_id, "title": title, "lang": lang, "kind": "builtin", "pages": pages}
 
 
-def voice(words: list[str], lang: str, out: Path) -> dict[str, str]:
-    """Save one clip per word in `out`. Return the file name for each word."""
+def voice(texts: list[str], lang: str, out: Path) -> dict[str, str]:
+    """Save one clip per word or page in `out`. Return the file name for each text."""
 
-    def clip(word: str) -> tuple[str, str]:
-        key = f"{sarvam.VOICE_MODEL} {sarvam.VOICES[lang]} {word}"
+    def clip(text: str) -> tuple[str, str]:
+        key = f"{sarvam.VOICE_MODEL} {sarvam.VOICES[lang]} {text}"
         name = f"{hashlib.sha256(key.encode()).hexdigest()[:16]}.mp3"
         saved = CACHE / name
         if not saved.exists():
-            audio = sarvam.speak(word, lang)
+            audio = sarvam.speak(text, lang)
             CACHE.mkdir(parents=True, exist_ok=True)
             saved.write_bytes(audio)
         (out / name).write_bytes(saved.read_bytes())
-        return word, name
+        return text, name
 
     out.mkdir(parents=True, exist_ok=True)
     with ThreadPoolExecutor(4) as pool:
-        files = dict(pool.map(clip, dict.fromkeys(words)))
+        files = dict(pool.map(clip, dict.fromkeys(texts)))
     for old in out.glob("*.mp3"):
         if old.name not in files.values():
             old.unlink()
     return files
+
+
+def word_starts(words: list[str], heard: list[dict]) -> list[float]:
+    """When each word of a page is spoken, from the words Saaras heard in the page clip.
+
+    Saaras may join, split or respell a word, so the two texts are matched letter by letter
+    and a letter it missed gets a time between its neighbours.
+    """
+    said, clock = "", []
+    for h in heard:
+        word = "".join(WORD.findall(h["text"]))
+        step = (h["end"] - h["start"]) / max(len(word), 1)
+        clock += [h["start"] + i * step for i in range(len(word))]
+        said += word
+    text = "".join(words)
+    blocks = SequenceMatcher(None, text, said, autojunk=False).get_matching_blocks()
+    known = [(b.a + i, clock[b.b + i]) for b in blocks for i in range(b.size)]
+    known = [(0, 0.0), *known, (len(text), heard[-1]["end"])]
+    starts, at = [], 0
+    for word in words:
+        a, before = max(k for k in known if k[0] <= at)
+        b, after = min(k for k in known if k[0] >= at)
+        starts.append(round(before + (after - before) * (at - a) / max(b - a, 1), 2))
+        at += len(word)
+    return starts
+
+
+def listen(clip: Path, lang: str) -> list[dict]:
+    saved = CACHE / f"{clip.stem}.words.json"
+    if not saved.exists():
+        heard = sarvam.transcribe(clip.read_bytes(), clip.name, lang)
+        saved.write_text(json.dumps(heard, ensure_ascii=False))
+    return json.loads(saved.read_text())
 
 
 def main(folder: str, name: str, english: str) -> None:
@@ -124,7 +158,13 @@ def main(folder: str, name: str, english: str) -> None:
     book = typeset(build(source, book_id, lang, fixes) | extra)
     out = BOOKS / book_id
     texts = [p["text"] for p in book["pages"]] + [s["text"] for s in book["scenes"]]
-    book["audio"] = voice([w for t in texts for w in WORD.findall(t)], lang, out / "audio")
+    words = [w for t in texts for w in WORD.findall(t)]
+    clips = voice(words + [p["text"] for p in book["pages"]], lang, out / "audio")
+    book["audio"] = {w: clips[w] for w in words}
+    for page in book["pages"]:
+        clip = clips[page["text"]]
+        starts = word_starts(WORD.findall(page["text"]), listen(out / "audio" / clip, lang))
+        page["read"] = {"clip": clip, "starts": starts}
     (out / "book.json").write_text(json.dumps(book, ensure_ascii=False, indent=1) + "\n")
     index_file = BOOKS / "index.json"
     index = json.loads(index_file.read_text()) if index_file.exists() else []

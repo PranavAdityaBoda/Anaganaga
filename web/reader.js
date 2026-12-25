@@ -1,4 +1,4 @@
-import { el } from './dom.js'
+import { el, twin } from './dom.js'
 import { alphabet, letterCards, makeQuiz, nextSigns, readableShare, romanise, signsOf, splitWord, tokens, without } from './engine.js'
 import { still, wait, writeIn } from './ink.js'
 import { LANGS } from './languages.js'
@@ -57,7 +57,40 @@ export function openBook(root, book, index, state, { save, go, test }) {
     }
   }
 
+  // The whole page read out, with each word lit as it is spoken.
+  const reading = new Audio()
+  const listen = page.read ? button('Listen to this page', () => (reading.paused ? readOut() : hush()), 'listen') : ''
+  function hush() {
+    reading.pause()
+    story.querySelector('.said')?.classList.remove('said')
+    listen.textContent = 'Listen to this page'
+    listen.classList.remove('on')
+  }
+  async function readOut() {
+    sound.pause()
+    listen.textContent = 'Stop'
+    listen.classList.add('on')
+    reading.src = `books/${book.id}/audio/${page.read.clip}`
+    try {
+      await reading.play()
+    } catch (error) {
+      if (error.name === 'AbortError') return // stopped before it began
+      hush()
+      footnote.hidden = false
+      return footnote.replaceChildren('The sound didn’t load. Check your connection, then try again.')
+    }
+    const words = [...story.querySelectorAll('.word')]
+    const follow = () => {
+      if (reading.paused || !story.isConnected) return hush()
+      const at = page.read.starts.findLastIndex((t) => t <= reading.currentTime)
+      words.forEach((w, i) => w.classList.toggle('said', i === at))
+      requestAnimationFrame(follow)
+    }
+    follow()
+  }
+
   function explain(word, text, spelling) {
+    if (listen) hush()
     const again = word.getAttribute('aria-pressed') === 'true'
     story.querySelector('[aria-pressed]')?.removeAttribute('aria-pressed')
     footnote.hidden = false
@@ -86,6 +119,9 @@ export function openBook(root, book, index, state, { save, go, test }) {
     ? el('p', { class: 'prompt' }, `This is ${LANGS[lang].name} in English letters. Press the button and the first few change to ${LANGS[lang].name} script.`)
     : null
   const margin = el('section', { class: 'margin', id: 'letters' })
+  // The next step is always in this bar, which stays in one place on the screen.
+  const bar = el('div', { class: 'actions bar' })
+  const act = (...steps) => bar.replaceChildren(...steps.filter(Boolean))
   // The letters met so far. They pop up over the page, so nothing underneath moves.
   const opener = el('button', { class: 'opener', type: 'button', popovertarget: 'mine' })
   const mine = el('section', { class: 'mine', id: 'mine', popover: 'auto', 'aria-label': 'Your letters' })
@@ -121,15 +157,16 @@ export function openBook(root, book, index, state, { save, go, test }) {
   const sheet = el('div', { class: 'page' },
     el('article', {}, prompt,
       el('button', { class: 'skip', type: 'button', onclick: () => margin.querySelector('h2, button').focus() }, 'Skip to the letters'),
-      story),
-    el('div', { class: 'side' }, margin, opener, mine),
+      listen, story),
+    el('div', { class: 'side' }, margin, opener, mine, bar),
     el('div', { class: 'after' }, english,
       index ? el('a', { class: 'quiet', href: `#/${book.id}/${index}` }, 'Previous page') : null))
+  const opening = !root.querySelector('.folio') // the title plays when the book opens, not on every page
   root.replaceChildren(
-    el('header', { class: 'folio' },
+    el('header', { class: opening ? 'folio' : 'folio settled' },
       el('a', { class: 'brand', href: '#/', 'aria-label': 'Anaganaga, all books' }, el('img', { src: 'icon.svg', alt: '', width: 40, height: 40 })),
-      el('h1', {}, book.english),
-      el('span', { class: 'at' }, test ? 'Test yourself' : `Page ${index + 1} of ${book.pages.length}`),
+      el('h1', {}, twin(book.english, book.title, short)),
+      el('span', { class: 'at' }, test ? 'Practice' : `Page ${index + 1} of ${book.pages.length}`),
       test ? null : el('ol', { class: 'progress', 'aria-hidden': 'true' }, ...book.pages.map((_, i) => el('li', { class: i <= index ? 'on' : '' })))),
     sheet,
     footnote,
@@ -152,14 +189,17 @@ export function openBook(root, book, index, state, { save, go, test }) {
     test === 'signs' ? scenes() : practice()
   } else if (place.opened[index] || !fresh.length) letters()
   else {
-    margin.append(el('button', { class: 'action', type: 'button', onclick: reveal },
-      !known.size ? 'Show my first letters' : fresh.length === 1 ? 'Show 1 new letter' : `Show ${fresh.length} new letters`))
+    const some = fresh.length === 1 ? '1 new letter' : `${fresh.length} new letters`
+    panel(known.size ? some : 'Your first letters',
+      el('p', { class: 'note' }, 'Read the page first, then watch them change.'))
+    act(button(known.size ? `Show ${some}` : 'Show my first letters', reveal))
   }
 
   // Replace the side panel, and move focus and the view with it.
   function panel(heading, ...rest) {
     const title = el('h2', { tabindex: '-1' }, heading)
     margin.replaceChildren(title, ...rest.filter(Boolean))
+    act()
     return title
   }
   function show(node) {
@@ -186,16 +226,16 @@ export function openBook(root, book, index, state, { save, go, test }) {
       return item
     })
     const list = el('div', { class: 'letters' }, ...items)
-    const actions = el('div', { class: 'actions' },
+    const title = panel(fresh.length ? 'New letters' : 'No new letters here',
+      fresh.length ? el('p', { class: 'note' }, 'Tap one to find it in the story') : null, list)
+    act(
       fresh.length ? button('Test me on these', quiz) : null,
       button(last ? 'Finish the book' : 'Next page', () => {
         pageRead()
         if (last) closing()
         else go(book.id, index + 1)
       }, fresh.length ? 'quiet' : 'action'))
-    const title = panel(fresh.length ? 'New letters' : 'No new letters here',
-      fresh.length ? el('p', { class: 'note' }, 'Tap one to find it in the story') : null, list, actions)
-    return { items, actions, title }
+    return { items, title }
   }
 
   // One letter per beat, so the eye can connect a letter with what it changes.
@@ -205,8 +245,8 @@ export function openBook(root, book, index, state, { save, go, test }) {
     save()
     myLetters()
     prompt?.remove()
-    const { items, actions, title } = letters()
-    actions.style.visibility = 'hidden'
+    const { items, title } = letters()
+    bar.style.visibility = 'hidden'
     items.forEach((i) => i.classList.add('waiting'))
     title.focus({ preventScroll: true })
     show(margin)
@@ -227,12 +267,16 @@ export function openBook(root, book, index, state, { save, go, test }) {
     }
     items.forEach((i) => i.classList.remove('waiting', 'current'))
     if (!margin.isConnected) return
-    actions.style.visibility = ''
-    show(actions)
+    bar.style.visibility = ''
+    show(margin.lastElementChild)
   }
 
   function quieten() {
     footnote.hidden = true
+    if (listen) {
+      hush()
+      listen.hidden = true // it would give the answers away
+    }
     syllables.forEach((s) => s.syl.classList.remove('new'))
   }
 
@@ -244,9 +288,11 @@ export function openBook(root, book, index, state, { save, go, test }) {
     const items = makeQuiz(page.text, shown, ask, lang)
     askLetters(items, key, () => {
       pageRead()
-      arrive(panel(`You’ve read page ${index + 1}`,
-        el('p', { class: 'verdict' }, last ? 'One last thing before you close the book.' : 'The letters you know will be in Telugu on the next page.'),
-        button(last ? 'Finish the book' : 'Next page', () => (last ? closing() : go(book.id, index + 1)))))
+      if (listen) listen.hidden = false
+      const title = panel(`You’ve read page ${index + 1}`,
+        el('p', { class: 'verdict' }, last ? 'One last thing before you close the book.' : 'The letters you know will be in Telugu on the next page.'))
+      act(button(last ? 'Finish the book' : 'Next page', () => (last ? closing() : go(book.id, index + 1))))
+      arrive(title)
     })
   }
 
@@ -259,11 +305,12 @@ export function openBook(root, book, index, state, { save, go, test }) {
     const ask = [...shown].sort(() => Math.random() - 0.5).sort((a, b) => rank(a) - rank(b))
     const items = makeQuiz(book.pages.map((p) => p.text).join(' '), shown, ask, lang, Math.random, 8)
     const total = items.length
-    askLetters(items, `${book.id}:test`, (right) => arrive(panel(`You got ${right} of ${total} right`,
-      el('p', { class: 'verdict' }, right === total ? 'Every one, first time.' : 'A letter you missed twice goes back to English letters until the story teaches it again.'),
-      el('div', { class: 'actions' },
-        button('Test me again', practice),
-        el('a', { class: 'quiet', href: '#test' }, 'Back to the home page')))))
+    askLetters(items, `${book.id}:test`, (right) => {
+      const title = panel(`You got ${right} of ${total} right`,
+      el('p', { class: 'verdict' }, right === total ? 'Every one, first time.' : 'A letter you missed twice goes back to English letters until the story teaches it again.'))
+      act(button('Test me again', practice), el('a', { class: 'quiet', href: '#test' }, 'Back to the home page'))
+      arrive(title)
+    })
   }
 
   function askLetters(items, statsKey, done) {
@@ -289,7 +336,7 @@ export function openBook(root, book, index, state, { save, go, test }) {
           state.stats = recordAnswer(state.stats, correct ? q.signs : [sign], statsKey, correct)
           save()
           if (correct && !q.again) firstTime++
-          if (correct) return [`Right, it’s “${right}”.`]
+          if (correct) return ['Right']
           const kept = shownSigns(state.stats).has(sign)
           if (kept && !q.again) items.push({ ...q, again: true })
           return [kept
@@ -334,7 +381,7 @@ export function openBook(root, book, index, state, { save, go, test }) {
         answered: (i) => {
           state.recall = { ...state.recall, [id(from)]: i === answer }
           save()
-          if (i === answer) return ['Right, you remembered.']
+          if (i === answer) return ['Right']
           return [`The answer is on page ${from + 1}. `,
             evidence ? el('span', { class: 'quote' }, ...mixed(evidence, lang, shownSigns(state.stats)).nodes) : null,
             el('span', { class: 'quote' }, el('i', {}, book.pages[from].translation ?? ''))]
@@ -350,10 +397,12 @@ export function openBook(root, book, index, state, { save, go, test }) {
     stage()
     const known = shownSigns(state.stats)
     const ready = (book.scenes ?? []).filter((s) => readableShare(s.text, known, lang) === 1)
-    const finish = () => (test
-      ? arrive(panel('That’s all the signs', el('p', { class: 'verdict' }, 'Next time you’re out, try a real one.'),
-        el('a', { class: 'action', href: '#test' }, 'Back to the home page')))
-      : ending())
+    const finish = () => {
+      if (!test) return ending()
+      const title = panel('That’s all the signs', el('p', { class: 'verdict' }, 'Next time you’re out, try a real one.'))
+      act(el('a', { class: 'action', href: '#test' }, 'Back to the home page'))
+      arrive(title)
+    }
     const step = (n) => {
       if (n === ready.length) return finish()
       const { kind, ask, text, meaning } = ready[n]
@@ -366,17 +415,16 @@ export function openBook(root, book, index, state, { save, go, test }) {
         verdict.append(el('p', { class: 'spelt' }, ...spelt), el('p', {}, meaning))
         say(text)
         const more = n + 1 < ready.length
-        const actions = el('div', { class: 'actions' },
-          button(more ? 'Next' : 'Finish', () => step(n + 1)),
-          more ? button('Skip the rest', finish, 'quiet') : null)
-        check.replaceWith(actions)
-        actions.firstChild.focus({ preventScroll: true })
-        show(actions)
+        act(button(more ? 'Next' : 'Finish', () => step(n + 1)), more ? button('Skip the rest', finish, 'quiet') : null)
+        bar.firstChild.focus({ preventScroll: true })
+        show(verdict)
       })
-      arrive(panel(ask,
+      const title = panel(ask,
         el('p', { class: 'note' }, `${n + 1} of ${ready.length}. ${n ? 'Read it out loud, then check.' : 'These words weren’t in the story, but you’ve met every letter. Read each one out loud, then check.'}`),
         el('div', { class: `scene ${kind}` }, el('img', { src: `scenes/${kind}.svg`, alt: '', width: 480, height: 320 }), el('p', { lang: short }, text)),
-        verdict, check))
+        verdict)
+      act(check)
+      arrive(title)
     }
     step(0)
   }
@@ -386,13 +434,12 @@ export function openBook(root, book, index, state, { save, go, test }) {
     const share = Math.round(100 * readableShare(book.pages.map((p) => p.text).join(' '), now, lang))
     const opening = firstLine(book.pages[0].text)
     const line = (text, letters) => el('figure', {}, el('figcaption', {}, text), el('p', {}, ...mixed(opening, lang, letters).nodes))
-    arrive(panel('You finished the book',
+    const title = panel('You finished the book',
       line('The first line when you started', new Set()),
       line('The same line now', now),
-      el('p', { class: 'verdict' }, `${share}% of this book is now in Telugu script for you.`),
-      el('div', { class: 'actions' },
-        el('a', { class: 'action', href: '#/' }, 'See all books'),
-        el('a', { class: 'quiet', href: `#/${book.id}/1` }, 'Read it again'))))
+      el('p', { class: 'verdict' }, `${share}% of this book is now in Telugu script for you.`))
+    act(el('a', { class: 'action', href: '#/' }, 'See all books'), el('a', { class: 'quiet', href: `#/${book.id}/1` }, 'Read it again'))
+    arrive(title)
   }
 
   function choose({ heading, count, ask, options, answer, next, answered, long }) {
@@ -405,9 +452,9 @@ export function openBook(root, book, index, state, { save, go, test }) {
       buttons[answer].classList.add('right')
       if (i !== answer) buttons[i].classList.add('wrong')
       const on = button('Continue', next)
-      margin.append(on)
+      act(on)
       on.focus({ preventScroll: true })
-      show(on)
+      show(verdict)
     }
     const title = panel(heading, el('p', { class: 'note' }, count), ask,
       el('div', { class: long ? 'options long' : 'options' }, ...buttons), verdict)

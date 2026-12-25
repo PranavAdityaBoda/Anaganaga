@@ -1,11 +1,11 @@
-import { el } from './dom.js'
+import { el, twin } from './dom.js'
 import { romanise } from './engine.js'
 import { LANGS } from './languages.js'
 import { shownSigns } from './progress.js'
 
 // Every letter of a script, in all its shapes, built from the same table the stories use.
 export function guide(root, lang, state, books) {
-  const { name, base, consonants, vowels, vowelSigns, notes } = LANGS[lang]
+  const { name, title, base, consonants, vowels, vowelSigns, notes } = LANGS[lang]
   const short = lang.slice(0, 2)
   const met = shownSigns(state.stats)
   const at = (n) => String.fromCharCode(base + n)
@@ -35,7 +35,7 @@ export function guide(root, lang, state, books) {
   root.replaceChildren(el('div', { class: 'guide' },
     el('section', { class: 'band' },
       el('div', { class: 'intro' },
-        el('h1', {}, `All the ${name} letters`),
+        el('h1', {}, title ? twin(`All the ${name} letters`, title, short) : `All the ${name} letters`),
         el('p', {}, `You don’t need to learn this page. It’s here for when a letter puzzles you.${met.size ? ' The ones you’ve met are in orange.' : ''}`),
         id ? el('a', { class: 'action', href: `#/${id}/${place.page + 1}` }, 'Back to the story') : null)),
     section('Consonants', 'Each one ends in “a” when it’s written alone. Its shape changes a little for every other vowel. Tap one to see all its shapes.',

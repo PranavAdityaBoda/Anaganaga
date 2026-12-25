@@ -27,8 +27,8 @@
     "question": { "q": "What does Grandmother say she has for Ravi?", "options": ["Many stories to tell", "A new pair of shoes", "A train ticket"], "answer": 0, "evidence": "నీకు చెప్పాల్సిన కథలు చాలా ఉన్నాయి." }
   },
   "5": {
-    "translation": "\"My Pedda Bala Siksha is in this box. I kept it just for you. Read one page every day.\" Ravi wiped his eyes. At the bottom of the box was a book. Ravi opened the first page.",
-    "meanings": { "ఈ": "this", "ఉంది": "is there", "అది": "it", "నీకోసమే": "just for you", "దాచాను": "I kept safe", "రోజూ": "every day", "బాలశిక్ష": "children's primer (Pedda Bala Siksha)" },
+    "translation": "\"My Pedda Bala Siksha is in this box. I kept it just for you. Read one page every day.\" In those letters, he could hear Grandmother's voice. At the bottom of the box was a book. Ravi opened the first page.",
+    "meanings": { "ఈ": "this", "ఉంది": "is there", "అది": "it", "ఆ": "those", "అక్షరాల్లో": "in the letters", "అమ్మమ్మ": "Grandmother's", "పెట్టెలో": "in the box", "నా": "my", "పెద్ద": "big", "ఒక": "one", "పేజీ": "page", "చదువు": "read", "రవి": "Ravi", "పెట్టె": "box", "అడుగున": "at the bottom", "పుస్తకం": "book", "మొదటి": "first", "తెరిచాడు": "opened", "గొంతు": "voice", "వినిపించింది": "was heard", "నీకోసమే": "just for you", "దాచాను": "I kept safe", "రోజూ": "every day", "బాలశిక్ష": "children's primer (Pedda Bala Siksha)" },
     "question": { "q": "What was at the bottom of the box?", "options": ["A book", "A photograph", "Some coins"], "answer": 0, "evidence": "పెట్టె అడుగున ఒక పుస్తకం ఉంది." }
   }
 }
