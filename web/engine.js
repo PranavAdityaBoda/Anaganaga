@@ -1,0 +1,184 @@
+import { LANGS } from './languages.js'
+
+const ZWNJ = '\u200C'
+const JOINERS = /[\u200C\u200D]/g
+
+const cache = {}
+function script(lang) {
+  if (cache[lang]) return cache[lang]
+  const at = (n) => String.fromCharCode(LANGS[lang].base + n)
+  const range = (a, b) => `${at(a)}-${at(b)}`
+  const nukta = `${at(0x3c)}?`
+  const cons = `[${range(0x15, 0x39)}${range(0x58, 0x5f)}]${nukta}`
+  const virama = at(0x4d)
+  const vowel = `[${range(0x05, 0x14)}${range(0x60, 0x61)}]`
+  const marks = `[${range(0x01, 0x03)}${range(0x3e, 0x4d)}${range(0x55, 0x56)}${range(0x62, 0x63)}\u200C\u200D]`
+  const letters = `${range(0x01, 0x39)}${at(0x3c)}${range(0x3e, 0x4d)}${range(0x55, 0x63)}\u200C\u200D`
+  return (cache[lang] = {
+    virama,
+    anusvara: at(0x02),
+    // Letters only: digits and the danda live in the same block but are not taught.
+    word: new RegExp(`([${letters}]+)`),
+    hasLetter: new RegExp(`${cons}|${vowel}`),
+    syllable: new RegExp(`(?:${cons}(?:${virama}\u200D?${cons})*|${vowel})${marks}*|[^]`, 'g'),
+    sign: new RegExp(`${virama}\u200D?${cons}|${cons}|[^]`, 'g'),
+  })
+}
+
+export function tokens(text, lang) {
+  const s = script(lang)
+  return text
+    .normalize('NFC')
+    .split(s.word)
+    .filter(Boolean)
+    .map((t) => ({ text: t, isWord: s.hasLetter.test(t) }))
+}
+
+export const splitWord = (word, lang) => word.normalize('NFC').match(script(lang).syllable) ?? []
+
+// A consonant written under another one looks different, so it is its own sign.
+export const signsOf = (syllable, lang) =>
+  syllable.split(ZWNJ).flatMap((part) => part.replace(JOINERS, '').match(script(lang).sign) ?? [])
+
+function spell(syllable, next, lang) {
+  const { consonants, vowels, vowelSigns, base } = LANGS[lang]
+  const { virama, anusvara } = script(lang)
+  const stem = []
+  let vowel = null
+  let tail = ''
+  for (const sign of signsOf(syllable, lang)) {
+    const letter = sign.length > 1 && sign[0] === virama ? sign.slice(1) : sign
+    if (letter in consonants) {
+      stem.push(consonants[letter])
+      vowel = 'a'
+    } else if (sign in vowels) vowel = vowels[sign]
+    else if (sign in vowelSigns) vowel = vowelSigns[sign]
+    else if (sign === virama) vowel = ''
+    else if (sign === anusvara) {
+      const place = next ? next.charCodeAt(0) - base : -1
+      tail += place >= 0x15 && place <= 0x28 ? 'n' : 'm' // n before k, ch, t and d sounds
+    } else if (sign === String.fromCharCode(base + 3)) tail += 'h'
+    else if (sign !== String.fromCharCode(base + 1)) return null // not in our table
+  }
+  let start = stem.join('')
+  start = start.replace(/^chch/, 'cch').replace(/^jny/, 'gn')
+  return start + (vowel ?? '') + tail
+}
+
+// One spelling per syllable. null means the table has no spelling for it.
+export function romanise(word, lang) {
+  const parts = splitWord(word, lang)
+  return parts.map((p, i) => spell(p, parts[i + 1], lang))
+}
+
+const readable = (syllable, shown, lang) => signsOf(syllable, lang).every((s) => shown.has(s))
+
+export function fadeWord(word, shown, lang) {
+  const spellings = romanise(word, lang)
+  return splitWord(word, lang).map((native, i) => ({
+    native,
+    roman: spellings[i],
+    isNative: spellings[i] === null || readable(native, shown, lang),
+  }))
+}
+
+const wordsIn = (text, lang) =>
+  tokens(text, lang)
+    .filter((t) => t.isWord)
+    .map((t) => splitWord(t.text, lang))
+
+export function nextSigns(text, shown, lang, n = 4) {
+  const words = wordsIn(text, lang)
+  const syllables = words.flat()
+  const known = new Set(shown)
+  const picked = []
+  const missing = (parts) => [
+    ...new Set(parts.flatMap((p) => signsOf(p, lang)).filter((s) => !known.has(s))),
+  ]
+  while (picked.length < n) {
+    let best = null
+    // Words come first, so a word wins a tie with a syllable.
+    for (const parts of [...words, ...syllables.map((s) => [s])]) {
+      const group = missing(parts)
+      if (!group.length || picked.length + group.length > n) continue
+      const after = new Set([...known, ...group])
+      const gained = (list) =>
+        list.filter((x) => x.every((s) => readable(s, after, lang)) && missing(x).length).length
+      const score = (gained(syllables.map((s) => [s])) + 3 * gained(words)) / group.length
+      if (!best || score > best.score) best = { group, score }
+    }
+    if (!best) break
+    for (const s of best.group) {
+      picked.push(s)
+      known.add(s)
+    }
+  }
+  return picked
+}
+
+export function readableShare(text, shown, lang) {
+  const all = wordsIn(text, lang).flat()
+  return all.length ? all.filter((s) => readable(s, shown, lang)).length / all.length : 0
+}
+
+function shuffle(list, random) {
+  const out = [...list]
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1))
+    ;[out[i], out[j]] = [out[j], out[i]]
+  }
+  return out
+}
+
+// Spellings that differ from `syllable` by one sign, each with the sign misread.
+function lookalikes(syllable, target, shown, lang) {
+  const { consonants, vowels, vowelSigns } = LANGS[lang]
+  const { virama } = script(lang)
+  const signs = signsOf(syllable, lang)
+  const out = []
+  const order = [target, ...signs.filter((s) => s !== target)]
+  for (const known of [true, false]) {
+    for (const sign of order) {
+      const under = sign.length > 1 && sign[0] === virama
+      const kind = under || sign in consonants ? consonants : sign in vowels ? vowels : vowelSigns
+      if (!under && !(sign in kind)) continue
+      const swaps = Object.keys(kind).map((k) => (under ? virama + k : k))
+      if (kind === vowelSigns) swaps.unshift('')
+      for (const swap of swaps) {
+        if (swap === sign || (swap !== '' && shown.has(swap) !== known)) continue
+        const roman = spell(signs.map((s) => (s === sign ? swap : s)).join(''), null, lang)
+        out.push({ roman, sign })
+      }
+    }
+  }
+  return out
+}
+
+// `ask` lists the signs to test, most important first. Only syllables from the
+// page are used: whole words could be guessed by someone who speaks the language.
+export function makeQuiz(text, shown, ask, lang, random = Math.random) {
+  const pool = [...new Set(wordsIn(text, lang).flat())].filter((s) => readable(s, shown, lang))
+  const items = []
+  const covered = new Set()
+  for (const target of ask) {
+    if (items.length === 4) break
+    if (covered.has(target)) continue
+    const syllable = pool.find(
+      (s) => signsOf(s, lang).includes(target) && !items.some((i) => i.text === s),
+    )
+    if (!syllable) continue
+    const right = spell(syllable, null, lang)
+    if (right === null) continue
+    const options = [{ roman: right, sign: null }]
+    for (const o of lookalikes(syllable, target, shown, lang)) {
+      if (options.length === 3) break
+      if (!options.some((x) => x.roman === o.roman)) options.push(o)
+    }
+    if (options.length < 2) continue
+    const mixed = shuffle(options, random)
+    const signs = signsOf(syllable, lang)
+    signs.forEach((s) => covered.add(s))
+    items.push({ text: syllable, signs, options: mixed, answer: mixed.findIndex((o) => !o.sign) })
+  }
+  return items
+}

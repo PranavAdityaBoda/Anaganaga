@@ -1,0 +1,116 @@
+# Anaganaga (అనగనగా)
+
+Anaganaga is for people who understand a language when they hear it but cannot read its script. A book starts in English letters, and the real script replaces them a few letters at a time. The first version supports Telugu and Hindi, with Kannada as a beta. In Telugu:
+
+```
+maa amma rojoo naaku oka katha cheppedi
+మా aమ్మ rojoo నాకు oక కtha cheppeది
+మా అమ్మ రోజూ నాకు ఒక కథ చెప్పేది
+```
+
+("My mother used to tell me a story every day.")
+
+The aim is to read real books. Start with a short sample story, move on to selections from *Pedda Bala Siksha* (the classic Telugu primer) and Vemana's verses, or Premchand's *Idgah* in Hindi, or upload your own.
+
+Built for the Read More Books track of the [Sarvam Year-End Hackathon](https://www.sarvam.ai/year-end-hackathon), December 2026.
+
+> **Status: in progress, 25 December 2026.** One Telugu story, *Grandmother's letter*, works from start to finish on your own computer: changing letters, word meanings, the letter test, the questions at the end, the streak and saved progress. Its Telugu is still being checked. All four Sarvam products have been tested with real input: a microphone recording from Chrome, photos of a printed page, and the story text. Word audio, more books, Hindi, uploads, recording and the public link are not built yet.
+
+## What it does
+
+- **Bookshelf.** See how much of each book you can already read, and continue where you stopped. The share rises as you learn letters.
+- **Upload a book.** Add up to 20 pages at a time as a PDF, a photo or text. The public demo needs a demo code and allows 5 pages a day.
+- **Keep a streak** by finishing one short page a day.
+- **Read a story.** Each page introduces up to four new letters. No account or microphone is needed.
+- **Tap any word** to hear it and see its meaning.
+- **Check your progress** by matching words in the script to their sounds. Letters you miss are introduced again later.
+- **Record someone you know.** A parent, friend or colleague tells a story, and it becomes your reading text. Tapping a word plays that person saying it.
+- **Remember what you read.** When you finish a book or come back to one, short questions bring back what you read. You can also save a short summary in your own words.
+
+## Quick start
+
+You need Python 3.12, [`uv`](https://docs.astral.sh/uv/) and a [Sarvam API key](https://indus.sarvam.ai/key-management).
+
+```bash
+cp .env.example .env        # then add your SARVAM_API_KEY
+uv sync
+uv run --env-file .env uvicorn server.main:app --reload
+```
+
+Open http://localhost:8000. The built-in books work without an API key. Uploading and recording need one.
+
+## Sarvam products used
+
+| Product | Use |
+|---|---|
+| Saaras v4 | Turns a recorded story into text with the timing of each word |
+| Bulbul v4 Flash | Speaks words in the built-in books |
+| Sarvam 105B | Provides word meanings and recall questions |
+| Document AI | Reads uploaded PDFs and page photos |
+
+## Project structure
+
+```
+server/
+  main.py          FastAPI routes, input limits and daily usage cap
+  sarvam.py        calls to the Sarvam APIs
+scripts/
+  probe.py         calls each Sarvam product once
+  build_book.py    turns a checked text into a finished book
+content/           source texts and where they came from
+web/
+  index.html       page shell, header and footer
+  languages.js     one spelling table per language
+  engine.js        syllables, spelling, letter choice and coverage
+  progress.js      letters learned, streak and recall
+  store.js         saving in the browser
+  app.js           loads the books, and switches between home and reader
+  header.js        header highlight that follows the section on screen
+  home.js          home page: hero, changing sentence, letters, stories, questions
+  reader.js        reading page, letter test, closing questions and ending
+  story.js         text in mixed letters, and fixed line breaks
+  ink.js           the letter-change animation
+  dom.js           small helper for building the page
+  fonts/           Tiro Telugu and Anek Telugu, with their licences
+  style.css        design values at the top, then each part of the site
+  icon.svg, icon-180.png   the logo, also used as the tab and phone icon
+  books/           built-in books with questions, meanings and audio
+tests/
+  engine.test.js   letter logic
+  test_api.py      API routes with a fake Sarvam client
+docs/superpowers/specs/   design document
+```
+
+## Design decisions
+
+- **Plain code controls the letters.** A language model does not decide which letters to show or whether an answer is correct.
+- **A syllable changes to the script only when the reader has been introduced to every sign in it.** This includes consonants written below another letter, which look different and are taught separately.
+- **Books and recordings stay in the reader's browser.** Our server passes them to Sarvam for processing and does not store them.
+- **Storytellers give consent before recording.**
+- **No book is locked.** Letters you do not know yet appear in English, so you can open any book.
+- **Built-in books include their audio,** so they work when the API is unavailable.
+
+The full reasoning is in the [design document](docs/superpowers/specs/2026-12-24-anaganaga-design.md). The [build plan](docs/superpowers/plans/2026-12-24-anaganaga-plan.md) lists the steps and checks.
+
+## Tests
+
+```bash
+uv run pytest
+uv run ruff check .
+node --test tests/
+```
+
+The tests do not call Sarvam or use credits. To check your key, run `uv run --env-file .env python -m scripts.probe page.pdf` with a PDF of a Telugu page. It calls all four products and uses a small amount of credit.
+
+## Limits
+
+- It helps people who already understand the language when spoken. It does not teach a language from the beginning.
+- Uploaded books are private and cannot be shared.
+- Transcription can be wrong, especially with strong dialects, so recorded text can be corrected before reading.
+- Progress is saved in one browser and does not move between devices. Clearing browser data deletes it.
+
+## Later
+
+- More books, and new stories written for the reader's level
+- Tamil, Malayalam, Bengali and other Indian scripts
+- More meaning and listening support for people who understand only a little of the language

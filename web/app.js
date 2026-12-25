@@ -1,0 +1,64 @@
+import { el } from './dom.js'
+import { updateHeader } from './header.js'
+import { home } from './home.js'
+import { still } from './ink.js'
+import { openBook } from './reader.js'
+import { canSave, get, put } from './store.js'
+
+const root = document.querySelector('#app')
+const load = (path) => fetch(path).then((r) => (r.ok ? r.json() : Promise.reject(new Error(path))))
+
+const saved = await get('state').catch(() => undefined)
+const state = { stats: {}, days: [], pages: [], recall: {}, books: {}, ...saved }
+const save = () => put('state', structuredClone(state))
+const go = (id, page) => (location.hash = `#/${id}/${page + 1}`)
+const saves = await canSave()
+const title = document.title
+let books = []
+
+function route() {
+  const [, id, page] = location.hash.split('/')
+  const book = books.find((b) => b.id === id)
+  const index = Number(page) - 1
+  if (book && !book.pages[index]) return location.replace(`#/${id}/${(state.books[id]?.page ?? 0) + 1}`)
+
+  document.body.classList.toggle('reading', !!book)
+  if (book) {
+    scrollTo(0, 0)
+    document.title = `${book.english}, page ${index + 1} | Anaganaga`
+    openBook(root, book, index, state, { save, go })
+    return root.focus({ preventScroll: true })
+  }
+  // "#stories" is a place on the home page, "#/te-sample/1" is a page of a book.
+  const section = /^#\w+$/.test(location.hash) && location.hash
+  document.title = title
+  if (!section || !root.querySelector('.hero')) home(root, books, state, { saves, today: new Date().toLocaleDateString('en-CA') })
+  if (section) root.querySelector(section)?.scrollIntoView()
+  else {
+    scrollTo(0, 0)
+    root.focus({ preventScroll: true })
+  }
+  updateHeader()
+}
+
+// Moving between home and a page, or page to page, is a short transition. Links within home just scroll.
+function turn() {
+  const within = /^#\w+$/.test(location.hash) && root.querySelector('.hero')
+  if (within || still() || !document.startViewTransition) return route()
+  // A quick second move cancels the first transition, which is fine: the page itself still changes.
+  document.startViewTransition(route).ready.catch(() => {})
+}
+
+try {
+  const ids = await load('books/index.json')
+  books = await Promise.all(ids.map((id) => load(`books/${id}/book.json`)))
+} catch {
+  root.replaceChildren(el('div', { class: 'failed' },
+    el('p', {}, 'The books didn’t load. Check your connection, then try again.'),
+    el('button', { class: 'action', type: 'button', onclick: () => location.reload() }, 'Load the books again')))
+}
+if (books.length) {
+  addEventListener('hashchange', turn)
+  route()
+  navigator.storage?.persist?.()
+}

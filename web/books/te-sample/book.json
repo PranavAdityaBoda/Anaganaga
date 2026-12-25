@@ -1,0 +1,187 @@
+{
+ "id": "te-sample",
+ "title": "అమ్మమ్మ ఉత్తరం",
+ "lang": "te-IN",
+ "kind": "builtin",
+ "pages": [
+  {
+   "text": "రవికి తెలుగు బాగా వచ్చు. అమ్మ, రవి తెలుగులోనే మాట్లాడుకుంటారు. కానీ తెలుగు చదవడం రాదు. ఒక రోజు ఇంట్లో ఒక పాత పెట్టె కనిపించింది.",
+   "translation": "Ravi knows Telugu well. He and his mother always speak in Telugu. But he can’t read it. One day, he saw an old box in the house.",
+   "meanings": {
+    "రవికి": "to Ravi",
+    "తెలుగు": "Telugu",
+    "బాగా": "well",
+    "వచ్చు": "knows",
+    "అమ్మ": "mother",
+    "రవి": "Ravi",
+    "తెలుగులోనే": "only in Telugu",
+    "మాట్లాడుకుంటారు": "speak",
+    "కానీ": "but",
+    "చదవడం": "reading",
+    "రాదు": "doesn’t know how",
+    "ఒక": "a, one",
+    "రోజు": "day",
+    "ఇంట్లో": "in the house",
+    "పాత": "old",
+    "పెట్టె": "box",
+    "కనిపించింది": "was seen"
+   },
+   "question": {
+    "q": "What did Ravi see in the house?",
+    "options": [
+     "An old box",
+     "A new book",
+     "A photograph"
+    ],
+    "answer": 0,
+    "evidence": "ఒక రోజు ఇంట్లో ఒక పాత పెట్టె కనిపించింది."
+   }
+  },
+  {
+   "text": "పెట్టెలో ఒక ఉత్తరం ఉంది. అది అమ్మమ్మ రాసిన ఉత్తరం. రవి ఉత్తరం తెరిచాడు. కానీ ఒక్క మాట కూడా చదవలేకపోయాడు. అమ్మను అడగాలని అనుకున్నాడు. కానీ అడగలేదు.",
+   "translation": "There was a letter in the box. It was written by his grandmother. Ravi opened it. But he couldn’t read even one word. He thought of asking his mother. But he didn’t ask.",
+   "meanings": {
+    "పెట్టెలో": "in the box",
+    "ఒక": "a",
+    "ఉత్తరం": "letter you send",
+    "ఉంది": "is there",
+    "అది": "it",
+    "అమ్మమ్మ": "grandmother",
+    "రాసిన": "written",
+    "రవి": "Ravi",
+    "తెరిచాడు": "opened",
+    "కానీ": "but",
+    "ఒక్క": "single",
+    "మాట": "word",
+    "కూడా": "even",
+    "చదవలేకపోయాడు": "could not read",
+    "అమ్మను": "mother (as in asking her)",
+    "అడగాలని": "to ask",
+    "అనుకున్నాడు": "thought",
+    "అడగలేదు": "did not ask"
+   },
+   "question": {
+    "q": "Who wrote the letter?",
+    "options": [
+     "Ravi’s mother",
+     "Ravi’s grandmother",
+     "Ravi’s teacher"
+    ],
+    "answer": 1,
+    "evidence": "అది అమ్మమ్మ రాసిన ఉత్తరం."
+   }
+  },
+  {
+   "text": "“నేనే చదువుతాను” అనుకున్నాడు రవి. రోజూ కొన్ని అక్షరాలు నేర్చుకున్నాడు. మొదట “అమ్మ” అనే మాట చదివాడు. తరువాత తన పేరు చదివాడు. రవికి చాలా సంతోషం కలిగింది.",
+   "translation": "“I’ll read it myself,” thought Ravi. Every day he learned a few letters. First he read the word “amma”. Then he read his own name. Ravi was very happy.",
+   "meanings": {
+    "నేనే": "I myself",
+    "చదువుతాను": "I will read",
+    "అనుకున్నాడు": "thought",
+    "రవి": "Ravi",
+    "రోజూ": "every day",
+    "కొన్ని": "some",
+    "అక్షరాలు": "letters of the alphabet",
+    "నేర్చుకున్నాడు": "learned",
+    "మొదట": "first",
+    "అమ్మ": "mother",
+    "అనే": "called",
+    "మాట": "word",
+    "చదివాడు": "read",
+    "తరువాత": "then",
+    "తన": "his own",
+    "పేరు": "name",
+    "రవికి": "to Ravi",
+    "చాలా": "very",
+    "సంతోషం": "happiness",
+    "కలిగింది": "came about, was felt"
+   },
+   "question": {
+    "q": "Which word did Ravi read first?",
+    "options": [
+     "Ravi",
+     "Amma",
+     "Telugu"
+    ],
+    "answer": 1,
+    "evidence": "మొదట “అమ్మ” అనే మాట చదివాడు."
+   }
+  },
+  {
+   "text": "కొన్ని రోజుల తరువాత రవి ఉత్తరం మళ్ళీ తెరిచాడు. ఈసారి నెమ్మదిగా చదివాడు. “రవీ, నువ్వు పెద్దవాడివి అయ్యాక ఈ ఉత్తరం చదువుతావు. నీకు చెప్పాల్సిన కథలు చాలా ఉన్నాయి.”",
+   "translation": "A few days later, Ravi opened the letter again. This time he read it slowly. “Ravi, you will read this letter when you are grown up. There are so many stories I have to tell you.”",
+   "meanings": {
+    "కొన్ని": "a few",
+    "రోజుల": "days",
+    "తరువాత": "after",
+    "రవి": "Ravi",
+    "ఉత్తరం": "letter",
+    "మళ్ళీ": "again",
+    "తెరిచాడు": "opened",
+    "ఈసారి": "this time",
+    "నెమ్మదిగా": "slowly",
+    "చదివాడు": "read",
+    "రవీ": "Ravi",
+    "నువ్వు": "you",
+    "పెద్దవాడివి": "a grown-up",
+    "అయ్యాక": "after becoming",
+    "ఈ": "this",
+    "చదువుతావు": "you will read",
+    "నీకు": "to you",
+    "చెప్పాల్సిన": "to be told",
+    "కథలు": "stories",
+    "చాలా": "many",
+    "ఉన్నాయి": "there are"
+   },
+   "question": {
+    "q": "What does Grandmother say she has for Ravi?",
+    "options": [
+     "Many stories to tell",
+     "A new pair of shoes",
+     "A train ticket"
+    ],
+    "answer": 0,
+    "evidence": "నీకు చెప్పాల్సిన కథలు చాలా ఉన్నాయి."
+   }
+  },
+  {
+   "text": "“ఈ పెట్టెలో నా పెద్ద బాలశిక్ష ఉంది. అది నీకోసమే దాచాను. రోజూ ఒక పేజీ చదువు.” రవి కళ్ళు తుడుచుకున్నాడు. పెట్టె అడుగున ఒక పుస్తకం ఉంది. రవి మొదటి పేజీ తెరిచాడు.",
+   "translation": "“My Pedda Bala Siksha is in this box. I kept it just for you. Read one page every day.” Ravi wiped his eyes. At the bottom of the box was a book. Ravi opened the first page.",
+   "meanings": {
+    "ఈ": "this",
+    "పెట్టెలో": "in the box",
+    "నా": "my",
+    "పెద్ద": "big",
+    "బాలశిక్ష": "children’s primer (Pedda Bala Siksha)",
+    "ఉంది": "is there",
+    "అది": "it",
+    "నీకోసమే": "just for you",
+    "దాచాను": "I kept safe",
+    "రోజూ": "every day",
+    "ఒక": "one",
+    "పేజీ": "page",
+    "చదువు": "read",
+    "రవి": "Ravi",
+    "కళ్ళు": "eyes",
+    "తుడుచుకున్నాడు": "wiped",
+    "పెట్టె": "box",
+    "అడుగున": "at the bottom",
+    "పుస్తకం": "book",
+    "మొదటి": "first",
+    "తెరిచాడు": "opened"
+   },
+   "question": {
+    "q": "What was at the bottom of the box?",
+    "options": [
+     "A book",
+     "A photograph",
+     "Some coins"
+    ],
+    "answer": 0,
+    "evidence": "పెట్టె అడుగున ఒక పుస్తకం ఉంది."
+   }
+  }
+ ],
+ "english": "Grandmother’s letter",
+ "blurb": "Ravi finds a letter from his grandmother in an old box, and teaches himself to read it."
+}

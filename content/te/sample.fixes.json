@@ -1,0 +1,28 @@
+{
+  "blurb": "Ravi finds a letter from his grandmother in an old box, and teaches himself to read it.",
+  "1": {
+    "translation": "Ravi knows Telugu well. He and his mother always speak in Telugu. But he can't read it. One day, he saw an old box in the house.",
+    "meanings": { "రాదు": "doesn't know how", "ఒక": "a, one", "కనిపించింది": "was seen" },
+    "question": { "q": "What did Ravi see in the house?", "options": ["An old box", "A new book", "A photograph"], "answer": 0, "evidence": "ఒక రోజు ఇంట్లో ఒక పాత పెట్టె కనిపించింది." }
+  },
+  "2": {
+    "translation": "There was a letter in the box. It was written by his grandmother. Ravi opened it. But he couldn't read even one word. He thought of asking his mother. But he didn't ask.",
+    "meanings": { "ఉత్తరం": "letter you send", "ఉంది": "is there", "అమ్మను": "mother (as in asking her)" },
+    "question": { "q": "Who wrote the letter?", "options": ["Ravi's mother", "Ravi's grandmother", "Ravi's teacher"], "answer": 1, "evidence": "అది అమ్మమ్మ రాసిన ఉత్తరం." }
+  },
+  "3": {
+    "translation": "\"I'll read it myself,\" thought Ravi. Every day he learned a few letters. First he read the word \"amma\". Then he read his own name. Ravi was very happy.",
+    "meanings": { "చదువుతాను": "I will read", "రోజూ": "every day", "అక్షరాలు": "letters of the alphabet", "అమ్మ": "mother", "అనే": "called", "తరువాత": "then", "కలిగింది": "came about, was felt" },
+    "question": { "q": "Which word did Ravi read first?", "options": ["Ravi", "Amma", "Telugu"], "answer": 1, "evidence": "మొదట \"అమ్మ\" అనే మాట చదివాడు." }
+  },
+  "4": {
+    "translation": "A few days later, Ravi opened the letter again. This time he read it slowly. \"Ravi, you will read this letter when you are grown up. There are so many stories I have to tell you.\"",
+    "meanings": { "తరువాత": "after", "పెద్దవాడివి": "a grown-up", "అయ్యాక": "after becoming", "చదువుతావు": "you will read" },
+    "question": { "q": "What does Grandmother say she has for Ravi?", "options": ["Many stories to tell", "A new pair of shoes", "A train ticket"], "answer": 0, "evidence": "నీకు చెప్పాల్సిన కథలు చాలా ఉన్నాయి." }
+  },
+  "5": {
+    "translation": "\"My Pedda Bala Siksha is in this box. I kept it just for you. Read one page every day.\" Ravi wiped his eyes. At the bottom of the box was a book. Ravi opened the first page.",
+    "meanings": { "ఈ": "this", "ఉంది": "is there", "అది": "it", "నీకోసమే": "just for you", "దాచాను": "I kept safe", "రోజూ": "every day", "బాలశిక్ష": "children's primer (Pedda Bala Siksha)" },
+    "question": { "q": "What was at the bottom of the box?", "options": ["A book", "A photograph", "Some coins"], "answer": 0, "evidence": "పెట్టె అడుగున ఒక పుస్తకం ఉంది." }
+  }
+}

@@ -1,0 +1,112 @@
+"""Every call to Sarvam goes through this file."""
+
+import base64
+import html
+import io
+import json
+import os
+import re
+import zipfile
+from functools import lru_cache
+
+import httpx
+from sarvamai import SarvamAI
+
+VOICES = {
+    "te-IN": "kavitha_te_narration",
+    "hi-IN": "roopa_hi_narration",
+    "kn-IN": "chaitra_kn_narration",
+}
+
+
+class SarvamError(Exception):
+    """Sarvam replied, but with nothing usable."""
+
+
+@lru_cache
+def client() -> SarvamAI:
+    return SarvamAI(api_subscription_key=os.environ["SARVAM_API_KEY"], timeout=60)
+
+
+def transcribe(audio: bytes, filename: str, lang: str) -> list[dict]:
+    r = client().speech_to_text.transcribe(
+        file=(filename, audio),
+        model="saaras:v4",
+        mode="transcribe",
+        language_code=lang,
+        timestamp_granularity="word",
+    )
+    return [w.model_dump() for w in r.words or []]
+
+
+def speak(text: str, lang: str) -> bytes:
+    r = client().text_to_speech.convert(
+        text=text,
+        language_code=lang,
+        model="bulbul:v4-flash",
+        speaker=VOICES[lang],
+        output_audio_codec="mp3",
+    )
+    return base64.b64decode(r.audios[0])
+
+
+def ask_json(prompt: str) -> dict:
+    # Reasoning can use up the reply and leave content empty, so try twice.
+    for _ in range(2):
+        r = client().chat.completions(
+            model="sarvam-105b",
+            messages=[{"role": "user", "content": prompt}],
+            temperature=0.2,
+            max_tokens=4096,
+            # Without JSON mode, long prompts spend the whole reply on reasoning.
+            response_format={"type": "json_object"},
+        )
+        text = r.choices[0].message.content or ""
+        found = re.search(r"\{.*\}", text, re.DOTALL)
+        if r.choices[0].finish_reason == "stop" and found:
+            try:
+                return json.loads(found[0])
+            except json.JSONDecodeError:
+                pass
+    raise SarvamError("Sarvam 105B did not return usable JSON")
+
+
+def start_parse(data: bytes, filename: str, content_type: str, lang: str) -> str:
+    job = client().doc_ai.parse(
+        file=[(filename, data, content_type)], language=lang, output_format="md"
+    )
+    return job.job_id
+
+
+def parse_result(job_id: str) -> tuple[str, str]:
+    """Return (status, text). Text is empty until the job has finished."""
+    status = client().doc_ai.get_status(job_id=job_id).status.lower()
+    if status not in ("completed", "partially_completed"):
+        return status, ""
+    link = client().doc_ai.get_download_url(job_id=job_id)
+    r = httpx.request(link.method or "GET", link.url, timeout=60)
+    r.raise_for_status()
+    return status, zip_text(r.content)
+
+
+def zip_text(data: bytes) -> str:
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
+        names = sorted(
+            (n for n in z.namelist() if n.endswith(".md")),
+            key=lambda n: [int(d) for d in re.findall(r"\d+", n)],
+        )
+        text = "\n\n".join(z.read(n).decode("utf-8") for n in names)
+    text = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", text)
+    # Sarvam describes each picture in its own words ("In this picture..."). That is not the book.
+    # ponytail: matches the openings seen so far; the reader can still delete others by hand.
+    text = re.sub(r"^\*(ఈ చిత్ర|इस चित्र|ಈ ಚಿತ್ರ)[^*]*\*$", "", text, flags=re.MULTILINE)
+    text = re.sub(r"<table>.*?</table>", table_text, text, flags=re.DOTALL)
+    text = re.sub(r"^#+\s*|\*+|`", "", text, flags=re.MULTILINE)
+    return re.sub(r"\n{3,}", "\n\n", text).strip()
+
+
+def table_text(table: re.Match) -> str:
+    """One line of words for each table row."""
+    rows = re.findall(r"<tr>(.*?)</tr>", table[0], re.DOTALL)
+    lines = [" ".join(re.sub(r"<[^>]+>", " ", row).split()) for row in rows]
+    return html.unescape("\n".join(line for line in lines if line))

@@ -1,0 +1,19 @@
+// Text always goes in as text, never as HTML, because books can come from anywhere.
+export function el(tag, props = {}, ...children) {
+  const node = document.createElement(tag)
+  for (const [key, value] of Object.entries(props)) {
+    if (key.startsWith('on')) node.addEventListener(key.slice(2), value)
+    else if (key === 'class') node.className = value
+    else if (value !== null && value !== false) node.setAttribute(key, value === true ? '' : value)
+  }
+  node.append(...children.filter((c) => c !== null && c !== undefined))
+  return node
+}
+
+// Slide a container's highlight under one of its children, or hide it.
+export function glide(box, item) {
+  box.style.setProperty('--on', item ? 1 : 0)
+  if (!item) return
+  box.style.setProperty('--x', `${item.offsetLeft}px`)
+  box.style.setProperty('--w', `${item.offsetWidth}px`)
+}

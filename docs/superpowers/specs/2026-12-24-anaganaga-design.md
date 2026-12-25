@@ -1,0 +1,332 @@
+# Anaganaga design
+
+Status: approved 24 Dec 2026.
+
+Hackathon: Sarvam Year-End Hackathon, 25 to 30 Dec 2026. Track: Read More Books.
+
+## Intent
+
+Many people speak a language because they grew up with it or lived around it, but cannot read it. They already know the words and sounds. The script is what stops them from reading its books, signs and messages.
+
+The first version supports Telugu and Hindi, with Kannada as a beta. Telugu is the most complete and is used in the demo.
+
+Anaganaga (అనగనగా, "once upon a time") starts a story in English letters and replaces them with the real script a few letters at a time. The story can be one we provide, a book the reader uploads, or one recorded by someone they know. The examples below use Telugu.
+
+The purpose is reading books. Learning letters is how the reader gets there, so the app measures pages read and books finished first, and letters second.
+
+Promise: "For people who speak Telugu but can't read it."
+
+## Goals
+
+1. A first-time visitor sees the script start to change in the sample story within 30 seconds, with no account and no microphone.
+2. A person who speaks one of the languages but cannot read it can read some words in the script after one session. We measure this with at least one real learner.
+3. A reader can record a story from a parent, friend or colleague and read it in the app. Tapping a word plays that person saying it.
+4. A reader always has a next page to read, and can go from the sample story to selections from published books, then to a chapter of their own.
+5. When a reader returns, they are helped to remember what they read last time.
+6. A reader can upload a chapter of their own book in any supported language and read it the same way.
+7. A streak encourages one page a day.
+8. The app is live at a public URL and submitted by 11:59 PM IST on 29 Dec.
+
+## Non-goals
+
+- Teaching a language to someone who does not understand it
+- Languages other than Telugu, Kannada and Hindi in the first version
+- Stories generated for the reader's level, and read-aloud checking
+- Accounts, sharing links or syncing between devices
+- Voiced characters or role play
+- Reminders and notifications
+- Voice cloning
+- Native mobile apps
+
+## What would make this a failure
+
+- Readers learn letters and never finish a story.
+- It feels like an alphabet drill. The story has to stay the main thing on screen.
+- It marks a wrong reading as correct and the reader learns the letter wrongly.
+- The text has mistakes. Someone who reads the language must check every built-in story. A language without a checker is labelled "beta".
+- A family recording is stored or shared without the family knowing.
+
+## Users
+
+- **Learner:** understands one of the languages when spoken, reads English letters, cannot read its script.
+- **Storyteller:** a speaker of the language who records a story, usually on the learner's phone.
+- **Judge:** may not know Telugu, and has little time. The sample story must work for them too, so tapping a word also shows its English meaning.
+
+## How it works
+
+### Bookshelf
+
+The bookshelf is the home screen.
+
+```
+ Continue reading
+   Pedda Bala Siksha    page 4 of 6         [ Continue ]
+
+ Your shelf                       you can read
+   Sample story         finished
+   Amma's story         page 2 of 5            64%
+   Vemana verses        new                    58%
+
+ [ + Upload a book ]   [ + Record a story ]
+
+ Streak: 4 days    This week: 9 pages    Finished: 1    Letters: 24
+```
+
+1. "You can read" is the share of a book's syllables that will appear in the script when the book is opened. It rises across the whole shelf as they read, so each page makes the other books easier. The numbers above are examples.
+2. Every book can be opened at any time. Syllables the reader does not know yet appear in English letters, so no book is locked.
+3. Uploaded books are split into pages of about 60 words, and built-in pages are shorter, so one page is a short sitting. The app remembers the page.
+
+Books for the first version:
+
+| Book | Length | Source |
+|---|---|---|
+| Sample story in each language | about 5 short pages | Written for the app, checked by a reader of that language |
+| Uploaded books | up to 20 pages at a time | The reader's own |
+| Selections from *Pedda Bala Siksha* (1901 edition) | 6 pages, from two-letter words to short sayings | Internet Archive scan, retyped and checked |
+| Vemana verses | 8 verses, one per page | Telugu Wikisource |
+| Selections from *Idgah* by Premchand (Hindi) | about 8 pages | Hindi Wikisource, checked by the owner |
+| Recorded family stories | up to 6 pages | The reader's own |
+
+The order matters. The sample story shows a new visitor how the letters change. *Pedda Bala Siksha* is the primer generations of Telugu children learned from, and it already moves from short words to sayings. Many Telugu speakers know Vemana's verses by ear, so reading them comes as recognition.
+
+Only the 1901 text is used, because modern editions may be under copyright. The scan is listed as out of copyright, but the editor's date of death was not found. Vemana's verses are centuries old. Confirm the reuse terms of both sources before publishing.
+
+*Diddubatu* was considered and left for later. Its formal 1910 Telugu and heavy dialect are hard for a new reader, and its subject is a poor fit for a family app.
+
+### Remembering the story
+
+1. When a reader finishes a book, they answer two questions about earlier pages. When they return to a book on a later visit, they first see one question about the last page they read, with three answers.
+2. A right answer opens the next page. A wrong answer shows the sentence that holds the answer, then opens the next page. It never blocks reading.
+3. When a book is finished, the reader types what happened in one or two sentences, and it is saved on the shelf beside the book.
+4. The shelf shows how many recall questions were answered correctly.
+
+Questions for built-in books are written in advance with Sarvam 105B and checked by a Telugu reader. Questions for recorded stories are created when the story is saved.
+
+### Reading screen
+
+```
+ Amma's story                          12 of 34 letters
+ -------------------------------------------------------
+   మా aమ్మ rojoo నాకు oక కtha cheppeది
+
+   [ tap a word to hear it ]
+
+ New letters here:   మ  ma      న  na      ా  aa
+ -------------------------------------------------------
+ [ Back ]                                  [ Next page ]
+```
+
+1. The first page opens in English letters. A button changes the first few letters in place, in front of the reader.
+2. Each page introduces up to 4 new signs, with their sounds shown below the story. A button shows the page in English.
+3. A syllable appears in Telugu only when the reader has been introduced to every sign in it. All other syllables stay in English letters.
+4. Tapping a word plays it and shows its English-letter spelling and meaning.
+5. After each page there is a quick check: up to four syllables in Telugu, each with up to three spellings to choose from. The wrong choices differ by one sign that the reader has seen. Whole words are not used, because someone who speaks the language could pick the real word without reading it.
+6. A sign counts as learned after correct answers on two different pages. Only the sign that was confused is marked wrong. After two wrong answers in a row it goes back to English letters and is introduced again later.
+7. The last page of a book suggests the next one, chosen by the highest "you can read" share.
+
+### Visual design
+
+Light orange is the colour of the site. The first version was turmeric yellow and the second peacock green. The owner found them too yellow and too plain.
+
+| Element | Choice | Reason |
+|---|---|---|
+| Hero, footer, selected items | Light orange, `#ffd2a3` | The main colour |
+| Section and reading backgrounds | Peach, `#fff0e1` | Keeps white story pages easy to see |
+| Letter cards, book cover, progress | Orange, `#ff8a3c` | Marks the thing to look at |
+| Text and buttons | Plum, `#2a1230` | Strong contrast on every orange |
+| New letters, wrong answers | Rani pink, `#b4124f` | A common sari pairing with orange. It means new or wrong |
+| English letters | Grey plum, `#705d74` | Temporary, but still easy to read |
+| Headings, buttons, single letters | Anek, bold | One family drawn for English and Telugu |
+| Stories | Tiro Telugu | A book face for longer reading |
+
+The logo is an orange page with అ on it and one corner about to turn. It is also the tab icon. When the site opens, a page marked "a" turns over to show అ, and the name is wiped from "Anaganaga" to అనగనగా and back. Pointing at the logo plays it again.
+
+The header is solid white and stays at the top, so the page never shows through it. It gets shorter once the page scrolls, and an orange highlight slides to the section on screen. On phones the links are behind a Menu button.
+
+The home page has a hero, one sentence the reader can move between four points in the book, the letters the first story teaches, the stories, common questions and a footer. The hero is an open book that teaches the four letters of page 1. The sentence and the letter board are worked out by the same code that chooses letters in the reader, so they always match the real book. There are no invented numbers, quotes or logos.
+
+The letter change is the main animation. New letters arrive one at a time. For each one, the English letters lift away, the real letter is written in from left to right in pink, and the ink dries to dark. A page takes three to four seconds. Only the letter being written is pink. The hero, the changing sentence and the name in the footer use the same animation when they come into view. The hero text also fades in once. With reduced motion switched on, letters change at once and stay pink for two and a half seconds so the reader can find them.
+
+Line breaks are set before the letters change, with room for the wider of the two spellings, so words never jump to another line. Tapping a letter in the list turns it pink everywhere it appears on the page.
+
+The letter test can be skipped with "Next page". A letter missed in the test is asked once more. The book ends with two questions about earlier pages, then the first line of the story as it looked at the start and as it looks now.
+
+### Choosing the next letters
+
+Pick the small group of signs that completes the most whole words and syllables on the page for its size, up to 4 signs. Whole words count for more, because recognising a full word is the reward.
+
+A simulation on the draft books compared this with choosing single signs by syllables only, 3 per page:
+
+| After the sample story | Syllables only, 3 per page | Whole words first, 4 per page |
+|---|---|---|
+| Syllables of the last page in script | 42% | 60% |
+| Whole words of the last page in script | 4 of 25 | 13 of 25 |
+| Whole words on pages 2 and 3 | none | 4 on each page |
+
+The simulation counts what appears on screen. It does not show how much a person remembers.
+
+### Recording a story
+
+1. The storyteller ticks a consent box in Telugu and English.
+2. They record up to 6 pages of up to 28 seconds each.
+3. Saaras returns the text and the start and end time of each word.
+4. The learner or storyteller corrects any wrong words. Corrections keep the original timing.
+5. The story opens in the reading screen. Tapping a word plays that part of the recording.
+
+This stays under the 30-second limit of the simple Saaras endpoint, so there are no background jobs to manage.
+
+### Uploading a book
+
+1. The reader picks a language and uploads a PDF, a page photo or a text file.
+2. Sarvam Document AI turns PDFs and photos into text. Text files skip this step.
+3. The reader sees the text, can correct it, and saves it to the shelf. It is split into pages of about 60 words like any other book.
+4. Word meanings and the recall question are prepared one page at a time, when the reader opens the page. Word audio is made on the first tap.
+
+Document AI Parse accepts 20 pages per request and costs Rs 0.50 per page on the pay-as-you-go plan. The app therefore takes up to 20 pages at a time, about a chapter. The public link is limited to 5 pages per visitor per day to protect the credits. A reader can add the next chapter to the same book.
+
+Uploaded books are private to that browser. There is no sharing, because many uploads will be copyrighted.
+
+### Streak
+
+A day counts when the reader finishes one page of any book. Opening the app or answering a quick check alone does not count. The shelf shows the current streak and the longest one. Days use the reader's local date.
+
+## Coverage test
+
+A throwaway script counted signs in 12,868 words from Telugu Wikipedia articles. Consonants written under another letter count as separate signs, because they look different. The sample had 95 signs.
+
+| Signs introduced | Syllables readable | Whole words readable |
+|---|---|---|
+| 10 | 30% | 2% |
+| 20 | 60% | 18% |
+| 25 | 70% | 31% |
+| 30 | 76% | 39% |
+| 40 | 87% | 63% |
+| 50 | 94% | 82% |
+
+In *Diddubatu* alone, the 10 most common signs cover 36% of syllables, 20 cover 69% and 30 cover 87%. That count includes a few words of page headings.
+
+These figures describe the text. They do not show how fast people learn. A short story uses fewer signs than a set of Wikipedia articles, so the numbers will differ.
+
+### Other languages
+
+The same splitting and fading code ran on 671 to 1,259 words of Wikipedia text in each of six languages. It split every word without losing a character.
+
+| Language | Syllables readable with 20 signs | With 30 signs | English spelling |
+|---|---|---|---|
+| Telugu | 60% | 78% | Good in the test sentence |
+| Kannada | 56% | 74% | Good in the test sentence |
+| Hindi | 60% | 76% | Needs rules for silent "a" and nasal sounds |
+| Bengali | 58% | 74% | Needs its own sound rules |
+| Tamil | 68% | 88% | Needs rules, because one letter can have several sounds |
+| Malayalam | 47% | 66% | Needs rules for some joined letters |
+
+Telugu comes first and Hindi second, because the project owner can check both. Hindi needs a few extra spelling rules. Kannada needs little extra work but has no checker yet, so it is labelled "beta". Tamil, Malayalam and Bengali wait until their spelling is right, since a wrong spelling teaches the wrong sound.
+
+## Approaches considered
+
+| Approach | Trade-off | Decision |
+|---|---|---|
+| Fade the script into a story | Needs careful spelling and syllable rules | **Chosen.** The reader understands the text from the first page |
+| Teach letters with flashcards, then stories | Simple to build | Rejected. Several apps already do it, and reading starts late |
+| Show Telugu with English letters underneath | Easiest to build | Rejected. Readers can ignore the Telugu |
+
+| Checking method | Trade-off | Decision |
+|---|---|---|
+| Choose the right spelling | No microphone, always gives a clear answer | **Chosen** as the check that counts |
+| Read aloud and compare with Saaras | More natural, but Saaras may correct mistakes | Left for later |
+
+## Architecture
+
+```
+Browser (HTML, CSS, JavaScript, no build step)
+  languages.js one spelling table per language
+  engine.js    split syllables, spell in English letters, choose letters, measure coverage
+  app.js       screens, recording, playback
+  books/       built-in books, questions, meanings and word audio
+  IndexedDB    recordings, story text, page reached, letters, summaries
+      |
+      v
+FastAPI server on another host (holds the Sarvam key)
+  POST /api/transcribe   audio clip  -> words with start and end times   (Saaras v4)
+  POST /api/books        PDF or photos -> job id                         (Document AI)
+  GET  /api/books/{id}   job status and text                             (Document AI)
+  POST /api/speak        word or phrase -> audio                         (Bulbul v4 Flash)
+  POST /api/prepare      page text -> word meanings, recall question     (Sarvam 105B)
+```
+
+### Decisions
+
+- **The letter logic is plain code.** A language model never decides which letters to show or whether an answer is right.
+- **The letter logic lives only in the browser.** Pages change instantly and there is one copy of the rules to test.
+- **The server stores no recordings or books.** Uploaded pages go to Sarvam to be read, and the text stays in the browser. Audio goes to Sarvam for transcription and stays in the learner's browser. The app tells the storyteller this before recording. Sarvam's own data retention needs checking before launch.
+- **Built-in books ship with audio made in advance by Bulbul.** They work without API calls, so a judge can use them even if our credits run out.
+- **The app and the API are hosted separately.** The app is on GitHub Pages and opens at once. The API is on a free host that sleeps when idle, and only uploads and recordings need it.
+- **Python 3.12, `uv`, FastAPI and plain JavaScript** keep the project small, with no build step.
+
+### Sarvam products
+
+| Product | Use |
+|---|---|
+| Saaras v4 | Turns a recording into text with word timings |
+| Bulbul v4 Flash | Speaks words in the built-in books |
+| Sarvam 105B | Provides word meanings and recall questions |
+| Document AI | Reads uploaded books |
+
+## Errors and limits
+
+| Case | Behaviour |
+|---|---|
+| Microphone refused | Explain how to allow it, and offer the sample stories |
+| Long clip | The recorder stops at 28 seconds |
+| No speech found | Ask the storyteller to record that page again |
+| Sarvam returns 402 (no credit) | Say live features are unavailable. Sample stories keep working |
+| Sarvam returns 429 or 5xx | Retry once, then show a retry button |
+| Upload over the page limit | Say what the limit is and ask for fewer pages |
+| Uploaded page has no text in the chosen language | Say so and offer to change the language or upload again |
+| Meanings or question cannot be prepared | The page still opens and fades. Show a retry button for meanings |
+| Sign missing from our spelling table | Show the syllable in Telugu, keep it tappable, and log it to the browser console |
+
+The server limits upload size, text length, requests per visitor and total Sarvam calls per day. Routes that spend credit need a demo code, which judges receive in the submission link. Limits held in memory reset when the free server sleeps, so they are a second layer.
+
+## Testing
+
+- `engine.js` with Node's built-in test runner: syllable splitting, stacked consonants, spelling, letter choice and coverage
+- A check that every syllable in the sample stories can be split, spelled and rebuilt without losing a character
+- API routes with `pytest` and a fake Sarvam client: success, oversized input, 402, 429 and the daily cap
+- A manual check on Android Chrome and desktop Chrome, and on iPhone Safari if one is available
+
+## Tests to run first on 25 Dec
+
+| Question | Pass | If it fails |
+|---|---|---|
+| Does Saaras transcribe a real older speaker well enough to correct by hand? | At least 80% of words right | Lead with sample stories. Keep recording as an experiment |
+| Do word timings cut clean audio? | At least 8 of 10 tapped words are clear, cut at the exact times | Play the whole phrase around the word |
+| Does Document AI read a real Telugu book page well enough? | At least 95% of words right on a clear photo and a PDF | Offer text files and pasted text, and mark photos as experimental |
+| Are 105B's word meanings right? | A reader accepts 18 of 20 | Show meanings only in built-in books |
+
+## Schedule
+
+The [build plan](../plans/2026-12-24-anaganaga-plan.md) has the dates, checks and cut order.
+
+## Risks
+
+- **Demand is not well proven.** We found individual posts and one informal survey, and no reliable percentage. The demo should rely on a real learner.
+- **English-letter spelling varies between people.** We use one simple table, and the learner session will show which spellings confuse people.
+- **Older Telugu is harder.** The 1901 primer has some old words and spellings. The selection keeps familiar words, and tap-for-meaning covers the rest.
+- **Word pages can feel like a drill.** Only three pages are word lists, and the sayings and verses follow.
+- **The scope is large for one person.** Telugu has to work from start to finish by 26 Dec before other languages are added.
+- **Other reading apps accept page photos.** This one is for people who cannot read the script yet, and the demo should show that first.
+- **Five days cannot prove a reading habit.** We can show pages read and recall in one learner session, and should claim no more.
+- **Apps for heritage speakers already teach scripts.** Matra does this for Hindi with lessons on letters and sight words. Anaganaga differs by starting inside a book and letting readers bring their own.
+- **Browsers can clear saved data.** Progress and recordings live in one browser. The app asks for lasting storage and says this limit plainly.
+- **Another entry could add a similar feature.** Family recordings and measured letter progress are the parts to finish well.
+
+## Open questions
+
+1. Who can check the Kannada text? The project owner checks Telugu and Hindi.
+2. Who is the learner for the demo?
+3. Who will record a story and agree to its use in a public video?
+
+## Builder's calls
+
+These were not discussed and can be changed: the name, 4 new signs per page, correct answers on two pages per sign, the first three languages, one page a day for the streak, 20 pages per upload, 6 pages per recording, 60 words per book page and the choice of books.

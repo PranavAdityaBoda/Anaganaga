@@ -1,0 +1,9 @@
+.env
+reports/
+.claude/
+.superpowers/
+.cache/
+.venv/
+__pycache__/
+node_modules/
+/*.gif
