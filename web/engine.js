@@ -121,6 +121,42 @@ export function readableShare(text, shown, lang) {
   return all.length ? all.filter((s) => readable(s, shown, lang)).length / all.length : 0
 }
 
+// The other shapes a consonant takes among these syllables: for ద, that is ది and దు.
+export const formsOf = (sign, syllables, lang) =>
+  [...new Set(syllables)].filter((s) => s !== sign && signsOf(s, lang)[0] === sign)
+
+// The same syllable before a vowel or a lower letter was added.
+export const without = (syllable, sign, lang) => signsOf(syllable, lang).filter((s) => s !== sign).join('')
+
+const isLetter = (sign, lang) => sign in LANGS[lang].consonants || sign in LANGS[lang].vowels
+
+// One card per new letter with up to three of its other shapes, newest first.
+// A new vowel sign or lower letter gets its own card only if no other card shows it.
+export function letterCards(fresh, syllables, lang) {
+  const isNew = (s) => signsOf(s, lang).slice(1).some((x) => fresh.includes(x))
+  const cards = fresh.map((sign) => ({
+    sign,
+    forms: formsOf(sign, syllables, lang).sort((a, b) => isNew(b) - isNew(a)).slice(0, 3),
+  }))
+  const seen = new Set(cards.flatMap((c) => c.forms.flatMap((f) => signsOf(f, lang).slice(1))))
+  return cards.filter((c) => isLetter(c.sign, lang) || !seen.has(c.sign))
+}
+
+// The letters among `signs` in alphabetical order, each with the shapes the other signs give it.
+export function alphabet(signs, lang) {
+  const { consonants, vowels, vowelSigns } = LANGS[lang]
+  const { virama, anusvara } = script(lang)
+  const met = new Set(signs)
+  const host = Object.keys(consonants).find((c) => met.has(c))
+  return [...Object.keys(vowels), ...Object.keys(consonants)].flatMap((letter) => {
+    const under = virama + letter
+    // Met only underneath another letter, so it is shown that way.
+    if (!met.has(letter)) return host && met.has(under) ? [{ sign: under, glyph: host + under, forms: [] }] : []
+    const endings = letter in vowels ? [anusvara] : [...Object.keys(vowelSigns), under, anusvara, virama]
+    return [{ sign: letter, glyph: letter, forms: endings.filter((e) => met.has(e)).map((e) => letter + e) }]
+  })
+}
+
 function shuffle(list, random) {
   const out = [...list]
   for (let i = out.length - 1; i > 0; i--) {
@@ -156,12 +192,12 @@ function lookalikes(syllable, target, shown, lang) {
 
 // `ask` lists the signs to test, most important first. Only syllables from the
 // page are used: whole words could be guessed by someone who speaks the language.
-export function makeQuiz(text, shown, ask, lang, random = Math.random) {
+export function makeQuiz(text, shown, ask, lang, random = Math.random, most = 4) {
   const pool = [...new Set(wordsIn(text, lang).flat())].filter((s) => readable(s, shown, lang))
   const items = []
   const covered = new Set()
   for (const target of ask) {
-    if (items.length === 4) break
+    if (items.length === most) break
     if (covered.has(target)) continue
     const syllable = pool.find(
       (s) => signsOf(s, lang).includes(target) && !items.some((i) => i.text === s),

@@ -1,6 +1,8 @@
 # Anaganaga (అనగనగా)
 
-Anaganaga is for people who understand a language when they hear it but cannot read its script. A book starts in English letters, and the real script replaces them a few letters at a time. The first version supports Telugu and Hindi, with Kannada as a beta. In Telugu:
+Many of us can speak or understand a language like Telugu or Kannada but can't quite read it. We notice it on bus boards, shop signs and billboards, and in the books at home that we never open.
+
+Anaganaga helps you read it through stories. A book starts in English letters, and the real script replaces them a few letters at a time. You already know the words, so the letters are the only new part. Telugu comes first, then Hindi, then Kannada as a beta. The same method can work for other Indian scripts. In Telugu:
 
 ```
 maa amma rojoo naaku oka katha cheppedi
@@ -14,7 +16,7 @@ The aim is to read real books. Start with a short sample story, move on to selec
 
 Built for the Read More Books track of the [Sarvam Year-End Hackathon](https://www.sarvam.ai/year-end-hackathon), December 2026.
 
-> **Status: in progress, 25 December 2026.** One Telugu story, *Grandmother's letter*, works from start to finish on your own computer: changing letters, word meanings, the letter test, the questions at the end, the streak and saved progress. Its Telugu is still being checked. All four Sarvam products have been tested with real input: a microphone recording from Chrome, photos of a printed page, and the story text. Word audio, more books, Hindi, uploads, recording and the public link are not built yet.
+> **Status: in progress, 25 December 2026.** One Telugu story, *Grandmother's letter*, works from start to finish on your own computer: changing letters, word meanings, the letter test, the questions and signs at the end, the letter guide, the streak and saved progress. Its Telugu is still being checked. All four Sarvam products have been tested with real input: a microphone recording from Chrome, photos of a printed page, and the story text. Word audio, more books, Hindi, uploads, recording and the public link are not built yet.
 
 ## What it does
 
@@ -25,6 +27,9 @@ Built for the Read More Books track of the [Sarvam Year-End Hackathon](https://w
 - **Tap any word** to hear it and see its meaning.
 - **Check your progress** by matching words in the script to their sounds. Letters you miss are introduced again later.
 - **Record someone you know.** A parent, friend or colleague tells a story, and it becomes your reading text. Tapping a word plays that person saying it.
+- **Read real signs.** At the end of a book you read a bus board, a shop board, a billboard and a book cover. The words weren't in the story, but you have met all their letters.
+- **Look up a letter.** A pop-up on the reading page shows the letters you have met, and a guide shows every letter with each vowel.
+- **Test yourself.** Go back over your letters or read the signs again whenever you like.
 - **Remember what you read.** When you finish a book or come back to one, short questions bring back what you read. You can also save a short summary in your own words.
 
 ## Quick start
@@ -66,8 +71,10 @@ web/
   store.js         saving in the browser
   app.js           loads the books, and switches between home and reader
   header.js        header highlight that follows the section on screen
-  home.js          home page: hero, changing sentence, letters, stories, questions
-  reader.js        reading page, letter test, closing questions and ending
+  home.js          home page: hero, changing sentence, letters, stories, tests, FAQ
+  guide.js         every letter in all its shapes, for looking things up
+  scenes/          drawings for the signs at the end of a book
+  reader.js        reading page, letter test, closing questions, signs and ending
   story.js         text in mixed letters, and fixed line breaks
   ink.js           the letter-change animation
   dom.js           small helper for building the page

@@ -1,8 +1,11 @@
 import { el } from './dom.js'
+import { guide } from './guide.js'
 import { updateHeader } from './header.js'
-import { home } from './home.js'
+import { footerName, home } from './home.js'
 import { still } from './ink.js'
+import { LANGS } from './languages.js'
 import { openBook } from './reader.js'
+import { shownSigns } from './progress.js'
 import { canSave, get, put } from './store.js'
 
 const root = document.querySelector('#app')
@@ -19,14 +22,23 @@ let books = []
 function route() {
   const [, id, page] = location.hash.split('/')
   const book = books.find((b) => b.id === id)
-  const index = Number(page) - 1
-  if (book && !book.pages[index]) return location.replace(`#/${id}/${(state.books[id]?.page ?? 0) + 1}`)
+  const place = state.books[id]
+  const test = (page === 'signs' && place?.done) || (page === 'letters' && shownSigns(state.stats).size) ? page : null
+  const index = test ? place?.page ?? 0 : Number(page) - 1
+  if (book && !book.pages[index]) return location.replace(`#/${id}/${(place?.page ?? 0) + 1}`)
 
   document.body.classList.toggle('reading', !!book)
   if (book) {
     scrollTo(0, 0)
-    document.title = `${book.english}, page ${index + 1} | Anaganaga`
-    openBook(root, book, index, state, { save, go })
+    document.title = `${test ? 'Test yourself' : `${book.english}, page ${index + 1}`} | Anaganaga`
+    openBook(root, book, index, state, { save, go, test })
+    return root.focus({ preventScroll: true })
+  }
+  if (id === 'guide' && LANGS[page]?.notes) {
+    scrollTo(0, 0)
+    document.title = `${LANGS[page].name} letters | Anaganaga`
+    guide(root, page, state, books)
+    updateHeader()
     return root.focus({ preventScroll: true })
   }
   // "#stories" is a place on the home page, "#/te-sample/1" is a page of a book.
@@ -60,5 +72,6 @@ try {
 if (books.length) {
   addEventListener('hashchange', turn)
   route()
+  footerName()
   navigator.storage?.persist?.()
 }

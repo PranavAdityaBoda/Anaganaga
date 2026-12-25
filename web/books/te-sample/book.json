@@ -183,5 +183,31 @@
   }
  ],
  "english": "Grandmother’s letter",
- "blurb": "Ravi finds a letter from his grandmother in an old box, and teaches himself to read it."
+ "blurb": "Ravi finds a letter from his grandmother in an old box, and teaches himself to read it.",
+ "scenes": [
+  {
+   "kind": "bus",
+   "ask": "Where is this bus going?",
+   "text": "కాకినాడ",
+   "meaning": "Kakinada, a port city in Andhra Pradesh"
+  },
+  {
+   "kind": "stall",
+   "ask": "What does this stall sell?",
+   "text": "వడ",
+   "meaning": "Vada, a fried lentil snack"
+  },
+  {
+   "kind": "billboard",
+   "ask": "What is this film called?",
+   "text": "వాన",
+   "meaning": "“Rain”"
+  },
+  {
+   "kind": "book",
+   "ask": "What does the book cover say?",
+   "text": "తెనాలి",
+   "meaning": "Tenali, the town that gave the poet Tenali Ramakrishna his name"
+  }
+ ]
 }

@@ -4,6 +4,8 @@
 const consonants = (chars, spellings) =>
   Object.fromEntries([...chars].map((c, i) => [c, spellings.split(' ')[i]]))
 
+const hint = (chars, note) => Object.fromEntries([...chars].map((c) => [c, note]))
+
 export const LANGS = {
   'te-IN': {
     name: 'Telugu',
@@ -20,6 +22,17 @@ export const LANGS = {
     vowelSigns: {
       'ా': 'aa', 'ి': 'i', 'ీ': 'ee', 'ు': 'u', 'ూ': 'oo', 'ృ': 'ru',
       'ె': 'e', 'ే': 'e', 'ై': 'ai', 'ొ': 'o', 'ో': 'o', 'ౌ': 'au',
+    },
+    // For sounds that share an English spelling.
+    notes: {
+      ...hint('తథదధ', 'tongue on the teeth'),
+      ...hint('టఠడఢణళ', 'tongue curled back'),
+      ...hint('ఎఒెొ', 'short'),
+      ...hint('ఏఓేో', 'long'),
+      ...hint('శ', 'a soft “sh”'),
+      ...hint('ష', '“sh” with the tongue curled back'),
+      ...hint('ఱ', 'an old letter, now usually written ర'),
+      ...hint('ఙఞ', 'rare'),
     },
   },
   'hi-IN': {

@@ -349,6 +349,21 @@ eq(streak(['2026-12-26', '2026-12-27'], '2026-12-26').current, 2)               
 - [ ] Finishing a book asks for a one or two sentence summary, typed. It can be skipped and is saved on the shelf. Leave this out if Gate 4 is late.
 - [ ] The shelf shows "Remembered 4 of 5". Commit.
 
+### Task 12a: Signs at the end, and help with letters
+
+**Files:** Modify `content/te/sample.fixes.json`, `scripts/build_book.py`, `web/reader.js`, `web/engine.js`, `web/languages.js`, `web/home.js`, `web/app.js`, `web/style.css`, `tests/engine.test.js`. Create `web/guide.js`, `web/scenes/*.svg`.
+
+- [x] Write failing tests: the story teaches every letter on each sign and never uses the words; `formsOf` and `without` give the shapes to compare.
+- [x] The end of a book is its own section: two questions, then each sign whose letters the reader has met. With no such sign, go to the ending.
+- [x] Right answers are green with a tick.
+- [x] New-letter cards show the letter's other shapes on the page, with no repeats. "Your letters" is a pop-up opened from under them, with each letter once, in order, and is hidden during tests.
+- [x] "Test yourself" on the home page: a test of all letters met, and the signs again.
+- [x] A small footer, with the meaning of the name behind a click.
+- [x] A guide to every letter, linked from the reader, the home page and the footer.
+- [x] Check on a phone and a laptop, with reduced motion, and with a reader who has met no letters.
+- [ ] The owner checks the four sign words, and the pronunciation notes in `web/languages.js`.
+- [ ] Choose signs for each new book as it is added.
+
 ### Task 13: *Pedda Bala Siksha*, then Vemana
 
 **Files:** Create `content/te/pedda-bala-siksha.txt`, `content/te/vemana.txt`, `content/SOURCES.md`, `web/books/te-pedda-bala-siksha/`, `web/books/te-vemana/`.

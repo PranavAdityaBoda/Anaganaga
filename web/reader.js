@@ -1,5 +1,5 @@
 import { el } from './dom.js'
-import { makeQuiz, nextSigns, readableShare, romanise } from './engine.js'
+import { alphabet, letterCards, makeQuiz, nextSigns, readableShare, romanise, signsOf, splitWord, tokens, without } from './engine.js'
 import { still, wait, writeIn } from './ink.js'
 import { LANGS } from './languages.js'
 import { finishPage, learnedSigns, recordAnswer, showSigns, shownSigns } from './progress.js'
@@ -9,19 +9,24 @@ const today = () => new Date().toLocaleDateString('en-CA') // YYYY-MM-DD, local 
 
 // A vowel sign or a lower letter means nothing alone, so it is shown in a syllable.
 export function describe(sign, example, lang) {
-  const { base, consonants, vowels, vowelSigns } = LANGS[lang]
-  if (sign in consonants) return [sign, `${consonants[sign]}a`, '']
-  if (sign in vowels) return [sign, vowels[sign], '']
+  const { base, consonants, vowels, vowelSigns, notes = {} } = LANGS[lang]
+  if (sign in consonants) return [sign, `${consonants[sign]}a`, notes[sign] ?? '']
+  if (sign in vowels) return [sign, vowels[sign], notes[sign] ?? '']
   const sound = romanise(example, lang)[0]
-  if (sign in vowelSigns) return [example, sound, `the mark adds “${vowelSigns[sign]}”`]
-  if (sign.length > 1) return [example, sound, `a small “${consonants[sign.at(-1)]}” underneath`]
-  if (sign.charCodeAt(0) - base === 2) return [example, sound, 'the circle adds “n” or “m”']
-  return [example, sound, 'the mark removes the “a”']
+  const before = without(example, sign, lang)
+  if (sign in vowelSigns) return [example, sound, `${before} ending in “${vowelSigns[sign]}”`]
+  if (sign.length > 1) return [example, sound, `${before} with a small “${consonants[sign.at(-1)]}” underneath`]
+  if (sign.charCodeAt(0) - base === 2) return [example, sound, `${before} with a circle, which adds “n” or “m”`]
+  return [example, sound, `${before} without the “a”`]
 }
+
+// A letter with its sound beneath it.
+const pair = (glyph, sound, lang) => el('span', { class: 'pair' }, el('b', { lang: lang.slice(0, 2) }, glyph), el('i', {}, sound))
+export const pairs = (list, lang) => el('span', { class: 'pairs' }, ...list.map((s) => pair(s, romanise(s, lang).join(''), lang)))
 
 const button = (text, onclick, kind = 'action') => el('button', { class: kind, type: 'button', onclick }, text)
 
-export function openBook(root, book, index, state, { save, go }) {
+export function openBook(root, book, index, state, { save, go, test }) {
   const page = book.pages[index]
   const { lang } = book
   const short = lang.slice(0, 2)
@@ -66,20 +71,52 @@ export function openBook(root, book, index, state, { save, go }) {
     ? el('p', { class: 'prompt' }, `This is ${LANGS[lang].name} in English letters. Press the button and the first few change to ${LANGS[lang].name} script.`)
     : null
   const margin = el('section', { class: 'margin', id: 'letters' })
+  // The letters met so far. They pop up over the page, so nothing underneath moves.
+  const opener = el('button', { class: 'opener', type: 'button', popovertarget: 'mine' })
+  const mine = el('section', { class: 'mine', id: 'mine', popover: 'auto', 'aria-label': 'Your letters' })
+  function myLetters() {
+    const met = alphabet(shownSigns(state.stats), lang)
+    opener.hidden = !met.length
+    opener.textContent = `Your letters (${met.length})`
+    if (!met.length) return
+    const shapes = el('div', { class: 'shapes', role: 'status' })
+    const tiles = met.map(({ sign, glyph, forms }) => {
+      const [, sound, note] = describe(sign, glyph, lang)
+      const look = () => {
+        tiles.forEach((t) => t.setAttribute('aria-pressed', t === tile))
+        shapes.replaceChildren(
+          el('p', {}, el('b', { lang: short }, glyph), ' ', el('i', {}, sound), note ? ` ${note}` : ''),
+          forms.length ? pairs(forms, lang) : el('p', { class: 'note' }, 'No other shapes yet'))
+      }
+      const tile = el('button', { type: 'button', onclick: look, onfocus: look, onpointerenter: look }, el('b', { lang: short }, glyph), el('i', {}, sound))
+      return tile
+    })
+    const start = met.findIndex((m) => m.forms.length)
+    mine.replaceChildren(
+      el('div', { class: 'mine-top' }, el('h2', {}, 'Your letters'),
+        el('button', { class: 'quiet', type: 'button', popovertarget: 'mine', popovertargetaction: 'hide' }, 'Close')),
+      el('p', { class: 'note' }, 'Point at a letter, or tap it, to see its other shapes'),
+      el('div', { class: 'tiles' }, ...tiles),
+      shapes,
+      el('a', { class: 'quiet', href: `#/guide/${lang}` }, `See all ${LANGS[lang].name} letters`))
+    tiles[Math.max(start, 0)].click()
+  }
+  myLetters()
 
+  const sheet = el('div', { class: 'page' },
+    el('article', {}, prompt,
+      el('button', { class: 'skip', type: 'button', onclick: () => margin.querySelector('h2, button').focus() }, 'Skip to the letters'),
+      story),
+    el('div', { class: 'side' }, margin, opener, mine),
+    el('div', { class: 'after' }, english,
+      index ? el('a', { class: 'quiet', href: `#/${book.id}/${index}` }, 'Previous page') : null))
   root.replaceChildren(
     el('header', { class: 'folio' },
       el('a', { class: 'brand', href: '#/', 'aria-label': 'Anaganaga, all books' }, el('img', { src: 'icon.svg', alt: '', width: 40, height: 40 })),
       el('h1', {}, book.english),
-      el('span', {}, `Page ${index + 1} of ${book.pages.length}`),
-      el('ol', { class: 'progress', 'aria-hidden': 'true' }, ...book.pages.map((_, i) => el('li', { class: i <= index ? 'on' : '' })))),
-    el('div', { class: 'page' },
-      el('article', {}, prompt,
-        el('button', { class: 'skip', type: 'button', onclick: () => margin.querySelector('h2, button').focus() }, 'Skip to the letters'),
-        story),
-      margin,
-      el('div', { class: 'after' }, english,
-        index ? el('a', { class: 'quiet', href: `#/${book.id}/${index}` }, 'Previous page') : null)),
+      el('span', { class: 'at' }, test ? 'Test yourself' : `Page ${index + 1} of ${book.pages.length}`),
+      test ? null : el('ol', { class: 'progress', 'aria-hidden': 'true' }, ...book.pages.map((_, i) => el('li', { class: i <= index ? 'on' : '' })))),
+    sheet,
     footnote,
   )
 
@@ -95,7 +132,10 @@ export function openBook(root, book, index, state, { save, go }) {
     width = box.contentRect.width
   }).observe(story.parentElement)
 
-  if (place.opened[index] || !fresh.length) letters()
+  if (test) {
+    quieten()
+    test === 'signs' ? scenes() : practice()
+  } else if (place.opened[index] || !fresh.length) letters()
   else {
     margin.append(el('button', { class: 'action', type: 'button', onclick: reveal },
       !known.size ? 'Show my first letters' : fresh.length === 1 ? 'Show 1 new letter' : `Show ${fresh.length} new letters`))
@@ -107,23 +147,27 @@ export function openBook(root, book, index, state, { save, go }) {
     margin.replaceChildren(title, ...rest.filter(Boolean))
     return title
   }
-  const show = (node) => node.scrollIntoView({ block: 'nearest', behavior: still() ? 'auto' : 'smooth' })
+  function show(node) {
+    node.scrollIntoView({ block: 'nearest', behavior: still() ? 'auto' : 'smooth' })
+  }
   function arrive(title) {
     title.focus({ preventScroll: true })
     show(margin.lastElementChild)
     show(title)
   }
   function letters() {
-    const items = fresh.map((sign) => {
-      const example = syllables.find((s) => s.signs.includes(sign) && s.signs.every((x) => soon.has(x)))
-      const [glyph, sound, note] = describe(sign, example?.native ?? sign, lang)
+    const natives = syllables.filter((s) => s.signs.every((x) => soon.has(x))).map((s) => s.native)
+    const items = letterCards(fresh, natives, lang).map(({ sign, forms }) => {
+      const [glyph, sound, note] = describe(sign, natives.find((s) => signsOf(s, lang).includes(sign)) ?? sign, lang)
       const item = button('', () => {
         const on = item.getAttribute('aria-pressed') !== 'true'
         list.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b === item && on))
         syllables.forEach((s) => s.syl.classList.toggle('new', on && s.done && s.signs.includes(sign)))
       }, 'letter')
       item.setAttribute('aria-pressed', 'false')
-      item.append(el('span', { class: 'glyph', lang: short }, glyph), el('span', {}, el('i', {}, sound), note ? el('small', {}, note) : null))
+      item.append(el('span', { class: 'glyph', lang: short }, glyph), el('span', {}, el('i', {}, sound), note ? el('small', {}, note) : ''),
+        forms.length ? pairs(forms, lang) : '')
+      item.signs = [sign, ...forms.flatMap((f) => signsOf(f, lang).slice(1))]
       return item
     })
     const list = el('div', { class: 'letters' }, ...items)
@@ -144,6 +188,7 @@ export function openBook(root, book, index, state, { save, go }) {
     place.opened[index] = fresh
     state.stats = showSigns(state.stats, fresh)
     save()
+    myLetters()
     prompt?.remove()
     const { items, actions, title } = letters()
     actions.style.visibility = 'hidden'
@@ -152,10 +197,11 @@ export function openBook(root, book, index, state, { save, go }) {
     show(margin)
     if (!still()) await wait(250) // let the page settle before the first letter
     const now = new Set(known)
-    for (const [i, sign] of fresh.entries()) {
+    for (const sign of fresh) {
       now.add(sign)
-      items[i - 1]?.classList.remove('current')
-      items[i].classList.replace('waiting', 'current')
+      const card = items.find((i) => i.signs.includes(sign))
+      items.forEach((i) => i.classList.toggle('current', i === card))
+      card.classList.remove('waiting')
       const ready = syllables.filter((s) => !s.done && s.signs.every((x) => now.has(x)))
       const gap = Math.min(70, 280 / ready.length) // a busy letter should not slow the page
       ready.forEach((s, n) => {
@@ -164,8 +210,7 @@ export function openBook(root, book, index, state, { save, go }) {
       })
       if (!still()) await wait(560 + ready.length * gap)
     }
-    if (still()) items.forEach((i) => i.classList.remove('waiting'))
-    items.at(-1).classList.remove('current')
+    items.forEach((i) => i.classList.remove('waiting', 'current'))
     if (!margin.isConnected) return
     actions.style.visibility = ''
     show(actions)
@@ -182,12 +227,37 @@ export function openBook(root, book, index, state, { save, go }) {
     const learned = learnedSigns(state.stats)
     const ask = [...fresh, ...[...shown].filter((s) => !learned.has(s) && !fresh.includes(s))]
     const items = makeQuiz(page.text, shown, ask, lang)
+    askLetters(items, key, () => {
+      pageRead()
+      arrive(panel(`You’ve read page ${index + 1}`,
+        el('p', { class: 'verdict' }, last ? 'One last thing before you close the book.' : 'The letters you know will be in Telugu on the next page.'),
+        button(last ? 'Finish the book' : 'Next page', () => (last ? closing() : go(book.id, index + 1)))))
+    })
+  }
+
+  // A test of every letter met so far, from any page. Missed ones come first, then ones not learned yet.
+  function practice() {
+    stage()
+    const shown = shownSigns(state.stats)
+    const learned = learnedSigns(state.stats)
+    const rank = (s) => (state.stats[s].misses ? 0 : learned.has(s) ? 2 : 1)
+    const ask = [...shown].sort(() => Math.random() - 0.5).sort((a, b) => rank(a) - rank(b))
+    const items = makeQuiz(book.pages.map((p) => p.text).join(' '), shown, ask, lang, Math.random, 8)
+    const total = items.length
+    askLetters(items, `${book.id}:test`, (right) => arrive(panel(`You got ${right} of ${total} right`,
+      el('p', { class: 'verdict' }, right === total ? 'Every one, first time.' : 'A letter you missed twice goes back to English letters until the story teaches it again.'),
+      el('div', { class: 'actions' },
+        button('Test me again', practice),
+        el('a', { class: 'quiet', href: '#test' }, 'Back to the home page')))))
+  }
+
+  function askLetters(items, statsKey, done) {
+    let firstTime = 0
+    opener.hidden = true // the letters would give the answers away
     const step = (n) => {
       if (n === items.length) {
-        pageRead()
-        return arrive(panel(`You’ve read page ${index + 1}`,
-          el('p', { class: 'verdict' }, last ? 'One last thing before you close the book.' : 'The letters you know will be in Telugu on the next page.'),
-          button(last ? 'Finish the book' : 'Next page', () => (last ? closing() : go(book.id, index + 1)))))
+        myLetters()
+        return done(firstTime)
       }
       const q = items[n]
       const right = q.options[q.answer].roman
@@ -201,13 +271,14 @@ export function openBook(root, book, index, state, { save, go }) {
         answered: (i) => {
           const correct = i === q.answer
           const { sign } = q.options[i]
-          state.stats = recordAnswer(state.stats, correct ? q.signs : [sign], key, correct)
+          state.stats = recordAnswer(state.stats, correct ? q.signs : [sign], statsKey, correct)
           save()
-          if (correct) return ['Right']
+          if (correct && !q.again) firstTime++
+          if (correct) return [`Right, it’s “${right}”.`]
           const kept = shownSigns(state.stats).has(sign)
           if (kept && !q.again) items.push({ ...q, again: true })
           return [kept
-            ? `This one is “${right}”. You’ll see it again in a moment.`
+            ? `This one is “${right}”. ${q.again ? '' : 'You’ll see it again in a moment.'}`
             : `This one is “${right}”. It goes back to English letters for now, and you’ll meet it again later.`]
         },
       })
@@ -222,9 +293,16 @@ export function openBook(root, book, index, state, { save, go }) {
     save()
   }
 
+  // The end of the book is its own section: the page steps back and the questions take its place.
+  function stage() {
+    sheet.classList.add('stage')
+  }
+
   // Two questions about earlier pages. Ones not yet answered correctly come first.
   function closing() {
     quieten()
+    myLetters()
+    stage()
     const id = (i) => `${book.id}:${i}`
     const asked = book.pages
       .map((p, i) => ({ ...p.question, page: i }))
@@ -232,7 +310,7 @@ export function openBook(root, book, index, state, { save, go }) {
       .sort((a, b) => (state.recall[id(a.page)] === true) - (state.recall[id(b.page)] === true))
       .slice(0, 2)
     const step = (n) => {
-      if (n === asked.length) return ending()
+      if (n === asked.length) return scenes()
       const { q, options, answer, evidence, page: from } = asked[n]
       choose({
         heading: 'Do you remember?', count: `${n + 1} of ${asked.length}`, long: true,
@@ -241,12 +319,48 @@ export function openBook(root, book, index, state, { save, go }) {
         answered: (i) => {
           state.recall = { ...state.recall, [id(from)]: i === answer }
           save()
-          if (i === answer) return ['Right']
+          if (i === answer) return ['Right, you remembered.']
           return [`The answer is on page ${from + 1}. `,
             evidence ? el('span', { class: 'quote' }, ...mixed(evidence, lang, shownSigns(state.stats)).nodes) : null,
             el('span', { class: 'quote' }, el('i', {}, book.pages[from].translation ?? ''))]
         },
       })
+    }
+    step(0)
+  }
+
+  // Signs in words that were never in the book, in letters the reader has met.
+  // There are no choices to pick from, so the only way to know is to read it.
+  function scenes() {
+    stage()
+    const known = shownSigns(state.stats)
+    const ready = (book.scenes ?? []).filter((s) => readableShare(s.text, known, lang) === 1)
+    const finish = () => (test
+      ? arrive(panel('That’s all the signs', el('p', { class: 'verdict' }, 'Next time you’re out, try a real one.'),
+        el('a', { class: 'action', href: '#test' }, 'Back to the home page')))
+      : ending())
+    const step = (n) => {
+      if (n === ready.length) return finish()
+      const { kind, ask, text, meaning } = ready[n]
+      const verdict = el('div', { class: 'verdict', role: 'status' })
+      const check = button('Check my reading', () => {
+        const spelt = tokens(text, lang).filter((t) => t.isWord).map((t) => {
+          const sounds = romanise(t.text, lang)
+          return el('span', {}, ...splitWord(t.text, lang).map((s, i) => pair(s, sounds[i], lang)))
+        })
+        verdict.append(el('p', { class: 'spelt' }, ...spelt), el('p', {}, meaning))
+        const more = n + 1 < ready.length
+        const actions = el('div', { class: 'actions' },
+          button(more ? 'Next' : 'Finish', () => step(n + 1)),
+          more ? button('Skip the rest', finish, 'quiet') : null)
+        check.replaceWith(actions)
+        actions.firstChild.focus({ preventScroll: true })
+        show(actions)
+      })
+      arrive(panel(ask,
+        el('p', { class: 'note' }, `${n + 1} of ${ready.length}. ${n ? 'Read it out loud, then check.' : 'These words weren’t in the story, but you’ve met every letter. Read each one out loud, then check.'}`),
+        el('div', { class: `scene ${kind}` }, el('img', { src: `scenes/${kind}.svg`, alt: '', width: 480, height: 320 }), el('p', { lang: short }, text)),
+        verdict, check))
     }
     step(0)
   }
@@ -269,7 +383,8 @@ export function openBook(root, book, index, state, { save, go }) {
     const verdict = el('p', { class: 'verdict', role: 'status' })
     const buttons = options.map((text, i) => button(text, () => pick(i), ''))
     function pick(i) {
-      verdict.append(...answered(i).filter(Boolean))
+      verdict.classList.add(i === answer ? 'good' : 'bad')
+      verdict.append(el('span', {}, ...answered(i).filter(Boolean)))
       buttons.forEach((b) => (b.disabled = true))
       buttons[answer].classList.add('right')
       if (i !== answer) buttons[i].classList.add('wrong')

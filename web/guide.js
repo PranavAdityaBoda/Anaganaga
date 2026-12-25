@@ -1,0 +1,51 @@
+import { el } from './dom.js'
+import { romanise } from './engine.js'
+import { LANGS } from './languages.js'
+import { shownSigns } from './progress.js'
+
+// Every letter of a script, in all its shapes, built from the same table the stories use.
+export function guide(root, lang, state, books) {
+  const { name, base, consonants, vowels, vowelSigns, notes } = LANGS[lang]
+  const short = lang.slice(0, 2)
+  const met = shownSigns(state.stats)
+  const at = (n) => String.fromCharCode(base + n)
+  const [anusvara, visarga, virama] = [at(2), at(3), at(0x4d)]
+  const sound = (text) => romanise(text, lang).join('')
+  const cell = (tag, props, glyph, note, sign) => el(tag, { ...props, class: met.has(sign) ? 'met' : '' },
+    el('b', { lang: short }, glyph), el('i', {}, sound(glyph)), note ? el('small', {}, note) : null)
+
+  const forms = el('div', { class: 'says', role: 'status' })
+  const letters = Object.keys(consonants).map((c) => {
+    const tile = cell('button', { type: 'button', 'aria-pressed': 'false', onclick: () => pick(c) }, c, notes[c], c)
+    return [c, tile]
+  })
+  function pick(c) {
+    letters.forEach(([other, tile]) => tile.setAttribute('aria-pressed', other === c))
+    const row = [[c, ''], ...Object.keys(vowelSigns).map((m) => [c + m, notes[m], m]), [c + virama, 'no vowel', virama]]
+    forms.replaceChildren(
+      el('h3', {}, el('span', { lang: short }, c), ' with each vowel'),
+      el('ul', { class: 'cells' }, ...row.map(([glyph, note, sign]) => cell('li', {}, glyph, note, sign ?? c))))
+  }
+  pick(letters.find(([c]) => met.has(c))?.[0] ?? letters[0][0])
+
+  const section = (heading, text, ...rest) => el('section', { class: 'band' },
+    el('div', { class: 'intro' }, el('h2', {}, heading), el('p', {}, text)), el('div', {}, ...rest))
+  const [id, place] = Object.entries(state.books).find(([key, b]) => !b.done && books.some((x) => x.id === key)) ?? []
+
+  root.replaceChildren(el('div', { class: 'guide' },
+    el('section', { class: 'band' },
+      el('div', { class: 'intro' },
+        el('h1', {}, `All the ${name} letters`),
+        el('p', {}, `You don’t need to learn this page. It’s here for when a letter puzzles you.${met.size ? ' The ones you’ve met are in orange.' : ''}`),
+        id ? el('a', { class: 'action', href: `#/${id}/${place.page + 1}` }, 'Back to the story') : null)),
+    section('Consonants', 'Each one ends in “a” when it’s written alone. Its shape changes a little for every other vowel. Tap one to see all its shapes.',
+      forms, el('div', { class: 'cells' }, ...letters.map(([, tile]) => tile))),
+    section('Vowels on their own', 'These are used when a word starts with a vowel.',
+      el('ul', { class: 'cells' }, ...Object.keys(vowels).map((v) => cell('li', {}, v, notes[v], v)))),
+    section('Letters written underneath', 'When two consonants meet with no vowel between them, the second one goes below the first, often in a new shape.',
+      el('ul', { class: 'cells' }, ...Object.keys(consonants).map((c) => cell('li', {}, c + virama + c, '', virama + c)))),
+    section('Two extra endings', 'These add a sound after the vowel.',
+      el('ul', { class: 'cells' },
+        cell('li', {}, `క${anusvara}`, '“n” or “m”, depending on the next letter', anusvara),
+        cell('li', {}, `క${visarga}`, 'a light “h”', visarga)))))
+}

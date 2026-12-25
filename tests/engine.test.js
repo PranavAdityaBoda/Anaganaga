@@ -2,7 +2,7 @@ import { deepStrictEqual as eq, ok } from 'node:assert'
 import { existsSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import {
-  fadeWord, makeQuiz, nextSigns, readableShare, romanise, signsOf, splitWord, tokens,
+  alphabet, fadeWord, formsOf, letterCards, makeQuiz, nextSigns, readableShare, romanise, signsOf, splitWord, tokens, without,
 } from '../web/engine.js'
 
 const TE = 'te-IN'
@@ -93,4 +93,46 @@ test('quiz options are unique, include the answer and use only shown signs', () 
 test('sounds spelled the same in English are never rivals', () => {
   const quiz = makeQuiz('తె', new Set(['త', 'ట', 'ె', 'ే']), ['త', 'ె'], TE, () => 0)
   eq(quiz[0].options.filter((o) => o.roman === 'te').length, 1)
+})
+
+test('every scene uses only letters the story taught, in words the story never used', () => {
+  const book = JSON.parse(readFileSync(new URL('../web/books/te-sample/book.json', import.meta.url), 'utf8'))
+  const known = new Set()
+  for (const p of book.pages) for (const s of nextSigns(p.text, known, book.lang)) known.add(s)
+  const used = new Set(book.pages.flatMap((p) => wordsOf(p.text)))
+  ok(book.scenes.length)
+  for (const { kind, ask, text, meaning } of book.scenes) {
+    eq(readableShare(text, known, book.lang), 1, text)
+    ok(wordsOf(text).some((w) => !used.has(w)), text)
+    ok(ask && meaning && existsSync(new URL(`../web/scenes/${kind}.svg`, import.meta.url)), text)
+  }
+})
+
+test('shows how a letter changes with each vowel', () => {
+  const page = ['ది', 'అ', 'ది', 'ద', 'దు', 'న్ది', 'నీ']
+  eq(formsOf('ద', page, TE), ['ది', 'దు']) // not the plain letter, and not one written underneath
+  eq(formsOf('అ', page, TE), [])
+  eq(without('నీ', 'ీ', TE), 'న')
+  eq(without('న్నా', '్న', TE), 'నా')
+})
+
+test('lists each letter once, in alphabetical order, with the shapes it takes', () => {
+  const list = alphabet(['వ', 'ి', 'క', '్క', 'ా', 'అ', '్న'], TE)
+  eq(list.map((l) => l.glyph), ['అ', 'క', 'క్న', 'వ']) // న has only been met underneath
+  eq(list[1].forms, ['కా', 'కి', 'క్క'])
+  eq(list[0].forms, [])
+  eq(alphabet([], TE), [])
+})
+
+test('a new vowel sign gets no card of its own when a new letter already shows it', () => {
+  const cards = letterCards(['వ', 'ి', 'ీ'], ['వ', 'వి', 'కి', 'నీ'], TE)
+  eq(cards.map((c) => c.sign), ['వ', 'ీ'])
+  eq(cards[0].forms, ['వి'])
+  eq(letterCards(['ద', 'ె'], ['దా', 'ది', 'దు', 'దె'], TE), [{ sign: 'ద', forms: ['దె', 'దా', 'ది'] }]) // the new one comes first
+})
+
+test('a longer quiz can be asked for', () => {
+  const shown = new Set()
+  for (const p of pages) for (const s of nextSigns(p, shown, TE)) shown.add(s)
+  eq(makeQuiz(pages.join(' '), shown, [...shown], TE, () => 0.4, 8).length, 8)
 })

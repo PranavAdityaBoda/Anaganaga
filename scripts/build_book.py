@@ -3,6 +3,7 @@
 Run: uv run --env-file .env python -m scripts.build_book te sample "Grandmother's letter"
 Every Sarvam reply is saved in .cache/, so building again is free.
 Corrections go in content/<lang>/<book>.fixes.json, keyed by page number. A "blurb" describes the book on the home page.
+"scenes" are the signs shown after the last page. They use only letters the book teaches.
 """
 
 import hashlib
@@ -96,8 +97,8 @@ def main(folder: str, name: str, english: str) -> None:
     source = Path(f"content/{folder}/{name}.txt").read_text()
     fixes_file = Path(f"content/{folder}/{name}.fixes.json")
     fixes = json.loads(fixes_file.read_text()) if fixes_file.exists() else {}
-    blurb = fixes.pop("blurb", "")
-    book = typeset(build(source, book_id, lang, fixes) | {"english": english, "blurb": blurb})
+    extra = {"english": english, "blurb": fixes.pop("blurb", ""), "scenes": fixes.pop("scenes", [])}
+    book = typeset(build(source, book_id, lang, fixes) | extra)
     out = BOOKS / book_id
     out.mkdir(parents=True, exist_ok=True)
     (out / "book.json").write_text(json.dumps(book, ensure_ascii=False, indent=1) + "\n")

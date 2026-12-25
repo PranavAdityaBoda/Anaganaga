@@ -6,7 +6,7 @@ Hackathon: Sarvam Year-End Hackathon, 25 to 30 Dec 2026. Track: Read More Books.
 
 ## Intent
 
-Many people speak a language because they grew up with it or lived around it, but cannot read it. They already know the words and sounds. The script is what stops them from reading its books, signs and messages.
+Many people can speak or understand a language like Telugu or Kannada because they grew up with it or live around it, but cannot quite read it. They meet it every day on bus boards, shop signs and billboards. They already know the words and sounds. The script is what stops them from reading its signs, messages and books.
 
 The first version supports Telugu and Hindi, with Kannada as a beta. Telugu is the most complete and is used in the demo.
 
@@ -14,7 +14,7 @@ Anaganaga (అనగనగా, "once upon a time") starts a story in English let
 
 The purpose is reading books. Learning letters is how the reader gets there, so the app measures pages read and books finished first, and letters second.
 
-Promise: "For people who speak Telugu but can't read it."
+Promise: "Learn to read the language you already speak."
 
 ## Goals
 
@@ -121,7 +121,7 @@ Questions for built-in books are written in advance with Sarvam 105B and checked
 3. A syllable appears in Telugu only when the reader has been introduced to every sign in it. All other syllables stay in English letters.
 4. Tapping a word plays it and shows its English-letter spelling and meaning.
 5. After each page there is a quick check: up to four syllables in Telugu, each with up to three spellings to choose from. The wrong choices differ by one sign that the reader has seen. Whole words are not used, because someone who speaks the language could pick the real word without reading it.
-6. A sign counts as learned after correct answers on two different pages. Only the sign that was confused is marked wrong. After two wrong answers in a row it goes back to English letters and is introduced again later.
+6. A sign counts as learned after correct answers on two different pages, or on a page and in a test from "Test yourself". Only the sign that was confused is marked wrong. After two wrong answers in a row it goes back to English letters and is introduced again later.
 7. The last page of a book suggests the next one, chosen by the highest "you can read" share.
 
 ### Visual design
@@ -135,6 +135,7 @@ Light orange is the colour of the site. The first version was turmeric yellow an
 | Letter cards, book cover, progress | Orange, `#ff8a3c` | Marks the thing to look at |
 | Text and buttons | Plum, `#2a1230` | Strong contrast on every orange |
 | New letters, wrong answers | Rani pink, `#b4124f` | A common sari pairing with orange. It means new or wrong |
+| Right answers | Green, `#1b7a43`, with a tick | Used for nothing else |
 | English letters | Grey plum, `#705d74` | Temporary, but still easy to read |
 | Headings, buttons, single letters | Anek, bold | One family drawn for English and Telugu |
 | Stories | Tiro Telugu | A book face for longer reading |
@@ -143,13 +144,36 @@ The logo is an orange page with అ on it and one corner about to turn. It is al
 
 The header is solid white and stays at the top, so the page never shows through it. It gets shorter once the page scrolls, and an orange highlight slides to the section on screen. On phones the links are behind a Menu button.
 
-The home page has a hero, one sentence the reader can move between four points in the book, the letters the first story teaches, the stories, common questions and a footer. The hero is an open book that teaches the four letters of page 1. The sentence and the letter board are worked out by the same code that chooses letters in the reader, so they always match the real book. There are no invented numbers, quotes or logos.
+The home page has a hero, one sentence the reader can move between four points in the book, the letters the first story teaches, the stories, two tests, an FAQ and a small footer that explains the name when opened. The hero is an open book that teaches the four letters of page 1. The sentence and the letter board are worked out by the same code that chooses letters in the reader, so they always match the real book. There are no invented numbers, quotes or logos.
 
 The letter change is the main animation. New letters arrive one at a time. For each one, the English letters lift away, the real letter is written in from left to right in pink, and the ink dries to dark. A page takes three to four seconds. Only the letter being written is pink. The hero, the changing sentence and the name in the footer use the same animation when they come into view. The hero text also fades in once. With reduced motion switched on, letters change at once and stay pink for two and a half seconds so the reader can find them.
 
 Line breaks are set before the letters change, with room for the wider of the two spellings, so words never jump to another line. Tapping a letter in the list turns it pink everywhere it appears on the page.
 
-The letter test can be skipped with "Next page". A letter missed in the test is asked once more. The book ends with two questions about earlier pages, then the first line of the story as it looked at the start and as it looks now.
+The letter test can be skipped with "Next page". A letter missed in the test is asked once more. The book ends with two questions about earlier pages, then the signs described below, then the first line of the story as it looked at the start and as it looks now.
+
+### Out on the street
+
+People who speak a language but cannot read it notice this most on signs. So a book ends with a section of its own. The story steps back and the reader answers the two questions from memory. Then they read four signs: a bus board, a snack stall, a film billboard and a book cover. The words never appear in the story, and the reader has met every letter in them. They read each one out loud, then press "Check my reading" to see it syllable by syllable.
+
+- There are no answers to choose from, because a choice can be guessed. The app does not hear or score the reading, and says nothing about whether it was right.
+- Signs only, no people talking. The reader already understands the spoken language, so speech would test nothing.
+- A sign is shown only if the reader has met all its letters. If none qualify, the book goes straight to its ending.
+- *Grandmother's letter* has కాకినాడ, వడ, వాన and తెనాలి. A test checks that the story teaches their letters and never uses the words.
+- After finishing a book, the shelf links straight to its signs.
+- Another entry, Board Padho, teaches from photos of shop signs. Here the signs come only at the end, and the story stays the main thing.
+
+### Help with letters
+
+- **New letters.** Each card shows the letter, its sound and up to three other shapes it takes on that page, such as ద with ది. A new vowel sign or lower letter has its own card only when no other card shows it, so nothing appears twice.
+- **Same spelling, different sound.** ద and డ are both "da" in English letters, so the card says "tongue on the teeth" or "tongue curled back".
+- **Your letters.** A button under the new letters opens the letters met so far in a pop-up, so the page underneath never moves. Each letter appears once, in alphabetical order. Pointing at one or tapping it shows its other shapes. The button is hidden during a letter test, because it would give the answers away.
+- **The full guide** at `#/guide/te-IN` shows every vowel, consonant and lower letter, built from the same table as the stories. Tapping a consonant shows it with each vowel. Letters the reader has met are orange.
+- The interface says "with each vowel" and never "mark", which readers found odd.
+
+### Test yourself
+
+A section on the home page has two tests to come back to. "Test my letters" asks up to eight questions on letters from any page, with missed and unlearned ones first. "Read the signs" opens the signs from a finished book. A right answer in a test counts the same as one on a page, so a letter is learned after one page and one test, or two pages.
 
 ### Choosing the next letters
 

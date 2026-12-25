@@ -1,8 +1,8 @@
 import { el, glide } from './dom.js'
-import { nextSigns, readableShare, signsOf, splitWord } from './engine.js'
+import { alphabet, letterCards, nextSigns, readableShare, signsOf, splitWord } from './engine.js'
 import { still, wait, writeIn } from './ink.js'
 import { learnedSigns, shownSigns, streak } from './progress.js'
-import { describe } from './reader.js'
+import { describe, pairs } from './reader.js'
 import { mixed, setLines } from './story.js'
 
 const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
@@ -36,18 +36,22 @@ function openSpread(book, [{ fresh, known }]) {
   const { lang, pages: [page] } = book
   const { nodes, syllables } = mixed(page.text, lang, new Set())
   const text = el('p', { class: 'story' }, ...nodes)
-  const letters = fresh.map((sign) => {
+  const natives = syllables.filter((s) => s.signs.every((x) => known.has(x))).map((s) => s.native)
+  const letters = letterCards(fresh, natives, lang).map(({ sign, forms }) => {
     const [glyph, sound] = describe(sign, exampleOf(sign, page.text, known, lang), lang)
-    return el('li', { class: 'waiting' }, el('span', { class: 'glyph', lang: lang.slice(0, 2) }, glyph), el('i', {}, sound))
+    const item = el('li', { class: 'waiting' }, el('span', { class: 'glyph', lang: lang.slice(0, 2) }, glyph), el('i', {}, sound))
+    item.signs = [sign, ...forms.flatMap((f) => signsOf(f, lang).slice(1))]
+    return item
   })
   document.fonts.load('1em Tiro', page.text).then(async () => {
     setLines(text, syllables, known)
     await wait(1300)
     const met = new Set()
-    for (const [i, sign] of fresh.entries()) {
+    for (const sign of fresh) {
       met.add(sign)
-      letters[i - 1]?.classList.remove('current')
-      letters[i].classList.replace('waiting', 'current')
+      const card = letters.find((l) => l.signs.includes(sign))
+      letters.forEach((l) => l.classList.toggle('current', l === card))
+      card.classList.remove('waiting')
       const ready = syllables.filter((s) => !s.done && s.signs.every((x) => met.has(x)))
       ready.forEach((s, n) => {
         s.done = true
@@ -112,18 +116,20 @@ function board(book, taught, met) {
   const text = allText(book)
   const all = taught.at(-1).known
   const words = mixed(text, book.lang, new Set()).nodes.flatMap((n) => [...(n.querySelectorAll?.('.group > span') ?? [])]).filter((w) => w.dataset.native)
-  const tiles = taught.flatMap(({ fresh }, page) => fresh.map((sign) => {
-    const [glyph, sound, note] = describe(sign, exampleOf(sign, text, all, book.lang), book.lang)
+  const tiles = alphabet(all, book.lang).map(({ sign, glyph, forms }) => {
+    const page = taught.findIndex(({ fresh }) => fresh.includes(sign))
+    const [, sound, note] = describe(sign, glyph, book.lang)
     const word = words.find((w) => signsOf(w.dataset.native, book.lang).includes(sign))
     const tile = el('button', { type: 'button', class: met.has(sign) ? 'met' : '', lang: short, 'aria-pressed': 'false', 'aria-label': `${glyph}, ${sound}`, onclick: () => {
       tiles.forEach((t) => t.setAttribute('aria-pressed', t === tile))
       says.replaceChildren(
         el('b', { lang: short }, glyph),
         el('p', {}, el('i', {}, sound), note ? `${note[0].toUpperCase()}${note.slice(1)}` : ''),
-        el('p', {}, `You meet it on page ${page + 1}, in ${word.textContent}, ${meaning(book, word.dataset.native)}.`))
+        el('p', {}, `You meet it on page ${page + 1}, in ${word.textContent}, ${meaning(book, word.dataset.native)}.`),
+        forms.length ? pairs(forms, book.lang) : '')
     } }, glyph)
     return tile
-  }))
+  })
   tiles[0].click()
   return el('div', { class: 'letterbox' }, says, el('div', { class: 'board' }, ...tiles))
 }
@@ -139,7 +145,26 @@ function entry(book, at, known) {
       el('p', { class: 'native' }, ...mixed(book.title, book.lang, known).nodes),
       el('p', { class: 'blurb' }, book.blurb ?? ''),
       el('p', { class: 'under' }, `${count(book.pages.length, 'page')}. ${status}${known.size ? `, ${share(book, known)}% in Telugu script for you` : ''}.`),
-      el('a', { class: 'action', href }, at?.done ? 'Read it again' : at ? 'Continue reading' : 'Read this story')))
+      el('div', { class: 'actions' },
+        el('a', { class: 'action', href }, at?.done ? 'Read it again' : at ? 'Continue reading' : 'Read this story'),
+        at?.done && signsFor(book, known) ? el('a', { class: 'action second', href: `#/${book.id}/signs` }, 'Read the signs') : null)))
+}
+
+// How many of the book's signs the reader has all the letters for.
+const signsFor = (book, known) => (book.scenes ?? []).filter((s) => readableShare(s.text, known, book.lang) === 1).length
+
+// Two tests to come back to: the letters met so far, and signs with words from outside the story.
+function tests(book, at, known, href) {
+  const card = (picture, heading, text, link) => el('li', {}, picture, el('div', {}, el('h3', {}, heading), el('p', {}, text), link))
+  const signs = at?.done ? signsFor(book, known) : 0
+  const start = (text) => el('a', { class: 'action', href }, text)
+  return el('ul', { class: 'tests' },
+    card(el('p', { class: 'sample', lang: book.lang.slice(0, 2), 'aria-hidden': 'true' }, 'క కి కా'), 'Your letters',
+      known.size ? 'Up to eight questions on the letters you’ve met. The ones you’re less sure of come first.' : 'Read the first page of a story, then test the letters you met there.',
+      known.size ? el('a', { class: 'action', href: `#/${book.id}/letters` }, 'Test my letters') : start('Read the first page')),
+    card(el('p', { class: 'sample led', lang: book.lang.slice(0, 2), 'aria-hidden': 'true' }, 'బస్సు'), 'Signs on the street',
+      signs ? `${count(signs, 'sign')} to read out loud. The words aren’t in the story, but you’ve met all their letters.` : `Finish ${book.english}, then read a bus board, a shop board and a billboard with the letters you met.`,
+      signs ? el('a', { class: 'action', href: `#/${book.id}/signs` }, 'Read the signs') : start(at ? 'Go to the story' : 'Read the story')))
 }
 
 const QUESTIONS = [
@@ -161,13 +186,15 @@ export function home(root, books, state, { saves, today }) {
   const label = page ? `Continue from page ${page + 1}` : state.books[target.id]?.done ? 'Read the story again' : 'Read the first story'
   const book = books[0]
   const taught = lessons(book)
+  const letters = (signs) => alphabet(signs, book.lang)
+  const mastered = letters(known).filter((l) => learned.has(l.sign)).length
   Object.assign(document.querySelector('#start'), { href, textContent: page ? 'Continue' : 'Start reading' })
 
   root.replaceChildren(
     el('section', { class: 'hero' },
       el('div', { class: 'hero-text' },
-        el('h1', {}, 'Learn to read the Telugu you already speak'),
-        el('p', { class: 'pitch' }, 'Each story starts in English letters. A few more turn into Telugu script on every page, until you’re reading it.'),
+        el('h1', {}, 'Learn to read the language you already speak'),
+        el('p', { class: 'pitch' }, 'You understand Telugu, but the bus board and the billboard are still just shapes. Read a story that starts in English letters and turns into the real script, a few letters on every page. Telugu is here now. Hindi and Kannada are next.'),
         el('div', { class: 'actions' },
           el('a', { class: 'action', href }, label),
           el('a', { class: 'quiet', href: '#how' }, 'See how it works'))),
@@ -181,11 +208,12 @@ export function home(root, books, state, { saves, today }) {
 
     el('section', { class: 'band wide tint', id: 'letters' },
       el('div', { class: 'intro' },
-        el('h2', {}, known.size ? `You’ve met ${count(known.size, 'letter')} so far` : `${taught.at(-1).known.size} letters in the first story`),
+        el('h2', {}, known.size ? `You’ve met ${count(letters(known).length, 'letter')} so far` : `${letters(taught.at(-1).known).length} letters in the first story`),
         el('p', {}, known.size
-          ? `The dark ones are yours. ${learned.size ? `You’ve got ${learned.size} of them right on two different pages.` : 'Get one right on two different pages and it counts as learned.'}`
+          ? `The dark ones are yours. ${mastered ? `You’ve got ${mastered} of them right more than once.` : 'Get one right on two pages, or on a page and in a test, and it counts as learned.'}`
           : 'You won’t memorise a chart. Each letter arrives inside a word you already know.')),
-      board(book, taught, known)),
+      el('div', {}, board(book, taught, known),
+        el('a', { class: 'quiet more', href: `#/guide/${book.lang}` }, 'See all Telugu letters'))),
 
     el('section', { class: 'band wide', id: 'stories' },
       el('div', { class: 'intro' },
@@ -199,11 +227,19 @@ export function home(root, books, state, { saves, today }) {
         ].join(' ')) : null,
         saves ? null : el('p', { class: 'tally' }, 'This browser won’t let the app save. You’ll lose your place when you close the tab.'))),
 
-    el('section', { class: 'band', id: 'questions' },
-      el('div', { class: 'intro' }, el('h2', {}, 'Questions')),
-      el('div', {}, ...QUESTIONS.map(([q, a]) => el('details', {}, el('summary', {}, q), el('p', {}, a))))))
+    el('section', { class: 'band wide tint', id: 'test' },
+      el('div', { class: 'intro' },
+        el('h2', {}, 'Test yourself'),
+        el('p', {}, 'Short tests you can take whenever you like. Nothing is timed.')),
+      tests(book, state.books[book.id], known, `#/${book.id}/${(state.books[book.id]?.page ?? 0) + 1}`)),
 
-  // The name in the footer changes the first time you reach it.
+    el('section', { class: 'band', id: 'faq' },
+      el('div', { class: 'intro' }, el('h2', {}, 'FAQ')),
+      el('div', {}, ...QUESTIONS.map(([q, a]) => el('details', {}, el('summary', {}, q), el('p', {}, a))))))
+}
+
+// The name in the footer changes the first time its meaning is opened.
+export function footerName() {
   const name = document.querySelector('.site-foot .name')
   if (!name.childElementCount) {
     const parts = [['a', 'అ'], ['na', 'న'], ['ga', 'గ'], ['na', 'న'], ['ga', 'గా']].map(([roman, native]) => [el('span', { class: 'syl' }, roman), native])
