@@ -91,6 +91,29 @@ def build(source: str, book_id: str, lang: str, fixes: dict) -> dict:
     return {"id": book_id, "title": title, "lang": lang, "kind": "builtin", "pages": pages}
 
 
+def voice(words: list[str], lang: str, out: Path) -> dict[str, str]:
+    """Save one clip per word in `out`. Return the file name for each word."""
+
+    def clip(word: str) -> tuple[str, str]:
+        key = f"{sarvam.VOICE_MODEL} {sarvam.VOICES[lang]} {word}"
+        name = f"{hashlib.sha256(key.encode()).hexdigest()[:16]}.mp3"
+        saved = CACHE / name
+        if not saved.exists():
+            audio = sarvam.speak(word, lang)
+            CACHE.mkdir(parents=True, exist_ok=True)
+            saved.write_bytes(audio)
+        (out / name).write_bytes(saved.read_bytes())
+        return word, name
+
+    out.mkdir(parents=True, exist_ok=True)
+    with ThreadPoolExecutor(4) as pool:
+        files = dict(pool.map(clip, dict.fromkeys(words)))
+    for old in out.glob("*.mp3"):
+        if old.name not in files.values():
+            old.unlink()
+    return files
+
+
 def main(folder: str, name: str, english: str) -> None:
     lang, _ = LANGS[folder]
     book_id = f"{folder}-{name}"
@@ -100,7 +123,8 @@ def main(folder: str, name: str, english: str) -> None:
     extra = {"english": english, "blurb": fixes.pop("blurb", ""), "scenes": fixes.pop("scenes", [])}
     book = typeset(build(source, book_id, lang, fixes) | extra)
     out = BOOKS / book_id
-    out.mkdir(parents=True, exist_ok=True)
+    texts = [p["text"] for p in book["pages"]] + [s["text"] for s in book["scenes"]]
+    book["audio"] = voice([w for t in texts for w in WORD.findall(t)], lang, out / "audio")
     (out / "book.json").write_text(json.dumps(book, ensure_ascii=False, indent=1) + "\n")
     index_file = BOOKS / "index.json"
     index = json.loads(index_file.read_text()) if index_file.exists() else []

@@ -25,14 +25,16 @@ export const LANGS = {
     },
     // For sounds that share an English spelling.
     notes: {
-      ...hint('తథదధ', 'tongue on the teeth'),
-      ...hint('టఠడఢణళ', 'tongue curled back'),
+      ...hint('తథదధ', 'dental: tongue on the teeth'),
+      ...hint('టఠడఢళ', 'retroflex: tongue curled back'),
+      ...hint('ణ', 'retroflex nasal: tongue curled back'),
       ...hint('ఎఒెొ', 'short'),
       ...hint('ఏఓేో', 'long'),
-      ...hint('శ', 'a soft “sh”'),
-      ...hint('ష', '“sh” with the tongue curled back'),
+      ...hint('శ', 'front of the mouth, as in శశి'),
+      ...hint('ష', 'retroflex: tongue curled back, as in షట్కోణం'),
       ...hint('ఱ', 'an old letter, now usually written ర'),
-      ...hint('ఙఞ', 'rare'),
+      ...hint('ఙ', 'nasal, like “ng” in “song”; rare'),
+      ...hint('ఞ', 'nasal, like “ny” in “canyon”; rare'),
     },
   },
   'hi-IN': {

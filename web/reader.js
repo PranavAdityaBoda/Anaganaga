@@ -38,10 +38,24 @@ export function openBook(root, book, index, state, { save, go, test }) {
   place.page = index
   save()
 
-  const hint = 'Tap any word for its meaning'
+  const hint = book.audio ? 'Tap a word for its sound and meaning' : 'Tap any word for its meaning'
   const footnote = el('div', { class: 'footnote', role: 'status' }, hint)
   const { nodes, syllables } = mixed(page.text, lang, known, explain)
   const story = el('p', { class: 'story' }, ...nodes)
+
+  // Built-in books come with a clip for each word. Without one, the meaning still shows.
+  const sound = new Audio()
+  async function say(text) {
+    for (const { text: word } of tokens(text, lang).filter((t) => t.isWord && book.audio?.[t.text])) {
+      sound.src = `books/${book.id}/audio/${book.audio[word]}`
+      try {
+        await sound.play()
+      } catch {
+        return // no network, or another word was tapped
+      }
+      await new Promise((done) => (sound.onended = done))
+    }
+  }
 
   function explain(word, text, spelling) {
     const again = word.getAttribute('aria-pressed') === 'true'
@@ -49,6 +63,7 @@ export function openBook(root, book, index, state, { save, go, test }) {
     footnote.hidden = false
     if (again) return footnote.replaceChildren(hint)
     word.setAttribute('aria-pressed', 'true')
+    say(text)
     footnote.replaceChildren(
       el('b', { lang: short }, text),
       el('i', {}, spelling),
@@ -349,6 +364,7 @@ export function openBook(root, book, index, state, { save, go, test }) {
           return el('span', {}, ...splitWord(t.text, lang).map((s, i) => pair(s, sounds[i], lang)))
         })
         verdict.append(el('p', { class: 'spelt' }, ...spelt), el('p', {}, meaning))
+        say(text)
         const more = n + 1 < ready.length
         const actions = el('div', { class: 'actions' },
           button(more ? 'Next' : 'Finish', () => step(n + 1)),

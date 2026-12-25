@@ -16,7 +16,7 @@ The aim is to read real books. Start with a short sample story, move on to selec
 
 Built for the Read More Books track of the [Sarvam Year-End Hackathon](https://www.sarvam.ai/year-end-hackathon), December 2026.
 
-> **Status: in progress, 25 December 2026.** One Telugu story, *Grandmother's letter*, works from start to finish on your own computer: changing letters, word meanings, the letter test, the questions and signs at the end, the letter guide, the streak and saved progress. Its Telugu is still being checked. All four Sarvam products have been tested with real input: a microphone recording from Chrome, photos of a printed page, and the story text. Word audio, more books, Hindi, uploads, recording and the public link are not built yet.
+> **Status: in progress, 25 December 2026.** One Telugu story, *Grandmother's letter*, works from start to finish on your own computer: changing letters, word sounds and meanings, the letter test, the questions and signs at the end, the letter guide, the streak and saved progress. A Telugu speaker has checked the story, the meanings and the signs. All four Sarvam products have been tested with real input: a microphone recording from Chrome, photos of a printed page, and the story text. The website is set up to publish on GitHub Pages but is not live yet. More books, Hindi, uploads and recording are not built yet.
 
 ## What it does
 
@@ -43,6 +43,8 @@ uv run --env-file .env uvicorn server.main:app --reload
 ```
 
 Open http://localhost:8000. The built-in books work without an API key. Uploading and recording need one.
+
+Every push to `main` runs the letter tests and publishes `web/` on GitHub Pages. In the repo settings, set Pages to deploy from GitHub Actions once.
 
 ## Sarvam products used
 
@@ -82,6 +84,11 @@ web/
   style.css        design values at the top, then each part of the site
   icon.svg, icon-180.png   the logo, also used as the tab and phone icon
   books/           built-in books with questions, meanings and audio
+scripts/
+  build_book.py    turns a checked text into a book, with meanings, questions and audio
+  probe.py         checks an API key against all four products
+content/           book texts and corrections, before they are built
+.github/workflows/ tests and publishes the website
 tests/
   engine.test.js   letter logic
   test_api.py      API routes with a fake Sarvam client

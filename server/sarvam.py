@@ -12,8 +12,9 @@ from functools import lru_cache
 import httpx
 from sarvamai import SarvamAI
 
+VOICE_MODEL = "bulbul:v4-flash"
 VOICES = {
-    "te-IN": "kavitha_te_narration",
+    "te-IN": "tarun_te_narration",
     "hi-IN": "roopa_hi_narration",
     "kn-IN": "chaitra_kn_narration",
 }
@@ -43,7 +44,7 @@ def speak(text: str, lang: str) -> bytes:
     r = client().text_to_speech.convert(
         text=text,
         language_code=lang,
-        model="bulbul:v4-flash",
+        model=VOICE_MODEL,
         speaker=VOICES[lang],
         output_audio_codec="mp3",
     )

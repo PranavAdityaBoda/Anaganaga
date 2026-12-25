@@ -47,3 +47,16 @@ def test_typeset_makes_quotes_curly_everywhere():
         "options": ["Ravi’s box"],
         "answer": 0,
     }
+
+
+def test_each_word_is_spoken_once_and_old_clips_are_removed(tmp_path, monkeypatch):
+    spoken = []
+    monkeypatch.setattr(build_book, "CACHE", tmp_path / "cache")
+    monkeypatch.setattr(build_book.sarvam, "speak", lambda w, _: spoken.append(w) or w.encode())
+    out = tmp_path / "audio"
+    first = build_book.voice(["అమ్మ", "కథ", "అమ్మ"], "te-IN", out)
+    assert sorted(spoken) == ["అమ్మ", "కథ"]
+    assert (out / first["కథ"]).read_bytes() == "కథ".encode()
+    again = build_book.voice(["అమ్మ"], "te-IN", out)
+    assert len(spoken) == 2  # nothing new to pay for
+    assert [f.name for f in out.iterdir()] == [again["అమ్మ"]]

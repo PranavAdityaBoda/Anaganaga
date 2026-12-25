@@ -168,7 +168,7 @@ Results from 25 Dec. "Owner" means only the owner can judge it.
 | Word timings | At least 8 of 10 cuts are clear | Passed by machine: Saaras heard 9 of 10 cuts as written, and the tenth was a spelling variant. Padding made it worse, so cut at the exact times. Owner still to listen | Tapping plays the surrounding phrase |
 | Book page reading | At least 95% of words right on the photo and the PDF | Photo passed: no wrong words found in about 100 compared by eye, even with a sideways 15 MB phone photo, in 8 seconds. The 1901 PDF is read, but its accuracy was not counted | Lead with text files and pasted text |
 | Word meanings | Owner accepts 18 of 20 | Owner to check. Of 97 meanings, 24 were reworded, mostly for clarity | Meanings only in built-in books |
-| Telugu voice | Owner finds it clear | Owner to check Kavitha and Tarun | Try another `te` voice |
+| Telugu voice | Owner finds it clear | Owner chose Tarun on 25 December | Try another `te` voice |
 | Cost | Within 20% of: speech Rs 0.02 per 10 characters, 30-second clip Rs 0.25, book page Rs 0.50, meanings about Rs 0.06 | Owner to read the balance on the dashboard | Recalculate the limits before continuing |
 
 Document AI adds its own description of each picture and returns tables as HTML. `zip_text` removes the descriptions and keeps the table words.
