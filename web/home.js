@@ -225,7 +225,8 @@ function entry(book, at, known) {
     el('div', {},
       el('h4', {}, el('a', { href }, book.english)),
       el('p', { class: 'native' }, ...mixed(book.title, book.lang, known).nodes),
-      el('p', { class: 'blurb' }, book.blurb ?? ''),
+      el('p', { class: 'blurb' }, book.blurb ?? '',
+        ...(book.credit ?? []).flatMap(([label, href]) => [' ', el('a', { href, rel: 'noopener', target: '_blank' }, label)])),
       el('p', { class: 'under' }, `${count(book.pages.length, 'page')}. ${status}${known.size ? `, ${share(book, known)}% in ${LANGS[book.lang].name} script for you` : ''}.`),
       el('div', { class: 'actions' },
         el('a', { class: 'action', href }, at?.done ? 'Read it again' : at ? 'Continue reading' : 'Start reading'))))

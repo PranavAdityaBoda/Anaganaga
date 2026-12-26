@@ -180,7 +180,7 @@ i { font-family: var(--reading); font-style: italic; }
 .shelf li > div { align-self: center; padding-bottom: 1.25rem; }
 .jacket { container-type: inline-size; position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 6px 14px 14px 6px; background: var(--orange); box-shadow: var(--lift); text-decoration: none; transition: transform .4s var(--ease); }
 .jacket::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 6cqi; background: var(--rani); }
-.jacket span { position: relative; display: block; margin: 10cqi 8cqi 0 15cqi; font: 700 13.5cqi/1.35 var(--display); }
+.jacket span { position: relative; z-index: 1; display: block; margin: 10cqi 8cqi 0 15cqi; font: 700 13.5cqi/1.35 var(--display); }
 .jacket b { position: absolute; right: -.08em; bottom: -.3em; font: 800 92cqi/1.2 var(--display); color: var(--apricot); }
 @media (hover: hover) { .shelf li:hover .jacket { transform: rotate(-2deg) translateY(-4px); } }
 .shelf h4 { font-size: 1.5rem; line-height: 1.15; }
@@ -271,7 +271,7 @@ summary::-webkit-details-marker { display: none; }
 .margin h2 { font-size: 1.75rem; line-height: 1.15; }
 .note { color: var(--pencil); }
 .letters { display: grid; gap: .625rem; margin: 1rem 0 1.5rem; }
-.letter { display: grid; grid-template-columns: 2.75rem 1fr auto; align-items: center; gap: 0 .75rem; min-height: 4.5rem; padding: .5rem 1rem; border-radius: var(--r-m); background: var(--paper); transition: background-color .4s, opacity .3s, transform .4s var(--ease); }
+.letter { display: grid; grid-template-columns: minmax(2.75rem, max-content) 1fr auto; align-items: center; gap: 0 .75rem; min-height: 4.5rem; padding: .5rem 1rem; border-radius: var(--r-m); background: var(--paper); transition: background-color .4s, opacity .3s, transform .4s var(--ease); }
 .letter .glyph { padding-top: .3rem; font: 600 2.25rem/1.4 var(--display); transition: color .4s; }
 .letter i { display: block; font-size: 1.375rem; line-height: 1.25; }
 .letter small { display: block; font-size: .9375rem; line-height: 1.25; color: var(--pencil); }

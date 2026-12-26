@@ -1,0 +1,431 @@
+{
+  "blurb": "A hungry state cheers a decorated train said to be full of rice. A satire by Niranjana, from a 1965 collection, shortened.",
+  "credit": [
+    [
+      "Source",
+      "https://kn.wikisource.org/wiki/ನಾಸ್ತಿಕ_ಕೊಟ್ಟ_ದೇವರು/ಅನ್ನದೇವರ_ರೈಲು_ಪ್ರಯಾಣ"
+    ],
+    [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ]
+  ],
+  "1": {
+    "translation": "In the capital of Kishkindha that day there was excitement like never before. People got up early and came out of their houses. From every corner, rivers of people came flowing. Those streams met at the city’s railway station.",
+    "meanings": {
+      "ಕಿಷ್ಕಿಂಧೆಯ": "of Kishkindha, the story’s made-up state (the monkey kingdom of the Ramayana)",
+      "ರಾಜಧಾನಿಯಲ್ಲಿ": "in the capital",
+      "ಆ": "that; those",
+      "ದಿನ": "day",
+      "ಎಲ್ಲಿಲ್ಲದ": "found nowhere else; here, “never seen before”",
+      "ಸಡಗರ": "excitement, festive bustle",
+      "ಬೆಳಗ್ಗೆ": "in the morning",
+      "ಬೇಗನೆದ್ದು": "getting up early",
+      "ಜನ": "people",
+      "ಮನೆಗಳಿಂದಲೂ": "from their houses",
+      "ಹೊರಬಿದ್ದರು": "came out",
+      "ಹತ್ತು": "ten; ಹತ್ತು ಮೂಲೆಗಳಿಂದಲೂ means “from every corner”",
+      "ಮೂಲೆಗಳಿಂದಲೂ": "from corners",
+      "ಹರಿದು": "flowing",
+      "ಬಂದುವು": "came",
+      "ಜನನದಿಗಳು": "rivers of people",
+      "ಪ್ರವಾಹಗಳ": "of the streams",
+      "ಸಂಗಮ": "meeting place of rivers",
+      "ನಗರದ": "of the city",
+      "ರೈಲು": "train, railway",
+      "ನಿಲ್ದಾಣದಲ್ಲಿ": "at the station"
+    },
+    "question": {
+      "q": "Where did all the people meet?",
+      "options": [
+        "At the railway station",
+        "At the temple",
+        "At the market"
+      ],
+      "answer": 0,
+      "evidence": "ಆ ಪ್ರವಾಹಗಳ ಸಂಗಮ, ನಗರದ ರೈಲು ನಿಲ್ದಾಣದಲ್ಲಿ."
+    }
+  },
+  "2": {
+    "translation": "Some travellers asked in Hindi, “What’s the occasion?” A Kannadiga answered in the broken Hindi he knew, “Two seers for a rupee.” “What?” “Rice!”",
+    "meanings": {
+      "ಕೆಲ": "some",
+      "ಪ್ರಯಾಣಿಕರು": "travellers",
+      "ಹಿಂದೀ": "Hindi",
+      "ಭಾಷೆಯಲ್ಲಿ": "in the language",
+      "ಕೇಳಿದರು": "asked",
+      "ಏನು": "what",
+      "ವಿಶೇಷ": "special; here, a special event or news",
+      "ಕನ್ನಡ": "Kannada",
+      "ಬಾಂಧವನೊಬ್ಬ": "one brother; ಕನ್ನಡ ಬಾಂಧವ means “a fellow Kannadiga”",
+      "ತನಗೆ": "to him",
+      "ಬರುತ್ತಿದ್ದ": "that he knew (literally “that came”)",
+      "ಹರುಕು": "torn",
+      "ಮುರುಕು": "broken; ಹರುಕು ಮುರುಕು means “broken”, as in broken Hindi",
+      "ಹಿಂದಿಯಲ್ಲಿ": "in Hindi",
+      "ಉತ್ತರವಿತ್ತ": "gave an answer",
+      "ರೂಪಾಯಿಗೆ": "for a rupee",
+      "ಎರಡು": "two",
+      "ಸೇರು": "seer, an old measure of grain",
+      "ಅಕ್ಕಿ": "rice"
+    },
+    "question": {
+      "q": "What was two seers for a rupee?",
+      "options": [
+        "Sugar",
+        "Rice",
+        "Coal"
+      ],
+      "answer": 1,
+      "evidence": "ಅಕ್ಕಿ!"
+    }
+  },
+  "3": {
+    "translation": "There was a chug-chug sound. “Look, it’s here! It’s here!” said the people. The decorated train stopped close to them. “Decorations for a goods train,” grumbled someone standing in a corner. But that was the very train in which the Rice God had wished to travel.",
+    "meanings": {
+      "ಜುಕು": "chug (the sound of a train)",
+      "ಸದ್ದಾಯಿತು": "there was a sound",
+      "ಅಗೋ": "look there",
+      "ಬಂತು": "it came",
+      "ಎಂದರು": "said",
+      "ಜನ": "people",
+      "ಅಲಂಕರಿಸಿದ್ದ": "decorated",
+      "ರೈಲುಗಾಡಿ": "train",
+      "ಜನರಿಗೆ": "to the people",
+      "ಸಮೀಪವಾಗಿ": "close",
+      "ನಿಂತಿತು": "stopped, stood",
+      "ಗೂಡ್ಸ್": "goods (the English word)",
+      "ಗಾಡಿಗೆ": "for the train; ಗೂಡ್ಸ್ ಗಾಡಿ means “goods train”",
+      "ಅಲಂಕಾರ": "decoration",
+      "ಎಂದು": "saying",
+      "ಮೂಲೆಯಲ್ಲಿ": "in a corner",
+      "ನಿಂತಿದ್ದ": "standing",
+      "ಒಬ್ಬರು": "one person",
+      "ಗೊಣಗಿದರು": "grumbled",
+      "ಆದರೆ": "but",
+      "ಅನ್ನದೇವರು": "the Rice God (ಅನ್ನ is cooked rice, or food)",
+      "ಪ್ರಯಾಣ": "journey",
+      "ಮಾಡಲು": "to make",
+      "ಬಯಸಿದ್ದುದು": "what he had wished",
+      "ಆ": "that",
+      "ಗಾಡಿಯಲ್ಲೇ": "in that very train"
+    },
+    "question": {
+      "q": "What kind of train was it?",
+      "options": [
+        "A new passenger train",
+        "A toy train",
+        "A goods train"
+      ],
+      "answer": 2,
+      "evidence": "ಗೂಡ್ಸ್ ಗಾಡಿಗೆ ಅಲಂಕಾರ"
+    }
+  },
+  "4": {
+    "translation": "One man asked, “Is the rice in that train?” “Yes,” said another, who knew everything. “It leaves from here today, in our train.” “For which town?” “For every town. For every corner of Kishkindha.”",
+    "meanings": {
+      "ಒಬ್ಬ": "one man",
+      "ಕೇಳಿದ": "asked",
+      "ಆ": "that",
+      "ಗಾಡೀಲಿದೆಯಾ": "is it in the train (spoken form)",
+      "ಅಕ್ಕಿ": "rice",
+      "ಹೂಂ": "yes",
+      "ಎಂದ": "said",
+      "ಎಲ್ಲವನ್ನೂ": "everything",
+      "ತಿಳಿದಿದ್ದ": "who knew",
+      "ಇನ್ನೊಬ್ಬ": "another man",
+      "ಇವತ್ತು": "today",
+      "ಇಲ್ಲಿಂದ": "from here",
+      "ಹೊರಡುತ್ತೆ": "sets out (spoken form)",
+      "ನಮ್ಮ": "our",
+      "ರೈಲಿನಲ್ಲಿ": "in the train",
+      "ಯಾವ": "which",
+      "ಊರಿಗೆ": "to the town",
+      "ಎಲ್ಲಾ": "all",
+      "ಊರಿಗೂ": "to every town",
+      "ಕಿಷ್ಕಿಂಧೆಯ": "of Kishkindha, the story’s made-up state (the monkey kingdom of the Ramayana)",
+      "ಮೂಲೆ": "corner",
+      "ಮೂಲೆಗೂ": "to the corner; ಮೂಲೆ ಮೂಲೆಗೂ means “to every corner”"
+    },
+    "question": {
+      "q": "Where was the rice said to be going?",
+      "options": [
+        "To every town",
+        "To one town",
+        "To another country"
+      ],
+      "answer": 0,
+      "evidence": "ಎಲ್ಲಾ ಊರಿಗೂ. ಕಿಷ್ಕಿಂಧೆಯ ಮೂಲೆ ಮೂಲೆಗೂ."
+    }
+  },
+  "5": {
+    "translation": "There was a shortage of rice in Kishkindha. Just then came the Rice God’s promise: “Do not be afraid!” Acting as the god’s priest, the honourable minister delivered this promise to the public. The people shouted for joy.",
+    "meanings": {
+      "ಅಕ್ಕಿಯ": "of rice",
+      "ಅಭಾವ": "shortage",
+      "ಉಂಟಾಗಿತ್ತು": "had arisen",
+      "ಕಿಷ್ಕಿಂಧೆಯಲ್ಲಿ": "in Kishkindha",
+      "ಅಷ್ಟರಲ್ಲೇ": "just then",
+      "ಅನ್ನದೇವರ": "of the Rice God",
+      "ಅಭಯ": "promise of safety",
+      "ದೊರೆತಿತ್ತು": "had been received",
+      "ಹೆದರಬೇಡಿ": "don’t be afraid",
+      "ಆ": "that",
+      "ಅಭಯವಾಣಿಯನ್ನು": "words of assurance",
+      "ದೇವರ": "of the god",
+      "ಪೂಜಾರಿಗಳಾಗಿ": "as the priest (respectful plural)",
+      "ಮಂತ್ರಿವರ್ಯರು": "the honourable minister",
+      "ಜನತೆಗೆ": "to the public",
+      "ಮುಟ್ಟಿಸಿದರು": "delivered",
+      "ಜನ": "people",
+      "ಹರ್ಷಧ್ವನಿ": "shout of joy",
+      "ಮಾಡಿದರು": "made"
+    },
+    "question": {
+      "q": "What was Kishkindha short of?",
+      "options": [
+        "Water",
+        "Rice",
+        "Trains"
+      ],
+      "answer": 1,
+      "evidence": "ಅಕ್ಕಿಯ ಅಭಾವ ಉಂಟಾಗಿತ್ತು, ಕಿಷ್ಕಿಂಧೆಯಲ್ಲಿ."
+    }
+  },
+  "6": {
+    "translation": "The honourable minister was heard saying, “In our Rama’s kingdom, nobody dies of hunger! We do not give them permission to die! Did you see the train? There is rice in it. Two seers for a rupee!”",
+    "meanings": {
+      "ಮಂತ್ರಿವರ್ಯರ": "the honourable minister’s",
+      "ಮಾತು": "words, speech",
+      "ಕೇಳಿಬಂತು": "was heard",
+      "ನಮ್ಮ": "our",
+      "ರಾಮರಾಜ್ಯದಲ್ಲಿ": "in Rama’s kingdom, the ideal state",
+      "ಯಾರೂ": "anyone; with “not”, “no one”",
+      "ಹೊಟ್ಟೆಗಿಲ್ಲದೆ": "without food for the stomach",
+      "ಸಾಯುವುದಿಲ್ಲ": "does not die",
+      "ಸಾಯಲು": "to die",
+      "ನಾವು": "we",
+      "ಸಮ್ಮತಿ": "permission",
+      "ಕೊಡುವುದಿಲ್ಲ": "do not give",
+      "ನೋಡಿದಿರಾ": "did you see",
+      "ರೈಲು": "train, railway",
+      "ಇದರಲ್ಲಿ": "in this",
+      "ಅಕ್ಕಿ": "rice",
+      "ಇದೆ": "there is",
+      "ರೂಪಾಯಿಗೆ": "for a rupee",
+      "ಎರಡು": "two",
+      "ಸೇರು": "seer, an old measure of grain"
+    },
+    "question": {
+      "q": "What did the minister say was in the train?",
+      "options": [
+        "Soldiers",
+        "Money",
+        "Rice"
+      ],
+      "answer": 2,
+      "evidence": "ಇದರಲ್ಲಿ ಅಕ್ಕಿ ಇದೆ."
+    }
+  },
+  "7": {
+    "translation": "The priests waved a lamp before the black face of the engine. They put kumkum on its forehead. The guard blew his whistle, waving a green flag. The train whistled, taking aim at the sky.",
+    "meanings": {
+      "ಅರ್ಚಕರು": "the priests",
+      "ರೈಲುಗಾಡಿಯ": "of the train",
+      "ಎಂಜಿನಿನ": "of the engine",
+      "ಕರಿಯ": "black",
+      "ಮುಖವನ್ನು": "face",
+      "ಆರತಿಯಿಂದ": "with an aarti, a lamp waved in worship",
+      "ಬೆಳಗಿದರು": "waved a lamp before, in worship",
+      "ಅದರ": "its",
+      "ಹಣೆಗೆ": "on the forehead",
+      "ಕುಂಕುಮವಿಟ್ಟರು": "put kumkum",
+      "ಗಾರ್ಡ್": "guard (the English word)",
+      "ಶೀಟಿಯೂದಿದ": "blew a whistle",
+      "ಹಸುರು": "green",
+      "ಬಾವುಟ": "flag",
+      "ಬೀಸುತ್ತಾ": "waving",
+      "ಗಾಡಿ": "train",
+      "ಶಿಳ್ಳು": "whistle",
+      "ಹಾಕಿತು": "let out",
+      "ಗಗನಕ್ಕೆ": "at the sky",
+      "ಗುರಿ": "aim",
+      "ಇಟ್ಟು": "placing; ಗುರಿ ಇಟ್ಟು means “taking aim”"
+    },
+    "question": {
+      "q": "What did the priests put on the engine?",
+      "options": [
+        "Kumkum",
+        "A garland of rice",
+        "A crown"
+      ],
+      "answer": 0,
+      "evidence": "ಅದರ ಹಣೆಗೆ ಕುಂಕುಮವಿಟ್ಟರು."
+    }
+  },
+  "8": {
+    "translation": "The news had gone ahead of the train. The train went on without stopping anywhere! From one town to another, and from there to yet another. Wherever people saw it, they waved and danced for joy.",
+    "meanings": {
+      "ಗಾಡಿಗಿಂತ": "than the train",
+      "ಮುಂಚೆಯೇ": "even before",
+      "ಸುದ್ದಿ": "news",
+      "ಹೋಗಿತ್ತು": "had gone",
+      "ರೈಲು": "train, railway",
+      "ಎಲ್ಲಿಯೂ": "anywhere",
+      "ನಿಲ್ಲದೆಯೇ": "without stopping",
+      "ಸಾಗಿತು": "moved on",
+      "ಒಂದು": "one",
+      "ಊರಿನಿಂದ": "from a town",
+      "ಇನ್ನೊಂದು": "another",
+      "ಊರಿಗೆ": "to the town",
+      "ಅಲ್ಲಿಂದ": "from there",
+      "ಬೇರೊಂದು": "yet another",
+      "ಜನ": "people",
+      "ಗಾಡಿಯನ್ನು": "the train",
+      "ಕಂಡಲ್ಲೆಲ್ಲ": "wherever they saw",
+      "ಕೈಬೀಸಿದರು": "waved their hands",
+      "ಸಂತೋಷದಿಂದ": "with joy",
+      "ಕುಣಿದರು": "danced"
+    },
+    "question": {
+      "q": "Where did the train stop on the way?",
+      "options": [
+        "At every town",
+        "Nowhere",
+        "At the river"
+      ],
+      "answer": 1,
+      "evidence": "ರೈಲು ಎಲ್ಲಿಯೂ ನಿಲ್ಲದೆಯೇ ಸಾಗಿತು!"
+    }
+  },
+  "9": {
+    "translation": "“Which town is the Rice God going to?” The answer was always ready: “Which town? You silly fellow! Can’t you see? The next town!” And so it went on.",
+    "meanings": {
+      "ಅನ್ನದೇವರು": "the Rice God (ಅನ್ನ is cooked rice, or food)",
+      "ಯಾವ": "which",
+      "ಊರಿಗೆ": "to the town",
+      "ಹೊರಟಿದ್ದಾರೆ": "has set out (respectful)",
+      "ಉತ್ತರ": "answer",
+      "ಸಿದ್ಧವಾಗಿರುತ್ತಿತ್ತು": "would be ready",
+      "ಅಯ್ಯೋ": "oh dear",
+      "ಬೆಪ್ಪೆ": "silly fellow",
+      "ಕಾಣಿಸೋದಿಲ್ವೆ": "can’t you see (spoken form)",
+      "ಮುಂದಿನ": "next",
+      "ಹಾಗೆಯೇ": "in the same way",
+      "ಮುಂದಕ್ಕೂ": "further on too"
+    },
+    "question": {
+      "q": "What answer did people always give?",
+      "options": [
+        "This town",
+        "The capital",
+        "The next town"
+      ],
+      "answer": 2,
+      "evidence": "ಮುಂದಿನ ಊರಿಗೆ!"
+    }
+  },
+  "10": {
+    "translation": "At last the train had to halt somewhere. That was the last station. “Where is the god? The Rice God?” There was no answer. From the wagon where a little rice had been kept, two full-grown bandicoot rats jumped down and went into the town.",
+    "meanings": {
+      "ಅಂತೂ": "anyhow, somehow",
+      "ಕೊನೆಗೊಮ್ಮೆ": "finally",
+      "ರೈಲುಗಾಡಿ": "train",
+      "ಒಂದೆಡೆ": "in one place",
+      "ತಂಗಬೇಕಾಯಿತು": "had to halt",
+      "ಅದೇ": "that very one",
+      "ಕೊನೆಯ": "last",
+      "ನಿಲ್ದಾಣ": "station",
+      "ಎಲ್ಲಿ": "where",
+      "ದೇವರು": "god",
+      "ಅನ್ನದೇವರು": "the Rice God (ಅನ್ನ is cooked rice, or food)",
+      "ಉತ್ತರವಿರಲಿಲ್ಲ": "there was no answer",
+      "ಚಿಲ್ಲರೆ": "small amount of, loose",
+      "ಅಕ್ಕಿಯನ್ನಿರಿಸಿದ್ದ": "in which rice had been kept",
+      "ಡಬ್ಬಿಯಿಂದ": "from the wagon (literally “box”)",
+      "ಬಲಿತ": "well grown",
+      "ಹೆಗ್ಗಣಗಳೆರಡು": "two bandicoot rats, a very large kind",
+      "ಕೆಳಕ್ಕೆ": "down",
+      "ಹಾರಿ": "jumping",
+      "ಊರು": "town",
+      "ಸೇರಿದುವು": "reached, joined"
+    },
+    "question": {
+      "q": "What came out of the rice wagon?",
+      "options": [
+        "Two big rats",
+        "Two sacks of rice",
+        "Two priests"
+      ],
+      "answer": 0,
+      "evidence": "ಬಲಿತ ಹೆಗ್ಗಣಗಳೆರಡು ಕೆಳಕ್ಕೆ ಹಾರಿ ಊರು ಸೇರಿದುವು."
+    }
+  },
+  "11": {
+    "translation": "Days passed. Shetty the shopkeeper said, as always, “There is rice. Good rice. One and a quarter seers for a rupee.” “Then what happened to what came in the train?” asked the customer. “Did it come?” said Shetty.",
+    "meanings": {
+      "ದಿನಗಳು": "days",
+      "ಕಳೆದುವು": "passed",
+      "ಶೆಟ್ಟರು": "Shetty, the shopkeeper (respectful)",
+      "ಎಂದಿನಂತೆ": "as always",
+      "ಹೇಳಿದರು": "said",
+      "ಅಕ್ಕಿ": "rice",
+      "ಇದೆ": "there is",
+      "ಒಳ್ಳೇ": "good",
+      "ರೂಪಾಯಿಗೆ": "for a rupee",
+      "ಒಂದೂ": "one and",
+      "ಕಾಲು": "quarter; ಒಂದೂ ಕಾಲು means “one and a quarter”",
+      "ಸೇರು": "seer, an old measure of grain",
+      "ಏನಾಯಿತ್ರೀ": "what happened, sir (spoken form)",
+      "ಹಾಗಾದ್ರೆ": "in that case",
+      "ರೈಲ್ನಲ್ಲಿ": "in the train (spoken form)",
+      "ಬಂದಿದ್ದು": "what came",
+      "ಬಂದಿತ್ತೆ": "had it come"
+    },
+    "question": {
+      "q": "How much rice did Shetty give for a rupee?",
+      "options": [
+        "Two seers",
+        "One and a quarter seers",
+        "Ten seers"
+      ],
+      "answer": 1,
+      "evidence": "ರೂಪಾಯಿಗೆ ಒಂದೂ ಕಾಲು ಸೇರು."
+    }
+  },
+  "12": {
+    "translation": "“What do you mean?” said the customer. “I saw it with my own eyes.” “Saw what?” asked Shetty. “The train.” “Well then! There is a train!” “And the Rice God?” “He’s just like all gods. It’s true that he is everywhere. And it’s true that he is seen nowhere!”",
+    "meanings": {
+      "ಏನು": "what",
+      "ಹಾಗಂದ್ರೆ": "meaning what (spoken form); ಏನು ಹಾಗಂದ್ರೆ means “what do you mean”",
+      "ನಾನು": "I",
+      "ಕಣ್ಣಾರೆ": "with my own eyes",
+      "ನೋಡಿದೀನಿ": "have seen (spoken form)",
+      "ಏನನ್ನ": "what (as in “saw what”)",
+      "ರೈಲನ್ನ": "the train",
+      "ಸರಿ": "right",
+      "ಮತ್ತೆ": "then",
+      "ರೈಲಿದೆ": "there is a train",
+      "ಅನ್ನದೇವರು": "the Rice God (ಅನ್ನ is cooked rice, or food)",
+      "ಎಲ್ಲಾ": "all, every",
+      "ದೇವರ": "of the god; ಎಲ್ಲಾ ದೇವರ ಹಾಗೆಯೇ means “just like all gods”",
+      "ಹಾಗೆಯೇ": "in the same way; ಎಲ್ಲಾ ದೇವರ ಹಾಗೆಯೇ means “just like all gods”",
+      "ಕಡೇಲೂ": "in every place (spoken form)",
+      "ಇರೋದು": "being there (spoken form)",
+      "ನಿಜ": "true",
+      "ಎಲ್ಲಿಯೂ": "anywhere; with “not”, “nowhere”",
+      "ಕಾಣಿಸೋದಿಲ್ಲ": "is not seen (spoken form)",
+      "ಅದೂ": "that too"
+    },
+    "question": {
+      "q": "What did the customer see with his own eyes?",
+      "options": [
+        "Sacks of rice",
+        "The Rice God",
+        "The train"
+      ],
+      "answer": 2,
+      "evidence": "ರೈಲನ್ನ."
+    }
+  }
+}

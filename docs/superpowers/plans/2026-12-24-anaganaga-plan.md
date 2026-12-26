@@ -86,6 +86,8 @@ Token Factory, Voice Agents, Content Studio and Cowork have no job here. A produ
 
 ### Task 26: Verses in Hindi and Kannada
 
+**Changed on 26 Dec:** the owner asked for modern literature instead of more old verse. Rahim's couplets are dropped. In their place are *एक टोकरी भर मिट्टी* and *ठाकुर का कुआँ* in Hindi and *ಅನ್ನದೇವರ ರೈಲು ಪ್ರಯಾಣ* in Kannada. The Rahim steps below no longer apply.
+
 - [ ] The owner corrects the 5 Rahim couplets. The 1926 text differs a little from the versions people remember, such as `प्रेम को` for `प्रेम का`.
 - [x] Build the 3 Sarvajna verses, one verse a page. On 26 December the owner chose to put the Kannada story and verses on the shelf as a beta before a reader had checked them.
 - [ ] A Kannada reader checks the story and the 3 verses. The beta label stays until then.

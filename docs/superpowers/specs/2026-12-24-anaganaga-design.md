@@ -84,10 +84,12 @@ Books for the first version:
 | Uploaded books | up to 20 pages at a time | The reader's own |
 | Selections from *Pedda Bala Siksha* (1901 edition) | 6 pages, from two-letter words to short sayings | Internet Archive scan, retyped and checked |
 | Vemana verses | 8 verses, one per page | Telugu Wikisource |
-| Rahim's couplets (Hindi) | 5 couplets, one per page | *रहीम-कवितावली*, 1926, on Hindi Wikisource |
+| *एक टोकरी भर मिट्टी*, Madhavrao Sapre, 1901 (Hindi) | 14 pages, complete | Hindi Wikisource |
+| *ठाकुर का कुआँ*, Premchand, 1932 (Hindi) | 13 pages, shortened | Hindi Wikisource |
+| *ಅನ್ನದೇವರ ರೈಲು ಪ್ರಯಾಣ*, Niranjana (Kannada, beta) | 12 pages, shortened | Kannada Wikisource, CC BY-SA 4.0 |
 | Sarvajna's vachanas (Kannada, beta) | 3 verses, one per page | Kannada Wikisource |
 
-The order matters. The sample story shows a new visitor how the letters change. *Pedda Bala Siksha* is the primer generations of Telugu children learned from, and it already moves from short words to sayings. Many Telugu speakers know Vemana's verses by ear, so reading them comes as recognition. Rahim's couplets and Sarvajna's vachanas do the same for Hindi and Kannada. [SOURCES.md](../../../content/SOURCES.md) lists every text.
+The order matters. The sample story shows a new visitor how the letters change. *Pedda Bala Siksha* is the primer generations of Telugu children learned from, and it already moves from short words to sayings. Many Telugu speakers know Vemana's verses by ear, so reading them comes as recognition. Sarvajna's vachanas do the same for Kannada. On 26 December the owner asked for modern prose instead of more old verse, so Hindi has two short stories in place of Rahim's couplets, and Kannada has a satire. A shortened story leaves out sentences but does not rewrite them, and the shelf says so. [SOURCES.md](../../../content/SOURCES.md) lists every text.
 
 Only the 1901 text is used, because modern editions may be under copyright. The scan is listed as out of copyright, but the editor's date of death was not found. Vemana's verses are centuries old. Confirm the reuse terms of both sources before publishing.
 

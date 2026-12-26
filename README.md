@@ -20,7 +20,7 @@ The aim is to read real books. Start with a short story, then move on to selecti
 
 Built for the Read More Books track of the [Sarvam Year-End Hackathon](https://www.sarvam.ai/year-end-hackathon), December 2026.
 
-> **Status: in progress, 26 December 2026.** Three Telugu books, a Hindi story and two Kannada books (beta) work from start to finish.
+> **Status: in progress, 26 December 2026.** Three books each in Telugu, Hindi and Kannada (beta) work from start to finish.
 
 ## What to try
 
@@ -30,7 +30,7 @@ Built for the Read More Books track of the [Sarvam Year-End Hackathon](https://w
 
 ## What works now
 
-- **Books in three languages:** a short story in Telugu, Hindi and Kannada, *Pedda Bala Siksha* (1901), eight of Vemana's verses and three of Sarvajna's. Kannada is a beta: nobody who reads it has checked the text yet. Each page introduces up to four new letters. No account is needed.
+- **Books in three languages:** a short story in Telugu, Hindi and Kannada, *Pedda Bala Siksha* (1901), eight of Vemana's verses and three of Sarvajna's. Modern stories: *एक टोकरी भर मिट्टी* by Madhavrao Sapre and *ठाकुर का कुआँ* by Premchand in Hindi, and *ಅನ್ನದೇವರ ರೈಲು ಪ್ರಯಾಣ* by Niranjana in Kannada. Kannada is a beta: nobody who reads it has checked the text yet. Each page introduces up to four new letters. No account is needed.
 - **Tap any word** to hear it and see its meaning, or listen to the whole page while the words light up.
 - **Check your progress** by matching letters to their sounds. Letters you miss are introduced again later.
 - **Remember what you read.** Finishing a book asks two questions about it. Coming back on another day starts with one question about the last page you finished.
@@ -40,7 +40,7 @@ Built for the Read More Books track of the [Sarvam Year-End Hackathon](https://w
 
 ## Coming next
 
-- A check of the Kannada books by someone who reads Kannada, and Rahim's couplets in Hindi.
+- A check of the Kannada books by someone who reads Kannada.
 - Uploading your own book as a PDF, a photo or text (Document AI).
 - Reading a line aloud, with the words that were heard lighting up (Saaras).
 - Telling the story back in your own words, then reading them in the letters you know (Dictate).
