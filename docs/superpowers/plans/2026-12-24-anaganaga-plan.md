@@ -86,6 +86,8 @@ Token Factory, Voice Agents, Content Studio and Cowork have no job here. A produ
 
 ### Task 26: Verses in Hindi and Kannada
 
+**Built early (26 Dec): the photo part of Tasks 14 to 16, and Task 28.** One photo becomes a book. The routes are `POST /api/photos?lang=`, `GET /api/photos/{job}` and `POST /api/pages`, with limits per address and per day in `LIMITS` in `server/main.py`. There is no demo code, because the limits are enough for a judge. Test pages made to look like photos were read in 3 to 5 seconds in all three languages, and a page was prepared in about 2. Sarvam 105B sometimes leaves the meanings out, so it is asked up to three times. Still to do: PDF and pasted text, sound for the reader's own words, picking up a job after the tab is closed, and a test with a real phone photo on the live site.
+
 **Changed on 26 Dec:** the owner asked for modern literature instead of more old verse. Rahim's couplets are dropped. In their place are *एक टोकरी भर मिट्टी* and *ठाकुर का कुआँ* in Hindi and *ಅನ್ನದೇವರ ರೈಲು ಪ್ರಯಾಣ* in Kannada. The Rahim steps below no longer apply.
 
 - [ ] The owner corrects the 5 Rahim couplets. The 1926 text differs a little from the versions people remember, such as `प्रेम को` for `प्रेम का`.

@@ -62,7 +62,7 @@ export const LANGS = {
       'ा': 'aa', 'ि': 'i', 'ी': 'ee', 'ु': 'u', 'ू': 'oo', 'ृ': 'ri', 'े': 'e', 'ै': 'ai', 'ॉ': 'o', 'ो': 'o', 'ौ': 'au',
     },
     // Words the rules spell differently from how people say them, one spelling per syllable.
-    words: { माँ: ['maa'], में: ['mein'], वह: ['vo', 'h'], यह: ['ye', 'h'], लिए: ['li', 'ye'], स्वयं: ['sva', 'yam'], मृतप्राय: ['mri', 't', 'praa', 'y'], बदनसीब: ['ba', 'd', 'na', 'see', 'b'] },
+    words: { माँ: ['maa'], वह: ['vo', 'h'], यह: ['ye', 'h'], लिए: ['li', 'ye'], स्वयं: ['sva', 'yam'], मृतप्राय: ['mri', 't', 'praa', 'y'], बदनसीब: ['ba', 'd', 'na', 'see', 'b'] },
     joins: 'क्क क्ख ग्य च्च च्छ ज्ज ट्ट ट्ठ ड्ड त्त त्थ त्म द्द द्ध न्न न्त न्द प्प ब्ब म्म ल्ल श्व ष्ट ष्ठ स्त स्थ स्स ह्म',
     // These no longer look like the letters they are made of.
     changed: { 'क्ष': 'क and ष', 'त्र': 'त and र', 'ज्ञ': 'ज and ञ, said “gya”', 'श्र': 'श and र', 'र्क': '“r” first: a hook on top', 'क्र': '“r” second: a slanted line below', 'ट्र': '“r” under a round letter' },

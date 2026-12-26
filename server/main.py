@@ -4,15 +4,19 @@ import time
 from collections import defaultdict, deque
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from typing import Annotated
 
 import httpx
 from fastapi import FastAPI, HTTPException, Request
+from fastapi import Path as PathParam
 from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
 from sarvamai.core.api_error import ApiError
 
 from server import sarvam
+from server.prepare import WORD, prepare
 
 app = FastAPI(title="Anaganaga", docs_url=None, redoc_url=None, openapi_url=None)
 log = logging.getLogger(__name__)
@@ -36,11 +40,19 @@ IST = timezone(timedelta(hours=5, minutes=30))
 CLIP_TYPES = {"audio/webm": "webm", "audio/mp4": "mp4", "audio/ogg": "ogg"}
 # Five seconds is far less, even when a browser ignores the bit rate we ask for.
 CLIP_BYTES = 200_000
-used = {"day": None, "clips": 0}
+PHOTO_BYTES = 6_000_000
+# What one address may ask for in a minute and in a day, and what everyone together may in a day.
+# A photo costs Rs 0.50 and becomes a few pages. Preparing a page costs about Rs 0.10.
 # One person can finish every sign many times over within these.
-PER_MINUTE = 10
-PER_DAY = 80
-recent: dict[str, deque] = defaultdict(deque)
+LIMITS = {"clips": (10, 80, 400), "photos": (3, 10, 100), "pages": (15, 60, 500)}
+NOUNS = {"clips": "recordings", "photos": "photos", "pages": "page meanings"}
+FALLBACK = {
+    "clips": "You can still show the answer.",
+    "photos": "The books on the shelves still work.",
+    "pages": "You can still read the page.",
+}
+used = {"day": None}
+recent: dict[tuple[str, str], deque] = defaultdict(deque)
 
 
 def visitor(request: Request) -> str:
@@ -53,58 +65,60 @@ def visitor(request: Request) -> str:
     return request.headers.get("cf-connecting-ip") or forwarded or direct
 
 
-def slow_down(who: str) -> None:
-    """Stop one address from using up everyone's recordings. Every request counts, even a bad one."""
+def slow_down(who: str, kind: str) -> None:
+    """Stop one address from using up everyone's share. Every request counts, even a bad one."""
+    per_minute, per_day, _ = LIMITS[kind]
     now = time.monotonic()
     if len(recent) > 5000:  # keep the list small if someone sends made-up addresses
         recent.clear()
-    times = recent[who]
+    times = recent[who, kind]
     while times and now - times[0] > 86400:
         times.popleft()
-    if len(times) >= PER_DAY:
-        raise HTTPException(
-            429, "You’ve used today’s recordings. You can still show the answer."
-        )
-    if len(times) >= PER_MINUTE and now - times[-PER_MINUTE] < 60:
-        raise HTTPException(429, "That’s a lot of recordings at once. Try again in a minute.")
+    if len(times) >= per_day:
+        raise HTTPException(429, f"You’ve used today’s {NOUNS[kind]}. {FALLBACK[kind]}")
+    if len(times) >= per_minute and now - times[-per_minute] < 60:
+        raise HTTPException(429, f"That’s a lot of {NOUNS[kind]} at once. Try again in a minute.")
     times.append(now)
 
 
-def take_clip() -> None:
-    """Count one recording against today's limit, which everyone shares.
+def take(kind: str) -> None:
+    """Count one request against today's limit, which everyone shares.
 
-    A clip costs Rs 0.25 at most, so 400 a day can never cost more than Rs 100.
     ponytail: held in memory, so a restart gives a new allowance. Use a stored count if that is abused.
     """
     today = datetime.now(IST).date()
     if used["day"] != today:
-        used.update(day=today, clips=0)
-    if used["clips"] >= int(os.environ.get("DAILY_CLIPS", "400")):
-        raise HTTPException(
-            429, "Today’s free recordings are used up. You can still show the answer."
-        )
-    used["clips"] += 1
+        used.clear()
+        used["day"] = today
+    if used.get(kind, 0) >= int(os.environ.get(f"DAILY_{kind.upper()}", LIMITS[kind][2])):
+        raise HTTPException(429, f"Today’s free {NOUNS[kind]} are used up. {FALLBACK[kind]}")
+    used[kind] = used.get(kind, 0) + 1
+
+
+async def body(request: Request, most: int, too_long: str) -> bytes:
+    data = bytearray()
+    async for part in request.stream():
+        data += part
+        if len(data) > most:
+            raise HTTPException(413, too_long)
+    return bytes(data)
 
 
 @app.post("/api/hear")
 async def hear(request: Request, lang: str):
     """Turn one short recording into text. The recording is not saved."""
-    slow_down(visitor(request))
+    slow_down(visitor(request), "clips")
     if lang not in sarvam.VOICES:
         raise HTTPException(422, "We can’t listen in that language yet.")
     ending = CLIP_TYPES.get(request.headers.get("content-type", "").split(";")[0])
     if not ending:
         raise HTTPException(415, "We can’t use this kind of recording.")
-    clip = bytearray()
-    async for part in request.stream():
-        clip += part
-        if len(clip) > CLIP_BYTES:
-            raise HTTPException(413, "That recording is too long. Say just the sign.")
+    clip = await body(request, CLIP_BYTES, "That recording is too long. Say just the sign.")
     if not clip:
         raise HTTPException(422, "We didn’t hear anything. Try again.")
-    take_clip()
+    take("clips")
     try:
-        text = await run_in_threadpool(sarvam.hear, bytes(clip), f"clip.{ending}", lang)
+        text = await run_in_threadpool(sarvam.hear, clip, f"clip.{ending}", lang)
     except ApiError as error:
         log.warning("Sarvam could not transcribe a clip: %s", error.status_code)
         if error.status_code in (400, 422):
@@ -122,6 +136,65 @@ async def hear(request: Request, lang: str):
     return {"text": text}
 
 
+def unavailable(what: str, error: Exception) -> HTTPException:
+    log.warning("Sarvam could not help with %s: %s", what, type(error).__name__)
+    return HTTPException(503, "This isn’t working right now. Try again in a few minutes.")
+
+
+SARVAM_DOWN = (ApiError, httpx.HTTPError, sarvam.SarvamError, KeyError)  # KeyError: no API key
+
+
+@app.post("/api/photos")
+async def read_photo(request: Request, lang: str):
+    """Start reading a photo of a page. The photo is passed on and not saved here."""
+    slow_down(visitor(request), "photos")
+    if lang not in sarvam.VOICES:
+        raise HTTPException(422, "We can’t read that language yet.")
+    photo = await body(request, PHOTO_BYTES, "That photo is too big. Try a smaller one.")
+    if not photo.startswith(b"\xff\xd8\xff"):  # the app always sends a JPEG
+        raise HTTPException(415, "We can’t use this kind of photo.")
+    take("photos")
+    try:
+        job = await run_in_threadpool(sarvam.start_parse, photo, "page.jpg", "image/jpeg", lang)
+    except SARVAM_DOWN as error:
+        if isinstance(error, ApiError) and error.status_code in (400, 422):
+            raise HTTPException(422, "We couldn’t read that photo. Try another.") from None
+        raise unavailable("a photo", error) from None
+    return {"job": job}
+
+
+@app.get("/api/photos/{job}")
+def photo_text(job: Annotated[str, PathParam(pattern=r"^[\w-]{8,80}$")]):
+    """The text of a photo, once it has been read. A job's name can't be guessed."""
+    try:
+        status, text = sarvam.parse_result(job)
+    except SARVAM_DOWN as error:
+        if isinstance(error, ApiError) and error.status_code in (400, 403, 404, 422):
+            raise HTTPException(404, "We can’t find that photo. Send it again.") from None
+        raise unavailable("a photo's text", error) from None
+    if status in ("failed", "cancelled", "canceled", "rejected"):
+        raise HTTPException(422, "We couldn’t read that photo. Try a sharper one.")
+    return {"done": status in ("completed", "partially_completed"), "text": text}
+
+
+class Page(BaseModel):
+    text: str = Field(max_length=1500)
+    lang: str
+
+
+@app.post("/api/pages")
+def prepare_page(page: Page, request: Request):
+    """English, meanings and a question for one page of a reader's own book."""
+    slow_down(visitor(request), "pages")
+    if page.lang not in sarvam.VOICES or not WORD.search(page.text):
+        raise HTTPException(422, "There’s nothing on this page we can look up.")
+    take("pages")
+    try:
+        return prepare(page.text, page.lang)
+    except SARVAM_DOWN as error:
+        raise unavailable("a page", error) from None
+
+
 HEADERS = {
     # Without this, browsers can keep showing an old book or page after an update.
     "Cache-Control": "no-cache",
@@ -130,6 +203,7 @@ HEADERS = {
     "Strict-Transport-Security": "max-age=31536000",
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Permissions-Policy": "microphone=(self), camera=(), geolocation=()",
 }
 
 

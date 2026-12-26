@@ -5,6 +5,7 @@ import { home } from './home.js'
 import { still } from './ink.js'
 import { LANGS } from './languages.js'
 import { namePage, written } from './name.js'
+import { addPage, forget, ownBooks } from './own.js'
 import { openBook } from './reader.js'
 import { absorb, shownSigns } from './progress.js'
 import { canSave, get, put } from './store.js'
@@ -34,6 +35,14 @@ brand.addEventListener('pointerenter', () => turns.forEach((a) => {
   a.play()
 }))
 
+async function remove(book) {
+  await forget(book)
+  books = books.filter((b) => b !== book)
+  delete state.books[book.id]
+  save()
+  route()
+}
+
 function route() {
   const [, id, page] = location.hash.split('/')
   const book = books.find((b) => b.id === id)
@@ -56,6 +65,13 @@ function route() {
     updateHeader()
     return root.focus({ preventScroll: true })
   }
+  if (id === 'add') {
+    scrollTo(0, 0)
+    document.title = 'Read a page of your own | Anaganaga'
+    addPage(root, state, { add: (book) => books.push(book), go })
+    updateHeader()
+    return root.focus({ preventScroll: true })
+  }
   if (id === 'name') {
     scrollTo(0, 0)
     document.title = 'About | Anaganaga'
@@ -66,7 +82,7 @@ function route() {
   // "#stories" is a place on the home page, "#/te-sample/1" is a page of a book.
   const section = /^#\w+$/.test(location.hash) && location.hash
   document.title = title
-  if (!section || !root.querySelector('.hero')) home(root, books, state, { save, saves, today: new Date().toLocaleDateString('en-CA') })
+  if (!section || !root.querySelector('.hero')) home(root, books, state, { save, saves, remove, today: new Date().toLocaleDateString('en-CA') })
   if (section) document.getElementById(section.slice(1))?.scrollIntoView()
   else {
     scrollTo(0, 0)
@@ -86,6 +102,7 @@ function turn() {
 try {
   const ids = await load('books/index.json')
   books = await Promise.all(ids.map((id) => load(`books/${id}/book.json`)))
+  books.push(...await ownBooks()) // after ours, so the first book of a language is always a story
 } catch {
   root.replaceChildren(el('div', { class: 'failed' },
     el('p', {}, 'The books didn’t load. Check your connection, then try again.'),

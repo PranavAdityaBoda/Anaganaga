@@ -1,5 +1,5 @@
-import { el } from './dom.js'
-import { alphabet, letterCards, nextSigns, readableShare, signsOf, splitWord } from './engine.js'
+import { el, picker } from './dom.js'
+import { alphabet, letterCards, nextSigns, readableShare, signsOf, soundsIn, splitWord } from './engine.js'
 import { still, wait, writeIn } from './ink.js'
 import { LANGS } from './languages.js'
 import { learnedSigns, shownSigns, streak } from './progress.js'
@@ -40,7 +40,7 @@ function openSpread(book, number) {
   const text = el('p', { class: 'story' }, ...nodes)
   const natives = syllables.filter((s) => s.signs.every((x) => known.has(x))).map((s) => s.native)
   const letters = letterCards(fresh, natives, lang).map(({ sign, forms }) => {
-    const [glyph, sound] = describe(sign, exampleOf(sign, page.text, known, lang), lang)
+    const [glyph, sound] = describe(sign, exampleOf(sign, page.text, known, lang), lang, soundsIn(page.text, lang))
     const item = el('li', { class: 'waiting' }, el('span', { class: 'glyph', lang: lang.slice(0, 2) }, glyph), el('i', {}, sound))
     item.signs = [sign, ...forms.flatMap((f) => signsOf(f, lang).slice(1))]
     return item
@@ -71,13 +71,6 @@ function openSpread(book, number) {
     letters.forEach((l) => l.classList.remove('waiting', 'current'))
   }
   return { node, play }
-}
-
-// One button per language. `press` shows which one is chosen.
-function picker(langs, choose) {
-  const buttons = langs.map((lang) => el('button', { type: 'button', onclick: () => choose(lang) }, LANGS[lang].name))
-  const node = el('div', { class: 'picker', role: 'group', 'aria-label': 'Language' }, ...buttons)
-  return { node, press: (lang) => buttons.forEach((b, i) => b.setAttribute('aria-pressed', langs[i] === lang)) }
 }
 
 // The first story of each language, one after another. Choosing a language stops the tour.
@@ -243,7 +236,7 @@ function board(book, taught, met, books) {
 }
 const meaning = (books, word) => `“${books.flatMap((b) => b.pages).map((p) => p.meanings?.[word]).find(Boolean) ?? word}”`
 
-function entry(book, at, known) {
+function entry(book, at, known, remove) {
   const status = at?.done ? 'Finished' : at ? `You’re on page ${at.page + 1}` : 'Not started'
   const href = `#/${book.id}/${(at && !at.done ? at.page : 0) + 1}`
   return el('li', {},
@@ -255,18 +248,37 @@ function entry(book, at, known) {
         ...(book.credit ?? []).flatMap(([label, href]) => [' ', el('a', { href, rel: 'noopener', target: '_blank' }, label)])),
       el('p', { class: 'under' }, `${book.level ? `${book.level}. ` : ''}${count(book.pages.length, 'page')}. ${status}${known.size ? `, ${share(book, known)}% in ${LANGS[book.lang].name} script for you` : ''}.`),
       el('div', { class: 'actions' },
-        el('a', { class: 'action', href }, at?.done ? 'Read it again' : at ? 'Continue reading' : 'Start reading'))))
+        el('a', { class: 'action', href }, at?.done ? 'Read it again' : at ? 'Continue reading' : 'Start reading'),
+        book.own ? removal(book, remove) : null)))
+}
+
+// Asks once more on the button itself, because a removed page can't be brought back.
+function removal(book, remove) {
+  const button = el('button', { class: 'quiet', type: 'button', onclick: () => {
+    if (button.textContent === 'Remove') button.textContent = 'Remove it for good?'
+    else remove(book)
+  }, onblur: () => (button.textContent = 'Remove') }, 'Remove')
+  return button
 }
 
 // A shelf for each language, with its books standing on it.
 function rack(lang, books, state) {
   const { name, native, beta } = LANGS[lang]
   const known = shownSigns(state.stats, lang)
-  return el('section', { class: 'rack' },
+  return el('section', { class: 'rack', 'data-lang': lang },
     el('header', {},
       el('h3', {}, `${name} `, el('span', { lang: lang.slice(0, 2) }, native)),
       beta ? el('p', { class: 'under' }, `A beta: nobody who reads ${name} has checked these books yet.`) : null),
-    el('ol', { class: 'shelf' }, ...books.filter((b) => b.lang === lang).map((b) => entry(b, state.books[b.id], known))))
+    el('ol', { class: 'shelf' }, ...books.filter((b) => b.lang === lang && !b.own).map((b) => entry(b, state.books[b.id], known))))
+}
+
+// Pages the reader photographed, on a shelf of their own.
+function ownRack(books, state, remove) {
+  return el('section', { class: 'rack' },
+    el('header', {}, el('h3', {}, 'Your own pages')),
+    books.length ? el('ol', { class: 'shelf' }, ...books.map((b) => entry(b, state.books[b.id], shownSigns(state.stats, b.lang), remove))) : null,
+    el('p', {}, 'Take a photo of a page you’ve always wanted to read. It opens like the stories above.'),
+    el('a', { class: 'action', href: '#/add' }, books.length ? 'Add another page' : 'Add a page'))
 }
 
 // Two tests to come back to: the letters met so far, and signs with words from outside the story.
@@ -285,7 +297,7 @@ function tests(book, latest, known) {
 
 const QUESTIONS = [
   ['Do I need to speak the language?', 'It works best if you understand it when it’s spoken, because you can hear each word in your head before you can read it. If you don’t, every page has an English translation and a meaning for each word.'],
-  ['Do I need an account?', 'No. Your place and your letters are saved in this browser, on this device.'],
+  ['Do I need an account?', 'No. Your place and your letters are saved in this browser, on this device. The site has two addresses, pranavadityaboda.github.io/Anaganaga and anaganaga.onrender.com, and each one saves separately, so keep to one of them.'],
   ['What if I forget a letter?', 'Miss it twice in a row and it goes back to English letters. The next page that uses it teaches it to you again, even one you’ve already read.'],
   ['Can I skip the tests?', 'Yes. Every page has a link to the next one, so you can just keep reading.'],
 ]
@@ -293,7 +305,7 @@ const QUESTIONS = [
 // Pictures of a letter's shapes, and of "bus", for the practice cards.
 const SAMPLES = { 'te-IN': ['క కి కా', 'బస్సు'], 'hi-IN': ['क कि का', 'बस'], 'kn-IN': ['ಕ ಕಿ ಕಾ', 'ಬಸ್ಸು'] }
 
-export function home(root, books, state, { save, saves, today }) {
+export function home(root, books, state, { save, saves, today, remove }) {
   const langs = [...new Set(books.map((b) => b.lang))]
   const latest = books.find((b) => b.id === state.last)
   let lang = state.lang ?? latest?.lang ?? langs[0]
@@ -316,7 +328,10 @@ export function home(root, books, state, { save, saves, today }) {
   const heading = el('h2')
   const lead = el('p')
   const letters = el('div')
-  const pickers = [0, 1].map(() => picker(langs, choose))
+  const pickers = [0, 1, 2].map(() => picker(langs, choose))
+  // A phone shows one shelf at a time. Wider screens show them all, without the buttons.
+  pickers[2].node.classList.add('shelves')
+  const racks = langs.map((l) => rack(l, books, state))
   function choose(to) {
     state.lang = to
     save()
@@ -333,6 +348,7 @@ export function home(root, books, state, { save, saves, today }) {
     const met = alphabet(known, lang)
     const mastered = met.filter((l) => learned.has(l.sign)).length
     pickers.forEach((p) => p.press(lang))
+    racks.forEach((r) => r.classList.toggle('on', r.dataset.lang === lang))
     practice.replaceChildren(tests(book, latest?.lang === lang ? latest : book, known))
     heading.textContent = known.size ? `You’ve met ${count(met.length, `${name} letter`)} so far` : `${alphabet(taught.at(-1).known, lang).length} letters in the first ${name} story`
     lead.textContent = known.size
@@ -366,9 +382,11 @@ export function home(root, books, state, { save, saves, today }) {
     el('section', { class: 'band wide tint', id: 'stories' },
       el('div', { class: 'intro' },
         el('h2', {}, 'Stories'),
-        el('p', {}, 'Go to the shelf of the language you speak. Start with its short story, then go along the shelf. Each book says how hard it is.')),
+        el('p', {}, 'Choose the shelf of the language you speak. Start with its short story, then go along the shelf. Each book says how hard it is.')),
       el('div', {},
-        ...langs.map((l) => rack(l, books, state)),
+        pickers[2].node,
+        ...racks,
+        ownRack(books.filter((b) => b.own), state, remove),
         state.pages.length ? el('p', { class: 'tally' }, [
           `You’ve read ${count(state.pages.length, 'page')}${current > 1 ? `, ${current} days in a row` : ''}.`,
           answers.length ? `You remembered ${answers.filter(Boolean).length} of ${count(answers.length, 'answer')} about the stories.` : '',

@@ -41,6 +41,7 @@ export const signsOf = (syllable, lang) =>
   syllable.split(ZWNJ).flatMap((part) => part.replace(JOINERS, '').match(script(lang).sign) ?? [])
 
 function spell(syllable, next, lang) {
+  if (syllable === 'में' && !next) return 'mein' // also at the end of उसमें and जिसमें
   const { consonants, vowels, vowelSigns, base, silentA } = LANGS[lang]
   const { virama, anusvara } = script(lang)
   const stem = []
@@ -150,6 +151,37 @@ export function lesson(text, shown, forgotten, lang, opened, n = 4) {
   return [...again, ...nextSigns(text, new Set([...shown, ...again]), lang, n - again.length)]
 }
 
+// Which of our scripts most of a text is in, or null when it has none of them.
+export function scriptOf(text) {
+  const letters = (lang) => tokens(text, lang).reduce((n, t) => n + (t.isWord ? t.text.length : 0), 0)
+  const best = Object.keys(LANGS).reduce((a, b) => (letters(b) > letters(a) ? b : a))
+  return letters(best) ? best : null
+}
+
+// A printed page breaks its lines wherever they fill up. Join those again, keep the short lines
+// of a verse or a list, and leave out a line that is only a page number.
+export function unwrap(text) {
+  return text.trim().split(/\n\s*\n/).map((part) => part.split('\n').map((l) => l.trim()).filter((l) => !/^\p{Nd}+$/u.test(l))
+    .reduce((all, line, i, lines) => all + (!i ? '' : lines[i - 1].length < 35 ? '\n' : /\p{L}\p{M}*-$/u.test(lines[i - 1]) ? '' : ' ') + line, ''))
+    .filter(Boolean).join('\n\n')
+}
+
+// Split a reader's own text into pages of about `most` words, at the ends of sentences where it can.
+export function paginate(text, lang, most = 60) {
+  const size = (t) => tokens(t, lang).filter((x) => x.isWord).length
+  const pieces = (text.trim().match(/[^.।॥!?\n]*[.।॥!?\n]*["”’')]*\s*/g) ?? []).filter(Boolean)
+    .flatMap((s) => (size(s) > most ? chunks(s.match(/\S+\s*/g), most) : [s]))
+  const pages = ['']
+  for (const piece of pieces) {
+    if (size(pages.at(-1)) && size(pages.at(-1)) + size(piece) > most) pages.push('')
+    pages[pages.length - 1] += piece
+  }
+  // A last line or two reads better with the page before it.
+  if (pages.length > 1 && size(pages.at(-1)) < most / 4) pages.splice(-2, 2, pages.at(-2) + pages.at(-1))
+  return pages.map((p) => p.trim())
+}
+const chunks = (words, n) => Array.from({ length: Math.ceil(words.length / n) }, (_, i) => words.slice(i * n, (i + 1) * n).join(''))
+
 export function readableShare(text, shown, lang) {
   const all = wordsIn(text, lang).flat()
   return all.length ? all.filter((s) => readable(s, shown, lang)).length / all.length : 0
@@ -214,6 +246,23 @@ export function saidIt(text, said, lang) {
   return heard.length > 0 && [heard.join(''), ...heard].some((w) => plain(w) === want || near(plain(w), want))
 }
 
+// How each syllable of a text sounds in the first word that has it: ఉం is “un” in ఉంది.
+// A word that says a letter in its own way is left out, so वह “voh” does not teach व as “vo”.
+export function soundsIn(text, lang) {
+  const { words = {} } = LANGS[lang]
+  const sounds = new Map()
+  for (const parts of wordsIn(text, lang)) {
+    const own = Object.hasOwn(words, parts.join('')) ? words[parts.join('')] : null
+    parts.forEach((s, i) => {
+      const next = parts[i + 1]
+      const usual = spell(s, next, lang)
+      if (sounds.has(s) || (own && parts.length > 1 && own[i] !== usual && `${own[i]}a` !== usual)) return
+      sounds.set(s, { next, right: own && parts.length === 1 ? own[0] : usual })
+    })
+  }
+  return sounds
+}
+
 function shuffle(list, random) {
   const out = [...list]
   for (let i = out.length - 1; i > 0; i--) {
@@ -255,14 +304,7 @@ function lookalikes(syllable, next, target, shown, lang) {
 // `ask` lists the signs to test, most important first. Only syllables from the
 // page are used: whole words could be guessed by someone who speaks the language.
 export function makeQuiz(text, shown, ask, lang, random = Math.random, most = 4) {
-  const { words = {} } = LANGS[lang]
-  // Each syllable is spelled as in its word on the page: ఉం is “un” in ఉంది, and में is “mein”.
-  const pool = new Map()
-  for (const parts of wordsIn(text, lang)) parts.forEach((s, i) => {
-    if (pool.has(s) || !readable(s, shown, lang)) return
-    const next = parts[i + 1]
-    pool.set(s, { next, right: parts.length === 1 && Object.hasOwn(words, s) ? words[s][0] : spell(s, next, lang) })
-  })
+  const pool = new Map([...soundsIn(text, lang)].filter(([s]) => readable(s, shown, lang)))
   const items = []
   const covered = new Set()
   for (const target of ask) {

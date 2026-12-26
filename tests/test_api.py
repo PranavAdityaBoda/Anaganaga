@@ -48,7 +48,7 @@ def heard(monkeypatch):
         return state["reply"]
 
     monkeypatch.setattr(sarvam, "hear", hear)
-    monkeypatch.setattr(main, "used", {"day": None, "clips": 0})
+    monkeypatch.setattr(main, "used", {"day": None})
     main.recent.clear()
     return state
 
@@ -106,12 +106,13 @@ def test_one_address_cannot_use_everyones_recordings(heard, monkeypatch):
         headers = {"Content-Type": "audio/webm", "CF-Connecting-IP": address}
         return client.post("/api/hear?lang=te-IN", content=b"", headers=headers).status_code
 
-    assert [ask("1.1.1.1") for _ in range(main.PER_MINUTE + 1)] == [422] * main.PER_MINUTE + [429]
+    per_minute = main.LIMITS["clips"][0]
+    assert [ask("1.1.1.1") for _ in range(per_minute + 1)] == [422] * per_minute + [429]
     assert ask("2.2.2.2") == 422  # someone else is not affected
     clock = main.time.monotonic()
     monkeypatch.setattr(main.time, "monotonic", lambda: clock + 61)
     assert ask("1.1.1.1") == 422
-    monkeypatch.setattr(main, "PER_DAY", 11)
+    monkeypatch.setitem(main.LIMITS, "clips", (10, 11, 400))
     assert ask("1.1.1.1") == 429
     assert heard["calls"] == []
 
@@ -121,4 +122,136 @@ def test_pages_have_security_headers_and_no_api_docs():
     assert "frame-ancestors 'none'" in headers["content-security-policy"]
     assert headers["x-content-type-options"] == "nosniff"
     assert "strict-transport-security" in headers
+    assert headers["permissions-policy"] == "microphone=(self), camera=(), geolocation=()"
     assert [client.get(p).status_code for p in ("/docs", "/redoc", "/openapi.json")] == [404] * 3
+
+
+JPEG = b"\xff\xd8\xff photo"
+
+
+@pytest.fixture
+def reader(monkeypatch):
+    """Stand in for Document AI, 105B and Prism."""
+    state = {"job": "job-12345678", "result": ("completed", "అమ్మ కథ."), "photos": 0, "sure": 0.9}
+    state["reply"] = {
+        "translation": "Mother's story.",
+        "meanings": {"అమ్మ": "mother", "కథ": "tale"},
+        "question": {"q": "Whose?", "options": ["a", "b", "c"], "answer": 1, "evidence": "అమ్మ"},
+    }
+
+    def give(key):
+        if isinstance(state[key], Exception):
+            raise state[key]
+        return state[key]
+
+    def start(*args):
+        state["photos"] += 1
+        return give("job")
+
+    def ask_json(prompt):
+        reply = give("reply")
+        return reply.pop(0) if isinstance(reply, list) else reply
+
+    def sure(text, claims):
+        level = give("sure")
+        return level if isinstance(level, dict) else {k: level for k in claims}
+
+    monkeypatch.setattr(sarvam, "start_parse", start)
+    monkeypatch.setattr(sarvam, "parse_result", lambda job: give("result"))
+    monkeypatch.setattr(sarvam, "ask_json", ask_json)
+    monkeypatch.setattr(sarvam, "sure", sure)
+    monkeypatch.setattr(main, "used", {"day": None})
+    main.recent.clear()
+    return state
+
+
+def photo(data=JPEG, lang="te-IN"):
+    return client.post(f"/api/photos?lang={lang}", content=data)
+
+
+def test_a_photo_becomes_text(reader):
+    assert photo().json() == {"job": "job-12345678"}
+    reader["result"] = ("processing", "")
+    assert client.get("/api/photos/job-12345678").json() == {"done": False, "text": ""}
+    reader["result"] = ("completed", "అమ్మ కథ.")
+    assert client.get("/api/photos/job-12345678").json() == {"done": True, "text": "అమ్మ కథ."}
+    reader["result"] = ("failed", "")
+    assert client.get("/api/photos/job-12345678").status_code == 422
+    reader["result"] = ApiError(status_code=404)
+    assert client.get("/api/photos/job-12345678").status_code == 404
+    assert client.get("/api/photos/a.b").status_code == 422
+
+
+def test_bad_photos_never_reach_sarvam(reader, monkeypatch):
+    monkeypatch.setitem(main.LIMITS, "photos", (9, 9, 9))
+    assert photo(b"%PDF-1.7").status_code == 415
+    assert photo(lang="fr-FR").status_code == 422
+    assert photo(JPEG + b"x" * main.PHOTO_BYTES).status_code == 413
+    assert reader["photos"] == 0
+
+
+def test_photos_have_their_own_limits(reader, monkeypatch):
+    monkeypatch.setitem(main.LIMITS, "photos", (9, 9, 2))
+    assert [photo().status_code for _ in range(3)] == [200, 200, 429]
+    assert reader["photos"] == 2
+    assert prepared()["checked"]  # preparing a page is counted separately
+
+
+def prepared(text="అమ్మ కథ."):
+    r = client.post("/api/pages", json={"text": text, "lang": "te-IN"})
+    assert r.status_code == 200
+    return r.json()
+
+
+def test_prism_drops_doubtful_meanings(reader):
+    fair = {"o0": 0.1, "o1": 0.9, "o2": 0.1}
+    reader["sure"] = {"m0": 0.6, "m1": 0.59} | fair
+    page = prepared()
+    assert page["meanings"] == {"అమ్మ": "mother"}
+    assert page["question"]["answer"] == 1
+
+
+@pytest.mark.parametrize("scores", [(0.1, 0.59, 0.1), (0.6, 0.9, 0.1), (0.9, 0.1, 0.1)])
+def test_an_unfair_question_is_dropped(reader, scores):
+    reader["sure"] = {"m0": 1, "m1": 1} | {f"o{i}": s for i, s in enumerate(scores)}
+    assert prepared()["question"] is None
+
+
+def test_a_page_still_opens_when_prism_fails(reader):
+    reader["sure"] = ApiError(status_code=500)
+    page = prepared()
+    assert page["checked"] is False
+    assert page["meanings"] == {"అమ్మ": "mother", "కథ": "tale"}
+    assert page["question"] is None
+
+
+@pytest.mark.parametrize("prism", [0.9, ApiError(status_code=500)])
+def test_odd_replies_from_the_model_are_made_safe(reader, prism):
+    reader["sure"] = prism
+    reader["reply"] = {
+        "translation": ["x"],
+        "meanings": {"అమ్మ": {"a": 1}, "కథ": "tale"},
+        "question": {"q": "?", "options": ["a", {}, "c"], "answer": 1},
+    }
+    page = prepared()
+    assert (page["translation"], page["question"]) == (None, None)
+    assert page["meanings"] == {"కథ": "tale"}
+
+
+def test_missing_meanings_are_asked_for_again(reader):
+    good = reader["reply"]
+    reader["reply"] = [{"translation": "x"}, {"translation": "x"}, good]
+    assert prepared()["meanings"] == {"అమ్మ": "mother", "కథ": "tale"}
+    reader["reply"] = [{"translation": "x"}] * 3 + [good]
+    r = client.post("/api/pages", json={"text": "అమ్మ కథ.", "lang": "te-IN"})
+    assert r.status_code == 503
+
+
+def test_pages_that_cannot_be_prepared(reader):
+    def ask(text):
+        return client.post("/api/pages", json={"text": text, "lang": "te-IN"}).status_code
+
+    assert ask("only English") == 422
+    assert ask("అ" * 1501) == 422
+    reader["reply"] = sarvam.SarvamError("no JSON")
+    assert ask("అమ్మ") == 503

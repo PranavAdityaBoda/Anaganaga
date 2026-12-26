@@ -27,6 +27,7 @@ Built for the Read More Books track of the [Sarvam Year-End Hackathon](https://w
 1. Pick Telugu, Hindi or Kannada, open *Grandmother's letter* and read page 1. Press "Show my first letters" and watch them change.
 2. Tap any word to hear it, or press "Listen to this page".
 3. Finish the book, answer the questions about it, and read four street signs in letters you have just learned.
+4. Under Stories, press "Add a page" and take a photo of any printed page in one of the three languages.
 
 ## What works now
 
@@ -35,13 +36,14 @@ Built for the Read More Books track of the [Sarvam Year-End Hackathon](https://w
 - **Check your progress** by matching letters to their sounds. Letters you miss twice go back to English and are taught again on the next page that uses them, even one you have already read.
 - **Remember what you read.** Finishing a book asks two questions about it, or four for a longer book. Reading it again asks about other pages. Coming back on another day starts with one question about the last page you finished.
 - **Read real signs.** Bus boards, shop boards, billboards and book covers follow the short stories and the modern ones. The words aren't in the story, but the story teaches all their letters. You can also try them before the story, with help on the letters you haven't met. Say the sign into your microphone and the app tells you whether it heard the right word.
+- **Read a page of your own.** Take a photo of a page in Telugu, Hindi or Kannada. The app reads it, you fix anything that looks wrong, and it opens in English letters like the other stories. Every word gets a meaning, except the ones the app isn't sure about. The page is saved only in your browser.
 - **A shelf for each language, and a streak.** Each book says how hard it is. See how much of each book you can already read, continue where you stopped, and count the days you read in a row.
 - **Look up a letter** in a guide that shows every letter with each vowel.
 
 ## Coming next
 
 - A check of the Kannada books by someone who reads Kannada.
-- Uploading your own book as a PDF, a photo or text (Document AI).
+- Uploading a PDF or pasting text, as well as a photo, and sound for your own pages.
 - Reading a line aloud, with the words that were heard lighting up (Saaras).
 - Telling the story back in your own words, then reading them in the letters you know (Dictate).
 
@@ -65,9 +67,11 @@ Every push to `main` runs the letter tests and publishes `web/` on GitHub Pages.
 |---|---|
 | Saaras v4 | Times each word of the page audio, so words light up as they are read. Also writes down what you say when you read a sign, and plain code compares it with the sign |
 | Bulbul v4 Flash | Reads the words and pages of the built-in books |
-| Sarvam 105B | Provides word meanings and recall questions |
+| Sarvam 105B | Provides word meanings and recall questions, for the built-in books and for your own pages |
+| Document AI | Reads the photo of a page into text |
+| Sarvam Prism | Checks each meaning and question made for your own page. Anything it scores under 0.6 is left out |
 
-Document AI, Prism and Dictate have been tested and will be listed here when the features that use them are live.
+Dictate has been tested and will be listed here when the feature that uses it is live.
 
 ## Project structure
 
@@ -76,6 +80,7 @@ Dockerfile         the API server, without any key inside
 server/
   main.py          FastAPI routes, input limits and daily usage cap
   sarvam.py        calls to the Sarvam APIs
+  prepare.py       English, meanings and a question for a page, and the Prism check
 scripts/
   probe.py         calls each Sarvam product once
   build_book.py    turns a checked text into a finished book
@@ -92,6 +97,7 @@ web/
   guide.js         every letter in all its shapes, for looking things up
   scenes/          drawings for the signs at the end of a book
   speak.js         records the microphone and asks the server what was said
+  own.js           reads a photo of a page and keeps it in the browser
   reader.js        reading page, letter test, closing questions, signs and ending
   story.js         text in mixed letters, and fixed line breaks
   ink.js           the letter-change animation
@@ -130,14 +136,14 @@ uv run ruff check .
 node --test tests/
 ```
 
-`DAILY_CLIPS` in `.env` limits how many recordings all visitors can send in a day (400 by default). A recording costs Rs 0.25 at most. The count is kept in memory, so it starts again when the server restarts. One address can send 10 a minute and 80 a day.
+`DAILY_CLIPS` in `.env` limits how many recordings all visitors can send in a day (400 by default). A recording costs Rs 0.25 at most. The count is kept in memory, so it starts again when the server restarts. One address can send 10 a minute and 80 a day. `DAILY_PHOTOS` (100) and `DAILY_PAGES` (500) do the same for photos and for preparing pages, and one address can send 10 photos a day. A photo costs Rs 0.50.
 
 The tests do not call Sarvam or use credits. To check your key, run `uv run --env-file .env python -m scripts.probe page.pdf` with a PDF of a Telugu page. It calls all four products and uses a small amount of credit.
 
 ## Limits
 
 - It helps people who already understand the language when spoken. It does not teach a language from the beginning.
-- Uploaded books are private and cannot be shared.
+- Your own pages are private and cannot be shared. They have no sound yet, and nobody proofreads them.
 - Speech recognition can mishear, especially with strong dialects, so a line that isn't recognised doesn't mean you read it wrongly.
 - Progress is saved in one browser and does not move between devices. Clearing browser data deletes it. The GitHub Pages and Render copies keep separate progress, so share the GitHub Pages address.
 

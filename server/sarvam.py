@@ -80,6 +80,16 @@ def ask_json(prompt: str) -> dict:
     raise SarvamError("Sarvam 105B did not return usable JSON")
 
 
+def sure(text: str, claims: dict[str, str]) -> dict[str, float]:
+    """How likely Sarvam Prism thinks each claim about the text is, from 0 to 1."""
+    r = client().decisions.create(
+        model="sarvam-prism",
+        state=text,
+        questions={k: {"type": "noul", "instructions": q} for k, q in claims.items()},
+    )
+    return {k: r.answers[k].noul for k in claims}
+
+
 def start_parse(data: bytes, filename: str, content_type: str, lang: str) -> str:
     job = client().doc_ai.parse(
         file=[(filename, data, content_type)], language=lang, output_format="md"

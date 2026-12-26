@@ -436,3 +436,61 @@ figure p { font: 400 1.375rem/1.7 var(--reading); }
 }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important; } }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+.shelves { display: none; }
+
+/* A page of the reader's own */
+.own { display: grid; justify-items: start; gap: .75rem; margin-block: 1.5rem; }
+.own canvas { max-width: 100%; max-height: 60vh; border-radius: var(--r-m); }
+.own label { font-weight: 600; }
+.own textarea, .own input { width: 100%; padding: .75rem 1rem; border: 1.5px solid var(--apricot-deep); border-radius: var(--r-s); background: var(--paper); color: inherit; font: inherit; }
+.own textarea { font-family: var(--reading); line-height: 1.8; resize: vertical; }
+.own .actions { margin-top: .75rem; }
+.rack > .action { margin-top: 1.25rem; }
+.rack > .shelf + p { margin-top: 1.5rem; }
+
+/* Phones: smaller text and gaps, and the next step fixed to the foot of the screen. */
+@media (width < 40rem) {
+  :root { --section: 3rem; }
+
+  /* Reading page */
+  article { padding: 1.125rem 1.125rem 1.25rem; }
+  .prompt { margin-bottom: .75rem; font-size: 1rem; }
+  .page .story { font-size: 1.375rem; line-height: 1.8; }
+  .margin h2 { font-size: 1.5rem; }
+  .folio h1 { font-size: 1.0625rem; }
+  .folio > span { font-size: .9375rem; }
+
+  /* Next step always on screen; the word note sits above it */
+  .bar { position: fixed; inset: auto 0 0; z-index: 4; min-height: 0; padding: .625rem var(--edge) calc(.625rem + env(safe-area-inset-bottom)); box-shadow: 0 -1px 0 var(--rule); }
+  .bar:empty { display: none; }
+  .page:has(+ .footnote:not(.idle, [hidden])) .bar { padding-bottom: calc(.625rem + env(safe-area-inset-bottom)); }
+  .footnote { bottom: calc(5.25rem + env(safe-area-inset-bottom)); z-index: 4; }
+
+  /* Quiz. The large bottom margin scrolls the question up, so the answers fit above the bar. */
+  .margin > h2 { scroll-margin-bottom: min(27rem, 72dvh); }
+  .ask { min-width: 7rem; margin: .5rem 0 .75rem; font-size: 3.5rem; }
+  .options button { font-size: 1.125rem; }
+
+  /* Home page */
+  .hero { gap: 1.5rem; padding-block: 2rem 2.5rem; }
+  .hero h1 { font-size: 2.5rem; line-height: 1.02; }
+  .pitch { margin: 1rem 0 1.25rem; font-size: 1.125rem; }
+  .intro h2 { font-size: 1.875rem; }
+  .intro p { font-size: 1.0625rem; }
+  .shelf li { grid-template-columns: 5rem minmax(0, 1fr); gap: 1rem; padding: 1.125rem 1rem 0; border-bottom-width: .375rem; }
+  .shelf li > div { padding-bottom: 1rem; }
+  .shelf h4 { font-size: 1.25rem; }
+  .native { font-size: 1.125rem; line-height: 1.5; }
+  .blurb { margin: .25rem 0; font-size: 1rem; line-height: 1.45; }
+  .under { font-size: .9375rem; }
+  .shelf .action { min-height: 2.75rem; padding: .75rem 1.125rem .4rem; white-space: nowrap; }
+
+  /* One shelf at a time */
+  .shelves { display: flex; margin-bottom: 1.5rem; }
+  .rack[data-lang] { margin-top: 0; }
+  .rack[data-lang]:not(.on) { display: none; }
+
+  /* Letter chart notes */
+  .cells small { font-size: .875rem; }
+}

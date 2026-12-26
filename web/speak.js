@@ -1,7 +1,7 @@
 // Records a few seconds from the microphone and asks our server what was said.
 
 // GitHub Pages only serves files, so there the server is on another address.
-const API = location.hostname.endsWith('.github.io') ? 'https://anaganaga.onrender.com' : ''
+export const API = location.hostname.endsWith('.github.io') ? 'https://anaganaga.onrender.com' : ''
 const LONGEST = 5000 // a sign is one word
 
 export const canRecord = () => !!(navigator.mediaDevices?.getUserMedia && window.MediaRecorder)

@@ -2,7 +2,8 @@ import { deepStrictEqual as eq, ok } from 'node:assert'
 import { existsSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import {
-  alphabet, fadeWord, formsOf, lesson, letterCards, makeQuiz, nextSigns, readableShare, romanise, saidIt, signsOf, splitWord, tokens, without,
+  alphabet, fadeWord, formsOf, lesson, letterCards, makeQuiz, nextSigns, paginate, readableShare, romanise, saidIt, scriptOf, signsOf, soundsIn, splitWord,
+  tokens, unwrap, without,
 } from '../web/engine.js'
 
 const TE = 'te-IN'
@@ -136,7 +137,23 @@ test('a quiz spells a syllable the way its word does', () => {
   eq(right('ముందు', 'ం', TE), 'mun')
   eq(right('ಮುಂದಿನ', 'ಂ', 'kn-IN'), 'mun')
   eq(right('में', 'म', 'hi-IN'), 'mein')
+  eq(right('उसमें', 'े', 'hi-IN'), 'mein')
   eq(right('झोंपड़ी', 'झ', 'hi-IN'), 'jhom')
+})
+
+test('a letter card spells a syllable the way its page does', () => {
+  const sound = (text, s, lang) => soundsIn(text, lang).get(s)?.right
+  eq(sound('ఉంది', 'ఉం', TE), 'un')
+  eq(sound('ಯಿಂದ', 'ಯಿಂ', 'kn-IN'), 'yin')
+  eq(sound('झोंपड़ी', 'झों', 'hi-IN'), 'jhom')
+  eq(romanise('जिसमें', 'hi-IN').join(''), 'jismein')
+  eq(romanise('मेंढक', 'hi-IN').join(''), 'mendhak')
+})
+
+test('a letter is not tested from a word that says it differently', () => {
+  const shown = new Set(['व', 'ह', 'न', 'क', 'र'])
+  eq(makeQuiz('वह', shown, ['व'], 'hi-IN'), []) // “voh”, though व is “va”
+  eq(makeQuiz('वह वन', shown, ['व'], 'hi-IN')[0].text, 'व')
 })
 
 test('forgotten letters come back on any page that uses them', () => {
@@ -199,4 +216,32 @@ test('checks a spoken sign against what Saaras heard', () => {
   const wrong = [['వడ', 'వాడా.', TE], ['కాకినాడ', 'కకినడ.', TE], ['కాకినాడ', 'కాకినాట.', TE], ['వాన', 'వన.', TE], ['తెనాలి', 'తినాలి.', TE], ['सपना', 'सपनी।', 'hi-IN'], ['सपना', 'सपन।', 'hi-IN'], ['ನದಿ', 'ನಾದಿ.', 'kn-IN'], ['ವಡೆ', '', 'kn-IN'], ['ವಡೆ', 'vade', 'kn-IN']]
   for (const [text, said, lang] of right) ok(saidIt(text, said, lang), `${text} ${said}`)
   for (const [text, said, lang] of wrong) ok(!saidIt(text, said, lang), `${text} ${said}`)
+})
+
+test('a text in another script is noticed', () => {
+  eq(scriptOf('అమ్మ కథ చెప్పింది. 12'), 'te-IN')
+  eq(scriptOf('Page 12 माँ ने कहानी सुनाई।'), 'hi-IN')
+  eq(scriptOf('only English, 12'), null)
+})
+
+test('a reader’s own text is split at sentence ends and loses no words', () => {
+  const words = (n) => Array.from({ length: n }, () => 'అమ్మ').join(' ')
+  const all = (pages) => pages.join(' ').split(/\s+/)
+  const story = Array.from({ length: 13 }, () => `${words(12)}.`).join(' ')
+  const pages = paginate(story, 'te-IN')
+  eq(pages.map((p) => p.split(' ').length), [60, 60, 36])
+  ok(pages.every((p) => p.endsWith('.')))
+  eq(all(pages), story.split(' '))
+  for (const long of [words(150), `${words(150)}. ${words(5)}.`]) {
+    eq(all(paginate(long, 'te-IN')), long.split(' '))
+    ok(paginate(long, 'te-IN').every((p) => p.split(' ').length <= 75))
+  }
+  eq(paginate('“అమ్మ!” అంది.\n\n12', 'te-IN'), ['“అమ్మ!” అంది.\n\n12'])
+})
+
+test('lines broken by the printer are joined, and verses and page numbers are handled', () => {
+  const long = 'తెలుగు చదవడం రాదు. ఒక రోజు ఇంట్లో ఒక పాత'
+  eq(unwrap(`${long}\nపెట్టె కనిపించింది.\n\n47`), `${long} పెట్టె కనిపించింది.`)
+  eq(unwrap('ఉప్పు కప్పురంబు\nనొక్క పోలికనుండు'), 'ఉప్పు కప్పురంబు\nనొక్క పోలికనుండు')
+  eq(unwrap('जब कभी उसे अपनी पूर्वस्थिति की याद आती, फूट-\nफूटकर रोती।\n४७'), 'जब कभी उसे अपनी पूर्वस्थिति की याद आती, फूट-फूटकर रोती।')
 })
