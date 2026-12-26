@@ -163,6 +163,8 @@ test('forgotten letters come back on any page that uses them', () => {
   eq(lesson('అమ్మ మా', known, new Set(['్మ']), TE), ['్మ', 'అ']) // first on a new page
   eq(lesson('వి', known, new Set(['ి']), TE, []), []) // వ is not known, so ి could not be shown
   eq(lesson('అమ్మ మా', known, new Set(), TE, ['మ']), [])
+  // forgotten letters don't use up the places of new ones
+  eq(lesson('అఆఇఈ కగచజ', new Set(), new Set(['అ', 'ఆ', 'ఇ', 'ఈ']), TE), ['అ', 'ఆ', 'ఇ', 'ఈ', 'క', 'గ', 'చ', 'జ'])
 })
 
 test('every sign uses only letters its story taught, in words the story never used', () => {

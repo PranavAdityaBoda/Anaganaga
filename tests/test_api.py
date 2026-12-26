@@ -1,3 +1,4 @@
+import base64
 import io
 
 import pytest
@@ -324,3 +325,47 @@ def test_pages_that_cannot_be_prepared(reader):
     assert ask("అ" * 1501) == 422
     reader["reply"] = sarvam.SarvamError("no JSON")
     assert ask("అమ్మ") == 503
+
+
+@pytest.fixture
+def voice(reader, monkeypatch):
+    """Stand in for Bulbul and Saaras. Every clip lasts a second and is timed evenly."""
+    spoken = []
+
+    def speak(text, lang):
+        spoken.append(text)
+        return b"m" * 16_000
+
+    def transcribe(audio, name, lang):
+        raise ApiError(status_code=400)
+
+    monkeypatch.setattr(sarvam, "speak", speak)
+    monkeypatch.setattr(main, "word_sound", speak)
+    monkeypatch.setattr(sarvam, "transcribe", transcribe)
+    return spoken
+
+
+def test_a_long_page_is_read_in_parts_that_join_up(voice):
+    text = "అమ్మ కథ. " * 40  # 360 characters, so two parts
+    r = client.post("/api/read", json={"text": text, "lang": "te-IN"}).json()
+    assert len(voice) == 2 and max(map(len, voice)) <= 220
+    assert len(base64.b64decode(r["audio"])) == 32_000
+    assert len(r["starts"]) == 80 and r["starts"] == sorted(r["starts"])
+    assert r["starts"][len(voice[0].split())] == 1.0  # the second part starts where the first ends
+
+
+def test_only_words_the_reader_can_tap_are_timed(voice):
+    text = "అమ్మ said नमस्ते కథ"
+    r = client.post("/api/read", json={"text": text, "lang": "te-IN"}).json()
+    assert len(r["starts"]) == 2
+    r = client.post("/api/read", json={"text": "नमस्ते only", "lang": "te-IN"})
+    assert r.status_code == 422
+
+
+def test_one_word_can_be_said_but_not_a_sentence(voice):
+    def say(text):
+        return client.post("/api/say", json={"text": text, "lang": "te-IN"})
+
+    assert say("అమ్మ").headers["content-type"] == "audio/mpeg"
+    assert [say(t).status_code for t in ("అమ్మ కథ", "hello", "అ" * 61)] == [422] * 3
+    assert voice == ["అమ్మ"]

@@ -241,6 +241,7 @@ i { font-family: var(--reading); font-style: italic; }
 .progress li { flex: 1; height: 4px; background: var(--apricot); }
 .progress .on { background: var(--orange); }
 .page { display: grid; gap: 1.5rem; padding: 1.25rem var(--edge) 9rem; }
+.sheet { display: contents; }
 article { min-width: 0; padding: 1.5rem 1.375rem; border-radius: var(--r-l); background: var(--paper); box-shadow: var(--lift); }
 .prompt { max-width: var(--measure); margin-bottom: 1.25rem; font-size: 1.125rem; }
 .page .story { max-width: var(--measure); font-size: clamp(1.5rem, 1.25rem + 1.2vw, 1.95rem); line-height: 1.95; }
@@ -263,9 +264,10 @@ article { min-width: 0; padding: 1.5rem 1.375rem; border-radius: var(--r-l); bac
 
 .skip { position: absolute; left: -99rem; }
 .skip:focus { position: static; display: block; margin-bottom: 1rem; text-decoration: underline; }
-.after { max-width: var(--measure); }
+.after { order: 1; max-width: var(--measure); }
 summary { cursor: pointer; display: inline-flex; align-items: center; min-height: 2.75rem; list-style: none; font-weight: 500; text-decoration: underline 1.5px; text-underline-offset: .3em; }
 summary::-webkit-details-marker { display: none; }
+.english { scroll-margin-bottom: 9rem; }
 .english p { font: italic 1.1875rem/1.55 var(--reading); padding-bottom: .5rem; }
 
 /* Side panel: letters, tests and the ending */
@@ -285,6 +287,8 @@ summary::-webkit-details-marker { display: none; }
 .letter.current, .letter[aria-pressed=true] { background: var(--apricot); }
 .letter.current .glyph, .letter[aria-pressed=true] .glyph { color: var(--rani); }
 .letter.current small, .letter[aria-pressed=true] small { color: var(--ink); }
+.again { margin-bottom: 1rem; }
+.again .pairs { margin-top: .25rem; }
 .letter.waiting { opacity: 0; transform: scale(.92); pointer-events: none; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; }
 
@@ -419,15 +423,23 @@ figure p { font: 400 1.375rem/1.7 var(--reading); }
   .band.wide > .intro p { margin: 0 0 .5rem; justify-self: end; }
   .band.wide { gap: 3.5rem; }
   #faq { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4rem; }
-  .page { grid-template: auto 1fr / minmax(0, 40rem) 22rem; justify-content: center; gap: 1.5rem 4rem; padding-top: 2.5rem; }
-  .side, .side:has(.verdict) { grid-area: 1 / 2 / 3 / 3; min-height: min(100dvh - 8rem, 40rem); }
+  /* The white box is as tall as the screen allows on every page, and long text scrolls inside it.
+     The English opens below it, and the strip at the bottom is for the meaning of a word. */
+  .page { --tall: max(100dvh - 9.75rem, 22rem); grid-template-columns: minmax(0, 40rem) 22rem; justify-content: center; gap: 1.5rem 4rem; padding-block: 1.5rem 4.25rem; }
+  .sheet { display: block; }
+  .page article { height: calc(var(--tall) - 4.75rem); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--apricot-deep) transparent; }
+  .side, .side:has(.verdict) { min-height: var(--tall); }
+  .stage .side { min-height: min(100dvh - 8rem, 40rem); }
   .bar { bottom: 1.5rem; }
   .tip { display: none; }
   /* Meanings sit under the story, clear of the panel. */
   .footnote { --side: max(var(--edge), calc((100% - var(--spread)) / 2)); inset-inline: var(--side) calc(var(--side) + 26rem); max-width: 40rem; }
   .mine { inset: 5rem max(var(--edge), calc((100% - var(--spread)) / 2)) auto auto; width: 24rem; }
   .stage { display: block; }
-  .after { grid-area: 2 / 1; padding-left: 2.5rem; }
+  .stage .sheet { display: none; }
+  .after { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; max-width: none; padding: .5rem 2.5rem 0; }
+  .after .note, .english[open] { flex-basis: 100%; }
+  .after .note { font-size: .9375rem; }
 }
 /* Four letters, the button and Your letters all fit on a laptop. */
 @media (min-width: 64rem) and (max-height: 46rem) {

@@ -39,6 +39,11 @@ export async function put(key, value) {
   await run('readwrite', (s) => s.put(value, key)).catch(() => (saving = false))
 }
 
+export async function drop(keys) {
+  keys.forEach((key) => memory.delete(key))
+  for (const key of keys) await run('readwrite', (s) => s.delete(key)).catch(() => {})
+}
+
 export const canSave = async () => {
   await db
   return saving

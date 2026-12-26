@@ -142,13 +142,14 @@ export function nextSigns(text, shown, lang, n = 4) {
   return picked
 }
 
-// The new letters for a page. Forgotten ones on it come back first, even on a page opened before.
+// The letters for a page: up to `n` forgotten ones that it uses, even on a page opened before,
+// and up to `n` new ones.
 export function lesson(text, shown, forgotten, lang, opened, n = 4) {
   const hoped = new Set([...shown, ...forgotten])
   const back = new Set(wordsIn(text, lang).flat().filter((s) => readable(s, hoped, lang)).flatMap((s) => signsOf(s, lang)))
   const again = [...forgotten].filter((s) => back.has(s)).slice(0, n)
   if (opened) return again
-  return [...again, ...nextSigns(text, new Set([...shown, ...again]), lang, n - again.length)]
+  return [...again, ...nextSigns(text, new Set([...shown, ...again]), lang, n)]
 }
 
 // Which of our scripts most of a text is in, or null when it has none of them.

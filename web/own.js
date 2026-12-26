@@ -3,18 +3,21 @@ import { el, picker } from './dom.js'
 import { paginate, scriptOf, tokens, unwrap } from './engine.js'
 import { LANGS } from './languages.js'
 import { API, wake } from './speak.js'
-import { get, put } from './store.js'
+import { drop, get, put } from './store.js'
 
 const LONG_SIDE = 3000 // pixels, enough to read small print
 const PATIENCE = 180000
 const PDF_MB = 20
 
+const busy = new Map() // requests on their way, so that none is sent twice
 const shelf = async () => (await get('own')) ?? {}
 export const ownBooks = async () => Object.values(await shelf())
 const keep = async (book) => put('own', { ...(await shelf()), [book.id]: book })
 export async function forget(book) {
   const { [book.id]: _, ...rest } = await shelf()
-  return put('own', rest)
+  await put('own', rest)
+  const texts = book.pages.flatMap((p) => [p.text, ...tokens(p.text, book.lang).filter((t) => t.isWord).map((t) => t.text)])
+  await drop([...new Set(texts)].map((t) => clipKey(t, book.lang)))
 }
 
 async function ask(path, options, patience = 90000) {
@@ -24,13 +27,34 @@ async function ask(path, options, patience = 90000) {
   } catch {
     throw new Error('We couldn’t reach the server. Try again in a minute.')
   }
+  if (reply.ok && reply.headers.get('content-type') === 'audio/mpeg') return reply.blob()
   const data = await reply.json().catch(() => ({}))
   if (!reply.ok) throw new Error(typeof data.detail === 'string' ? data.detail : 'That didn’t work. Try again.')
   return data
 }
 
+// The sound of a word, or of a whole page with the time each word starts. Made once, then saved.
+const clipKey = (text, lang) => `clip:${lang}:${text}`
+async function clip(path, text, lang) {
+  const key = clipKey(text, lang)
+  const saved = await get(key)
+  if (saved) return saved
+  if (!busy.has(key)) {
+    const making = ask(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, lang }) })
+      .then(async (made) => {
+        const done = made instanceof Blob ? { audio: made }
+          : { audio: new Blob([Uint8Array.from(atob(made.audio), (c) => c.charCodeAt(0))], { type: 'audio/mpeg' }), starts: made.starts }
+        await put(key, done)
+        return done
+      })
+    busy.set(key, making.finally(() => busy.delete(key)))
+  }
+  return busy.get(key)
+}
+export const wordSound = (text, lang) => clip('say', text, lang)
+export const pageSound = (text, lang) => clip('read', text, lang)
+
 // English, meanings and a question for one page. Asked for once, then saved with the book.
-const busy = new Map()
 export function prepare(book, index) {
   const page = book.pages[index]
   if (!book.own || !page || page.meanings) return Promise.resolve()
@@ -182,6 +206,6 @@ export function addPage(root, state, { add, go }) {
     el('div', { class: 'intro' },
       el('h1', {}, 'Read a page of your own'),
       el('p', {}, 'Take a photo of a page from any book, magazine or letter, or add a PDF. It opens like the stories here: English letters first, then the ones you know in the real script.'),
-      el('p', { class: 'note' }, 'Your photo or PDF goes to Sarvam to be read, and so does the text, for its meanings. We don’t keep either. What you read is saved only in this browser.')),
+      el('p', { class: 'note' }, 'Your photo or PDF goes to Sarvam to be read, and so does the text, for its meanings and its sound. We don’t keep either. What you read is saved only in this browser.')),
     el('div', {}, langs.node, photos, pdfs, work, status))))
 }

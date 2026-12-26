@@ -1,14 +1,16 @@
+import base64
 import io
 import logging
 import os
 import time
 from collections import defaultdict, deque
 from datetime import datetime, timedelta, timezone
+from functools import lru_cache
 from pathlib import Path
 from typing import Annotated
 
 import httpx
-from fastapi import FastAPI, HTTPException, Query, Request
+from fastapi import FastAPI, HTTPException, Query, Request, Response
 from fastapi import Path as PathParam
 from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
@@ -19,6 +21,7 @@ from sarvamai.core.api_error import ApiError
 
 from server import sarvam
 from server.prepare import WORD, prepare
+from server.voice import read_out, words_of
 
 app = FastAPI(title="Anaganaga", docs_url=None, redoc_url=None, openapi_url=None)
 log = logging.getLogger(__name__)
@@ -53,13 +56,24 @@ LIMITS = {
     "photos": (3, 10, 100),
     "pdfs": (2, 3, 10),
     "pages": (15, 60, 500),
+    "readings": (4, 15, 40),  # about Rs 1 each
+    "words": (30, 300, 2000),  # about Rs 0.02 each
 }
-NOUNS = {"clips": "recordings", "photos": "photos", "pdfs": "PDFs", "pages": "page meanings"}
+NOUNS = {
+    "clips": "recordings",
+    "photos": "photos",
+    "pdfs": "PDFs",
+    "pages": "page meanings",
+    "readings": "page readings",
+    "words": "word sounds",
+}
 FALLBACK = {
     "clips": "You can still show the answer.",
     "photos": "The books on the shelves still work.",
     "pdfs": "You can still add a photo of a page.",
     "pages": "You can still read the page.",
+    "readings": "You can still tap a word to hear it.",
+    "words": "You can still read the page.",
 }
 used = {"day": None}
 recent: dict[tuple[str, str], deque] = defaultdict(deque)
@@ -248,10 +262,45 @@ def prepare_page(page: Page, request: Request):
         raise unavailable("a page", error) from None
 
 
+@app.post("/api/read")
+def read_page(page: Page, request: Request):
+    """One page of a reader's own book, read out loud, with the time each word starts."""
+    slow_down(visitor(request), "readings")
+    if page.lang not in sarvam.VOICES or not words_of(page.text, page.lang):
+        raise HTTPException(422, "There’s nothing on this page we can read out.")
+    take("readings")
+    try:
+        audio, starts = read_out(page.text, page.lang)
+    except SARVAM_DOWN as error:
+        raise unavailable("reading a page", error) from None
+    return {"audio": base64.b64encode(audio).decode(), "starts": starts}
+
+
+word_sound = lru_cache(maxsize=1000)(sarvam.speak)  # about 15 KB each
+
+
+class Word(BaseModel):
+    text: str = Field(max_length=60)
+    lang: str
+
+
+@app.post("/api/say")
+def say_word(word: Word, request: Request):
+    """The sound of one word."""
+    slow_down(visitor(request), "words")
+    if word.lang not in sarvam.VOICES or not WORD.fullmatch(word.text):
+        raise HTTPException(422, "We can’t say that word.")
+    take("words")
+    try:
+        return Response(word_sound(word.text, word.lang), media_type="audio/mpeg")
+    except SARVAM_DOWN as error:
+        raise unavailable("saying a word", error) from None
+
+
 HEADERS = {
     # Without this, browsers can keep showing an old book or page after an update.
     "Cache-Control": "no-cache",
-    "Content-Security-Policy": "default-src 'self'; img-src 'self' data:; base-uri 'none'; "
+    "Content-Security-Policy": "default-src 'self'; img-src 'self' data:; media-src 'self' blob:; base-uri 'none'; "
     "form-action 'none'; object-src 'none'; frame-ancestors 'none'",
     "Strict-Transport-Security": "max-age=31536000",
     "X-Content-Type-Options": "nosniff",

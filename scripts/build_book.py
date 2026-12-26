@@ -13,11 +13,11 @@ import json
 import re
 import sys
 from concurrent.futures import ThreadPoolExecutor
-from difflib import SequenceMatcher
 from pathlib import Path
 
 from server import sarvam
 from server.prepare import WORD, clean, prompt_for
+from server.voice import word_starts
 
 CACHE = Path(".cache")
 BOOKS = Path("web/books")
@@ -94,31 +94,6 @@ def voice(texts: list[str], lang: str, out: Path) -> dict[str, str]:
         if old.name not in files.values():
             old.unlink()
     return files
-
-
-def word_starts(words: list[str], heard: list[dict]) -> list[float]:
-    """When each word of a page is spoken, from the words Saaras heard in the page clip.
-
-    Saaras may join, split or respell a word, so the two texts are matched letter by letter
-    and a letter it missed gets a time between its neighbours.
-    """
-    said, clock = "", []
-    for h in heard:
-        word = "".join(WORD.findall(h["text"]))
-        step = (h["end"] - h["start"]) / max(len(word), 1)
-        clock += [h["start"] + i * step for i in range(len(word))]
-        said += word
-    text = "".join(words)
-    blocks = SequenceMatcher(None, text, said, autojunk=False).get_matching_blocks()
-    known = [(b.a + i, clock[b.b + i]) for b in blocks for i in range(b.size)]
-    known = [(0, 0.0), *known, (len(text), heard[-1]["end"])]
-    starts, at = [], 0
-    for word in words:
-        a, before = max(k for k in known if k[0] <= at)
-        b, after = min(k for k in known if k[0] >= at)
-        starts.append(round(before + (after - before) * (at - a) / max(b - a, 1), 2))
-        at += len(word)
-    return starts
 
 
 def listen(clip: Path, lang: str) -> list[dict]:

@@ -182,7 +182,7 @@ A section on the home page has two tests to come back to. "Test my letters" asks
 
 ### Choosing the next letters
 
-Pick the small group of signs that completes the most whole words and syllables on the page for its size, up to 4 signs. Whole words count for more, because recognising a full word is the reward.
+Pick the small group of signs that completes the most whole words and syllables on the page for its size, up to 4 signs. Whole words count for more, because recognising a full word is the reward. Letters missed twice come back beside the new ones, up to 4 more, in a row below the cards.
 
 A simulation on the draft books compared this with choosing single signs by syllables only, 3 per page:
 
@@ -208,7 +208,7 @@ This stays under the 30-second limit of the simple Saaras endpoint, so there are
 
 ### Uploading a book
 
-Built on 26 December: one photo at a time, or up to ten pages of a PDF from a page the reader chooses, steps 2 to 5. Text files and word audio are not built yet. One address can send 10 photos and 3 PDFs a day. A PDF can be up to 20 MB, and one locked with a password is refused.
+Built on 26 December: one photo at a time, or up to ten pages of a PDF from a page the reader chooses, steps 2 to 5. A page or a word can be heard. A page is read in parts of about 20 seconds, because Saaras only times the words of clips up to 30 seconds, and the browser saves the result. If Saaras fails, the time is shared out by the length of each word. Text files are not built yet. One address can send 10 photos and 3 PDFs a day. A PDF can be up to 20 MB, and one locked with a password is refused.
 
 1. The reader picks a language and uploads a PDF, a page photo or a text file.
 2. Sarvam Document AI turns PDFs and photos into text. Text files skip this step.
@@ -287,6 +287,8 @@ FastAPI server on another host (holds the Sarvam key)
   POST /api/pdfs         PDF and a first page -> job id                  (Document AI)
   GET  /api/photos/{id}  whether either is done, and the text            (Document AI)
   POST /api/pages        page text -> word meanings, recall question     (Sarvam 105B, checked by Prism)
+  POST /api/read         page text -> the page read out, and word times  (Bulbul v4 Flash, Saaras v4)
+  POST /api/say          one word   -> its sound                         (Bulbul v4 Flash)
   POST /api/retell       audio clip  -> the reader's retelling           (Dictate)
 ```
 
