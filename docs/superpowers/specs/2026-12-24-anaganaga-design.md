@@ -10,7 +10,7 @@ Many people can speak or understand a language like Telugu or Kannada because th
 
 The first version supports Telugu and Hindi, with Kannada as a beta. Telugu is the most complete and is used in the demo.
 
-Anaganaga (అనగనగా, "once upon a time") starts a story in English letters and replaces them with the real script a few letters at a time. The story can be one we provide, a book the reader uploads, or one recorded by someone they know. The examples below use Telugu.
+Anaganaga (అనగనగా, "once upon a time") starts a story in English letters and replaces them with the real script a few letters at a time. The story can be one we provide or a book the reader uploads. The examples below use Telugu.
 
 The purpose is reading books. Learning letters is how the reader gets there, so the app measures pages read and books finished first, and letters second.
 
@@ -20,7 +20,7 @@ Promise: "Learn to read the language you already speak."
 
 1. A first-time visitor sees the script start to change in the sample story within 30 seconds, with no account and no microphone.
 2. A person who speaks one of the languages but cannot read it can read some words in the script after one session. We measure this with at least one real learner.
-3. A reader can record a story from a parent, friend or colleague and read it in the app. Tapping a word plays that person saying it.
+3. A reader can read a line of a page aloud and see which words the app heard.
 4. A reader always has a next page to read, and can go from the sample story to selections from published books, then to a chapter of their own.
 5. When a reader returns, they are helped to remember what they read last time.
 6. A reader can upload a chapter of their own book in any supported language and read it the same way.
@@ -31,7 +31,8 @@ Promise: "Learn to read the language you already speak."
 
 - Teaching a language to someone who does not understand it
 - Languages other than Telugu, Kannada and Hindi in the first version
-- Stories generated for the reader's level, and read-aloud checking
+- Stories generated for the reader's level
+- Recording stories told by family or friends. This was planned and dropped on 25 December in favour of reading aloud
 - Accounts, sharing links or syncing between devices
 - Voiced characters or role play
 - Reminders and notifications
@@ -44,12 +45,11 @@ Promise: "Learn to read the language you already speak."
 - It feels like an alphabet drill. The story has to stay the main thing on screen.
 - It marks a wrong reading as correct and the reader learns the letter wrongly.
 - The text has mistakes. Someone who reads the language must check every built-in story. A language without a checker is labelled "beta".
-- A family recording is stored or shared without the family knowing.
+- A reader's voice is stored or shared without them knowing.
 
 ## Users
 
 - **Learner:** understands one of the languages when spoken, reads English letters, cannot read its script.
-- **Storyteller:** a speaker of the language who records a story, usually on the learner's phone.
 - **Judge:** may not know Telugu, and has little time. The sample story must work for them too, so tapping a word also shows its English meaning.
 
 ## How it works
@@ -64,10 +64,10 @@ The bookshelf is the home screen.
 
  Your shelf                       you can read
    Sample story         finished
-   Amma's story         page 2 of 5            64%
+   My uploaded book     page 2 of 5            64%
    Vemana verses        new                    58%
 
- [ + Upload a book ]   [ + Record a story ]
+ [ + Upload a book ]
 
  Streak: 4 days    This week: 9 pages    Finished: 1    Letters: 24
 ```
@@ -84,10 +84,10 @@ Books for the first version:
 | Uploaded books | up to 20 pages at a time | The reader's own |
 | Selections from *Pedda Bala Siksha* (1901 edition) | 6 pages, from two-letter words to short sayings | Internet Archive scan, retyped and checked |
 | Vemana verses | 8 verses, one per page | Telugu Wikisource |
-| Selections from *Idgah* by Premchand (Hindi) | about 8 pages | Hindi Wikisource, checked by the owner |
-| Recorded family stories | up to 6 pages | The reader's own |
+| Rahim's couplets (Hindi) | 5 couplets, one per page | *रहीम-कवितावली*, 1926, on Hindi Wikisource |
+| Sarvajna's vachanas (Kannada, beta) | 3 verses, one per page | Kannada Wikisource |
 
-The order matters. The sample story shows a new visitor how the letters change. *Pedda Bala Siksha* is the primer generations of Telugu children learned from, and it already moves from short words to sayings. Many Telugu speakers know Vemana's verses by ear, so reading them comes as recognition.
+The order matters. The sample story shows a new visitor how the letters change. *Pedda Bala Siksha* is the primer generations of Telugu children learned from, and it already moves from short words to sayings. Many Telugu speakers know Vemana's verses by ear, so reading them comes as recognition. Rahim's couplets and Sarvajna's vachanas do the same for Hindi and Kannada. [SOURCES.md](../../../content/SOURCES.md) lists every text.
 
 Only the 1901 text is used, because modern editions may be under copyright. The scan is listed as out of copyright, but the editor's date of death was not found. Vemana's verses are centuries old. Confirm the reuse terms of both sources before publishing.
 
@@ -97,10 +97,10 @@ Only the 1901 text is used, because modern editions may be under copyright. The 
 
 1. When a reader finishes a book, they answer two questions about earlier pages. When they return to a book on a later visit, they first see one question about the last page they read, with three answers.
 2. A right answer opens the next page. A wrong answer shows the sentence that holds the answer, then opens the next page. It never blocks reading.
-3. When a book is finished, the reader types what happened in one or two sentences, and it is saved on the shelf beside the book.
-4. The shelf shows how many recall questions were answered correctly.
+3. The shelf shows how many recall questions were answered correctly.
+4. After the questions, the reader can tell the story back in their own language, in up to 30 seconds. Sarvam Dictate removes the pauses and repeats. The app shows their words with the letters they know in the script, so they read something new that they already understand. It says the text came from their voice and may have mistakes. They can record again, keep it or skip it. A kept retelling is shown on the next visit. It is saved in the browser and does not change which letters count as learned.
 
-Questions for built-in books are written in advance with Sarvam 105B and checked by a Telugu reader. Questions for recorded stories are created when the story is saved.
+Questions for built-in books are written in advance with Sarvam 105B and checked by a Telugu reader. Questions for uploaded books are prepared when the page is opened, and shown only if Sarvam Prism agrees with the answer.
 
 ### Reading screen
 
@@ -189,13 +189,15 @@ A simulation on the draft books compared this with choosing single signs by syll
 
 The simulation counts what appears on screen. It does not show how much a person remembers.
 
-### Recording a story
+### Reading a line aloud
 
-1. The storyteller ticks a consent box in Telugu and English.
-2. They record up to 6 pages of up to 28 seconds each.
-3. Saaras returns the text and the start and end time of each word.
-4. The learner or storyteller corrects any wrong words. Corrections keep the original timing.
-5. The story opens in the reading screen. Tapping a word plays that part of the recording.
+1. After a page, the reader can choose "Read a line aloud". It can always be skipped.
+2. Before the first recording, the app says that the audio goes to Sarvam to be turned into text and that we do not keep it.
+3. The reader records one line, up to 15 seconds.
+4. Saaras returns the words it heard. Plain code compares them with the line and lights the words that match.
+5. The result does not change which letters count as learned. The letter test decides that.
+
+Saaras may correct a mistake by itself. Before this is built, we test it with 10 lines read correctly and 10 with one wrong word. If it misses more than 3 of the 10 wrong words, the app shows only what it heard, with no right or wrong.
 
 This stays under the 30-second limit of the simple Saaras endpoint, so there are no background jobs to manage.
 
@@ -205,8 +207,9 @@ This stays under the 30-second limit of the simple Saaras endpoint, so there are
 2. Sarvam Document AI turns PDFs and photos into text. Text files skip this step.
 3. The reader sees the text, can correct it, and saves it to the shelf. It is split into pages of about 60 words like any other book.
 4. Word meanings and the recall question are prepared one page at a time, when the reader opens the page. Word audio is made on the first tap.
+5. Nobody checks an uploaded book by hand, so Sarvam Prism scores each meaning Sarvam 105B writes. Meanings under 0.6 are left out, and the word says "We aren't sure what this word means here". If Prism is unavailable, the page says its meanings are not checked. On 25 December it told 20 right Telugu meanings from 20 wrong ones without a mistake.
 
-Document AI Parse accepts 20 pages per request and costs Rs 0.50 per page on the pay-as-you-go plan. The app therefore takes up to 20 pages at a time, about a chapter. The public link is limited to 5 pages per visitor per day to protect the credits. A reader can add the next chapter to the same book.
+Document AI Parse accepts 20 pages per request and costs Rs 0.50 per page on the pay-as-you-go plan. The app therefore takes up to 20 pages at a time, about a chapter. The public link is limited to 2 pages per visitor per day, or 5 with the demo code, to protect the credits. A reader can add the next chapter to the same book.
 
 Uploaded books are private to that browser. There is no sharing, because many uploads will be copyrighted.
 
@@ -257,7 +260,7 @@ Telugu comes first and Hindi second, because the project owner can check both. H
 | Checking method | Trade-off | Decision |
 |---|---|---|
 | Choose the right spelling | No microphone, always gives a clear answer | **Chosen** as the check that counts |
-| Read aloud and compare with Saaras | More natural, but Saaras may correct mistakes | Left for later |
+| Read aloud and compare with Saaras | More natural, but Saaras may correct mistakes | Added as optional practice. It does not count towards letters learned |
 
 ## Architecture
 
@@ -265,44 +268,50 @@ Telugu comes first and Hindi second, because the project owner can check both. H
 Browser (HTML, CSS, JavaScript, no build step)
   languages.js one spelling table per language
   engine.js    split syllables, spell in English letters, choose letters, measure coverage
-  app.js       screens, recording, playback
+  app.js       screens and playback
+  speak.js     recording a line or a retelling
   books/       built-in books, questions, meanings and word audio
-  IndexedDB    recordings, story text, page reached, letters, summaries
+  IndexedDB    uploaded books, page reached, letters, recall answers
       |
       v
 FastAPI server on another host (holds the Sarvam key)
-  POST /api/transcribe   audio clip  -> words with start and end times   (Saaras v4)
+  POST /api/transcribe   audio clip  -> the words that were heard        (Saaras v4)
   POST /api/books        PDF or photos -> job id                         (Document AI)
   GET  /api/books/{id}   job status and text                             (Document AI)
   POST /api/speak        word or phrase -> audio                         (Bulbul v4 Flash)
-  POST /api/prepare      page text -> word meanings, recall question     (Sarvam 105B)
+  POST /api/prepare      page text -> word meanings, recall question     (Sarvam 105B, checked by Prism)
+  POST /api/retell       audio clip  -> the reader's retelling           (Dictate)
 ```
 
 ### Decisions
 
 - **The letter logic is plain code.** A language model never decides which letters to show or whether an answer is right.
 - **The letter logic lives only in the browser.** Pages change instantly and there is one copy of the rules to test.
-- **The server stores no recordings or books.** Uploaded pages go to Sarvam to be read, and the text stays in the browser. Audio goes to Sarvam for transcription and stays in the learner's browser. The app tells the storyteller this before recording. Sarvam's own data retention needs checking before launch.
+- **The server stores no recordings or books.** Uploaded pages go to Sarvam to be read, and the text stays in the browser. A line read aloud or a retelling goes to Sarvam for transcription, and we do not keep the audio. The app tells the reader this before the first recording. Sarvam's own data retention needs checking before launch.
 - **Built-in books ship with audio made in advance by Bulbul.** They work without API calls, so a judge can use them even if our credits run out.
-- **The app and the API are hosted separately.** The app is on GitHub Pages and opens at once. The API is on a free host that sleeps when idle, and only uploads and recordings need it.
+- **The app and the API are hosted separately.** The app is on GitHub Pages and opens at once. The API is on a free host that sleeps when idle, and only uploads and reading aloud need it.
 - **Python 3.12, `uv`, FastAPI and plain JavaScript** keep the project small, with no build step.
 
 ### Sarvam products
 
 | Product | Use |
 |---|---|
-| Saaras v4 | Turns a recording into text with word timings |
+| Saaras v4 | Hears a line read aloud, and times the words in the built-in page audio |
 | Bulbul v4 Flash | Speaks words in the built-in books |
 | Sarvam 105B | Provides word meanings and recall questions |
 | Document AI | Reads uploaded books |
+| Sarvam Prism | Checks the meanings and questions made for uploaded books |
+| Dictate | Turns a spoken retelling into clean text |
+
+Sarvam Translate and Mayura were tested for the English of each page and are not used. On our checked story they were less accurate than Sarvam 105B, which does this job.
 
 ## Errors and limits
 
 | Case | Behaviour |
 |---|---|
-| Microphone refused | Explain how to allow it, and offer the sample stories |
-| Long clip | The recorder stops at 28 seconds |
-| No speech found | Ask the storyteller to record that page again |
+| Microphone refused | Explain how to allow it. The page still works without it |
+| Long clip | The recorder stops at 15 seconds |
+| No speech found | Ask the reader to try that line again |
 | Sarvam returns 402 (no credit) | Say live features are unavailable. Sample stories keep working |
 | Sarvam returns 429 or 5xx | Retry once, then show a retry button |
 | Upload over the page limit | Say what the limit is and ask for fewer pages |
@@ -310,7 +319,7 @@ FastAPI server on another host (holds the Sarvam key)
 | Meanings or question cannot be prepared | The page still opens and fades. Show a retry button for meanings |
 | Sign missing from our spelling table | Show the syllable in Telugu, keep it tappable, and log it to the browser console |
 
-The server limits upload size, text length, requests per visitor and total Sarvam calls per day. Routes that spend credit need a demo code, which judges receive in the submission link. Limits held in memory reset when the free server sleeps, so they are a second layer.
+The server limits upload size, text length, requests per visitor and total Sarvam calls per day. Anyone can try uploads and read aloud without a code: 2 pages per visitor per day, from a small daily amount that all visitors share. The demo code, which judges receive in the submission link, raises this to 5 pages and uses a separate share of the daily limit. Limits held in memory reset when the free server sleeps, so the owner checks the Sarvam balance each day and can turn free tries off with one setting. When Sarvam is down or a limit is reached, the app says so and never shows sample output as a real result.
 
 ## Testing
 
@@ -323,7 +332,7 @@ The server limits upload size, text length, requests per visitor and total Sarva
 
 | Question | Pass | If it fails |
 |---|---|---|
-| Does Saaras transcribe a real older speaker well enough to correct by hand? | At least 80% of words right | Lead with sample stories. Keep recording as an experiment |
+| Does Saaras notice a wrong word when a line is read aloud? (moved to 26 Dec) | At least 7 of 10 wrong words noticed | Show what was heard, with no right or wrong |
 | Do word timings cut clean audio? | At least 8 of 10 tapped words are clear, cut at the exact times | Play the whole phrase around the word |
 | Does Document AI read a real Telugu book page well enough? | At least 95% of words right on a clear photo and a PDF | Offer text files and pasted text, and mark photos as experimental |
 | Are 105B's word meanings right? | A reader accepts 18 of 20 | Show meanings only in built-in books |
@@ -342,15 +351,14 @@ The [build plan](../plans/2026-12-24-anaganaga-plan.md) has the dates, checks an
 - **Other reading apps accept page photos.** This one is for people who cannot read the script yet, and the demo should show that first.
 - **Five days cannot prove a reading habit.** We can show pages read and recall in one learner session, and should claim no more.
 - **Apps for heritage speakers already teach scripts.** Matra does this for Hindi with lessons on letters and sight words. Anaganaga differs by starting inside a book and letting readers bring their own.
-- **Browsers can clear saved data.** Progress and recordings live in one browser. The app asks for lasting storage and says this limit plainly.
-- **Another entry could add a similar feature.** Family recordings and measured letter progress are the parts to finish well.
+- **Browsers can clear saved data.** Progress and uploaded books live in one browser. The app asks for lasting storage and says this limit plainly.
+- **Another entry could add a similar feature.** The script changing inside a real story and measured letter progress are the parts to finish well.
 
 ## Open questions
 
 1. Who can check the Kannada text? The project owner checks Telugu and Hindi.
 2. Who is the learner for the demo?
-3. Who will record a story and agree to its use in a public video?
 
 ## Builder's calls
 
-These were not discussed and can be changed: the name, 4 new signs per page, correct answers on two pages per sign, the first three languages, one page a day for the streak, 20 pages per upload, 6 pages per recording, 60 words per book page and the choice of books.
+These were not discussed and can be changed: the name, 4 new signs per page, correct answers on two pages per sign, the first three languages, one page a day for the streak, 20 pages per upload, 15 seconds per line read aloud, 60 words per book page and the choice of books.

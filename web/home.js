@@ -1,6 +1,7 @@
 import { el } from './dom.js'
 import { alphabet, letterCards, nextSigns, readableShare, signsOf, splitWord } from './engine.js'
 import { still, wait, writeIn } from './ink.js'
+import { LANGS } from './languages.js'
 import { learnedSigns, shownSigns, streak } from './progress.js'
 import { describe, pairs } from './reader.js'
 import { mixed, setLines } from './story.js'
@@ -145,7 +146,7 @@ function entry(book, at, known) {
       el('h3', {}, el('a', { href }, book.english)),
       el('p', { class: 'native' }, ...mixed(book.title, book.lang, known).nodes),
       el('p', { class: 'blurb' }, book.blurb ?? ''),
-      el('p', { class: 'under' }, `${count(book.pages.length, 'page')}. ${status}${known.size ? `, ${share(book, known)}% in Telugu script for you` : ''}.`),
+      el('p', { class: 'under' }, `${count(book.pages.length, 'page')}. ${status}${known.size ? `, ${share(book, known)}% in ${LANGS[book.lang].name} script for you` : ''}.`),
       el('div', { class: 'actions' },
         el('a', { class: 'action', href }, at?.done ? 'Read it again' : at ? 'Continue reading' : 'Read this story'),
         at?.done && signsFor(book, known) ? el('a', { class: 'action second', href: `#/${book.id}/signs` }, 'Read the signs') : null)))

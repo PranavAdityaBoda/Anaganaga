@@ -282,6 +282,7 @@ export function openBook(root, book, index, state, { save, go, test }) {
 
   function quiz() {
     quieten()
+    story.inert = true // tapping a word would give the answers away
     const shown = shownSigns(state.stats)
     const learned = learnedSigns(state.stats)
     const ask = [...fresh, ...[...shown].filter((s) => !learned.has(s) && !fresh.includes(s))]
@@ -289,8 +290,9 @@ export function openBook(root, book, index, state, { save, go, test }) {
     askLetters(items, key, () => {
       pageRead()
       if (listen) listen.hidden = false
+      story.inert = false
       const title = panel(`You’ve read page ${index + 1}`,
-        el('p', { class: 'verdict' }, last ? 'One last thing before you close the book.' : 'The letters you know will be in Telugu on the next page.'))
+        el('p', { class: 'verdict' }, last ? 'One last thing before you close the book.' : `The letters you know will be in ${LANGS[lang].name} on the next page.`))
       act(button(last ? 'Finish the book' : 'Next page', () => (last ? closing() : go(book.id, index + 1))))
       arrive(title)
     })
@@ -437,7 +439,7 @@ export function openBook(root, book, index, state, { save, go, test }) {
     const title = panel('You finished the book',
       line('The first line when you started', new Set()),
       line('The same line now', now),
-      el('p', { class: 'verdict' }, `${share}% of this book is now in Telugu script for you.`))
+      el('p', { class: 'verdict' }, `${share}% of this book is now in ${LANGS[lang].name} script for you.`))
     act(el('a', { class: 'action', href: '#/' }, 'See all books'), el('a', { class: 'quiet', href: `#/${book.id}/1` }, 'Read it again'))
     arrive(title)
   }

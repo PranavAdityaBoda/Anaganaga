@@ -14,25 +14,25 @@ maa amma rojoo naaku oka katha cheppedi
 
 ("My mother used to tell me a story every day.")
 
-The aim is to read real books. Start with a short sample story, move on to selections from *Pedda Bala Siksha* (the classic Telugu primer) and Vemana's verses, or Premchand's *Idgah* in Hindi, or upload your own.
+The aim is to read real books. Start with a short sample story, move on to selections from *Pedda Bala Siksha* (the classic Telugu primer) and Vemana's verses, or upload your own. Hindi will have Rahim's couplets and Kannada will have Sarvajna's vachanas. [SOURCES.md](content/SOURCES.md) says where each text comes from.
 
 Built for the Read More Books track of the [Sarvam Year-End Hackathon](https://www.sarvam.ai/year-end-hackathon), December 2026.
 
-> **Status: in progress, 25 December 2026.** One Telugu story, *Grandmother's letter*, works from start to finish on the live site: changing letters, word sounds and meanings, listening to a whole page, the letter test, the questions and signs at the end, the letter guide, the streak and saved progress. A Telugu speaker has checked the story, the meanings and the signs. All four Sarvam products have been tested with real input: a microphone recording from Chrome, photos of a printed page, and the story text. They aren't all used in the app yet: recording your own stories (Saaras) and uploads (Document AI) are not built. More books and Hindi are next.
+> **Status: in progress, 25 December 2026.** One Telugu story, *Grandmother's letter*, works from start to finish on the live site: changing letters, word sounds and meanings, listening to a whole page, the letter test, the questions and signs at the end, the letter guide, the streak and saved progress. A Telugu speaker has checked the story, the meanings and the signs. All four Sarvam products have been tested with real input: a microphone recording from Chrome, photos of a printed page, and the story text. Reading a line aloud (Saaras) and uploading your own book (Document AI) are not built yet. More books and Hindi are next.
 
 ## What it does
 
 - **Bookshelf.** See how much of each book you can already read, and continue where you stopped. The share rises as you learn letters.
-- **Upload a book.** Add up to 20 pages at a time as a PDF, a photo or text. The public demo needs a demo code and allows 5 pages a day.
+- **Upload a book.** Add up to 20 pages at a time as a PDF, a photo or text. On the public demo, anyone can try 2 pages a day, and a demo code raises that to 5.
 - **Keep a streak** by finishing one short page a day.
 - **Read a story.** Each page introduces up to four new letters. No account or microphone is needed.
 - **Tap any word** to hear it and see its meaning.
 - **Check your progress** by matching words in the script to their sounds. Letters you miss are introduced again later.
-- **Record someone you know.** A parent, friend or colleague tells a story, and it becomes your reading text. Tapping a word plays that person saying it.
+- **Read a line aloud.** The app listens and lights up the words it heard. You can always skip it.
 - **Read real signs.** At the end of a book you read a bus board, a shop board, a billboard and a book cover. The words weren't in the story, but you have met all their letters.
 - **Look up a letter.** A pop-up on the reading page shows the letters you have met, and a guide shows every letter with each vowel.
 - **Practice.** Go back over your letters or read the signs again whenever you like.
-- **Remember what you read.** When you finish a book or come back to one, short questions bring back what you read. You can also save a short summary in your own words.
+- **Remember what you read.** When you finish a book or come back to one, short questions bring back what you read.
 
 ## Quick start
 
@@ -44,7 +44,7 @@ uv sync
 uv run --env-file .env uvicorn server.main:app --reload
 ```
 
-Open http://localhost:8000. The built-in books work without an API key. Uploading and recording need one.
+Open http://localhost:8000. The built-in books work without an API key. Uploading and reading aloud need one.
 
 Every push to `main` runs the letter tests and publishes `web/` on GitHub Pages. In the repo settings, set Pages to deploy from GitHub Actions once.
 
@@ -52,7 +52,7 @@ Every push to `main` runs the letter tests and publishes `web/` on GitHub Pages.
 
 | Product | Use |
 |---|---|
-| Saaras v4 | Times each word of the page audio, so words light up as they are read. Will also turn recorded stories into text |
+| Saaras v4 | Times each word of the page audio, so words light up as they are read. Will also listen when you read a line aloud |
 | Bulbul v4 Flash | Reads the words and pages of the built-in books |
 | Sarvam 105B | Provides word meanings and recall questions |
 | Document AI | Reads uploaded PDFs and page photos |
@@ -101,8 +101,8 @@ docs/superpowers/specs/   design document
 
 - **Plain code controls the letters.** A language model does not decide which letters to show or whether an answer is correct.
 - **A syllable changes to the script only when the reader has been introduced to every sign in it.** This includes consonants written below another letter, which look different and are taught separately.
-- **Books and recordings stay in the reader's browser.** Our server passes them to Sarvam for processing and does not store them.
-- **Storytellers give consent before recording.**
+- **Uploaded books stay in the reader's browser.** Our server passes pages and voice clips to Sarvam for processing and does not store them.
+- **Reading aloud never decides which letters you know.** Speech recognition can correct a mistake by itself, so the letter test decides that.
 - **No book is locked.** Letters you do not know yet appear in English, so you can open any book.
 - **Built-in books include their audio,** so they work when the API is unavailable.
 
@@ -122,7 +122,7 @@ The tests do not call Sarvam or use credits. To check your key, run `uv run --en
 
 - It helps people who already understand the language when spoken. It does not teach a language from the beginning.
 - Uploaded books are private and cannot be shared.
-- Transcription can be wrong, especially with strong dialects, so recorded text can be corrected before reading.
+- Speech recognition can mishear, especially with strong dialects, so a line that isn't recognised doesn't mean you read it wrongly.
 - Progress is saved in one browser and does not move between devices. Clearing browser data deletes it.
 
 ## Later
