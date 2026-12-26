@@ -1,5 +1,8 @@
+import io
+
 import pytest
 from fastapi.testclient import TestClient
+from pypdf import PdfReader, PdfWriter
 from sarvamai.core.api_error import ApiError
 
 from server import main, sarvam
@@ -146,6 +149,7 @@ def reader(monkeypatch):
 
     def start(*args):
         state["photos"] += 1
+        state["sent"] = args
         return give("job")
 
     def ask_json(prompt):
@@ -172,9 +176,19 @@ def photo(data=JPEG, lang="te-IN"):
 def test_a_photo_becomes_text(reader):
     assert photo().json() == {"job": "job-12345678"}
     reader["result"] = ("processing", "")
-    assert client.get("/api/photos/job-12345678").json() == {"done": False, "text": ""}
+    assert client.get("/api/photos/job-12345678").json() == {
+        "done": False,
+        "partial": False,
+        "text": "",
+    }
     reader["result"] = ("completed", "అమ్మ కథ.")
-    assert client.get("/api/photos/job-12345678").json() == {"done": True, "text": "అమ్మ కథ."}
+    assert client.get("/api/photos/job-12345678").json() == {
+        "done": True,
+        "partial": False,
+        "text": "అమ్మ కథ.",
+    }
+    reader["result"] = ("partially_completed", "అమ్మ కథ.")
+    assert client.get("/api/photos/job-12345678").json()["partial"] is True
     reader["result"] = ("failed", "")
     assert client.get("/api/photos/job-12345678").status_code == 422
     reader["result"] = ApiError(status_code=404)
@@ -195,6 +209,61 @@ def test_photos_have_their_own_limits(reader, monkeypatch):
     assert [photo().status_code for _ in range(3)] == [200, 200, 429]
     assert reader["photos"] == 2
     assert prepared()["checked"]  # preparing a page is counted separately
+
+
+def a_pdf(pages, password=None):
+    """A PDF whose page widths are 101, 102 and so on, to tell them apart."""
+    writer = PdfWriter()
+    for n in range(pages):
+        writer.add_blank_page(101 + n, 200)
+    if password:
+        writer.encrypt(password, algorithm="RC4-128")
+    out = io.BytesIO()
+    writer.write(out)
+    return out.getvalue()
+
+
+def pdf(data, first=1, lang="te-IN"):
+    return client.post(f"/api/pdfs?lang={lang}&first={first}", content=data)
+
+
+def test_only_the_asked_for_pages_of_a_pdf_are_read(reader, monkeypatch):
+    monkeypatch.setitem(main.LIMITS, "pdfs", (9, 9, 9))
+
+    def widths():
+        data, name, kind, lang = reader["sent"]
+        assert (name, kind, lang) == ("book.pdf", "application/pdf", "te-IN")
+        return [int(p.mediabox.width) for p in PdfReader(io.BytesIO(data)).pages]
+
+    assert pdf(a_pdf(3)).json() == {"job": "job-12345678", "first": 1, "last": 3, "of": 3}
+    assert widths() == [101, 102, 103]
+    assert pdf(a_pdf(25), first=5).json() == {
+        "job": "job-12345678",
+        "first": 5,
+        "last": 14,
+        "of": 25,
+    }
+    assert widths() == list(range(105, 115))
+    assert pdf(a_pdf(25), first=25).json()["last"] == 25
+
+
+def test_bad_pdfs_never_reach_sarvam(reader, monkeypatch):
+    monkeypatch.setitem(main.LIMITS, "pdfs", (99, 99, 99))
+    monkeypatch.setattr(main, "PDF_BYTES", 5000)
+    assert pdf(JPEG).status_code == 415
+    assert pdf(b"%PDF-1.7 broken").status_code == 422
+    assert "password" in pdf(a_pdf(1, password="x")).json()["detail"]
+    assert "3 pages" in pdf(a_pdf(3), first=4).json()["detail"]
+    assert pdf(a_pdf(3), first=0).status_code == 422
+    assert pdf(a_pdf(1), lang="fr-FR").status_code == 422
+    assert pdf(a_pdf(1) + b"x" * 5000).status_code == 413
+    assert reader["photos"] == 0
+
+
+def test_pdfs_have_their_own_limits(reader, monkeypatch):
+    monkeypatch.setitem(main.LIMITS, "pdfs", (9, 9, 1))
+    assert [pdf(a_pdf(1)).status_code for _ in range(2)] == [200, 429]
+    assert photo().status_code == 200
 
 
 def prepared(text="అమ్మ కథ."):

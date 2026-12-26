@@ -81,7 +81,7 @@ Books for the first version:
 | Book | Length | Source |
 |---|---|---|
 | Sample story in each language | about 5 short pages | Written for the app, checked by a reader of that language |
-| Uploaded books | up to 20 pages at a time | The reader's own |
+| Uploaded books | up to 10 pages at a time | The reader's own |
 | Selections from *Pedda Bala Siksha* (1901 edition) | 6 pages, from two-letter words to short sayings | Internet Archive scan, retyped and checked |
 | Vemana verses | 8 verses, one per page | Telugu Wikisource |
 | *एक टोकरी भर मिट्टी*, Madhavrao Sapre, 1901 (Hindi) | 15 pages, complete | Hindi Wikisource |
@@ -208,7 +208,7 @@ This stays under the 30-second limit of the simple Saaras endpoint, so there are
 
 ### Uploading a book
 
-Built on 26 December: one photo at a time, steps 2 to 5. PDFs, text files and word audio are not built yet. One address can send 10 photos a day.
+Built on 26 December: one photo at a time, or up to ten pages of a PDF from a page the reader chooses, steps 2 to 5. Text files and word audio are not built yet. One address can send 10 photos and 3 PDFs a day. A PDF can be up to 20 MB, and one locked with a password is refused.
 
 1. The reader picks a language and uploads a PDF, a page photo or a text file.
 2. Sarvam Document AI turns PDFs and photos into text. Text files skip this step.
@@ -216,7 +216,7 @@ Built on 26 December: one photo at a time, steps 2 to 5. PDFs, text files and wo
 4. Word meanings and the recall question are prepared one page at a time, when the reader opens the page. Word audio is made on the first tap.
 5. Nobody checks an uploaded book by hand, so Sarvam Prism scores each meaning Sarvam 105B writes. Meanings under 0.6 are left out, and the word says "We aren't sure what this word means here". If Prism is unavailable, the page says its meanings are not checked. On 25 December it told 20 right Telugu meanings from 20 wrong ones without a mistake.
 
-Document AI Parse accepts 20 pages per request and costs Rs 0.50 per page on the pay-as-you-go plan. The app therefore takes up to 20 pages at a time, about a chapter. A reader can add the next chapter to the same book.
+Document AI Parse accepts 20 pages per request and costs Rs 0.50 per page on the pay-as-you-go plan. The app takes up to 10 pages at a time, to protect the credits. The next ten are added as another book.
 
 Uploaded books are private to that browser. There is no sharing, because many uploads will be copyrighted.
 
@@ -284,7 +284,8 @@ Browser (HTML, CSS, JavaScript, no build step)
 FastAPI server on another host (holds the Sarvam key)
   POST /api/hear         audio clip  -> the words that were heard        (Saaras v4)
   POST /api/photos       photo of a page -> job id                       (Document AI)
-  GET  /api/photos/{id}  whether it is done, and the text                (Document AI)
+  POST /api/pdfs         PDF and a first page -> job id                  (Document AI)
+  GET  /api/photos/{id}  whether either is done, and the text            (Document AI)
   POST /api/pages        page text -> word meanings, recall question     (Sarvam 105B, checked by Prism)
   POST /api/retell       audio clip  -> the reader's retelling           (Dictate)
 ```

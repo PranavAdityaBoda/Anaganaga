@@ -1,4 +1,4 @@
-// Pages of a reader's own: photographed, read by Sarvam, and kept only in this browser.
+// Pages of a reader's own, from a photo or a PDF: read by Sarvam, and kept only in this browser.
 import { el, picker } from './dom.js'
 import { paginate, scriptOf, tokens, unwrap } from './engine.js'
 import { LANGS } from './languages.js'
@@ -6,7 +6,8 @@ import { API, wake } from './speak.js'
 import { get, put } from './store.js'
 
 const LONG_SIDE = 3000 // pixels, enough to read small print
-const PATIENCE = 120000
+const PATIENCE = 180000
+const PDF_MB = 20
 
 const shelf = async () => (await get('own')) ?? {}
 export const ownBooks = async () => Object.values(await shelf())
@@ -16,10 +17,10 @@ export async function forget(book) {
   return put('own', rest)
 }
 
-async function ask(path, options) {
+async function ask(path, options, patience = 90000) {
   let reply
   try {
-    reply = await fetch(`${API}/api/${path}`, { ...options, signal: AbortSignal.timeout(90000) })
+    reply = await fetch(`${API}/api/${path}`, { ...options, signal: AbortSignal.timeout(patience) })
   } catch {
     throw new Error('We couldn’t reach the server. Try again in a minute.')
   }
@@ -45,12 +46,13 @@ export function prepare(book, index) {
   return busy.get(key)
 }
 
-async function readPhoto(photo, lang) {
-  const { job } = await ask(`photos?lang=${lang}`, { method: 'POST', headers: { 'Content-Type': 'image/jpeg' }, body: photo })
+// Send a photo or a PDF, then wait for its text.
+async function readFile(path, type, file) {
+  const { job, ...pages } = await ask(path, { method: 'POST', headers: { 'Content-Type': type }, body: file }, PATIENCE)
   for (const end = Date.now() + PATIENCE; Date.now() < end;) {
     await new Promise((done) => setTimeout(done, 2000))
-    const { done, text } = await ask(`photos/${job}`)
-    if (done) return text
+    const { done, ...result } = await ask(`photos/${job}`)
+    if (done) return { ...result, ...pages }
   }
   throw new Error('This is taking too long. Try again in a few minutes.')
 }
@@ -65,11 +67,22 @@ export function addPage(root, state, { add, go }) {
   const langs = picker(Object.keys(LANGS), (to) => langs.press((lang = to)))
   langs.press(lang)
   const canvas = el('canvas', { role: 'img', 'aria-label': 'Your photo' })
-  const file = el('input', { type: 'file', accept: 'image/*', hidden: true, onchange: () => file.files[0] && load(file.files[0]) })
+  // Two inputs, because a phone offers its camera only when photos are all that's asked for.
+  const input = (accept, open) => {
+    const node = el('input', { type: 'file', accept, hidden: true, onchange: () => {
+      const [chosen] = node.files
+      node.value = '' // so the same file can be chosen again
+      if (chosen) open(chosen)
+    } })
+    return node
+  }
+  const photos = input('image/*', load)
+  const pdfs = input('application/pdf,.pdf', openPdf)
   const status = el('div', { role: 'status' })
   const work = el('div', { class: 'own' })
   const say = (...message) => status.replaceChildren(...message.map((m) => el('p', {}, m)))
-  const choose = (text, kind) => button(text, () => file.click(), kind)
+  const choices = (again) => [button(again ? 'Choose another photo' : 'Choose a photo', () => photos.click(), again ? 'quiet' : 'action'),
+    button(again ? 'Choose another PDF' : 'Choose a PDF', () => pdfs.click(), again ? 'quiet' : 'action')]
 
   // Drawing the photo again turns it upright, makes it smaller and leaves out where it was taken.
   function draw() {
@@ -83,7 +96,6 @@ export function addPage(root, state, { add, go }) {
   }
 
   async function load(chosen) {
-    file.value = '' // so the same photo can be chosen again
     try {
       picture = await createImageBitmap(chosen)
     } catch {
@@ -93,26 +105,42 @@ export function addPage(root, state, { add, go }) {
     draw()
     say()
     work.replaceChildren(canvas, el('div', { class: 'actions' },
-      button('Read this page', read),
+      button('Read this page', () => read(async () => {
+        const photo = await new Promise((done) => canvas.toBlob(done, 'image/jpeg', 0.85))
+        return readFile(`photos?lang=${lang}`, 'image/jpeg', photo)
+      }, { from: 'photo', name: 'My page' })),
       button('Turn the photo', () => {
         turns++
         draw()
       }, 'quiet'),
-      choose('Choose another photo', 'quiet')))
+      ...choices(true)))
   }
 
-  async function read() {
+  function openPdf(chosen) {
+    if (chosen.size > PDF_MB * 1e6) return say(`That PDF is over ${PDF_MB} MB. Try a smaller one.`)
+    const first = el('input', { id: 'own-first', type: 'number', min: 1, value: 1, inputmode: 'numeric' })
+    say()
+    work.replaceChildren(el('p', {}, el('b', {}, chosen.name)),
+      el('label', { for: 'own-first' }, 'Start from which page of the PDF?'), first,
+      el('p', { class: 'note' }, 'We read up to 10 pages at a time. You can come back for the next ones.'),
+      el('div', { class: 'actions' },
+        button('Read these pages', () => read(
+          () => readFile(`pdfs?lang=${lang}&first=${Math.max(1, Math.floor(first.value) || 1)}`, 'application/pdf', chosen),
+          { from: 'PDF', name: chosen.name.replace(/\.pdf$/i, '').slice(0, 60) })),
+        ...choices(true)))
+  }
+
+  async function read(send, about) {
     const buttons = [...work.querySelectorAll('button'), ...langs.node.querySelectorAll('button')]
     buttons.forEach((b) => (b.disabled = true))
-    say('Reading your page. This can take a minute.')
+    say(about.from === 'PDF' ? 'Reading your pages. This can take a few minutes.' : 'Reading your page. This can take a minute.')
     try {
-      const photo = await new Promise((done) => canvas.toBlob(done, 'image/jpeg', 0.85))
-      const text = await readPhoto(photo, lang)
+      const result = await send()
       if (!work.isConnected) return
-      const found = scriptOf(text)
-      if (!found) throw new Error(`We couldn’t find any ${LANGS[lang].name} on that page. Try a sharper photo.`)
+      const found = scriptOf(result.text)
+      if (!found) throw new Error(`We couldn’t find any ${LANGS[lang].name} there. Try ${about.from === 'PDF' ? 'other pages' : 'a sharper photo'}.`)
       if (found !== lang) langs.press((lang = found))
-      check(text)
+      check(result, about)
     } catch (error) {
       say(error.message)
     } finally {
@@ -121,15 +149,16 @@ export function addPage(root, state, { add, go }) {
   }
 
   // Nobody else will proofread it, so the reader can fix the text before it goes on the shelf.
-  function check(text) {
+  function check({ text, partial, first, last, of }, about) {
     const short = lang.slice(0, 2)
     const box = el('textarea', { id: 'own-text', lang: short, rows: 12, spellcheck: 'false' }, unwrap(text))
-    const name = el('input', { id: 'own-name', type: 'text', maxlength: 60, value: 'My page' })
+    const name = el('input', { id: 'own-name', type: 'text', maxlength: 60, value: about.name })
     langs.node.hidden = true
     say()
-    const note = el('p', {}, 'Here’s what we read. Fix anything that looks wrong, and take out what isn’t part of the story.')
+    const part = of > 1 ? ` from page${last > first ? 's' : ''} ${first}${last > first ? ` to ${last}` : ''} of ${of}` : ''
+    const note = el('p', {}, `Here’s what we read${part}. ${partial ? 'Some pages couldn’t be read, so they’re missing. ' : ''}Fix anything that looks wrong, and take out what isn’t part of the story.`)
     work.replaceChildren(note,
-      el('label', { for: 'own-text' }, 'The page'), box,
+      el('label', { for: 'own-text' }, part ? 'The pages' : 'The page'), box,
       el('label', { for: 'own-name' }, 'What should we call it?'), name,
       el('div', { class: 'actions' }, button('Start reading', async () => {
         const words = tokens(box.value, lang).filter((t) => t.isWord)
@@ -138,21 +167,21 @@ export function addPage(root, state, { add, go }) {
           id: `own-${Date.now()}`, own: true, lang,
           title: words.slice(0, 3).map((t) => t.text).join(' '),
           english: name.value.trim() || 'My page',
-          blurb: 'From your photo. It’s saved only in this browser.',
+          blurb: `From your ${about.from}. It’s saved only in this browser.`,
           pages: paginate(box.value, lang).map((t) => ({ text: t })),
         }
         await keep(book)
         add(book)
         go(book.id, 0)
-      }), choose('Choose another photo', 'quiet')))
+      }), ...choices(true)))
     box.focus({ preventScroll: true })
   }
 
-  work.append(choose('Choose a photo'))
+  work.append(el('div', { class: 'actions' }, ...choices()))
   root.replaceChildren(el('div', { class: 'guide' }, el('section', { class: 'band' },
     el('div', { class: 'intro' },
       el('h1', {}, 'Read a page of your own'),
-      el('p', {}, 'Take a photo of a page from any book, magazine or letter. It opens like the stories here: English letters first, then the ones you know in the real script.'),
-      el('p', { class: 'note' }, 'Your photo goes to Sarvam to be read, and so does the text, for its meanings. We don’t keep either. The page is saved only in this browser.')),
-    el('div', {}, langs.node, file, work, status))))
+      el('p', {}, 'Take a photo of a page from any book, magazine or letter, or add a PDF. It opens like the stories here: English letters first, then the ones you know in the real script.'),
+      el('p', { class: 'note' }, 'Your photo or PDF goes to Sarvam to be read, and so does the text, for its meanings. We don’t keep either. What you read is saved only in this browser.')),
+    el('div', {}, langs.node, photos, pdfs, work, status))))
 }
