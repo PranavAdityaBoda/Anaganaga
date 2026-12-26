@@ -1,8 +1,9 @@
 import { el, twin } from './dom.js'
-import { alphabet, letterCards, makeQuiz, nextSigns, readableShare, romanise, signsOf, splitWord, tokens, without } from './engine.js'
+import { alphabet, letterCards, makeQuiz, nextSigns, readableShare, romanise, saidIt, signsOf, splitWord, tokens, without } from './engine.js'
 import { still, wait, writeIn } from './ink.js'
 import { LANGS } from './languages.js'
 import { finishPage, learnedSigns, recordAnswer, returnQuestion, showSigns, shownSigns } from './progress.js'
+import { canRecord, hear, record, wake } from './speak.js'
 import { firstLine, mixed, setLines } from './story.js'
 
 const today = () => new Date().toLocaleDateString('en-CA') // YYYY-MM-DD, local time
@@ -36,9 +37,13 @@ export function openBook(root, book, index, state, { save, go, test }) {
   const last = index === book.pages.length - 1
   const known = shownSigns(state.stats, lang)
   const first = index === 0 && !known.size
-  const place = (state.books[book.id] ??= { page: 0, opened: {} })
-  place.page = index
-  state.last = book.id
+  const place = state.books[book.id] ?? { page: 0, opened: {} }
+  state.lang = lang
+  if (!test) { // a test can be taken without starting the book
+    state.books[book.id] = place
+    place.page = index
+    state.last = book.id
+  }
   save()
 
   const hint = book.audio ? 'Tap a word for its sound and meaning' : 'Tap any word for its meaning'
@@ -418,37 +423,91 @@ export function openBook(root, book, index, state, { save, go, test }) {
 
   // Signs in words that were never in the book, in letters the reader has met.
   // There are no choices to pick from, so the only way to know is to read it.
+  // Opened from the home page, all of them show, and letters not met yet come with their sounds.
   function scenes() {
     stage()
     const known = shownSigns(state.stats, lang)
-    const ready = (book.scenes ?? []).filter((s) => readableShare(s.text, known, lang) === 1)
+    const ready = (book.scenes ?? []).filter((s) => test || readableShare(s.text, known, lang) === 1)
     const finish = () => {
       if (!test) return ending()
       const title = panel('That’s all the signs', el('p', { class: 'verdict' }, 'Next time you’re out, try a real one.'))
       act(el('a', { class: 'action', href: '#test' }, 'Back to the home page'))
       arrive(title)
     }
+    const mic = canRecord()
+    if (mic && ready.length) wake()
     const step = (n) => {
       if (n === ready.length) return finish()
       const { kind, ask, text, meaning } = ready[n]
       const verdict = el('div', { class: 'verdict', role: 'status' })
-      const check = button('Check my reading', () => {
-        const spelt = tokens(text, lang).filter((t) => t.isWord).map((t) => {
-          const sounds = romanise(t.text, lang)
-          return el('span', {}, ...splitWord(t.text, lang).map((s, i) => pair(s, sounds[i], lang)))
-        })
-        verdict.append(el('p', { class: 'spelt' }, ...spelt), el('p', {}, meaning))
+      const spelt = (want) => tokens(text, lang).filter((t) => t.isWord).map((t) => {
+        const sounds = romanise(t.text, lang)
+        return el('span', {}, ...splitWord(t.text, lang).map((s, i) => (want(s) ? pair(s, sounds[i], lang) : null)))
+      })
+      const unmet = (s) => !signsOf(s, lang).every((x) => known.has(x))
+      const help = readableShare(text, known, lang) < 1 ? el('p', { class: 'spelt' }, ...spelt(unmet)) : null
+      let answered = false
+      const answer = (right) => {
+        answered = true
+        help?.remove() // the answer takes its place
+        verdict.replaceChildren(right ? el('p', { class: 'verdict good' }, 'Right') : '',
+          el('p', { class: 'spelt' }, ...spelt(() => true)), el('p', {}, meaning))
         say(text)
         const more = n + 1 < ready.length
         act(button(more ? 'Next' : 'Finish', () => step(n + 1)), more ? button('Skip the rest', finish, 'quiet') : null)
         bar.firstChild.focus({ preventScroll: true })
         show(verdict)
-      })
+      }
+      const check = button(mic ? 'Show the answer' : 'Check my reading', () => answer(false), mic ? 'quiet' : 'action')
+      const speak = mic ? button('Say it', () => (take ? take.stop() : listenTo())) : null
+      let take = null
+      const tell = (...message) => {
+        if (answered || !speak.isConnected) return
+        verdict.replaceChildren(el('p', {}, ...message))
+        show(verdict)
+      }
+      async function listenTo() {
+        sound.pause()
+        verdict.replaceChildren()
+        speak.disabled = true
+        try {
+          take = await record()
+        } catch {
+          speak.disabled = false
+          return tell('We can’t use the microphone. Allow it for this site in your browser, or show the answer.')
+        }
+        speak.disabled = false
+        speak.textContent = 'Stop'
+        speak.classList.add('on')
+        check.hidden = true
+        const clip = await take.clip
+        take = null
+        check.hidden = false
+        speak.classList.remove('on')
+        speak.textContent = 'Checking'
+        speak.disabled = true
+        const slow = setTimeout(() => tell('The server is waking up. This can take a minute.'), 6000)
+        try {
+          const said = await hear(clip, lang)
+          if (answered || !speak.isConnected) return
+          if (saidIt(text, said, lang)) return answer(true)
+          const sounds = tokens(said, lang).filter((t) => t.isWord).map((t) => romanise(t.text, lang).join('')).join(' ')
+          tell('We heard ', el('i', {}, sounds || said), '. That isn’t what the sign says. Try again, or show the answer.')
+        } catch (error) {
+          tell(error.message)
+        } finally {
+          clearTimeout(slow)
+          speak.disabled = false
+          speak.textContent = 'Say it again'
+        }
+      }
       const title = panel(ask,
-        el('p', { class: 'note' }, `${n + 1} of ${ready.length}. ${n ? 'Read it out loud, then check.' : 'These words weren’t in the story, but you’ve met every letter. Read each one out loud, then check.'}`),
+        el('p', { class: 'note' }, `${n + 1} of ${ready.length}. ${help ? 'Some letters are new to you, so their sounds are below. Read it out loud.' : n ? 'Read it out loud.' : 'These words weren’t in the story, but you’ve met every letter. Read each one out loud.'}`),
         el('div', { class: `scene ${kind}` }, el('img', { src: `scenes/${kind}.svg`, alt: '', width: 480, height: 320 }), el('p', { lang: short }, text)),
+        help,
+        mic && !n ? el('p', { class: 'note' }, 'When you press “Say it”, your recording goes to Sarvam to be turned into text. We don’t keep it.') : null,
         verdict)
-      act(check)
+      act(speak, check)
       arrive(title)
     }
     step(0)

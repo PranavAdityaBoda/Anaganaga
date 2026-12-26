@@ -1,0 +1,80 @@
+{
+  "blurb": "Three short verses by Sarvajna, the wandering Kannada poet. Each page is one verse.",
+  "1": {
+    "translation": "Words bring laughter and good talk. Words bring enmity and killing. Words bring the world all its wealth. Speech itself is a ruby, says Sarvajna.",
+    "meanings": {
+      "ಮಾತಿನಿಂ": "from words, through speech",
+      "ನಗೆ": "laughter; ನಗೆ-ನುಡಿ together means cheerful talk",
+      "ನುಡಿಯು": "talk",
+      "ಹಗೆ": "enmity, hatred",
+      "ಕೊಲೆಯು": "killing",
+      "ಸರ್ವ": "all",
+      "ಸಂಪದವು": "wealth",
+      "ಲೋಕಕ್ಕೆ": "to the world",
+      "ಮಾತೇ": "speech itself",
+      "ಮಾಣಿಕವು": "ruby",
+      "ಸರ್ವಜ್ಞ": "Sarvajna, the poet's own name"
+    },
+    "question": {
+      "q": "What does Sarvajna say speech is?",
+      "options": [
+        "A ruby",
+        "A river",
+        "A lamp"
+      ],
+      "answer": 0,
+      "evidence": "ಮಾತೇ ಮಾಣಿಕವು ಸರ್ವಜ್ಞ"
+    }
+  },
+  "2": {
+    "translation": "We all walk on one earth. We all drink one water. The fire that burns us is one. So where do caste and clan come in between, asks Sarvajna.",
+    "meanings": {
+      "ನಡೆವುದೊಂದೇ": "what we walk on is one",
+      "ಭೂಮಿ": "earth",
+      "ಕುಡಿವುದೊಂದೇ": "what we drink is one",
+      "ನೀರು": "water",
+      "ಸುಡುವಗ್ನಿಯೊಂದೇ": "the fire that burns is one",
+      "ಇರುತಿರೆ": "when it is so",
+      "ಕುಲಗೋತ್ರ": "caste and clan",
+      "ನಡುವೆ": "in between",
+      "ಎತ್ತಣದು": "from where?",
+      "ಸರ್ವಜ್ಞ": "Sarvajna, the poet's own name"
+    },
+    "question": {
+      "q": "What does Sarvajna question in this verse?",
+      "options": [
+        "Long journeys",
+        "Caste and clan",
+        "Rich food"
+      ],
+      "answer": 1,
+      "evidence": "ಸುಡುವಗ್ನಿಯೊಂದೇ ಇರುತಿರೆ ಕುಲಗೋತ್ರ"
+    }
+  },
+  "3": {
+    "translation": "Of a crore of skills, farming is the greatest. Because of farming, the wheel keeps turning. Without it, the whole life of the country will be ruined, says Sarvajna.",
+    "meanings": {
+      "ಕೋಟಿ": "a crore, ten million",
+      "ವಿದ್ಯೆಗಳಲ್ಲಿ": "among skills",
+      "ಮೇಟಿ": "farming, the plough",
+      "ವಿದ್ಯೆಯೇ": "that very skill",
+      "ಮೇಲು": "the best",
+      "ಮೇಟಿಯಿಂ": "because of farming",
+      "ರಾಟಿ": "wheel, spinning wheel (usually ರಾಟೆ); \"the wheel turns\" means that things run well",
+      "ನಡೆದುದಲ್ಲದೆ": "runs; without that",
+      "ದೇಶದಾಟವೇ": "the very life of the country",
+      "ಸರ್ವಜ್ಞ": "Sarvajna, the poet's own name",
+      "ಕೆಡುಗು": "will be ruined"
+    },
+    "question": {
+      "q": "Which skill does Sarvajna call the greatest?",
+      "options": [
+        "Singing",
+        "Trade",
+        "Farming"
+      ],
+      "answer": 2,
+      "evidence": "ಮೇಟಿ ವಿದ್ಯೆಯೇ ಮೇಲು"
+    }
+  }
+}

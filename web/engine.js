@@ -182,6 +182,19 @@ export function alphabet(signs, lang) {
   })
 }
 
+// Whether a word on a sign was said. Other words around it are fine.
+// The length of the last vowel is ignored, because వడ is often heard as వడా.
+export function saidIt(text, said, lang) {
+  const { base, silentA } = LANGS[lang]
+  const at = (n) => String.fromCharCode(base + n)
+  const short = { [at(0x40)]: at(0x3f), [at(0x42)]: at(0x41), ...(silentA ? {} : { [at(0x3e)]: '' }) }
+  const plain = (word) => word.slice(0, -1) + (short[word.at(-1)] ?? word.at(-1))
+  const words = (t) => tokens(t, lang).filter((x) => x.isWord).map((x) => x.text)
+  const want = plain(words(text).join(''))
+  const heard = words(said)
+  return heard.length > 0 && [heard.join(''), ...heard].some((w) => plain(w) === want)
+}
+
 function shuffle(list, random) {
   const out = [...list]
   for (let i = out.length - 1; i > 0; i--) {

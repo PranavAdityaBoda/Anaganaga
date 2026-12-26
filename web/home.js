@@ -32,8 +32,9 @@ function lessons(book) {
 const exampleOf = (sign, text, known, lang) =>
   mixed(text, lang, new Set()).syllables.find((s) => s.signs.includes(sign) && s.signs.every((x) => known.has(x)))?.native ?? sign
 
-// The open book in the hero: page 1 of the story, taught while you watch.
-function openSpread(book, [{ fresh, known }]) {
+// The open book in the hero: page 1 of a story, taught while you watch.
+function openSpread(book, number) {
+  const [{ fresh, known }] = lessons(book)
   const { lang, pages: [page] } = book
   const { nodes, syllables } = mixed(page.text, lang, new Set())
   const text = el('p', { class: 'story' }, ...nodes)
@@ -44,7 +45,12 @@ function openSpread(book, [{ fresh, known }]) {
     item.signs = [sign, ...forms.flatMap((f) => signsOf(f, lang).slice(1))]
     return item
   })
-  document.fonts.load('1em Tiro', page.text).then(async () => {
+  const node = el('div', { class: 'spread', 'aria-hidden': 'true' },
+    el('div', { class: 'leaf' }, el('p', { class: 'note' }, 'New letters'), el('ul', {}, ...letters)),
+    el('div', { class: 'leaf' }, text, el('p', { class: 'meaning' }, page.translation),
+      el('p', { class: 'foot' }, el('span', {}, `${book.english}, in ${LANGS[lang].name}`), el('span', {}, `Page ${number}`))))
+  async function play() {
+    await document.fonts.load('1em Tiro', page.text).catch(() => {})
     setLines(text, syllables, known)
     await wait(1300)
     const met = new Set()
@@ -61,18 +67,58 @@ function openSpread(book, [{ fresh, known }]) {
       if (!still()) await wait(1250)
     }
     letters.forEach((l) => l.classList.remove('waiting', 'current'))
+  }
+  return { node, play }
+}
+
+// One button per language. `press` shows which one is chosen.
+function picker(langs, choose) {
+  const buttons = langs.map((lang) => el('button', { type: 'button', onclick: () => choose(lang) }, LANGS[lang].name))
+  const node = el('div', { class: 'picker', role: 'group', 'aria-label': 'Language' }, ...buttons)
+  return { node, press: (lang) => buttons.forEach((b, i) => b.setAttribute('aria-pressed', langs[i] === lang)) }
+}
+
+// The first story of each language, one after another. Choosing a language stops the tour.
+function openBooks(firsts, onTurn, choose) {
+  const spreads = firsts.map((book, i) => openSpread(book, i + 1))
+  const stack = el('div', { class: 'spreads' }, ...spreads.map((s) => s.node))
+  const pick = picker(firsts.map((b) => b.lang), (lang) => {
+    run++
+    turn(firsts.findIndex((b) => b.lang === lang))
+    choose(lang)
   })
-  return el('div', { class: 'spread', 'aria-hidden': 'true' },
-    el('div', { class: 'leaf' }, el('p', { class: 'note' }, 'New letters'), el('ul', {}, ...letters)),
-    el('div', { class: 'leaf' }, text, el('p', { class: 'meaning' }, page.translation),
-      el('p', { class: 'foot' }, el('span', {}, book.english), el('span', {}, 'Page 1'))))
+  let run = 0
+  function turn(i) {
+    const fresh = openSpread(firsts[i], i + 1)
+    spreads[i].node.replaceWith(fresh.node)
+    spreads[i] = fresh
+    spreads.forEach((s) => s.node.classList.toggle('on', s === fresh))
+    pick.press(firsts[i].lang)
+    onTurn(firsts[i].lang)
+    return fresh.play()
+  }
+  async function tour() {
+    const mine = ++run
+    for (let i = 0; i < firsts.length; i++) {
+      await turn(i)
+      if (still()) return
+      await wait(2600)
+      if (mine !== run || !stack.isConnected) return
+    }
+  }
+  return { node: el('div', { class: 'opened' }, stack, pick.node), tour }
 }
 
 // One sentence going from English letters to the script, a few letters at a time,
 // picked by the same code as the stories. It plays once it is on screen.
-const LINE = { lang: 'te-IN', text: 'చిరిగిన చొక్కా అయినా తొడుక్కో, కానీ ఒక మంచి పుస్తకం కొనుక్కో.', meaning: 'Wear a torn shirt if you must, but buy a good book.' }
+const LINES = {
+  'te-IN': { text: 'చిరిగిన చొక్కా అయినా తొడుక్కో, కానీ ఒక మంచి పుస్తకం కొనుక్కో.', meaning: 'Wear a torn shirt if you must, but buy a good book.' },
+  'hi-IN': { text: 'पढ़ोगे लिखोगे तो बनोगे नवाब।', meaning: 'Read and write, and you’ll be a nawab.' },
+  'kn-IN': { text: 'ದೇಶ ಸುತ್ತು, ಕೋಶ ಓದು.', meaning: 'Travel the country, read books.' },
+}
 
-function growth({ lang }) {
+function growth(lang, again) {
+  const LINE = LINES[lang]
   const line = el('p', { class: 'story' })
   const all = new Set(signsOf(LINE.text, lang))
   let syllables = []
@@ -85,6 +131,8 @@ function growth({ lang }) {
   }
   async function play() {
     const mine = ++run // a second press starts over
+    await document.fonts.load('1em Tiro', LINE.text).catch(() => {})
+    if (mine !== run) return
     reset()
     const known = new Set()
     for (let fresh; (fresh = nextSigns(LINE.text, known, lang)).length;) {
@@ -99,16 +147,48 @@ function growth({ lang }) {
   }
   reset()
   const panel = el('div', { class: 'growth' }, line, el('p', { class: 'meaning' }, LINE.meaning),
-    el('button', { class: 'action second', type: 'button', onclick: play }, 'Watch it again'))
+    el('button', { class: 'action second', type: 'button', onclick: again }, 'Watch it again'))
   document.fonts.load('1em Tiro', LINE.text).then(() => {
     let width = 0
     new ResizeObserver(([box]) => {
       if (width !== box.contentRect.width) setLines(line, syllables, all)
       width = box.contentRect.width
     }).observe(line)
-    whenSeen(panel, play)
   })
-  return panel
+  return { node: panel, play }
+}
+
+// The sentence of each language in turn, once it is on screen. Choosing a language stays on it.
+function sentences(langs, first, choose) {
+  const panels = langs.map((lang) => growth(lang, () => select(lang)))
+  const pick = picker(langs, choose)
+  const stack = el('div', { class: 'spreads' }, ...panels.map((p) => p.node))
+  let run = 0
+  let seen = false
+  let at = langs.indexOf(first)
+  function show(i) {
+    at = i
+    panels.forEach((p, n) => p.node.classList.toggle('on', n === i))
+    pick.press(langs[i])
+  }
+  function select(lang) {
+    run++
+    show(langs.indexOf(lang))
+    if (seen) panels[at].play()
+  }
+  show(at)
+  whenSeen(stack, async () => {
+    seen = true
+    const mine = ++run
+    for (let n = 1; ; n++) {
+      await panels[at].play()
+      if (n === langs.length || still()) return
+      await wait(3000)
+      if (mine !== run || !stack.isConnected) return
+      show((at + 1) % langs.length)
+    }
+  })
+  return { node: el('div', {}, pick.node, stack), select }
 }
 
 // Every letter the book teaches. Ones the reader has met are filled in.
@@ -143,30 +223,37 @@ function entry(book, at, known) {
   return el('li', {},
     el('a', { class: 'jacket', href, tabindex: '-1', 'aria-hidden': 'true' }, el('span', { lang: book.lang.slice(0, 2) }, book.title), el('b', { lang: book.lang.slice(0, 2) }, splitWord(book.title.split(' ').at(-1), book.lang)[0])),
     el('div', {},
-      el('h3', {}, el('a', { href }, book.english)),
+      el('h4', {}, el('a', { href }, book.english)),
       el('p', { class: 'native' }, ...mixed(book.title, book.lang, known).nodes),
       el('p', { class: 'blurb' }, book.blurb ?? ''),
       el('p', { class: 'under' }, `${count(book.pages.length, 'page')}. ${status}${known.size ? `, ${share(book, known)}% in ${LANGS[book.lang].name} script for you` : ''}.`),
       el('div', { class: 'actions' },
-        el('a', { class: 'action', href }, at?.done ? 'Read it again' : at ? 'Continue reading' : 'Start reading'),
-        at?.done && signsFor(book, known) ? el('a', { class: 'action second', href: `#/${book.id}/signs` }, 'Read the signs') : null)))
+        el('a', { class: 'action', href }, at?.done ? 'Read it again' : at ? 'Continue reading' : 'Start reading'))))
 }
 
-// How many of the book's signs the reader has all the letters for.
-const signsFor = (book, known) => (book.scenes ?? []).filter((s) => readableShare(s.text, known, book.lang) === 1).length
+// A shelf for each language, with its books standing on it.
+function rack(lang, books, state) {
+  const { name, native, beta } = LANGS[lang]
+  const known = shownSigns(state.stats, lang)
+  return el('section', { class: 'rack' },
+    el('header', {},
+      el('h3', {}, `${name} `, el('span', { lang: lang.slice(0, 2) }, native)),
+      beta ? el('p', { class: 'under' }, `A beta: nobody who reads ${name} has checked these books yet.`) : null),
+    el('ol', { class: 'shelf' }, ...books.filter((b) => b.lang === lang).map((b) => entry(b, state.books[b.id], known))))
+}
 
 // Two tests to come back to: the letters met so far, and signs with words from outside the story.
-function tests(book, at, known, href) {
+function tests(book, latest, known) {
+  const { lang, scenes = [] } = book
   const card = (picture, heading, text, link) => el('li', {}, picture, el('div', {}, el('h3', {}, heading), el('p', {}, text), link))
-  const signs = at?.done ? signsFor(book, known) : 0
-  const start = (text) => el('a', { class: 'action', href }, text)
+  const ready = scenes.every((s) => readableShare(s.text, known, lang) === 1)
   return el('ul', { class: 'tests' },
-    card(el('p', { class: 'sample', lang: book.lang.slice(0, 2), 'aria-hidden': 'true' }, SAMPLES[book.lang][0]), 'Your letters',
-      known.size ? 'Up to eight questions on the letters you’ve met. The ones you’re less sure of come first.' : 'Read the first page of a story, then test the letters you met there.',
-      known.size ? el('a', { class: 'action', href: `#/${book.id}/letters` }, 'Test my letters') : start('Read the first page')),
-    card(el('p', { class: 'sample led', lang: book.lang.slice(0, 2), 'aria-hidden': 'true' }, SAMPLES[book.lang][1]), 'Signs on the street',
-      signs ? `${count(signs, 'sign')} to read out loud. The words aren’t in the story, but you’ve met all their letters.` : `Finish ${book.english}, then read a bus board, a shop board and a billboard with the letters you met.`,
-      signs ? el('a', { class: 'action', href: `#/${book.id}/signs` }, 'Read the signs') : start(at ? 'Go to the story' : 'Read the story')))
+    card(el('p', { class: 'sample', lang: lang.slice(0, 2), 'aria-hidden': 'true' }, SAMPLES[lang][0]), 'Your letters',
+      known.size ? 'Up to eight questions on the letters you’ve met. The ones you’re less sure of come first.' : `Read the first page of a ${LANGS[lang].name} story, then test the letters you met there.`,
+      known.size ? el('a', { class: 'action', href: `#/${latest.id}/letters` }, 'Test my letters') : el('a', { class: 'action', href: `#/${book.id}/1` }, 'Read the first page')),
+    card(el('p', { class: 'sample led', lang: lang.slice(0, 2), 'aria-hidden': 'true' }, SAMPLES[lang][1]), 'Signs on the street',
+      `${count(scenes.length, 'sign')} to read out loud. ${ready ? 'The words aren’t in the story, but you’ve met all their letters.' : 'You can try them now. Letters you haven’t met yet come with their sounds.'}`,
+      el('a', { class: 'action', href: `#/${book.id}/signs` }, 'Read the signs')))
 }
 
 const QUESTIONS = [
@@ -179,47 +266,82 @@ const QUESTIONS = [
 // Pictures of a letter's shapes, and of "bus", for the practice cards.
 const SAMPLES = { 'te-IN': ['క కి కా', 'బస్సు'], 'hi-IN': ['क कि का', 'बस'], 'kn-IN': ['ಕ ಕಿ ಕಾ', 'ಬಸ್ಸು'] }
 
-export function home(root, books, state, { saves, today }) {
-  // The page follows the language of the book read last.
-  const lang = books.find((b) => b.id === state.last)?.lang ?? books[0].lang
-  const shelf = books.filter((b) => b.lang === lang)
-  const known = shownSigns(state.stats, lang)
-  const learned = learnedSigns(state.stats, lang)
+export function home(root, books, state, { save, saves, today }) {
+  const langs = [...new Set(books.map((b) => b.lang))]
+  const latest = books.find((b) => b.id === state.last)
+  let lang = state.lang ?? latest?.lang ?? langs[0]
+  const firstIn = (l) => books.find((b) => b.lang === l)
   const { current } = streak(state.days, today)
   const answers = Object.values(state.recall)
-  const started = shelf.find((b) => b.id === state.last && !state.books[b.id].done) ?? shelf.find((b) => state.books[b.id] && !state.books[b.id].done)
+
+  // Someone who has read before goes on in the same language. A new reader picks one.
+  const shelf = books.filter((b) => b.lang === latest?.lang)
+  const started = [latest, ...shelf].find((b) => b && state.books[b.id] && !state.books[b.id].done)
   const target = started ?? shelf.find((b) => !state.books[b.id]) ?? shelf[0]
   const page = started ? state.books[started.id].page : 0
-  const href = `#/${target.id}/${page + 1}`
-  const label = page ? `Continue from page ${page + 1}` : state.books[target.id]?.done ? 'Read the story again' : target === shelf[0] ? 'Read the first story' : `Read ${target.english}`
-  const book = shelf[0]
-  const taught = lessons(book)
-  const letters = (signs) => alphabet(signs, book.lang)
-  const mastered = letters(known).filter((l) => learned.has(l.sign)).length
+  const href = target ? `#/${target.id}/${page + 1}` : '#stories'
+  const label = page ? `Continue from page ${page + 1}` : target && (state.books[target.id]?.done ? 'Read the story again' : `Read ${target.english}`)
   Object.assign(document.querySelector('#start'), { href, textContent: page ? 'Continue' : 'Start reading' })
 
+  // These parts of the page follow the language chosen in any of the pickers.
+  const sentence = sentences(langs, lang, choose)
+  const practice = el('div')
+  const heading = el('h2')
+  const lead = el('p')
+  const letters = el('div')
+  const pickers = [0, 1].map(() => picker(langs, choose))
+  function choose(to) {
+    state.lang = to
+    save()
+    sentence.select(to)
+    if (to !== lang) fill(to)
+  }
+  function fill(to) {
+    lang = to
+    const { name } = LANGS[lang]
+    const book = firstIn(lang)
+    const taught = lessons(book)
+    const known = shownSigns(state.stats, lang)
+    const learned = learnedSigns(state.stats, lang)
+    const met = alphabet(known, lang)
+    const mastered = met.filter((l) => learned.has(l.sign)).length
+    pickers.forEach((p) => p.press(lang))
+    practice.replaceChildren(tests(book, latest?.lang === lang ? latest : book, known))
+    heading.textContent = known.size ? `You’ve met ${count(met.length, `${name} letter`)} so far` : `${alphabet(taught.at(-1).known, lang).length} letters in the first ${name} story`
+    lead.textContent = known.size
+      ? `The dark ones are yours. ${mastered ? `You’ve got ${mastered} of them right more than once.` : 'Get one right on two pages, or on a page and in a test, and it counts as learned.'}`
+      : 'You won’t memorise a chart. Each letter arrives inside a word you already know.'
+    letters.replaceChildren(board(book, taught, known), el('a', { class: 'quiet more', href: `#/guide/${lang}` }, `See all ${name} letters`))
+  }
+  fill(lang)
+
+  const order = [lang, ...langs.filter((l) => l !== lang)]
+  const hero = el('section', { class: 'hero' })
+  const opened = openBooks(order.map(firstIn), (l) => (hero.dataset.letter = Object.keys(LANGS[l].vowels)[0]), choose)
+  hero.append(
+    el('div', { class: 'hero-text' },
+      el('h1', {}, 'Learn to read the language you already speak'),
+      el('p', { class: 'pitch' }, 'You understand every word when you hear it, but the bus board and the billboard are still just shapes. Read a story that starts in English letters and turns into the real script, a few letters on every page.'),
+      el('div', { class: 'actions' },
+        ...(target ? [el('a', { class: 'action', href }, label)] : langs.map((l) => el('a', { class: 'action', href: `#/${firstIn(l).id}/1` }, `Read in ${LANGS[l].name}`))),
+        el('a', { class: 'quiet', href: '#how' }, 'See how it works'))),
+    opened.node)
+
   root.replaceChildren(
-    el('section', { class: 'hero' },
-      el('div', { class: 'hero-text' },
-        el('h1', {}, 'Learn to read the language you already speak'),
-        el('p', { class: 'pitch' }, `You understand ${LANGS[lang].name}, but the bus board and the billboard are still just shapes. Read a story that starts in English letters and turns into the real script, a few letters on every page. Telugu and Hindi are here now. Kannada is next.`),
-        el('div', { class: 'actions' },
-          el('a', { class: 'action', href }, label),
-          el('a', { class: 'quiet', href: '#how' }, 'See how it works'))),
-      openSpread(book, taught)),
+    hero,
 
     el('section', { class: 'band wide', id: 'how' },
       el('div', { class: 'intro' },
         el('h2', {}, 'Watch one sentence change'),
         el('p', {}, 'Every story here works like this. You learn up to four letters at a time, and the words fill in as you go.')),
-      growth(LINE)),
+      sentence.node),
 
     el('section', { class: 'band wide tint', id: 'stories' },
       el('div', { class: 'intro' },
         el('h2', {}, 'Stories'),
-        el('p', {}, 'Start with the short story. Then read from Pedda Bala Siksha, the classic Telugu primer, and Vemana’s verses. There’s a story in Hindi too.')),
+        el('p', {}, 'Go to the shelf of the language you speak. Start with its short story, then read the rest of the shelf.')),
       el('div', {},
-        el('ol', { class: 'shelf' }, ...books.map((b) => entry(b, state.books[b.id], shownSigns(state.stats, b.lang)))),
+        ...langs.map((l) => rack(l, books, state)),
         state.pages.length ? el('p', { class: 'tally' }, [
           `You’ve read ${count(state.pages.length, 'page')}${current > 1 ? `, ${current} days in a row` : ''}.`,
           answers.length ? `You remembered ${answers.filter(Boolean).length} of ${count(answers.length, 'answer')} about the stories.` : '',
@@ -230,18 +352,14 @@ export function home(root, books, state, { saves, today }) {
       el('div', { class: 'intro' },
         el('h2', {}, 'Practice'),
         el('p', {}, 'Short tests you can take whenever you like. Nothing is timed.')),
-      tests(book, state.books[book.id], known, `#/${book.id}/${(state.books[book.id]?.page ?? 0) + 1}`)),
+      el('div', {}, pickers[0].node, practice)),
 
     el('section', { class: 'band wide tint', id: 'letters' },
-      el('div', { class: 'intro' },
-        el('h2', {}, known.size ? `You’ve met ${count(letters(known).length, 'letter')} so far` : `${letters(taught.at(-1).known).length} letters in the first story`),
-        el('p', {}, known.size
-          ? `The dark ones are yours. ${mastered ? `You’ve got ${mastered} of them right more than once.` : 'Get one right on two pages, or on a page and in a test, and it counts as learned.'}`
-          : 'You won’t memorise a chart. Each letter arrives inside a word you already know.')),
-      el('div', {}, board(book, taught, known),
-        el('a', { class: 'quiet more', href: `#/guide/${book.lang}` }, `See all ${LANGS[book.lang].name} letters`))),
+      el('div', { class: 'intro' }, heading, lead),
+      el('div', {}, pickers[1].node, letters)),
 
     el('section', { class: 'band', id: 'faq' },
       el('div', { class: 'intro' }, el('h2', {}, 'FAQ')),
       el('div', {}, ...QUESTIONS.map(([q, a]) => el('details', {}, el('summary', {}, q), el('p', {}, a))))))
+  opened.tour()
 }

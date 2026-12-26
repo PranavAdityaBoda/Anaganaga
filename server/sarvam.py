@@ -40,6 +40,14 @@ def transcribe(audio: bytes, filename: str, lang: str) -> list[dict]:
     return [w.model_dump() for w in r.words or []]
 
 
+def hear(audio: bytes, filename: str, lang: str) -> str:
+    """What was said, as text. Empty when nobody spoke."""
+    r = client().speech_to_text.transcribe(
+        file=(filename, audio), model="saaras:v4", mode="transcribe", language_code=lang
+    )
+    return r.transcript or ""
+
+
 def speak(text: str, lang: str) -> bytes:
     r = client().text_to_speech.convert(
         text=text,

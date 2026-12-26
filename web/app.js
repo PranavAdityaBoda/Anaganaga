@@ -20,11 +20,19 @@ const saves = await canSave()
 const title = document.title
 let books = []
 
+// Pointing at the name plays it through the scripts again.
+const brand = document.querySelector('.site .brand')
+const turns = brand.querySelector('.names').getAnimations({ subtree: true })
+brand.addEventListener('pointerenter', () => turns.forEach((a) => {
+  a.currentTime = 1200
+  a.play()
+}))
+
 function route() {
   const [, id, page] = location.hash.split('/')
   const book = books.find((b) => b.id === id)
   const place = state.books[id]
-  const test = (page === 'signs' && place?.done) || (page === 'letters' && shownSigns(state.stats, book?.lang ?? 'te-IN').size) ? page : null
+  const test = (page === 'signs' && book?.scenes?.length) || (page === 'letters' && shownSigns(state.stats, book?.lang ?? 'te-IN').size) ? page : null
   const index = test ? place?.page ?? 0 : Number(page) - 1
   if (book && !book.pages[index]) return location.replace(`#/${id}/${book.pages[place?.page] ? place.page + 1 : 1}`)
 
@@ -45,14 +53,14 @@ function route() {
   if (id === 'name') {
     scrollTo(0, 0)
     document.title = 'About | Anaganaga'
-    namePage(root, `#/${books[0].id}/${(state.books[books[0].id]?.page ?? 0) + 1}`)
+    namePage(root, '#stories')
     updateHeader()
     return root.focus({ preventScroll: true })
   }
   // "#stories" is a place on the home page, "#/te-sample/1" is a page of a book.
   const section = /^#\w+$/.test(location.hash) && location.hash
   document.title = title
-  if (!section || !root.querySelector('.hero')) home(root, books, state, { saves, today: new Date().toLocaleDateString('en-CA') })
+  if (!section || !root.querySelector('.hero')) home(root, books, state, { save, saves, today: new Date().toLocaleDateString('en-CA') })
   if (section) root.querySelector(section)?.scrollIntoView()
   else {
     scrollTo(0, 0)

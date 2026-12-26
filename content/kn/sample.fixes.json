@@ -1,0 +1,211 @@
+{
+  "blurb": "Ravi finds a letter from his grandmother in an old box, and teaches himself to read it.",
+  "1": {
+    "translation": "Ravi knows Kannada well. He and his mother speak only in Kannada. But he can't read it. One day, he saw an old box in the house.",
+    "meanings": {
+      "ರವಿಗೆ": "to Ravi",
+      "ಕನ್ನಡ": "Kannada",
+      "ಚೆನ್ನಾಗಿ": "well",
+      "ಬರುತ್ತದೆ": "comes; here, \"he knows it\"",
+      "ಅಮ್ಮ": "mother",
+      "ಮತ್ತು": "and",
+      "ರವಿ": "Ravi",
+      "ಕನ್ನಡದಲ್ಲೇ": "in Kannada itself",
+      "ಮಾತನಾಡುತ್ತಾರೆ": "they speak",
+      "ಆದರೆ": "but",
+      "ಅವನಿಗೆ": "to him",
+      "ಓದಲು": "to read",
+      "ಬರುವುದಿಲ್ಲ": "doesn't come; here, \"he doesn't know how\"",
+      "ಒಂದು": "one, a",
+      "ದಿನ": "day",
+      "ಮನೆಯಲ್ಲಿ": "in the house",
+      "ಹಳೆಯ": "old",
+      "ಪೆಟ್ಟಿಗೆ": "box",
+      "ಕಾಣಿಸಿತು": "was seen"
+    },
+    "question": {
+      "q": "What did Ravi see in the house?",
+      "options": [
+        "An old box",
+        "A new book",
+        "A photograph"
+      ],
+      "answer": 0,
+      "evidence": "ಒಂದು ದಿನ ಅವನಿಗೆ ಮನೆಯಲ್ಲಿ ಒಂದು ಹಳೆಯ ಪೆಟ್ಟಿಗೆ ಕಾಣಿಸಿತು."
+    }
+  },
+  "2": {
+    "translation": "At the top of the box was a letter. It was written by his grandmother. Ravi opened it. But he couldn't read even one word. He thought of asking his mother. But he didn't ask.",
+    "meanings": {
+      "ಪೆಟ್ಟಿಗೆಯಲ್ಲಿ": "in the box",
+      "ಎಲ್ಲಕ್ಕಿಂತ": "than everything; ಎಲ್ಲಕ್ಕಿಂತ ಮೇಲೆ means \"at the very top\"",
+      "ಮೇಲೆ": "above, on top",
+      "ಒಂದು": "one, a",
+      "ಪತ್ರ": "letter you send",
+      "ಇತ್ತು": "was there",
+      "ಅದು": "it",
+      "ಅಜ್ಜಿ": "grandmother",
+      "ಬರೆದ": "that (she) wrote",
+      "ರವಿ": "Ravi",
+      "ಪತ್ರವನ್ನು": "the letter (as in opening it)",
+      "ತೆರೆದನು": "opened",
+      "ಆದರೆ": "but",
+      "ಅವನಿಗೆ": "to him",
+      "ಪದವನ್ನೂ": "even a word",
+      "ಓದಲು": "to read",
+      "ಆಗಲಿಲ್ಲ": "was not able",
+      "ಅಮ್ಮನನ್ನು": "mother (as in asking her)",
+      "ಕೇಳಬೇಕು": "should ask",
+      "ಎಂದುಕೊಂಡನು": "thought to himself",
+      "ಕೇಳಲಿಲ್ಲ": "didn't ask"
+    },
+    "question": {
+      "q": "Who wrote the letter?",
+      "options": [
+        "Ravi's mother",
+        "Ravi's grandmother",
+        "Ravi's teacher"
+      ],
+      "answer": 1,
+      "evidence": "ಅದು ಅಜ್ಜಿ ಬರೆದ ಪತ್ರ."
+    }
+  },
+  "3": {
+    "translation": "\"I'll read it myself,\" thought Ravi. Every day he learned a few letters. First he read the word \"amma\". Then he read his own name. Ravi was very happy.",
+    "meanings": {
+      "ನಾನೇ": "I myself",
+      "ಓದುತ್ತೇನೆ": "will read",
+      "ಎಂದುಕೊಂಡನು": "thought to himself",
+      "ರವಿ": "Ravi",
+      "ಪ್ರತಿದಿನ": "every day",
+      "ಕೆಲವು": "a few",
+      "ಅಕ್ಷರಗಳನ್ನು": "letters of the alphabet",
+      "ಮೊದಲು": "first",
+      "ಅಮ್ಮ": "mother",
+      "ಎಂಬ": "called",
+      "ಪದವನ್ನು": "word",
+      "ಓದಿದನು": "read (he read)",
+      "ಆಮೇಲೆ": "then",
+      "ತನ್ನ": "his own",
+      "ಹೆಸರನ್ನು": "name",
+      "ರವಿಗೆ": "to Ravi",
+      "ತುಂಬಾ": "very, many",
+      "ಸಂತೋಷವಾಯಿತು": "felt happy (literally \"happiness came\")",
+      "ಕಲಿಯುತ್ತಿದ್ದನು": "used to learn, would learn"
+    },
+    "question": {
+      "q": "Which word did Ravi read first?",
+      "options": [
+        "Ravi",
+        "Kannada",
+        "Amma"
+      ],
+      "answer": 2,
+      "evidence": "ಮೊದಲು \"ಅಮ್ಮ\" ಎಂಬ ಪದವನ್ನು ಓದಿದನು."
+    }
+  },
+  "4": {
+    "translation": "A few months later, Ravi opened the letter again. This time he read it slowly. \"Ravi, you will read this letter when you are older. There are so many stories I have to tell you.\"",
+    "meanings": {
+      "ಕೆಲವು": "a few",
+      "ತಿಂಗಳುಗಳ": "of months",
+      "ನಂತರ": "after",
+      "ರವಿ": "Ravi",
+      "ಪತ್ರವನ್ನು": "the letter (as in opening it)",
+      "ಮತ್ತೆ": "again",
+      "ತೆರೆದನು": "opened",
+      "ಈ": "this",
+      "ಸಲ": "time, as in \"this time\"",
+      "ನಿಧಾನವಾಗಿ": "slowly",
+      "ಓದಿದನು": "read (he read)",
+      "ರವೀ": "Ravi (calling him)",
+      "ನೀನು": "you",
+      "ದೊಡ್ಡವನಾದ": "having become big; ದೊಡ್ಡವನಾದ ಮೇಲೆ means \"when you're older\"",
+      "ಮೇಲೆ": "after (here); also \"above\"",
+      "ಪತ್ರ": "letter you send",
+      "ಓದುತ್ತೀಯ": "you will read",
+      "ನಿನಗೆ": "to you",
+      "ಹೇಳಬೇಕಾದ": "that must be told",
+      "ಕಥೆಗಳು": "stories",
+      "ತುಂಬಾ": "very, many",
+      "ಇವೆ": "there are"
+    },
+    "question": {
+      "q": "What does Grandmother say she has for Ravi?",
+      "options": [
+        "Many stories to tell",
+        "A new pair of shoes",
+        "A train ticket"
+      ],
+      "answer": 0,
+      "evidence": "ನಿನಗೆ ಹೇಳಬೇಕಾದ ಕಥೆಗಳು ತುಂಬಾ ಇವೆ."
+    }
+  },
+  "5": {
+    "translation": "\"The book of my stories is in this box. I have kept it just for you. Read one page a day.\" In those written words, he could hear Grandmother's voice. At the bottom of the box was a book. Ravi opened the book to the first page.",
+    "meanings": {
+      "ಈ": "this",
+      "ಪೆಟ್ಟಿಗೆಯಲ್ಲಿ": "in the box",
+      "ನನ್ನ": "my",
+      "ಕಥೆಗಳ": "of stories",
+      "ಪುಸ್ತಕ": "book",
+      "ಇದೆ": "is there",
+      "ಅದನ್ನು": "it",
+      "ನಿನಗಾಗಿಯೇ": "just for you",
+      "ಇಟ್ಟಿದ್ದೇನೆ": "I have kept",
+      "ದಿನಕ್ಕೆ": "a day, each day",
+      "ಒಂದು": "one, a",
+      "ಪುಟ": "page",
+      "ಓದು": "read",
+      "ಆ": "those",
+      "ಅಕ್ಷರಗಳಲ್ಲಿ": "in the letters of the alphabet; here, \"in the written words\"",
+      "ಅವನಿಗೆ": "to him",
+      "ಅಜ್ಜಿಯ": "Grandmother's",
+      "ಧ್ವನಿ": "voice",
+      "ಕೇಳಿಸಿತು": "was heard",
+      "ಪೆಟ್ಟಿಗೆಯ": "of the box",
+      "ತಳದಲ್ಲಿ": "at the bottom",
+      "ಇತ್ತು": "was there",
+      "ರವಿ": "Ravi",
+      "ಮೊದಲ": "first",
+      "ಪುಟವನ್ನು": "page (as in opening it)",
+      "ತೆರೆದನು": "opened"
+    },
+    "question": {
+      "q": "What was at the bottom of the box?",
+      "options": [
+        "Some coins",
+        "A book",
+        "A photograph"
+      ],
+      "answer": 1,
+      "evidence": "ಪೆಟ್ಟಿಗೆಯ ತಳದಲ್ಲಿ ಒಂದು ಪುಸ್ತಕ ಇತ್ತು."
+    }
+  },
+  "scenes": [
+    {
+      "kind": "bus",
+      "ask": "Where is this bus going?",
+      "text": "ಕನಕಪುರ",
+      "meaning": "Kanakapura, a town south of Bengaluru"
+    },
+    {
+      "kind": "stall",
+      "ask": "What does this stall sell?",
+      "text": "ವಡೆ",
+      "meaning": "Vade, a fried lentil snack"
+    },
+    {
+      "kind": "billboard",
+      "ask": "What is this film called?",
+      "text": "ನದಿ",
+      "meaning": "\"River\""
+    },
+    {
+      "kind": "book",
+      "ask": "What does the book cover say?",
+      "text": "ಕವಿತೆ",
+      "meaning": "Poetry"
+    }
+  ]
+}

@@ -144,7 +144,7 @@ The logo is an orange page with అ on it and one corner about to turn. It is al
 
 The header is solid white and stays at the top, so the page never shows through it. It gets shorter once the page scrolls, and an orange highlight slides to the section on screen. On phones the links are behind a Menu button.
 
-The home page has a hero, one sentence that changes from English letters to Telugu, four letters at a time, the stories, two tests, the letters the first story teaches, an FAQ and a footer with the line that ends Telugu stories. The name has a page of its own. The hero is an open book that teaches the four letters of page 1. The sentence uses the same code that chooses letters in the reader, and so does the letter board, which always matches the real book. There are no invented numbers, quotes or logos.
+The home page has a hero, one sentence that changes from English letters to the script, four letters at a time, a shelf of stories for each language, two tests, the letters the first story teaches, an FAQ and a footer with the line that ends Telugu stories. The name has a page of its own. The hero is an open book that teaches the four letters of page 1. The sentence uses the same code that chooses letters in the reader, and so does the letter board, which always matches the real book. There are no invented numbers, quotes or logos.
 
 The letter change is the main animation. New letters arrive one at a time. For each one, the English letters lift away, the real letter is written in from left to right in pink, and the ink dries to dark. A page takes three to four seconds. Only the letter being written is pink. The hero, the changing sentence and the name in the footer use the same animation when they come into view. The hero text also fades in once. With reduced motion switched on, letters change at once and stay pink for two and a half seconds so the reader can find them.
 
@@ -160,8 +160,8 @@ People who speak a language but cannot read it notice this most on signs. So a b
 - Signs only, no people talking. The reader already understands the spoken language, so speech would test nothing.
 - A sign is shown only if the reader has met all its letters. If none qualify, the book goes straight to its ending.
 - *Grandmother's letter* has కాకినాడ, వడ, వాన and తెనాలి. A test checks that the story teaches their letters and never uses the words.
-- After finishing a book, the shelf links straight to its signs.
-- Another entry, Board Padho, teaches from photos of shop signs. Here the signs come only at the end, and the story stays the main thing.
+- The home page links straight to the signs in each language. They can be tried before the story, and letters the reader hasn't met come with their sounds.
+- Another entry, Board Padho, teaches from photos of shop signs. Here the signs use only letters the story teaches, and the story stays the main thing.
 
 ### Help with letters
 
@@ -173,7 +173,7 @@ People who speak a language but cannot read it notice this most on signs. So a b
 
 ### Practice
 
-A section on the home page has two tests to come back to. "Test my letters" asks up to eight questions on letters from any page, with missed and unlearned ones first. "Read the signs" opens the signs from a finished book. A right answer in a test counts the same as one on a page, so a letter is learned after one page and one test, or two pages.
+A section on the home page has two tests to come back to. "Test my letters" asks up to eight questions on letters from any page, with missed and unlearned ones first. "Read the signs" opens the signs at any time. The language can be changed above the sentence, the tests and the letters, and one choice changes all three. A right answer in a test counts the same as one on a page, so a letter is learned after one page and one test, or two pages.
 
 ### Choosing the next letters
 

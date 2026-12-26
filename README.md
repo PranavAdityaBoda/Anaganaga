@@ -20,27 +20,27 @@ The aim is to read real books. Start with a short story, then move on to selecti
 
 Built for the Read More Books track of the [Sarvam Year-End Hackathon](https://www.sarvam.ai/year-end-hackathon), December 2026.
 
-> **Status: in progress, 26 December 2026.** Three Telugu books and a Hindi story work from start to finish on the live site.
+> **Status: in progress, 26 December 2026.** Three Telugu books, a Hindi story and two Kannada books (beta) work from start to finish.
 
 ## What to try
 
-1. Open *Grandmother's letter* and read page 1. Press "Show my first letters" and watch them change.
+1. Pick Telugu, Hindi or Kannada, open *Grandmother's letter* and read page 1. Press "Show my first letters" and watch them change.
 2. Tap any word to hear it, or press "Listen to this page".
 3. Finish the book, answer two questions about it, and read four street signs in letters you have just learned.
 
 ## What works now
 
-- **Three Telugu books and a Hindi story:** a short story in both languages, *Pedda Bala Siksha* (1901) and eight of Vemana's verses. Each page introduces up to four new letters. No account is needed.
+- **Books in three languages:** a short story in Telugu, Hindi and Kannada, *Pedda Bala Siksha* (1901), eight of Vemana's verses and three of Sarvajna's. Kannada is a beta: nobody who reads it has checked the text yet. Each page introduces up to four new letters. No account is needed.
 - **Tap any word** to hear it and see its meaning, or listen to the whole page while the words light up.
 - **Check your progress** by matching letters to their sounds. Letters you miss are introduced again later.
 - **Remember what you read.** Finishing a book asks two questions about it. Coming back on another day starts with one question about the last page you finished.
-- **Read real signs.** After the story you read a bus board, a shop board, a billboard and a book cover. The words weren't in the story, but you have met all their letters.
-- **Bookshelf and streak.** See how much of each book you can already read, continue where you stopped, and count the days you read in a row.
+- **Read real signs.** Each language has a bus board, a shop board, a billboard and a book cover. The words aren't in the story, but the story teaches all their letters. You can also try them before the story, with help on the letters you haven't met.
+- **A shelf for each language, and a streak.** See how much of each book you can already read, continue where you stopped, and count the days you read in a row.
 - **Look up a letter** in a guide that shows every letter with each vowel.
 
 ## Coming next
 
-- Kannada as a beta. Its letter table is written, and its story needs a Kannada reader to check it. Rahim's couplets in Hindi.
+- A check of the Kannada books by someone who reads Kannada, and Rahim's couplets in Hindi.
 - Uploading your own book as a PDF, a photo or text (Document AI).
 - Reading a line aloud, with the words that were heard lighting up (Saaras).
 - Telling the story back in your own words, then reading them in the letters you know (Dictate).

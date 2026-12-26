@@ -43,7 +43,7 @@ Work through the milestones in order. Start the next one only when the "Done whe
 **Why this order**
 
 - The API goes live first, because hosting is the least certain part and four later milestones need it.
-- Kannada letters move ahead of the Kannada story, so uploads work in all three languages on 27 December. The story waits because nobody has checked its text yet.
+- Kannada letters move ahead of the Kannada story, so uploads work in all three languages on 27 December. The story was due to wait for a reader, but the owner asked for it on 26 December, so it is out as a beta.
 - Read aloud comes before the retelling, because both use the same recorder.
 - B, C and D need no server. If hosting is slow, the day is not lost.
 
@@ -87,8 +87,9 @@ Token Factory, Voice Agents, Content Studio and Cowork have no job here. A produ
 ### Task 26: Verses in Hindi and Kannada
 
 - [ ] The owner corrects the 5 Rahim couplets. The 1926 text differs a little from the versions people remember, such as `प्रेम को` for `प्रेम का`.
-- [ ] A Kannada reader checks the 3 Sarvajna verses. Without one, they stay out.
-- [ ] Build both the same way as Vemana, one verse a page.
+- [x] Build the 3 Sarvajna verses, one verse a page. On 26 December the owner chose to put the Kannada story and verses on the shelf as a beta before a reader had checked them.
+- [ ] A Kannada reader checks the story and the 3 verses. The beta label stays until then.
+- [ ] Build the Rahim couplets the same way.
 
 ### Task 27: Read a real sign
 

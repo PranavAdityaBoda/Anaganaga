@@ -45,9 +45,9 @@ html { scroll-padding-top: 5rem; scrollbar-color: var(--orange) var(--peach); }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.55 var(--body); }
 main:focus, h2:focus { outline: none; }
 main { min-height: 70vh; }
-h1, h2, h3, p, ol, ul, figure { margin: 0; padding: 0; }
+h1, h2, h3, h4, p, ol, ul, figure { margin: 0; padding: 0; }
 ol, ul { list-style: none; }
-h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -.02em; text-wrap: balance; }
+h1, h2, h3, h4 { font-family: var(--display); font-weight: 700; letter-spacing: -.02em; text-wrap: balance; }
 button, a { color: inherit; font: inherit; }
 button { background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
 i { font-family: var(--reading); font-style: italic; }
@@ -58,11 +58,13 @@ i { font-family: var(--reading); font-style: italic; }
 /* Anek sits high in its line, so controls carry extra space on top. */
 .action { display: inline-block; min-height: 3.25rem; padding: 1rem 1.625rem .65rem; border-radius: var(--r-s); background: var(--ink); color: var(--paper); font-weight: 600; text-decoration: none; transition: background-color .2s, transform .2s var(--ease); }
 .action:active, .options button:active:enabled, .board button:active { transform: scale(.97); }
+.action.on, .action.on:hover { background: var(--rani); }
+.action:disabled { opacity: .6; cursor: default; }
 .quiet { display: inline-flex; align-items: center; min-height: 2.75rem; padding-top: .25rem; font-weight: 500; text-decoration: underline 1.5px; text-underline-offset: .3em; }
 @media (hover: hover) {
   .action:hover { background: var(--ink-soft); }
   .action.second:hover { background: var(--apricot-deep); }
-  .quiet:hover, h3 a:hover { text-decoration: underline 3px; text-decoration-color: var(--orange); text-underline-offset: .25em; }
+  .quiet:hover, h4 a:hover { text-decoration: underline 3px; text-decoration-color: var(--orange); text-underline-offset: .25em; }
 }
 
 /* Header: always solid, so the page never shows through it */
@@ -83,6 +85,14 @@ i { font-family: var(--reading); font-style: italic; }
 .twin > :last-child { color: var(--rani); clip-path: inset(-30% 105% -30% -5%); animation: wipe-in 3.6s 1.2s var(--ease) backwards; }
 @keyframes wipe-out { from, to { clip-path: inset(-30% -5% -30% -5%); } 22%, 78% { clip-path: inset(-30% -5% -30% 105%); } }
 @keyframes wipe-in { from, to { clip-path: inset(-30% 105% -30% -5%); } 22%, 78% { clip-path: inset(-30% -5% -30% -5%); } }
+.names { display: inline-grid; white-space: nowrap; }
+.names > span { grid-area: 1 / 1; }
+.names > :first-child { animation: name-away 5.2s 1.2s linear backwards; }
+.names > :not(:first-child) { color: var(--rani); clip-path: inset(-30% 105% -30% -5%); animation: name-by 2s 1.2s linear backwards; }
+.names > :nth-child(3) { animation-delay: 2.8s; }
+.names > :nth-child(4) { animation-delay: 4.4s; }
+@keyframes name-away { from { clip-path: inset(-30% -5% -30% -5%); } 7.7% { clip-path: inset(-30% -5% -30% 105%); } 50% { clip-path: inset(-30% -5% -30% 105%); } 50.01%, 92.3% { clip-path: inset(-30% 105% -30% -5%); } to { clip-path: inset(-30% -5% -30% -5%); } }
+@keyframes name-by { from { clip-path: inset(-30% 105% -30% -5%); } 20%, 80% { clip-path: inset(-30% -5% -30% -5%); } to { clip-path: inset(-30% -5% -30% 105%); } }
 @media (hover: hover) {
   :is(.brand, h1):hover .twin > :first-child { clip-path: inset(-30% -5% -30% 105%); animation: none; }
   :is(.brand, h1):hover .twin > :last-child { clip-path: inset(-30% -5% -30% -5%); animation: none; }
@@ -104,7 +114,7 @@ i { font-family: var(--reading); font-style: italic; }
 /* Hero: the headline, and the book open beside it */
 .hero { position: relative; display: grid; gap: 2.5rem; margin-inline: clamp(0rem, 1.5vw, 1.25rem); padding: clamp(2.75rem, 6vw, 5rem) calc(var(--gutter) - clamp(0rem, 1.5vw, 1.25rem)) clamp(3.5rem, 7vw, 6rem); overflow: hidden; border-radius: var(--r-l); background: var(--apricot); }
 /* The first letter of the alphabet, as big as the page. */
-.hero::before { content: "అ"; position: absolute; left: 24%; bottom: 0; transform: translateY(24%); font: 800 clamp(26rem, 60vw, 54rem)/1 var(--display); color: var(--apricot-deep); opacity: .55; pointer-events: none; }
+.hero::before { content: attr(data-letter); position: absolute; left: 24%; bottom: 0; transform: translateY(24%); font: 800 clamp(26rem, 60vw, 54rem)/1 var(--display); color: var(--apricot-deep); opacity: .55; pointer-events: none; }
 .hero > * { position: relative; min-width: 0; }
 .hero h1 { font-size: clamp(2.875rem, 6vw, 5.25rem); font-weight: 800; line-height: .98; letter-spacing: -.035em; }
 .pitch { max-width: 29rem; margin: 1.25rem 0 1.75rem; font-size: 1.25rem; line-height: 1.45; text-wrap: pretty; }
@@ -114,7 +124,17 @@ i { font-family: var(--reading); font-style: italic; }
 .spread { animation: rise .9s .1s var(--ease) backwards; }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
 
-.spread { align-self: center; display: grid; border-radius: var(--r-l); background: var(--paper); box-shadow: var(--lift); }
+.opened { align-self: center; display: grid; gap: 1rem; }
+.spreads { display: grid; }
+.spreads > * { grid-area: 1 / 1; min-width: 0; }
+.spreads > :not(.on) { visibility: hidden; }
+.picker { display: flex; flex-wrap: wrap; gap: .5rem; }
+.band .picker { margin-bottom: 1.5rem; }
+.picker button { min-height: 2.75rem; padding: .3rem 1.125rem 0; border-radius: var(--r-s); background: var(--peach); font-weight: 600; transition: background-color .2s; }
+.tint .picker button { background: var(--paper); }
+.picker button[aria-pressed=true] { background: var(--ink); color: var(--paper); }
+@media (hover: hover) { .picker button:hover:not([aria-pressed=true]) { background: var(--apricot-deep); } }
+.spread { align-self: stretch; display: grid; border-radius: var(--r-l); background: var(--paper); box-shadow: var(--lift); }
 .leaf { padding: 1.5rem; min-width: 0; }
 .leaf:last-child { display: flex; flex-direction: column; }
 .leaf .foot { display: flex; justify-content: space-between; margin-top: auto; padding-top: 1.5rem; color: var(--pencil); font-size: .9375rem; }
@@ -134,8 +154,8 @@ i { font-family: var(--reading); font-style: italic; }
 .intro h2 { font-size: clamp(2.125rem, 4.4vw, 3.5rem); line-height: 1.02; letter-spacing: -.03em; }
 .intro p { max-width: 30rem; margin-top: 1rem; font-size: 1.125rem; text-wrap: pretty; }
 
-.growth { display: grid; justify-items: start; gap: .5rem; }
-.growth .story { max-width: none; font-size: clamp(1.75rem, 4.7vw, 4rem); line-height: 1.6; letter-spacing: -.01em; }
+.growth { display: grid; justify-items: start; align-content: start; gap: .5rem; }
+.growth .story { justify-self: stretch; max-width: none; font-size: clamp(1.75rem, 4.7vw, 4rem); line-height: 1.6; letter-spacing: -.01em; }
 .growth .meaning { font-size: 1.25rem; }
 .growth .action { margin-top: 1.25rem; }
 
@@ -150,16 +170,21 @@ i { font-family: var(--reading); font-style: italic; }
 .board button[aria-pressed=true] { background: var(--ink); color: var(--paper); }
 @media (hover: hover) { .board button:hover:not([aria-pressed=true]) { background: var(--apricot); color: var(--ink); } }
 
-.shelf li { display: grid; gap: 2rem; padding: 1.5rem; border-radius: var(--r-l); background: var(--peach); }
-.tint .shelf li { background: var(--paper); }
-.shelf li + li { margin-top: 1rem; }
-.jacket { position: relative; display: block; width: 12rem; aspect-ratio: 3 / 4; padding: 1.25rem 1rem 1rem 1.75rem; overflow: hidden; border-radius: 6px 14px 14px 6px; background: var(--orange); box-shadow: var(--lift); text-decoration: none; transition: transform .4s var(--ease); }
-.jacket::before { content: ""; position: absolute; inset: 0 auto 0 0; width: .75rem; background: var(--rani); }
-.jacket span { position: relative; font: 700 1.625rem/1.35 var(--display); }
-.jacket b { position: absolute; right: -.08em; bottom: -.3em; font: 800 11rem/1.2 var(--display); color: var(--apricot); }
+/* A shelf per language. On a phone each book gets its own board. */
+.rack + .rack { margin-top: 3rem; }
+.rack header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1.5rem; margin-bottom: 1rem; }
+.rack h3 { font-size: clamp(1.75rem, 3.4vw, 2.5rem); line-height: 1.3; }
+.rack h3 span { margin-left: .35em; color: var(--rani); }
+.shelf { position: relative; overflow: hidden; border-radius: var(--r-l); background: var(--paper); }
+.shelf li { display: grid; grid-template-columns: 7rem minmax(0, 1fr); align-items: end; gap: 1.25rem; padding: 1.5rem 1.25rem 0; border-bottom: .625rem solid var(--ink); }
+.shelf li > div { align-self: center; padding-bottom: 1.25rem; }
+.jacket { container-type: inline-size; position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 6px 14px 14px 6px; background: var(--orange); box-shadow: var(--lift); text-decoration: none; transition: transform .4s var(--ease); }
+.jacket::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 6cqi; background: var(--rani); }
+.jacket span { position: relative; display: block; margin: 10cqi 8cqi 0 15cqi; font: 700 13.5cqi/1.35 var(--display); }
+.jacket b { position: absolute; right: -.08em; bottom: -.3em; font: 800 92cqi/1.2 var(--display); color: var(--apricot); }
 @media (hover: hover) { .shelf li:hover .jacket { transform: rotate(-2deg) translateY(-4px); } }
-.shelf h3 { font-size: clamp(1.75rem, 3.4vw, 2.5rem); line-height: 1.1; }
-.shelf h3 a { text-decoration: none; }
+.shelf h4 { font-size: 1.5rem; line-height: 1.15; }
+.shelf h4 a { text-decoration: none; }
 .native { font: 400 1.375rem/1.7 var(--reading); }
 .blurb { max-width: 30rem; margin: .5rem 0; font-size: 1.125rem; }
 .blurb:empty { display: none; }
@@ -359,7 +384,6 @@ figure p { font: 400 1.375rem/1.7 var(--reading); }
 
 @media (min-width: 40rem) {
   .tests { grid-template-columns: 1fr 1fr; }
-  .shelf li { grid-template-columns: 12rem minmax(0, 1fr); align-items: center; padding: clamp(1.5rem, 4vw, 3rem); gap: clamp(2rem, 5vw, 4rem); }
   .board { grid-template-columns: repeat(5, 1fr); }
   article { padding: 2.5rem; }
 }
@@ -370,6 +394,14 @@ figure p { font: 400 1.375rem/1.7 var(--reading); }
   .leaf ul { grid-template-columns: 1fr; }
   .leaf li { grid-template-columns: 1fr auto; align-items: center; padding: .4rem .875rem .15rem; }
   .leaf .story { font-size: 1.625rem; }
+  /* Wide enough for the books to stand side by side on one board. */
+  .shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .shelf::before { content: ""; position: absolute; inset: 0 0 auto; height: 16.75rem; border-bottom: .75rem solid var(--ink); background: var(--apricot); }
+  .shelf li { position: relative; grid-template: 16.75rem 1fr / minmax(0, 1fr); gap: 0; padding: 0 clamp(1.25rem, 2.5vw, 2.25rem); border: 0; }
+  /* The descriptions differ in length, so the page counts and buttons line up at the bottom. */
+  .shelf li > div { align-self: stretch; display: flex; flex-direction: column; padding: 2rem 0 1.75rem; }
+  .shelf .under { margin-top: auto; }
+  .jacket { width: 10.5rem; }
   .letterbox { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
   .board button { min-height: 6rem; font-size: 2.5rem; }
 }

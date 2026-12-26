@@ -2,7 +2,7 @@ import { deepStrictEqual as eq, ok } from 'node:assert'
 import { existsSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import {
-  alphabet, fadeWord, formsOf, letterCards, makeQuiz, nextSigns, readableShare, romanise, signsOf, splitWord, tokens, without,
+  alphabet, fadeWord, formsOf, letterCards, makeQuiz, nextSigns, readableShare, romanise, saidIt, signsOf, splitWord, tokens, without,
 } from '../web/engine.js'
 
 const TE = 'te-IN'
@@ -124,16 +124,20 @@ test('sounds spelled the same in English are never rivals', () => {
   eq(quiz[0].options.filter((o) => o.roman === 'te').length, 1)
 })
 
-test('every scene uses only letters the story taught, in words the story never used', () => {
-  const book = JSON.parse(readFileSync(new URL('../web/books/te-sample/book.json', import.meta.url), 'utf8'))
-  const known = new Set()
-  for (const p of book.pages) for (const s of nextSigns(p.text, known, book.lang)) known.add(s)
-  const used = new Set(book.pages.flatMap((p) => wordsOf(p.text)))
-  ok(book.scenes.length)
-  for (const { kind, ask, text, meaning } of book.scenes) {
-    eq(readableShare(text, known, book.lang), 1, text)
-    ok(wordsOf(text).some((w) => !used.has(w)), text)
-    ok(ask && meaning && existsSync(new URL(`../web/scenes/${kind}.svg`, import.meta.url)), text)
+test('every sign uses only letters its story taught, in words the story never used', () => {
+  for (const id of ['te-sample', 'hi-sample', 'kn-sample']) {
+    const book = JSON.parse(readFileSync(new URL(`../web/books/${id}/book.json`, import.meta.url), 'utf8'))
+    const known = new Set()
+    for (const p of book.pages) for (const s of nextSigns(p.text, known, book.lang)) known.add(s)
+    const words = (text) => tokens(text, book.lang).filter((t) => t.isWord).map((t) => t.text)
+    const used = new Set(book.pages.flatMap((p) => words(p.text)))
+    eq(book.scenes.length, 4, id)
+    for (const { kind, ask, text, meaning } of book.scenes) {
+      eq(readableShare(text, known, book.lang), 1, text)
+      ok(words(text).some((w) => !used.has(w)), text)
+      ok(words(text).every((w) => existsSync(new URL(`../web/books/${id}/audio/${book.audio[w]}`, import.meta.url))), text)
+      ok(ask && meaning && existsSync(new URL(`../web/scenes/${kind}.svg`, import.meta.url)), text)
+    }
   }
 })
 
@@ -164,4 +168,11 @@ test('a longer quiz can be asked for', () => {
   const shown = new Set()
   for (const p of pages) for (const s of nextSigns(p, shown, TE)) shown.add(s)
   eq(makeQuiz(pages.join(' '), shown, [...shown], TE, () => 0.4, 8).length, 8)
+})
+
+test('checks a spoken sign against what Saaras heard', () => {
+  const right = [['వడ', 'వడా.', TE], ['కాకినాడ', 'కాకినాడ.', TE], ['వాన', 'అది వాన.', TE], ['नासिक', 'नासिक।', 'hi-IN'], ['सपना', 'सप ना।', 'hi-IN'], ['ವಡೆ', 'ವಡೆ.', 'kn-IN']]
+  const wrong = [['వడ', 'వాడా.', TE], ['వాన', 'వన.', TE], ['తెనాలి', 'తినాలి.', TE], ['सपना', 'सपनी।', 'hi-IN'], ['सपना', 'सपन।', 'hi-IN'], ['ನದಿ', 'ನಾದಿ.', 'kn-IN'], ['ವಡೆ', '', 'kn-IN'], ['ವಡೆ', 'vade', 'kn-IN']]
+  for (const [text, said, lang] of right) ok(saidIt(text, said, lang), `${text} ${said}`)
+  for (const [text, said, lang] of wrong) ok(!saidIt(text, said, lang), `${text} ${said}`)
 })

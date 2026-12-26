@@ -1,5 +1,5 @@
 {
-  "blurb": "In Hindi. Ravi finds a letter from his grandmother in an old box, and teaches himself to read it.",
+  "blurb": "Ravi finds a letter from his grandmother in an old box, and teaches himself to read it.",
   "1": {
     "translation": "Ravi speaks Hindi well. He talks to his mother only in Hindi. But he can't read it. One day, he found an old box in the house.",
     "meanings": {
@@ -211,5 +211,31 @@
       "answer": 1,
       "evidence": "बक्से में सबसे नीचे एक किताब थी।"
     }
-  }
+  },
+  "scenes": [
+    {
+      "kind": "bus",
+      "ask": "Where is this bus going?",
+      "text": "नासिक",
+      "meaning": "Nashik, a city in Maharashtra"
+    },
+    {
+      "kind": "stall",
+      "ask": "What does this stall sell?",
+      "text": "नमकीन",
+      "meaning": "Namkeen, salty fried snacks"
+    },
+    {
+      "kind": "billboard",
+      "ask": "What is this film called?",
+      "text": "सपना",
+      "meaning": "\"Dream\""
+    },
+    {
+      "kind": "book",
+      "ask": "What does the book cover say?",
+      "text": "कविता",
+      "meaning": "Poetry"
+    }
+  ]
 }

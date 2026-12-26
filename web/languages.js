@@ -73,11 +73,16 @@ export const LANGS = {
   },
 }
 
+// Each language's name in its own script, for the bookshelf.
+LANGS['te-IN'].native = 'తెలుగు'
+LANGS['hi-IN'].native = 'हिन्दी'
+
 // Kannada has the same letters as Telugu in the same order, 128 places later.
 const kannada = (table) => Object.fromEntries(Object.entries(table).map(([k, v]) => [String.fromCharCode(k.charCodeAt(0) + 0x80), v]))
 const te = LANGS['te-IN']
 LANGS['kn-IN'] = {
   name: 'Kannada',
+  native: 'ಕನ್ನಡ',
   title: 'ಕನ್ನಡ ಅಕ್ಷರಗಳು',
   base: 0x0c80,
   beta: true,

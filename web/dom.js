@@ -18,6 +18,10 @@ export function glide(box, item) {
   box.style.setProperty('--w', `${item.offsetWidth}px`)
 }
 
+// The app's name, wiped through each script once.
+export const names = () => el('span', { class: 'names' }, el('span', {}, 'Anaganaga'),
+  ...[['te', 'అనగనగా'], ['hi', 'अनगनगा'], ['kn', 'ಅನಗನಗಾ']].map(([lang, name]) => el('span', { lang, 'aria-hidden': 'true' }, name)))
+
 // A heading in English and in its own script. One wipes into the other and back, once.
 export const twin = (english, native, lang) => el('span', { class: 'twin' },
   el('span', {}, english), el('span', { lang, 'aria-hidden': 'true' }, native))

@@ -412,8 +412,33 @@
   }
  ],
  "english": "Grandmother’s letter",
- "blurb": "In Hindi. Ravi finds a letter from his grandmother in an old box, and teaches himself to read it.",
- "scenes": [],
+ "blurb": "Ravi finds a letter from his grandmother in an old box, and teaches himself to read it.",
+ "scenes": [
+  {
+   "kind": "bus",
+   "ask": "Where is this bus going?",
+   "text": "नासिक",
+   "meaning": "Nashik, a city in Maharashtra"
+  },
+  {
+   "kind": "stall",
+   "ask": "What does this stall sell?",
+   "text": "नमकीन",
+   "meaning": "Namkeen, salty fried snacks"
+  },
+  {
+   "kind": "billboard",
+   "ask": "What is this film called?",
+   "text": "सपना",
+   "meaning": "“Dream”"
+  },
+  {
+   "kind": "book",
+   "ask": "What does the book cover say?",
+   "text": "कविता",
+   "meaning": "Poetry"
+  }
+ ],
  "audio": {
   "रवि": "de57de5b610e60c4.mp3",
   "हिंदी": "45bad524cde0370c.mp3",
@@ -513,6 +538,10 @@
   "दी": "91a386812ed0edac.mp3",
   "नीचे": "efebc3a711f577ee.mp3",
   "पहला": "1a53c6e0153467e5.mp3",
-  "खोला": "c7f70256e1f85b31.mp3"
+  "खोला": "c7f70256e1f85b31.mp3",
+  "नासिक": "5b236219795d4cf4.mp3",
+  "नमकीन": "f5d00176c7fee34b.mp3",
+  "सपना": "d0959f62393ae906.mp3",
+  "कविता": "a325442209e84874.mp3"
  }
 }

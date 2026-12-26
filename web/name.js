@@ -1,4 +1,4 @@
-import { el, twin } from './dom.js'
+import { el, names } from './dom.js'
 import { wait, writeIn } from './ink.js'
 import { mixed } from './story.js'
 
@@ -16,12 +16,12 @@ export function written(text, props) {
 
 export function namePage(root, href) {
   root.replaceChildren(el('div', { class: 'band name' },
-    el('h1', {}, twin('Anaganaga', 'అనగనగా', 'te')),
+    el('h1', {}, names()),
     el('div', {},
       el('p', { class: 'lead' }, 'It’s Telugu for “once upon a time”, the way stories begin.'),
       el('p', {}, 'One children’s story that many Telugu families know starts like this:'),
       written('అనగనగా ఒక రాజు. ఆ రాజుకి ఏడుగురు కొడుకులు.', { class: 'story' }),
       el('p', { class: 'meaning' }, 'Once upon a time there was a king. The king had seven sons.'),
-      el('p', {}, 'If you grew up with Telugu, you may have heard that word long before you could read it. The stories here start the same way, with words you know by ear, and then teach you their letters.'),
+      el('p', {}, 'If you grew up with Telugu, you may have heard that word long before you could read it. The stories here start the same way, with words you know by ear, and then teach you their letters. There are stories in Hindi and Kannada too, for people who grew up with those.'),
       el('a', { class: 'action', href }, 'Read a story'))))
 }
