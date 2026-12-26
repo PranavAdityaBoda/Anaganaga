@@ -1,11 +1,11 @@
 import { el, twin } from './dom.js'
-import { romanise } from './engine.js'
+import { romanise, signsOf } from './engine.js'
 import { LANGS } from './languages.js'
 import { shownSigns } from './progress.js'
 
 // Every letter of a script, in all its shapes, built from the same table the stories use.
 export function guide(root, lang, state, books) {
-  const { name, title, base, consonants, vowels, vowelSigns, notes, joined, beta } = LANGS[lang]
+  const { name, title, base, consonants, vowels, vowelSigns, notes, joined, beta, joins, changed = {} } = LANGS[lang]
   const short = lang.slice(0, 2)
   const met = shownSigns(state.stats, lang)
   const at = (n) => String.fromCharCode(base + n)
@@ -44,9 +44,11 @@ export function guide(root, lang, state, books) {
     section('Vowels on their own', 'These are used when a word starts with a vowel.',
       el('ul', { class: 'cells' }, ...Object.keys(vowels).map((v) => cell('li', {}, v, notes[v], v)))),
     section(...(joined
-      ? ['Letters joined together', 'When two consonants meet with no vowel between them, they join. The first one usually loses its upright line.']
-      : ['Letters written underneath', 'When two consonants meet with no vowel between them, the second one goes below the first, often in a new shape.']),
-      el('ul', { class: 'cells' }, ...Object.keys(consonants).map((c) => cell('li', {}, c + virama + c, '', virama + c)))),
+      ? ['Letters joined together', 'When two consonants meet with no vowel between them, they join. The first one usually loses its upright line. These are common ones.']
+      : ['Letters written underneath', 'When two consonants meet with no vowel between them, the second one goes below the first, often in a new shape. These are common ones.']),
+      el('ul', { class: 'cells' }, ...joins.split(' ').map((j) => cell('li', {}, j, '', signsOf(j, lang)[1])))),
+    Object.keys(changed).length ? section(joined ? 'Joins that look different' : 'When “r” comes first', joined ? 'These don’t look like the letters they’re made of.' : 'This is the exception. The first letter becomes the small mark at the end.',
+      el('ul', { class: 'cells' }, ...Object.entries(changed).map(([j, note]) => cell('li', {}, j, note, signsOf(j, lang)[1])))) : '',
     section('Extra endings', 'These add a sound after the vowel.',
       el('ul', { class: 'cells' },
         joined ? cell('li', {}, `${first}${nasal}`, 'said through the nose', nasal) : null,

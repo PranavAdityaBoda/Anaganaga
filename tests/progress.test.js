@@ -1,7 +1,7 @@
 import { deepStrictEqual as eq } from 'node:assert'
 import { test } from 'node:test'
 import {
-  finishPage, learnedSigns, recordAnswer, returnQuestion, showSigns, shownSigns, streak,
+  absorb, closingPages, finishPage, forgottenSigns, learnedSigns, recordAnswer, returnQuestion, showSigns, shownSigns, streak,
 } from '../web/progress.js'
 
 test('streak', () => {
@@ -51,4 +51,38 @@ test('coming back on another day asks about the last finished page, once', () =>
   eq(ask(2, ['b:1'], { read: '2026-12-26' }), null) // it has no question
   eq(ask(0, ['b:0'], { read: '2026-12-26' }), null)
   eq(ask(1, ['b:0'], {}), null)
+})
+
+test('a letter missed twice is remembered as forgotten until it is shown again', () => {
+  let s = showSigns({}, ['మ', 'అ'])
+  for (const page of ['a:0', 'a:1']) s = recordAnswer(s, ['మ'], page, false)
+  eq([...forgottenSigns(s, 'te-IN')], ['మ'])
+  eq(forgottenSigns(showSigns(s, ['మ']), 'te-IN').size, 0)
+})
+
+test('questions at the end reach every page, the last one too', () => {
+  const book = { id: 'b', pages: Array(5).fill({ question: { q: 'Who?' } }) }
+  const recall = {}
+  const rounds = []
+  for (let n = 0; n < 3; n++) {
+    const asked = closingPages(book, recall)
+    asked.forEach((i) => (recall[`b:${i}`] = true))
+    rounds.push(asked)
+  }
+  eq(rounds[0], [2, 4])
+  eq(rounds.flat().sort(), [0, 1, 2, 3, 4])
+  eq(closingPages(book, recall).length, 2) // all answered, so they start again
+  const long = { id: 'l', pages: [{ question: null }, ...Array(13).fill({ question: { q: 'Who?' } })] }
+  eq(closingPages(long, {}).length, 4)
+  eq(closingPages(long, {}).at(-1), 13)
+})
+
+test('another tab’s changes are taken in without replacing an open book', () => {
+  const place = { page: 1, opened: {} }
+  const state = { stats: {}, books: { a: place } }
+  absorb(state, { stats: { మ: { shown: true } }, books: { a: { page: 1, opened: { 0: ['మ'] } }, b: { page: 3 } } })
+  eq(state.books.a === place, true)
+  eq(place.opened, { 0: ['మ'] })
+  eq(state.books.b.page, 3)
+  eq(Object.keys(state.stats), ['మ'])
 })

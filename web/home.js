@@ -49,12 +49,14 @@ function openSpread(book, number) {
     el('div', { class: 'leaf' }, el('p', { class: 'note' }, 'New letters'), el('ul', {}, ...letters)),
     el('div', { class: 'leaf' }, text, el('p', { class: 'meaning' }, page.translation),
       el('p', { class: 'foot' }, el('span', {}, `${book.english}, in ${LANGS[lang].name}`), el('span', {}, `Page ${number}`))))
-  async function play() {
+  // `going` turns false when the reader presses Stop.
+  async function play(going) {
     await document.fonts.load('1em Tiro', page.text).catch(() => {})
     setLines(text, syllables, known)
     await wait(1300)
     const met = new Set()
     for (const sign of fresh) {
+      if (!going()) return
       met.add(sign)
       const card = letters.find((l) => l.signs.includes(sign))
       letters.forEach((l) => l.classList.toggle('current', l === card))
@@ -83,11 +85,17 @@ function openBooks(firsts, onTurn, choose) {
   const spreads = firsts.map((book, i) => openSpread(book, i + 1))
   const stack = el('div', { class: 'spreads' }, ...spreads.map((s) => s.node))
   const pick = picker(firsts.map((b) => b.lang), (lang) => {
-    run++
-    turn(firsts.findIndex((b) => b.lang === lang))
+    start([firsts.findIndex((b) => b.lang === lang)])
     choose(lang)
   })
+  const stop = el('button', { class: 'quiet stop', type: 'button', onclick: () => (playing ? end() : start(firsts.map((_, i) => i))) })
   let run = 0
+  let playing = false
+  function end() {
+    run++
+    playing = false
+    stop.textContent = 'Play again'
+  }
   function turn(i) {
     const fresh = openSpread(firsts[i], i + 1)
     spreads[i].node.replaceWith(fresh.node)
@@ -95,18 +103,24 @@ function openBooks(firsts, onTurn, choose) {
     spreads.forEach((s) => s.node.classList.toggle('on', s === fresh))
     pick.press(firsts[i].lang)
     onTurn(firsts[i].lang)
-    return fresh.play()
+    const mine = run
+    return fresh.play(() => mine === run)
   }
-  async function tour() {
+  async function start(order) {
     const mine = ++run
-    for (let i = 0; i < firsts.length; i++) {
-      await turn(i)
-      if (still()) return
-      await wait(2600)
+    playing = true
+    stop.textContent = 'Stop'
+    for (const [n, i] of order.entries()) {
+      if (n) await wait(2600)
       if (mine !== run || !stack.isConnected) return
+      await turn(i)
+      if (mine !== run) return
+      if (still()) break
     }
+    end()
   }
-  return { node: el('div', { class: 'opened' }, stack, pick.node), tour }
+  pick.node.append(stop)
+  return { node: el('div', { class: 'opened' }, stack, pick.node), tour: () => start(firsts.map((_, i) => i)) }
 }
 
 // One sentence going from English letters to the script, a few letters at a time,
@@ -117,7 +131,7 @@ const LINES = {
   'kn-IN': { text: 'ದೇಶ ಸುತ್ತು, ಕೋಶ ಓದು.', meaning: 'Travel the country, read books.' },
 }
 
-function growth(lang, again) {
+function growth(lang, again, stop) {
   const LINE = LINES[lang]
   const line = el('p', { class: 'story' })
   const all = new Set(signsOf(LINE.text, lang))
@@ -146,8 +160,9 @@ function growth(lang, again) {
     }
   }
   reset()
+  const toggle = el('button', { class: 'action second', type: 'button', onclick: () => (toggle.textContent === 'Stop' ? halt() : again()) }, 'Watch it again')
   const panel = el('div', { class: 'growth' }, line, el('p', { class: 'meaning' }, LINE.meaning),
-    el('button', { class: 'action second', type: 'button', onclick: again }, 'Watch it again'))
+    toggle)
   document.fonts.load('1em Tiro', LINE.text).then(() => {
     let width = 0
     new ResizeObserver(([box]) => {
@@ -155,12 +170,17 @@ function growth(lang, again) {
       width = box.contentRect.width
     }).observe(line)
   })
-  return { node: panel, play }
+  const halt = () => {
+    run++
+    stop()
+    toggle.textContent = 'Watch it again'
+  }
+  return { node: panel, play, halt, press: (on) => (toggle.textContent = on ? 'Stop' : 'Watch it again') }
 }
 
 // The sentence of each language in turn, once it is on screen. Choosing a language stays on it.
 function sentences(langs, first, choose) {
-  const panels = langs.map((lang) => growth(lang, () => select(lang)))
+  const panels = langs.map((lang) => growth(lang, () => select(lang), () => run++))
   const pick = picker(langs, choose)
   const stack = el('div', { class: 'spreads' }, ...panels.map((p) => p.node))
   let run = 0
@@ -171,18 +191,24 @@ function sentences(langs, first, choose) {
     panels.forEach((p, n) => p.node.classList.toggle('on', n === i))
     pick.press(langs[i])
   }
+  async function play() {
+    const mine = run
+    panels[at].press(true)
+    await panels[at].play()
+    if (mine === run) panels[at].press(false)
+  }
   function select(lang) {
     run++
     show(langs.indexOf(lang))
-    if (seen) panels[at].play()
+    if (seen) play()
   }
   show(at)
   whenSeen(stack, async () => {
     seen = true
     const mine = ++run
     for (let n = 1; ; n++) {
-      await panels[at].play()
-      if (n === langs.length || still()) return
+      await play()
+      if (mine !== run || n === langs.length || still()) return
       await wait(3000)
       if (mine !== run || !stack.isConnected) return
       show((at + 1) % langs.length)
@@ -192,12 +218,12 @@ function sentences(langs, first, choose) {
 }
 
 // Every letter the book teaches. Ones the reader has met are filled in.
-function board(book, taught, met) {
+function board(book, taught, met, books) {
   const short = book.lang.slice(0, 2)
   const says = el('div', { class: 'says', role: 'status' })
-  const text = allText(book)
-  const all = taught.at(-1).known
-  const words = mixed(text, book.lang, new Set()).nodes.flatMap((n) => [...(n.querySelectorAll?.('.group > span') ?? [])]).filter((w) => w.dataset.native)
+  const all = new Set([...taught.at(-1).known, ...met]) // letters met in other books belong here too
+  const shelf = [book, ...books.filter((b) => b.lang === book.lang && b !== book)]
+  const words = mixed(shelf.map(allText).join(' '), book.lang, new Set()).nodes.flatMap((n) => [...(n.querySelectorAll?.('.group > span') ?? [])]).filter((w) => w.dataset.native)
   const tiles = alphabet(all, book.lang).map(({ sign, glyph, forms }) => {
     const page = taught.findIndex(({ fresh }) => fresh.includes(sign))
     const [, sound, note] = describe(sign, glyph, book.lang)
@@ -207,7 +233,7 @@ function board(book, taught, met) {
       says.replaceChildren(
         el('b', { lang: short }, glyph),
         el('p', {}, el('i', {}, sound), note ? `${note[0].toUpperCase()}${note.slice(1)}` : ''),
-        el('p', {}, `You meet it on page ${page + 1}, in ${word.textContent}, ${meaning(book, word.dataset.native)}.`),
+        el('p', {}, `${page < 0 ? 'You met it in another book' : `You meet it on page ${page + 1}`}, in ${word.textContent}, ${meaning(shelf, word.dataset.native)}.`),
         forms.length ? pairs(forms, book.lang) : '')
     } }, glyph)
     return tile
@@ -215,7 +241,7 @@ function board(book, taught, met) {
   tiles[0].click()
   return el('div', { class: 'letterbox' }, says, el('div', { class: 'board' }, ...tiles))
 }
-const meaning = (book, word) => `“${book.pages.map((p) => p.meanings?.[word]).find(Boolean) ?? word}”`
+const meaning = (books, word) => `“${books.flatMap((b) => b.pages).map((p) => p.meanings?.[word]).find(Boolean) ?? word}”`
 
 function entry(book, at, known) {
   const status = at?.done ? 'Finished' : at ? `You’re on page ${at.page + 1}` : 'Not started'
@@ -227,7 +253,7 @@ function entry(book, at, known) {
       el('p', { class: 'native' }, ...mixed(book.title, book.lang, known).nodes),
       el('p', { class: 'blurb' }, book.blurb ?? '',
         ...(book.credit ?? []).flatMap(([label, href]) => [' ', el('a', { href, rel: 'noopener', target: '_blank' }, label)])),
-      el('p', { class: 'under' }, `${count(book.pages.length, 'page')}. ${status}${known.size ? `, ${share(book, known)}% in ${LANGS[book.lang].name} script for you` : ''}.`),
+      el('p', { class: 'under' }, `${book.level ? `${book.level}. ` : ''}${count(book.pages.length, 'page')}. ${status}${known.size ? `, ${share(book, known)}% in ${LANGS[book.lang].name} script for you` : ''}.`),
       el('div', { class: 'actions' },
         el('a', { class: 'action', href }, at?.done ? 'Read it again' : at ? 'Continue reading' : 'Start reading'))))
 }
@@ -260,7 +286,7 @@ function tests(book, latest, known) {
 const QUESTIONS = [
   ['Do I need to speak the language?', 'It works best if you understand it when it’s spoken, because you can hear each word in your head before you can read it. If you don’t, every page has an English translation and a meaning for each word.'],
   ['Do I need an account?', 'No. Your place and your letters are saved in this browser, on this device.'],
-  ['What if I forget a letter?', 'Miss it twice in a row and it goes back to English letters. The story teaches it to you again later.'],
+  ['What if I forget a letter?', 'Miss it twice in a row and it goes back to English letters. The next page that uses it teaches it to you again, even one you’ve already read.'],
   ['Can I skip the tests?', 'Yes. Every page has a link to the next one, so you can just keep reading.'],
 ]
 
@@ -312,7 +338,7 @@ export function home(root, books, state, { save, saves, today }) {
     lead.textContent = known.size
       ? `The dark ones are yours. ${mastered ? `You’ve got ${mastered} of them right more than once.` : 'Get one right on two pages, or on a page and in a test, and it counts as learned.'}`
       : 'You won’t memorise a chart. Each letter arrives inside a word you already know.'
-    letters.replaceChildren(board(book, taught, known), el('a', { class: 'quiet more', href: `#/guide/${lang}` }, `See all ${name} letters`))
+    letters.replaceChildren(board(book, taught, known, books), el('a', { class: 'quiet more', href: `#/guide/${lang}` }, `See all ${name} letters`))
   }
   fill(lang)
 
@@ -340,7 +366,7 @@ export function home(root, books, state, { save, saves, today }) {
     el('section', { class: 'band wide tint', id: 'stories' },
       el('div', { class: 'intro' },
         el('h2', {}, 'Stories'),
-        el('p', {}, 'Go to the shelf of the language you speak. Start with its short story, then read the rest of the shelf.')),
+        el('p', {}, 'Go to the shelf of the language you speak. Start with its short story, then go along the shelf. Each book says how hard it is.')),
       el('div', {},
         ...langs.map((l) => rack(l, books, state)),
         state.pages.length ? el('p', { class: 'tally' }, [

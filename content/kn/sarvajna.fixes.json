@@ -1,5 +1,6 @@
 {
   "blurb": "Three short verses by Sarvajna, the wandering Kannada poet. Each page is one verse.",
+  "level": "Harder",
   "1": {
     "translation": "Words bring laughter and good talk. Words bring enmity and killing. Words bring the world all its wealth. Speech itself is a ruby, says Sarvajna.",
     "meanings": {
@@ -41,7 +42,7 @@
       "ಸರ್ವಜ್ಞ": "Sarvajna, the poet's own name"
     },
     "question": {
-      "q": "What does Sarvajna question in this verse?",
+      "q": "What does Sarvajna question when he says we all share one earth?",
       "options": [
         "Long journeys",
         "Caste and clan",

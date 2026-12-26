@@ -127,7 +127,7 @@ After a book, the reader says in their own language what happened. Dictate clean
 
 ### Task 25: Read a line aloud
 
-**Done early (26 Dec):** reading a sign aloud, with `POST /api/hear?lang=` returning `{ text }`, `saidIt()` in `web/engine.js`, the recorder in `web/speak.js` and a shared limit of `DAILY_CLIPS` recordings a day. The steps below extend it to a line of a story.
+**Done early (26 Dec):** reading a sign aloud, with `POST /api/hear?lang=` returning `{ text }`, `saidIt()` in `web/engine.js`, the recorder in `web/speak.js` and a shared limit of `DAILY_CLIPS` recordings a day, plus 10 a minute and 80 a day for each address. The steps below extend it to a line of a story.
 
 **Files:** Create `web/speak.js`; modify `server/main.py`, `web/reader.js`, `web/engine.js`, `tests/test_api.py`, `tests/engine.test.js`. Uses the limits from Task 14 and the size, file type and silence checks from Task 19.
 

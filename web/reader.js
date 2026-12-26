@@ -1,22 +1,23 @@
 import { el, twin } from './dom.js'
-import { alphabet, letterCards, makeQuiz, nextSigns, readableShare, romanise, saidIt, signsOf, splitWord, tokens, without } from './engine.js'
+import { alphabet, lesson, letterCards, makeQuiz, readableShare, romanise, saidIt, signsOf, splitWord, tokens, without } from './engine.js'
 import { still, wait, writeIn } from './ink.js'
 import { LANGS } from './languages.js'
-import { finishPage, learnedSigns, recordAnswer, returnQuestion, showSigns, shownSigns } from './progress.js'
+import { closingPages, finishPage, forgottenSigns, learnedSigns, recordAnswer, returnQuestion, showSigns, shownSigns } from './progress.js'
 import { canRecord, hear, record, wake } from './speak.js'
-import { firstLine, mixed, setLines } from './story.js'
+import { bestLine, mixed, setLines } from './story.js'
 
 const today = () => new Date().toLocaleDateString('en-CA') // YYYY-MM-DD, local time
 
 // A vowel sign or a lower letter means nothing alone, so it is shown in a syllable.
 export function describe(sign, example, lang) {
-  const { base, consonants, vowels, vowelSigns, joined, notes = {} } = LANGS[lang]
+  const { base, consonants, vowels, vowelSigns, joined, arkavattu, notes = {} } = LANGS[lang]
   if (sign in consonants) return [sign, `${consonants[sign]}a`, notes[sign] ?? '']
   if (sign in vowels) return [sign, vowels[sign], notes[sign] ?? '']
   const sound = romanise(example, lang)[0]
   const before = without(example, sign, lang)
   if (sign in vowelSigns) return [example, sound, `${before} ending in “${vowelSigns[sign]}”`]
   if (sign.length > 1 && joined) return [example, sound, `joined to “${consonants[sign.slice(1)]}”, with no “a” between them`]
+  if (sign.length > 1 && arkavattu && example.startsWith(arkavattu)) return [example, sound, '“r” is said first but written last']
   if (sign.length > 1) return [example, sound, `${before} with a small “${consonants[sign.at(-1)]}” underneath`]
   if (sign.charCodeAt(0) - base === 1) return [example, sound, `${before} said through the nose`]
   if (sign.charCodeAt(0) - base === 2) return [example, sound, `${before} with a ${joined ? 'dot' : 'circle'}, which adds “n” or “m”`]
@@ -47,7 +48,14 @@ export function openBook(root, book, index, state, { save, go, test }) {
   save()
 
   const hint = book.audio ? 'Tap a word for its sound and meaning' : 'Tap any word for its meaning'
-  const footnote = el('div', { class: 'footnote', role: 'status' }, hint)
+  const footnote = el('div', { class: 'footnote idle', role: 'status' }, hint)
+  // On a phone the meaning can take two lines, and the buttons move up to clear it.
+  function note(...content) {
+    footnote.hidden = false
+    footnote.classList.remove('idle')
+    footnote.replaceChildren(...content)
+    sheet.style.setProperty('--foot', `${footnote.offsetHeight + 16}px`)
+  }
   const { nodes, syllables } = mixed(page.text, lang, known, explain)
   const story = el('p', { class: 'story' }, ...nodes)
 
@@ -84,8 +92,7 @@ export function openBook(root, book, index, state, { save, go, test }) {
     } catch (error) {
       if (error.name === 'AbortError') return // stopped before it began
       hush()
-      footnote.hidden = false
-      return footnote.replaceChildren('The sound didn’t load. Check your connection, then try again.')
+      return note('The sound didn’t load. Check your connection, then try again.')
     }
     const words = [...story.querySelectorAll('.word')]
     const follow = () => {
@@ -101,11 +108,13 @@ export function openBook(root, book, index, state, { save, go, test }) {
     if (listen) hush()
     const again = word.getAttribute('aria-pressed') === 'true'
     story.querySelector('[aria-pressed]')?.removeAttribute('aria-pressed')
-    footnote.hidden = false
-    if (again) return footnote.replaceChildren(hint)
+    if (again) {
+      footnote.classList.add('idle')
+      return footnote.replaceChildren(hint)
+    }
     word.setAttribute('aria-pressed', 'true')
     say(text)
-    footnote.replaceChildren(
+    note(
       el('b', { lang: short }, text),
       el('i', {}, spelling),
       page.meanings?.[text] ?? 'No meaning saved for this word',
@@ -165,7 +174,7 @@ export function openBook(root, book, index, state, { save, go, test }) {
   const sheet = el('div', { class: 'page' },
     el('article', {}, prompt,
       el('button', { class: 'skip', type: 'button', onclick: () => margin.querySelector('h2, button').focus() }, 'Skip to the letters'),
-      listen, story),
+      listen, story, el('p', { class: 'note tip' }, hint)),
     el('div', { class: 'side' }, margin, opener, mine, bar),
     el('div', { class: 'after' }, english,
       index ? el('a', { class: 'quiet', href: `#/${book.id}/${index}` }, 'Previous page') : null))
@@ -180,9 +189,10 @@ export function openBook(root, book, index, state, { save, go, test }) {
     footnote,
   )
 
-  const fresh = (place.opened[index] ?? nextSigns(page.text, known, lang)).filter(
-    (s) => !place.opened[index] || known.has(s),
-  )
+  // A page opened before shows its letters again, unless some of them were forgotten since.
+  const before = place.opened[index]
+  const due = lesson(page.text, known, forgottenSigns(state.stats, lang), lang, before)
+  const fresh = due.length ? due : (before ?? []).filter((s) => known.has(s))
   const soon = new Set([...known, ...fresh])
   const lines = () => story.isConnected && setLines(story, syllables, soon)
   document.fonts.load('1em Tiro', LANGS[lang].name + page.text).then(lines, lines)
@@ -197,12 +207,13 @@ export function openBook(root, book, index, state, { save, go, test }) {
   else if (test) {
     quieten()
     test === 'signs' ? scenes() : practice()
-  } else if (place.opened[index] || !fresh.length) letters()
+  } else if (!due.length) letters()
   else {
-    const some = fresh.length === 1 ? '1 new letter' : `${fresh.length} new letters`
+    const n = cards().length
+    const some = `${n} ${before ? 'forgotten' : 'new'} letter${n === 1 ? '' : 's'}`
     panel(known.size ? some : 'Your first letters',
-      el('p', { class: 'note' }, 'Read the page first, then watch them change.'))
-    act(button(known.size ? `Show ${some}` : 'Show my first letters', reveal))
+      el('p', { class: 'note' }, before ? 'You missed these twice, so here they are again.' : 'Read the page first, then watch them change.'))
+    act(button(known.size ? `Show ${some}` : 'Show my first letters', reveal), onward('quiet'))
   }
 
   // Replace the side panel, and move focus and the view with it.
@@ -220,10 +231,22 @@ export function openBook(root, book, index, state, { save, go, test }) {
     show(margin.lastElementChild)
     show(title)
   }
+  function natives() {
+    return syllables.filter((s) => s.signs.every((x) => soon.has(x))).map((s) => s.native)
+  }
+  function cards() {
+    return letterCards(fresh, natives(), lang)
+  }
+  function onward(kind) {
+    return button(last ? 'Finish the book' : 'Next page', () => {
+      pageRead()
+      if (last) closing()
+      else go(book.id, index + 1)
+    }, kind)
+  }
   function letters() {
-    const natives = syllables.filter((s) => s.signs.every((x) => soon.has(x))).map((s) => s.native)
-    const items = letterCards(fresh, natives, lang).map(({ sign, forms }) => {
-      const [glyph, sound, note] = describe(sign, natives.find((s) => signsOf(s, lang).includes(sign)) ?? sign, lang)
+    const items = cards().map(({ sign, forms }) => {
+      const [glyph, sound, note] = describe(sign, natives().find((s) => signsOf(s, lang).includes(sign)) ?? sign, lang)
       const item = button('', () => {
         const on = item.getAttribute('aria-pressed') !== 'true'
         list.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b === item && on))
@@ -240,17 +263,13 @@ export function openBook(root, book, index, state, { save, go, test }) {
       fresh.length ? el('p', { class: 'note' }, 'Tap one to find it in the story') : null, list)
     act(
       fresh.length ? button('Test me on these', quiz) : null,
-      button(last ? 'Finish the book' : 'Next page', () => {
-        pageRead()
-        if (last) closing()
-        else go(book.id, index + 1)
-      }, fresh.length ? 'quiet' : 'action'))
+      onward(fresh.length ? 'quiet' : 'action'))
     return { items, title }
   }
 
   // One letter per beat, so the eye can connect a letter with what it changes.
   async function reveal() {
-    place.opened[index] = fresh
+    place.opened[index] = [...new Set([...(before ?? []), ...fresh])]
     state.stats = showSigns(state.stats, fresh)
     save()
     myLetters()
@@ -327,6 +346,7 @@ export function openBook(root, book, index, state, { save, go, test }) {
 
   function askLetters(items, statsKey, done) {
     let firstTime = 0
+    const total = items.length // a missed one is asked again at the end, without adding to the count
     opener.hidden = true // the letters would give the answers away
     const step = (n) => {
       if (n === items.length) {
@@ -337,9 +357,9 @@ export function openBook(root, book, index, state, { save, go, test }) {
       const right = q.options[q.answer].roman
       choose({
         heading: 'How does this sound?',
-        count: `${n + 1} of ${items.length}`,
+        count: q.again ? 'One you missed' : `${n + 1} of ${total}`,
         ask: el('p', { class: 'ask', lang: short }, q.text),
-        options: q.options.map((o) => o.roman),
+        options: q.options.map((o) => (o.hint ? `${o.roman}, ${o.hint}` : o.roman)),
         answer: q.answer,
         next: () => step(n + 1),
         answered: (i) => {
@@ -373,20 +393,14 @@ export function openBook(root, book, index, state, { save, go, test }) {
     sheet.classList.add('stage')
   }
 
-  // Two questions about earlier pages. Ones not yet answered correctly come first.
   function closing() {
     quieten()
     myLetters()
     stage()
-    const id = (i) => `${book.id}:${i}`
-    const asked = book.pages
-      .map((p, i) => ({ ...p.question, page: i }))
-      .filter((q) => q.q && q.page < index)
-      .sort((a, b) => (state.recall[id(a.page)] === true) - (state.recall[id(b.page)] === true))
-      .slice(0, 2)
+    const asked = closingPages(book, state.recall)
     const step = (n) => {
       if (n === asked.length) return scenes()
-      remember(asked[n].page, `${n + 1} of ${asked.length}`, () => step(n + 1))
+      remember(asked[n], `${n + 1} of ${asked.length}`, () => step(n + 1))
     }
     step(0)
   }
@@ -516,10 +530,10 @@ export function openBook(root, book, index, state, { save, go, test }) {
   function ending() {
     const now = shownSigns(state.stats, lang)
     const share = Math.round(100 * readableShare(book.pages.map((p) => p.text).join(' '), now, lang))
-    const opening = firstLine(book.pages[0].text)
-    const line = (text, letters) => el('figure', {}, el('figcaption', {}, text), el('p', {}, ...mixed(opening, lang, letters).nodes))
+    const best = bestLine(book.pages.map((p) => p.text), now, lang)
+    const line = (text, letters) => el('figure', {}, el('figcaption', {}, text), el('p', {}, ...mixed(best, lang, letters).nodes))
     const title = panel('You finished the book',
-      line('The first line when you started', new Set()),
+      line('A line from the book when you started', new Set()),
       line('The same line now', now),
       el('p', { class: 'verdict' }, `${share}% of this book is now in ${LANGS[lang].name} script for you.`))
     act(el('a', { class: 'action', href: '#/' }, 'See all books'), el('a', { class: 'quiet', href: `#/${book.id}/1` }, 'Read it again'))

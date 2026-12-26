@@ -4,6 +4,7 @@ Run: uv run --env-file .env python -m scripts.build_book te sample "Grandmother'
 Every Sarvam reply is saved in .cache/, so building again is free.
 Corrections go in content/<lang>/<book>.fixes.json, keyed by page number. A "blurb" describes the book on the home page.
 "scenes" are the signs shown after the last page. They use only letters the book teaches.
+"level" says how hard the book is.
 "credit" is a list of [label, address] links shown with the blurb, for texts we did not write.
 """
 
@@ -164,8 +165,7 @@ def main(folder: str, name: str, english: str) -> None:
     fixes_file = Path(f"content/{folder}/{name}.fixes.json")
     fixes = json.loads(fixes_file.read_text()) if fixes_file.exists() else {}
     extra = {"english": english, "blurb": fixes.pop("blurb", ""), "scenes": fixes.pop("scenes", [])}
-    if credit := fixes.pop("credit", None):
-        extra["credit"] = credit
+    extra |= {k: fixes.pop(k) for k in ("credit", "level") if k in fixes}
     book = typeset(build(source, book_id, lang, fixes) | extra)
     out = BOOKS / book_id
     texts = [p["text"] for p in book["pages"]] + [s["text"] for s in book["scenes"]]

@@ -63,7 +63,7 @@ function spell(syllable, next, lang) {
     else if (silentA) tail += 'n'
   }
   let start = stem.join('')
-  start = start.replace(/^chch/, 'cch').replace(/^jny/, 'gn')
+  start = start.replace(/^chchh?/, 'cch').replace(/^jny/, silentA ? 'gy' : 'gn') // ज्ञ is said “gya” in Hindi
   return start + (vowel ?? '') + tail
 }
 
@@ -90,7 +90,7 @@ function silent(parts, lang) {
     if (!plain(i)) continue
     const ends = i === last && !(cluster(i) && 'यरलव'.includes(signs[i].at(-1).at(-1)))
     const between = i < last && !cluster(i) && !dropped.has(i + 1) && signs[i + 1][0] in consonants && !cluster(i + 1)
-      && !/[ँंः]$/.test(parts[i - 1])
+      && !/[ंः]$/.test(parts[i - 1])
     if (ends || between) dropped.add(i)
   }
   return dropped
@@ -141,6 +141,15 @@ export function nextSigns(text, shown, lang, n = 4) {
   return picked
 }
 
+// The new letters for a page. Forgotten ones on it come back first, even on a page opened before.
+export function lesson(text, shown, forgotten, lang, opened, n = 4) {
+  const hoped = new Set([...shown, ...forgotten])
+  const back = new Set(wordsIn(text, lang).flat().filter((s) => readable(s, hoped, lang)).flatMap((s) => signsOf(s, lang)))
+  const again = [...forgotten].filter((s) => back.has(s)).slice(0, n)
+  if (opened) return again
+  return [...again, ...nextSigns(text, new Set([...shown, ...again]), lang, n - again.length)]
+}
+
 export function readableShare(text, shown, lang) {
   const all = wordsIn(text, lang).flat()
   return all.length ? all.filter((s) => readable(s, shown, lang)).length / all.length : 0
@@ -183,16 +192,26 @@ export function alphabet(signs, lang) {
 }
 
 // Whether a word on a sign was said. Other words around it are fine.
-// The length of the last vowel is ignored, because వడ is often heard as వడా.
+// Saaras is not exact, so three things are forgiven: the length of the last vowel (వడ heard as వడా),
+// ణ for న and ళ for ల, and one vowel length in a word of four syllables or more (కాకినాడ heard as కకినాడ).
+// Shorter words need the right length, because వన and వాన are different words.
 export function saidIt(text, said, lang) {
   const { base, silentA } = LANGS[lang]
   const at = (n) => String.fromCharCode(base + n)
   const short = { [at(0x40)]: at(0x3f), [at(0x42)]: at(0x41), ...(silentA ? {} : { [at(0x3e)]: '' }) }
-  const plain = (word) => word.slice(0, -1) + (short[word.at(-1)] ?? word.at(-1))
+  const alike = { [at(0x23)]: at(0x28), [at(0x33)]: at(0x32), [at(0x31)]: at(0x30) }
+  const plain = (word) => [...word.slice(0, -1) + (short[word.at(-1)] ?? word.at(-1))].map((c) => alike[c] ?? c).join('')
+  const lengths = { [at(0x3e)]: '', [at(0x40)]: at(0x3f), [at(0x42)]: at(0x41), [at(0x47)]: at(0x46), [at(0x4b)]: at(0x4a) }
+  const level = (syllable) => [...syllable].map((c) => lengths[c] ?? c).join('')
+  function near(a, b) {
+    const [x, y] = [splitWord(a, lang), splitWord(b, lang)]
+    const off = x.filter((s, i) => s !== y[i])
+    return x.length >= 4 && x.length === y.length && off.length === 1 && level(a) === level(b)
+  }
   const words = (t) => tokens(t, lang).filter((x) => x.isWord).map((x) => x.text)
   const want = plain(words(text).join(''))
   const heard = words(said)
-  return heard.length > 0 && [heard.join(''), ...heard].some((w) => plain(w) === want)
+  return heard.length > 0 && [heard.join(''), ...heard].some((w) => plain(w) === want || near(plain(w), want))
 }
 
 function shuffle(list, random) {
@@ -205,12 +224,15 @@ function shuffle(list, random) {
 }
 
 // Spellings that differ from `syllable` by one sign, each with the sign misread.
-function lookalikes(syllable, target, shown, lang) {
-  const { consonants, vowels, vowelSigns } = LANGS[lang]
+// ట and త are both “ta” in English letters, so when the reader has met both, `hints` say how they differ.
+function lookalikes(syllable, next, target, shown, lang) {
+  const { consonants, vowels, vowelSigns, notes } = LANGS[lang]
   const { virama } = script(lang)
   const signs = signsOf(syllable, lang)
   const out = []
   const order = [target, ...signs.filter((s) => s !== target)]
+  const right = spell(syllable, next, lang)
+  const hint = (sign) => notes[sign.at(-1) === '\u093c' ? sign : sign.at(-1)]?.split(',')[0].split(': ').at(-1)
   for (const known of [true, false]) {
     for (const sign of order) {
       const under = sign.length > 1 && sign[0] === virama
@@ -220,8 +242,10 @@ function lookalikes(syllable, target, shown, lang) {
       if (kind === vowelSigns) swaps.unshift('')
       for (const swap of swaps) {
         if (swap === sign || (swap !== '' && shown.has(swap) !== known)) continue
-        const roman = spell(signs.map((s) => (s === sign ? swap : s)).join(''), null, lang)
-        out.push({ roman, sign })
+        const roman = spell(signs.map((s) => (s === sign ? swap : s)).join(''), next, lang)
+        const hints = swap && [hint(sign), hint(swap)]
+        if (roman !== right) out.push({ roman, sign })
+        else if (known && sign === target && hints && hints[0] && hints[1] && hints[0] !== hints[1]) out.unshift({ roman, sign, hints })
       }
     }
   }
@@ -231,22 +255,32 @@ function lookalikes(syllable, target, shown, lang) {
 // `ask` lists the signs to test, most important first. Only syllables from the
 // page are used: whole words could be guessed by someone who speaks the language.
 export function makeQuiz(text, shown, ask, lang, random = Math.random, most = 4) {
-  const pool = [...new Set(wordsIn(text, lang).flat())].filter((s) => readable(s, shown, lang))
+  const { words = {} } = LANGS[lang]
+  // Each syllable is spelled as in its word on the page: ఉం is “un” in ఉంది, and में is “mein”.
+  const pool = new Map()
+  for (const parts of wordsIn(text, lang)) parts.forEach((s, i) => {
+    if (pool.has(s) || !readable(s, shown, lang)) return
+    const next = parts[i + 1]
+    pool.set(s, { next, right: parts.length === 1 && Object.hasOwn(words, s) ? words[s][0] : spell(s, next, lang) })
+  })
   const items = []
   const covered = new Set()
   for (const target of ask) {
     if (items.length === most) break
     if (covered.has(target)) continue
-    const syllable = pool.find(
+    const syllable = [...pool.keys()].find(
       (s) => signsOf(s, lang).includes(target) && !items.some((i) => i.text === s),
     )
     if (!syllable) continue
-    const right = spell(syllable, null, lang)
+    const { next, right } = pool.get(syllable)
     if (right === null) continue
     const options = [{ roman: right, sign: null }]
-    for (const o of lookalikes(syllable, target, shown, lang)) {
+    for (const { hints, ...o } of lookalikes(syllable, next, target, shown, lang)) {
       if (options.length === 3) break
-      if (!options.some((x) => x.roman === o.roman)) options.push(o)
+      if (hints && !options[0].hint) {
+        options[0].hint = hints[0]
+        options.push({ ...o, hint: hints[1] })
+      } else if (!options.some((x) => x.roman === o.roman)) options.push(o)
     }
     if (options.length < 2) continue
     const mixed = shuffle(options, random)

@@ -84,7 +84,7 @@ Books for the first version:
 | Uploaded books | up to 20 pages at a time | The reader's own |
 | Selections from *Pedda Bala Siksha* (1901 edition) | 6 pages, from two-letter words to short sayings | Internet Archive scan, retyped and checked |
 | Vemana verses | 8 verses, one per page | Telugu Wikisource |
-| *एक टोकरी भर मिट्टी*, Madhavrao Sapre, 1901 (Hindi) | 14 pages, complete | Hindi Wikisource |
+| *एक टोकरी भर मिट्टी*, Madhavrao Sapre, 1901 (Hindi) | 15 pages, complete | Hindi Wikisource |
 | *ठाकुर का कुआँ*, Premchand, 1932 (Hindi) | 13 pages, shortened | Hindi Wikisource |
 | *ಅನ್ನದೇವರ ರೈಲು ಪ್ರಯಾಣ*, Niranjana (Kannada, beta) | 12 pages, shortened | Kannada Wikisource, CC BY-SA 4.0 |
 | Sarvajna's vachanas (Kannada, beta) | 3 verses, one per page | Kannada Wikisource |
@@ -97,7 +97,7 @@ Only the 1901 text is used, because modern editions may be under copyright. The 
 
 ### Remembering the story
 
-1. When a reader finishes a book, they answer two questions about earlier pages. When they return to a book on a later visit, they first see one question about the last page they read, with three answers.
+1. When a reader finishes a book, they answer two questions about it, or four when it has more than 8 pages. Pages not yet answered correctly come first, and the last page is included. When they return to a book on a later visit, they first see one question about the last page they read, with three answers.
 2. A right answer opens the next page. A wrong answer shows the sentence that holds the answer, then opens the next page. It never blocks reading.
 3. The shelf shows how many recall questions were answered correctly.
 4. After the questions, the reader can tell the story back in their own language, in up to 30 seconds. Sarvam Dictate removes the pauses and repeats. The app shows their words with the letters they know in the script, so they read something new that they already understand. It says the text came from their voice and may have mistakes. They can record again, keep it or skip it. A kept retelling is shown on the next visit. It is saved in the browser and does not change which letters count as learned.
@@ -152,11 +152,11 @@ The letter change is the main animation. New letters arrive one at a time. For e
 
 Line breaks are set before the letters change, with room for the wider of the two spellings, so words never jump to another line. Tapping a letter in the list turns it pink everywhere it appears on the page.
 
-The letter test can be skipped with "Next page". A letter missed in the test is asked once more. The book ends with two questions about earlier pages, then the signs described below, then the first line of the story as it looked at the start and as it looks now.
+The letter test can be skipped with "Next page". A letter missed in the test is asked once more. A letter missed twice goes back to English and is taught again on the next page that uses it, including pages opened before. The test spells each syllable as in its word on the page. When two letters share an English spelling (ట and త), the answers say how they differ, once the reader has met both. The book ends with questions about its pages, then the signs described below, then one line of the book as it looked at the start and as it looks now. The line is the one with the most script in it.
 
 ### Out on the street
 
-People who speak a language but cannot read it notice this most on signs. So a book ends with a section of its own. The story steps back and the reader answers the two questions from memory. Then they read four signs: a bus board, a snack stall, a film billboard and a book cover. The words never appear in the story, and the reader has met every letter in them. They read each one out loud, then press "Check my reading" to see it syllable by syllable.
+People who speak a language but cannot read it notice this most on signs. So a book ends with a section of its own. The story steps back and the reader answers the questions from memory. Then they read the signs: a bus board, a snack stall, a film billboard and, after the short stories, a book cover. The words never appear in the story, and the reader has met every letter in them. They read each one out loud, then press "Check my reading" to see it syllable by syllable.
 
 - There are no answers to choose from, because a choice can be guessed. The app does not hear or score the reading, and says nothing about whether it was right.
 - Signs only, no people talking. The reader already understands the spoken language, so speech would test nothing.

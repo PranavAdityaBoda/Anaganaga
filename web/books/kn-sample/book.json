@@ -15,7 +15,7 @@
     "ಅಮ್ಮ": "mother",
     "ಮತ್ತು": "and",
     "ರವಿ": "Ravi",
-    "ಕನ್ನಡದಲ್ಲೇ": "in Kannada itself",
+    "ಕನ್ನಡದಲ್ಲೇ": "only in Kannada",
     "ಮಾತನಾಡುತ್ತಾರೆ": "they speak",
     "ಆದರೆ": "but",
     "ಅವನಿಗೆ": "to him",
@@ -362,6 +362,7 @@
    "meaning": "Poetry"
   }
  ],
+ "level": "Start here",
  "audio": {
   "ರವಿಗೆ": "d4af50eb26a01474.mp3",
   "ಕನ್ನಡ": "21c104257587a12d.mp3",

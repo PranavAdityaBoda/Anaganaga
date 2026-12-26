@@ -1,5 +1,7 @@
 import logging
 import os
+import time
+from collections import defaultdict, deque
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -12,7 +14,7 @@ from sarvamai.core.api_error import ApiError
 
 from server import sarvam
 
-app = FastAPI(title="Anaganaga")
+app = FastAPI(title="Anaganaga", docs_url=None, redoc_url=None, openapi_url=None)
 log = logging.getLogger(__name__)
 
 # This stops other websites, not scripts. The daily limits protect the credit from those.
@@ -35,6 +37,37 @@ CLIP_TYPES = {"audio/webm": "webm", "audio/mp4": "mp4", "audio/ogg": "ogg"}
 # Five seconds is far less, even when a browser ignores the bit rate we ask for.
 CLIP_BYTES = 200_000
 used = {"day": None, "clips": 0}
+# One person can finish every sign many times over within these.
+PER_MINUTE = 10
+PER_DAY = 80
+recent: dict[str, deque] = defaultdict(deque)
+
+
+def visitor(request: Request) -> str:
+    """The address a request came from. Render is behind Cloudflare, which sets the first header itself.
+
+    ponytail: without that header the address can be faked, and then only the shared daily limit holds.
+    """
+    forwarded = request.headers.get("x-forwarded-for", "").split(",")[0].strip()
+    direct = request.client.host if request.client else "unknown"
+    return request.headers.get("cf-connecting-ip") or forwarded or direct
+
+
+def slow_down(who: str) -> None:
+    """Stop one address from using up everyone's recordings. Every request counts, even a bad one."""
+    now = time.monotonic()
+    if len(recent) > 5000:  # keep the list small if someone sends made-up addresses
+        recent.clear()
+    times = recent[who]
+    while times and now - times[0] > 86400:
+        times.popleft()
+    if len(times) >= PER_DAY:
+        raise HTTPException(
+            429, "You’ve used today’s recordings. You can still show the answer."
+        )
+    if len(times) >= PER_MINUTE and now - times[-PER_MINUTE] < 60:
+        raise HTTPException(429, "That’s a lot of recordings at once. Try again in a minute.")
+    times.append(now)
 
 
 def take_clip() -> None:
@@ -56,6 +89,7 @@ def take_clip() -> None:
 @app.post("/api/hear")
 async def hear(request: Request, lang: str):
     """Turn one short recording into text. The recording is not saved."""
+    slow_down(visitor(request))
     if lang not in sarvam.VOICES:
         raise HTTPException(422, "We can’t listen in that language yet.")
     ending = CLIP_TYPES.get(request.headers.get("content-type", "").split(";")[0])
@@ -88,11 +122,22 @@ async def hear(request: Request, lang: str):
     return {"text": text}
 
 
+HEADERS = {
+    # Without this, browsers can keep showing an old book or page after an update.
+    "Cache-Control": "no-cache",
+    "Content-Security-Policy": "default-src 'self'; img-src 'self' data:; base-uri 'none'; "
+    "form-action 'none'; object-src 'none'; frame-ancestors 'none'",
+    "Strict-Transport-Security": "max-age=31536000",
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+}
+
+
 @app.middleware("http")
-async def check_for_new_files(request, call_next):
-    """Without this, browsers can keep showing an old book or page after an update."""
+async def add_headers(request, call_next):
     response = await call_next(request)
-    response.headers.setdefault("Cache-Control", "no-cache")
+    for name, value in HEADERS.items():
+        response.headers.setdefault(name, value)
     return response
 
 

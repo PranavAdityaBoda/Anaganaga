@@ -1351,13 +1351,33 @@
  ],
  "english": "The Thakur’s Well",
  "blurb": "The water at home has gone bad, and Gangi’s caste bars her from the clean wells. Premchand, 1932, shortened.",
- "scenes": [],
+ "scenes": [
+  {
+   "kind": "bus",
+   "ask": "Where is this bus going?",
+   "text": "जयपुर",
+   "meaning": "Jaipur, a city in Rajasthan"
+  },
+  {
+   "kind": "stall",
+   "ask": "What does this stall sell?",
+   "text": "जलेबी",
+   "meaning": "Jalebi, a syrupy fried sweet"
+  },
+  {
+   "kind": "billboard",
+   "ask": "What is this film called?",
+   "text": "नदी",
+   "meaning": "“River”"
+  }
+ ],
  "credit": [
   [
-   "Source",
+   "Source on Wikisource",
    "https://hi.wikisource.org/wiki/मानसरोवर_१/ठाकुर_का_कुआँ"
   ]
  ],
+ "level": "Medium",
  "audio": {
   "जोखू": "669ef57656e0e76e.mp3",
   "ने": "d5aa68dacca5ea83.mp3",
@@ -1647,6 +1667,9 @@
   "लगाए": "5e570b21f4739950.mp3",
   "वही": "2985fd1eead6e0dd.mp3",
   "मैला": "50de15585ddff38a.mp3",
-  "गंदा": "0eed31d3f7ca087c.mp3"
+  "गंदा": "0eed31d3f7ca087c.mp3",
+  "जयपुर": "bc5a72875374b1d2.mp3",
+  "जलेबी": "3d34aa095c0eb1b6.mp3",
+  "नदी": "178f7fe6a31c8cc8.mp3"
  }
 }

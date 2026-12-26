@@ -1,14 +1,35 @@
 {
-  "blurb": "A hungry state cheers a decorated train said to be full of rice. A satire by Niranjana, from a 1965 collection, shortened.",
+  "blurb": "A hungry state cheers a train said to be full of rice. A satire by Niranjana, from a 1965 collection. This shortened version, its translation and its audio share its licence.",
+  "level": "Medium",
   "credit": [
     [
-      "Source",
+      "Source on Wikisource",
       "https://kn.wikisource.org/wiki/ನಾಸ್ತಿಕ_ಕೊಟ್ಟ_ದೇವರು/ಅನ್ನದೇವರ_ರೈಲು_ಪ್ರಯಾಣ"
     ],
     [
       "CC BY-SA 4.0",
       "https://creativecommons.org/licenses/by-sa/4.0/"
     ]
+  ],
+  "scenes": [
+    {
+      "kind": "bus",
+      "ask": "Where is this bus going?",
+      "text": "ಮೈಸೂರು",
+      "meaning": "Mysuru, a city in Karnataka"
+    },
+    {
+      "kind": "stall",
+      "ask": "What does this stall sell?",
+      "text": "ಇಡ್ಲಿ",
+      "meaning": "Idli, a steamed rice cake"
+    },
+    {
+      "kind": "billboard",
+      "ask": "What is this film called?",
+      "text": "ಮಳೆ",
+      "meaning": "\"Rain\""
+    }
   ],
   "1": {
     "translation": "In the capital of Kishkindha that day there was excitement like never before. People got up early and came out of their houses. From every corner, rivers of people came flowing. Those streams met at the city’s railway station.",
@@ -394,7 +415,7 @@
     }
   },
   "12": {
-    "translation": "“What do you mean?” said the customer. “I saw it with my own eyes.” “Saw what?” asked Shetty. “The train.” “Well then! There is a train!” “And the Rice God?” “He’s just like all gods. It’s true that he is everywhere. And it’s true that he is seen nowhere!”",
+    "translation": "“What do you mean?” said the customer. “I saw it with my own eyes.” “Saw what?” asked Shetty. “The train.” “Well then! There is a train!” “And the Rice God?” One of the customers answered in place of Shetty: “He’s just like all gods. It’s true that he is everywhere. And it’s true that he is seen nowhere!”",
     "meanings": {
       "ಏನು": "what",
       "ಹಾಗಂದ್ರೆ": "meaning what (spoken form); ಏನು ಹಾಗಂದ್ರೆ means “what do you mean”",
@@ -407,6 +428,11 @@
       "ಮತ್ತೆ": "then",
       "ರೈಲಿದೆ": "there is a train",
       "ಅನ್ನದೇವರು": "the Rice God (ಅನ್ನ is cooked rice, or food)",
+      "ಶೆಟ್ಟರ": "Shetty’s",
+      "ಬದಲು": "instead of",
+      "ಗಿರಾಕಿಗಳಲ್ಲೇ": "from among the customers themselves",
+      "ಒಬ್ಬ": "one man",
+      "ಉತ್ತರವಿತ್ತ": "gave an answer",
       "ಎಲ್ಲಾ": "all, every",
       "ದೇವರ": "of the god; ಎಲ್ಲಾ ದೇವರ ಹಾಗೆಯೇ means “just like all gods”",
       "ಹಾಗೆಯೇ": "in the same way; ಎಲ್ಲಾ ದೇವರ ಹಾಗೆಯೇ means “just like all gods”",

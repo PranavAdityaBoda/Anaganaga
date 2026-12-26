@@ -1,5 +1,5 @@
 import { el } from './dom.js'
-import { fadeWord, signsOf, tokens } from './engine.js'
+import { fadeWord, readableShare, signsOf, tokens } from './engine.js'
 
 // Text with known syllables in the script and the rest in English letters.
 // `tap` makes each word a button. Returns the nodes and every syllable in order.
@@ -38,7 +38,13 @@ export function mixed(text, lang, known, tap) {
   return { nodes, syllables }
 }
 
-export const firstLine = (text) => text.match(/^[^.।]*[.।]?/)[0]
+// A line to look back on: of those with three words or more, the one most in the script now.
+export function bestLine(texts, known, lang) {
+  const lines = texts.flatMap((t) => t.match(/[^.।!?\n]+[.।!?]?/g) ?? []).map((l) => l.replace(/[“”‘’]/g, '').trim())
+  const long = lines.filter((l) => tokens(l, lang).filter((t) => t.isWord).length >= 3)
+  const share = (l) => readableShare(l, known, lang)
+  return (long.length ? long : lines).reduce((a, b) => (share(b) > share(a) ? b : a))
+}
 
 // Fix the line breaks before anything changes, leaving room for whichever is
 // wider, the English letters or the script. Words then never jump between lines.

@@ -1,10 +1,31 @@
 {
   "blurb": "A landlord takes a widow’s hut. She comes back to ask for one basket of earth. Madhavrao Sapre, 1901, complete.",
+  "level": "Harder",
   "credit": [
     [
-      "Source",
+      "Source on Wikisource",
       "https://hi.wikisource.org/wiki/माधवराव_सप्रे_की_कहानियाँ/एक_टोकरी_भर_मिट्‌टी"
     ]
+  ],
+  "scenes": [
+    {
+      "kind": "bus",
+      "ask": "Where is this bus going?",
+      "text": "पटना",
+      "meaning": "Patna, the capital of Bihar"
+    },
+    {
+      "kind": "stall",
+      "ask": "What does this stall sell?",
+      "text": "समोसा",
+      "meaning": "Samosa"
+    },
+    {
+      "kind": "billboard",
+      "ask": "What is this film called?",
+      "text": "दीवार",
+      "meaning": "\"The Wall\""
+    }
   ],
   "1": {
     "translation": "Near a wealthy landlord’s mansion stood the hut of a poor widow with no one to protect her. The landlord wished to extend the grounds of his mansion as far as the hut. He told the widow many times to move it, but she had lived there for ages.",
@@ -106,7 +127,7 @@
     }
   },
   "3": {
-    "translation": "Whenever she remembered her earlier life, she wept bitterly with sorrow. And ever since she heard what her wealthy neighbour wanted, she had been half dead. She had grown so fond of the hut that she did not want to leave it until she died.",
+    "translation": "Whenever she remembered her earlier life, she wept bitterly with sorrow. And ever since she heard what her wealthy neighbour wanted, she had been half dead.",
     "meanings": {
       "जब": "when",
       "कभी": "ever; जब कभी means “whenever”",
@@ -140,7 +161,22 @@
       "वह": "she",
       "मृतप्राय": "almost dead",
       "हो": "become",
-      "गई": "(completes the verb before it)",
+      "गई": "(completes the verb before it)"
+    },
+    "question": {
+      "q": "What made her weep?",
+      "options": [
+        "Hunger",
+        "A letter",
+        "Memories of her earlier life"
+      ],
+      "answer": 2,
+      "evidence": "जब कभी उसे अपनी पूर्वस्थिति की याद आ जाती, तो मारे दुःख के फूट-फूटकर रोने लगती थी।"
+    }
+  },
+  "4": {
+    "translation": "She had grown so fond of the hut that she did not want to leave it until she died. When all his efforts failed, the gentleman began to use a landlord’s tricks.",
+    "meanings": {
       "उस": "that",
       "झोंपड़ी": "hut",
       "में": "in",
@@ -155,25 +191,13 @@
       "बिना": "without",
       "मरे": "dying",
       "वहाँ": "there",
+      "से": "from",
+      "वह": "she",
       "निकलना": "to leave",
       "ही": "only, just (stresses the word before it)",
       "नहीं": "not",
-      "चाहती": "wanted"
-    },
-    "question": {
-      "q": "How did she feel about the hut?",
-      "options": [
-        "She was afraid of it",
-        "She wanted to sell it",
-        "She did not want to leave it alive"
-      ],
-      "answer": 2,
-      "evidence": "बिना मरे वहाँ से वह निकलना ही नहीं चाहती थी।"
-    }
-  },
-  "4": {
-    "translation": "When all his efforts failed, the gentleman began to use a landlord’s tricks. He lined the pockets of hair-splitting lawyers, took possession of the hut through the court and turned the widow out. The poor woman already had no one to protect her. She went to live somewhere in the neighbourhood.",
-    "meanings": {
+      "चाहती": "wanted",
+      "थी": "was",
       "श्रीमान": "wealthy gentleman",
       "के": "of",
       "सब": "all",
@@ -186,7 +210,22 @@
       "ज़मींदारी": "of a landlord",
       "चाल": "trick, scheme",
       "चलने": "to play (a trick)",
-      "लगे": "began",
+      "लगे": "began"
+    },
+    "question": {
+      "q": "How did she feel about the hut?",
+      "options": [
+        "She was afraid of it",
+        "She did not want to leave it alive",
+        "She wanted to sell it"
+      ],
+      "answer": 1,
+      "evidence": "बिना मरे वहाँ से वह निकलना ही नहीं चाहती थी।"
+    }
+  },
+  "5": {
+    "translation": "He lined the pockets of hair-splitting lawyers, took possession of the hut through the court and turned the widow out. The poor woman already had no one to protect her. She went to live somewhere in the neighbourhood.",
+    "meanings": {
       "बाल": "hair",
       "की": "of",
       "खाल": "skin; बाल की खाल निकालना means “to split hairs”",
@@ -227,15 +266,15 @@
     "question": {
       "q": "How did the landlord get the hut?",
       "options": [
-        "He bought it from her",
         "He used lawyers and the court",
+        "He bought it from her",
         "She gave it to him"
       ],
-      "answer": 1,
+      "answer": 0,
       "evidence": "उन्होंने अदालत से उस झोंपड़ी पर अपना क़ब्ज़ा कर लिया"
     }
   },
-  "5": {
+  "6": {
     "translation": "One day the gentleman was strolling around the hut and telling people what work to do, when the widow arrived with a basket in her hand. As soon as he saw her, he told his servants to remove her.",
     "meanings": {
       "एक": "a, one",
@@ -288,7 +327,7 @@
       "evidence": "वह विधवा हाथ में एक टोकरी लेकर वहाँ पहुँची।"
     }
   },
-  "6": {
+  "7": {
     "translation": "But she pleaded, “Sir! The hut is yours now. I have not come to take it. If you will forgive me, sir, I have one request.” When the landlord nodded, she said,",
     "meanings": {
       "पर": "but; after हिलाने, “on”",
@@ -334,7 +373,7 @@
       "evidence": "मैं उसे लेने नहीं आई हूँ।"
     }
   },
-  "7": {
+  "8": {
     "translation": "“Ever since we had to leave this hut, my granddaughter has stopped eating and drinking. I reasoned with her a lot, but she will not listen. She keeps saying, ‘Let’s go to our own house. I will eat my roti there.’",
     "meanings": {
       "जब": "when; जब से means “ever since”",
@@ -379,7 +418,7 @@
       "evidence": "कहा करती है कि ‘अपने घर चल, वहीं रोटी खाऊँगी।’"
     }
   },
-  "8": {
+  "9": {
     "translation": "“Now I have thought of taking a basket of earth from this hut, making a stove from it and cooking roti on that. I trust that she will then begin to eat. Kindly permit me, sir, to take some earth in this basket.” The gentleman gave permission.",
     "meanings": {
       "अब": "now",
@@ -431,7 +470,7 @@
       "evidence": "एक टोकरी भर मिट्टी लेकर उसी का चूल्हा बनाकर रोटी पकाऊँगी।"
     }
   },
-  "9": {
+  "10": {
     "translation": "The widow went inside the hut. The moment she entered, she remembered the old days, and tears streamed from her eyes. Somehow holding back her sorrow, she filled her basket with earth, lifted it in her hands and brought it out.",
     "meanings": {
       "विधवा": "widow",
@@ -486,7 +525,7 @@
       "evidence": "आँखों से आँसू की धारा बहने लगी।"
     }
   },
-  "10": {
+  "11": {
     "translation": "Then with folded hands she began to beg the gentleman, “Kindly lend a hand with this basket, sir, so that I can put it on my head.” At first he was very angry. But when she kept folding her hands and falling at his feet, he too felt some pity.",
     "meanings": {
       "फिर": "then",
@@ -548,7 +587,7 @@
       "evidence": "इस टोकरी को ज़रा हाथ लगाएँ"
     }
   },
-  "11": {
+  "12": {
     "translation": "Without calling a servant, he stepped forward himself to lift the basket. The moment he put his hand to it and began to lift, he saw that this was beyond his strength.",
     "meanings": {
       "किसी": "any",
@@ -590,7 +629,7 @@
       "evidence": "आप ही स्वयं टोकरी उठाने को आगे बढ़े।"
     }
   },
-  "12": {
+  "13": {
     "translation": "Then he tried to lift the basket with all his strength, but it did not rise even a forearm’s length from where it stood. Ashamed, he said, “No, I cannot lift this basket.”",
     "meanings": {
       "फिर": "then",
@@ -643,7 +682,7 @@
       "evidence": "वहाँ से वह एक हाथ भर भी ऊँची न हुई।"
     }
   },
-  "13": {
+  "14": {
     "translation": "Hearing this, the widow said, “Sir, do not be angry. You cannot lift one basket of earth, and in this hut lie thousands of baskets of it. How will you carry that weight all your life? Please think about it yourself.”",
     "meanings": {
       "यह": "this",
@@ -696,7 +735,7 @@
       "evidence": "इस झोंपड़ी में तो हज़ारों टोकरियाँ मिट्टी पड़ी है।"
     }
   },
-  "14": {
+  "15": {
     "translation": "Proud and drunk with wealth, the landlord had forgotten his duty. But the widow’s words opened his eyes at once. He repented of what he had done, asked her forgiveness and gave her back the hut.",
     "meanings": {
       "ज़मींदार": "landlord",

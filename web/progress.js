@@ -25,6 +25,8 @@ export function recordAnswer(stats, signs, pageKey, correct) {
 const signsWhere = (stats, lang, test) => new Set(Object.keys(stats).filter((s) =>
   s.charCodeAt(0) >> 7 === LANGS[lang].base >> 7 && test(stats[s])))
 export const shownSigns = (stats, lang) => signsWhere(stats, lang, (x) => x.shown)
+// Missed twice, so hidden until a page teaches it again.
+export const forgottenSigns = (stats, lang) => signsWhere(stats, lang, (x) => !x.shown)
 export const learnedSigns = (stats, lang) => signsWhere(stats, lang, (x) => x.shown && x.pages.length >= 2)
 
 export const finishPage = (days, today) => [...new Set([...days, today])].sort()
@@ -34,6 +36,23 @@ export function returnQuestion(book, index, { pages, books }, today) {
   const { read, asked } = books[book.id]
   const due = read && read !== today && asked !== today
   return due && pages.includes(`${book.id}:${index - 1}`) && book.pages[index - 1].question ? index - 1 : null
+}
+
+// Which pages the questions at the end ask about. Ones not yet answered correctly come first,
+// spread from the start of the book to its last page, so reading again reaches the rest.
+export function closingPages(book, recall) {
+  const all = book.pages.flatMap((p, i) => (p.question ? [i] : []))
+  const open = all.filter((i) => recall[`${book.id}:${i}`] !== true)
+  const from = open.length ? open : all
+  const most = Math.min(book.pages.length > 8 ? 4 : 2, from.length)
+  return Array.from({ length: most }, (_, n) => from[Math.round(((n + 1) * from.length) / most) - 1])
+}
+
+// Take in what another tab saved. The parts are updated in place, because an open page holds on to its book.
+export function absorb(state, saved) {
+  const books = state.books
+  Object.assign(state, saved, { books })
+  for (const [id, place] of Object.entries(saved.books)) books[id] = Object.assign(books[id] ?? {}, place)
 }
 
 const dayNumber = (d) => Date.parse(`${d}T00:00:00Z`) / 86400000

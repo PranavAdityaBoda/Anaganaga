@@ -682,8 +682,8 @@
    }
   },
   {
-   "text": "“ಏನು ಹಾಗಂದ್ರೆ? ನಾನು ಕಣ್ಣಾರೆ ನೋಡಿದೀನಿ.” “ಏನನ್ನ?” “ರೈಲನ್ನ.” “ಸರಿ ಮತ್ತೆ! ರೈಲಿದೆ!” “ಅನ್ನದೇವರು?” “ಎಲ್ಲಾ ದೇವರ ಹಾಗೆಯೇ. ಎಲ್ಲಾ ಕಡೇಲೂ ಇರೋದು ನಿಜ. ಎಲ್ಲಿಯೂ ಕಾಣಿಸೋದಿಲ್ಲ, ಅದೂ ನಿಜ!”",
-   "translation": "“What do you mean?” said the customer. “I saw it with my own eyes.” “Saw what?” asked Shetty. “The train.” “Well then! There is a train!” “And the Rice God?” “He’s just like all gods. It’s true that he is everywhere. And it’s true that he is seen nowhere!”",
+   "text": "“ಏನು ಹಾಗಂದ್ರೆ? ನಾನು ಕಣ್ಣಾರೆ ನೋಡಿದೀನಿ.” “ಏನನ್ನ?” “ರೈಲನ್ನ.” “ಸರಿ ಮತ್ತೆ! ರೈಲಿದೆ!” “ಅನ್ನದೇವರು?” ಶೆಟ್ಟರ ಬದಲು ಗಿರಾಕಿಗಳಲ್ಲೇ ಒಬ್ಬ ಉತ್ತರವಿತ್ತ: “ಎಲ್ಲಾ ದೇವರ ಹಾಗೆಯೇ. ಎಲ್ಲಾ ಕಡೇಲೂ ಇರೋದು ನಿಜ. ಎಲ್ಲಿಯೂ ಕಾಣಿಸೋದಿಲ್ಲ, ಅದೂ ನಿಜ!”",
+   "translation": "“What do you mean?” said the customer. “I saw it with my own eyes.” “Saw what?” asked Shetty. “The train.” “Well then! There is a train!” “And the Rice God?” One of the customers answered in place of Shetty: “He’s just like all gods. It’s true that he is everywhere. And it’s true that he is seen nowhere!”",
    "meanings": {
     "ಏನು": "what",
     "ಹಾಗಂದ್ರೆ": "meaning what (spoken form); ಏನು ಹಾಗಂದ್ರೆ means “what do you mean”",
@@ -696,6 +696,11 @@
     "ಮತ್ತೆ": "then",
     "ರೈಲಿದೆ": "there is a train",
     "ಅನ್ನದೇವರು": "the Rice God (ಅನ್ನ is cooked rice, or food)",
+    "ಶೆಟ್ಟರ": "Shetty’s",
+    "ಬದಲು": "instead of",
+    "ಗಿರಾಕಿಗಳಲ್ಲೇ": "from among the customers themselves",
+    "ಒಬ್ಬ": "one man",
+    "ಉತ್ತರವಿತ್ತ": "gave an answer",
     "ಎಲ್ಲಾ": "all, every",
     "ದೇವರ": "of the god; ಎಲ್ಲಾ ದೇವರ ಹಾಗೆಯೇ means “just like all gods”",
     "ಹಾಗೆಯೇ": "in the same way; ಎಲ್ಲಾ ದೇವರ ಹಾಗೆಯೇ means “just like all gods”",
@@ -717,40 +722,64 @@
     "evidence": "ರೈಲನ್ನ."
    },
    "read": {
-    "clip": "7e5c0c0a5de5ccc3.mp3",
+    "clip": "b14f315b67bdc787.mp3",
     "starts": [
-     0.06,
+     0.07,
      0.43,
-     1.32,
-     1.85,
-     2.33,
-     3.08,
-     4.13,
-     4.93,
-     5.33,
-     6.02,
-     6.88,
-     7.84,
-     8.29,
-     8.69,
-     9.49,
-     9.96,
-     10.49,
-     10.98,
+     1.25,
+     1.86,
+     2.43,
+     3.15,
+     3.97,
+     4.74,
+     4.99,
+     5.62,
+     6.37,
+     7.24,
+     7.81,
+     8.45,
+     9.53,
+     9.86,
+     10.74,
+     11.18,
      11.57,
-     12.2,
-     13.33,
-     13.68
+     12.41,
+     12.91,
+     13.34,
+     13.77,
+     14.26,
+     14.76,
+     15.84,
+     16.15
     ]
    }
   }
  ],
  "english": "The Rice God’s Train Journey",
- "blurb": "A hungry state cheers a decorated train said to be full of rice. A satire by Niranjana, from a 1965 collection, shortened.",
- "scenes": [],
+ "blurb": "A hungry state cheers a train said to be full of rice. A satire by Niranjana, from a 1965 collection. This shortened version, its translation and its audio share its licence.",
+ "scenes": [
+  {
+   "kind": "bus",
+   "ask": "Where is this bus going?",
+   "text": "ಮೈಸೂರು",
+   "meaning": "Mysuru, a city in Karnataka"
+  },
+  {
+   "kind": "stall",
+   "ask": "What does this stall sell?",
+   "text": "ಇಡ್ಲಿ",
+   "meaning": "Idli, a steamed rice cake"
+  },
+  {
+   "kind": "billboard",
+   "ask": "What is this film called?",
+   "text": "ಮಳೆ",
+   "meaning": "“Rain”"
+  }
+ ],
  "credit": [
   [
-   "Source",
+   "Source on Wikisource",
    "https://kn.wikisource.org/wiki/ನಾಸ್ತಿಕ_ಕೊಟ್ಟ_ದೇವರು/ಅನ್ನದೇವರ_ರೈಲು_ಪ್ರಯಾಣ"
   ],
   [
@@ -758,6 +787,7 @@
    "https://creativecommons.org/licenses/by-sa/4.0/"
   ]
  ],
+ "level": "Medium",
  "audio": {
   "ಕಿಷ್ಕಿಂಧೆಯ": "490f14c7af221c67.mp3",
   "ರಾಜಧಾನಿಯಲ್ಲಿ": "ce1cb1f7a17a2bef.mp3",
@@ -961,10 +991,16 @@
   "ಸರಿ": "003655da058691e6.mp3",
   "ಮತ್ತೆ": "2030de428e94c126.mp3",
   "ರೈಲಿದೆ": "4bd7635a88d5c3db.mp3",
+  "ಶೆಟ್ಟರ": "9d80a906c56d05e0.mp3",
+  "ಬದಲು": "342d99d3b6e5f779.mp3",
+  "ಗಿರಾಕಿಗಳಲ್ಲೇ": "bd8233fd38cc20b2.mp3",
   "ಕಡೇಲೂ": "77bc8affd1bf8a04.mp3",
   "ಇರೋದು": "cbd8be9844937cec.mp3",
   "ನಿಜ": "2434f6802b84e922.mp3",
   "ಕಾಣಿಸೋದಿಲ್ಲ": "7e53f2cb66730edb.mp3",
-  "ಅದೂ": "ae4c0396919bcb2f.mp3"
+  "ಅದೂ": "ae4c0396919bcb2f.mp3",
+  "ಮೈಸೂರು": "51796f284dd49d1c.mp3",
+  "ಇಡ್ಲಿ": "2c03428bd84ad881.mp3",
+  "ಮಳೆ": "945cbf56b2dea67e.mp3"
  }
 }

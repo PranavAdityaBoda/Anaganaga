@@ -6,7 +6,7 @@ import { still } from './ink.js'
 import { LANGS } from './languages.js'
 import { namePage, written } from './name.js'
 import { openBook } from './reader.js'
-import { shownSigns } from './progress.js'
+import { absorb, shownSigns } from './progress.js'
 import { canSave, get, put } from './store.js'
 
 const root = document.querySelector('#app')
@@ -14,7 +14,13 @@ const load = (path) => fetch(path).then((r) => (r.ok ? r.json() : Promise.reject
 
 const saved = await get('state').catch(() => undefined)
 const state = { stats: {}, days: [], pages: [], recall: {}, books: {}, ...saved }
-const save = () => put('state', structuredClone(state))
+// Other open tabs take in every change, so the last one to save doesn’t undo the rest.
+const tabs = new BroadcastChannel('anaganaga')
+tabs.onmessage = ({ data }) => absorb(state, data)
+const save = () => {
+  tabs.postMessage(state)
+  return put('state', structuredClone(state))
+}
 const go = (id, page) => (location.hash = `#/${id}/${page + 1}`)
 const saves = await canSave()
 const title = document.title
@@ -61,7 +67,7 @@ function route() {
   const section = /^#\w+$/.test(location.hash) && location.hash
   document.title = title
   if (!section || !root.querySelector('.hero')) home(root, books, state, { save, saves, today: new Date().toLocaleDateString('en-CA') })
-  if (section) root.querySelector(section)?.scrollIntoView()
+  if (section) document.getElementById(section.slice(1))?.scrollIntoView()
   else {
     scrollTo(0, 0)
     root.focus({ preventScroll: true })

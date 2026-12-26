@@ -26,16 +26,16 @@ Built for the Read More Books track of the [Sarvam Year-End Hackathon](https://w
 
 1. Pick Telugu, Hindi or Kannada, open *Grandmother's letter* and read page 1. Press "Show my first letters" and watch them change.
 2. Tap any word to hear it, or press "Listen to this page".
-3. Finish the book, answer two questions about it, and read four street signs in letters you have just learned.
+3. Finish the book, answer the questions about it, and read four street signs in letters you have just learned.
 
 ## What works now
 
 - **Books in three languages:** a short story in Telugu, Hindi and Kannada, *Pedda Bala Siksha* (1901), eight of Vemana's verses and three of Sarvajna's. Modern stories: *एक टोकरी भर मिट्टी* by Madhavrao Sapre and *ठाकुर का कुआँ* by Premchand in Hindi, and *ಅನ್ನದೇವರ ರೈಲು ಪ್ರಯಾಣ* by Niranjana in Kannada. Kannada is a beta: nobody who reads it has checked the text yet. Each page introduces up to four new letters. No account is needed.
 - **Tap any word** to hear it and see its meaning, or listen to the whole page while the words light up.
-- **Check your progress** by matching letters to their sounds. Letters you miss are introduced again later.
-- **Remember what you read.** Finishing a book asks two questions about it. Coming back on another day starts with one question about the last page you finished.
-- **Read real signs.** Each language has a bus board, a shop board, a billboard and a book cover. The words aren't in the story, but the story teaches all their letters. You can also try them before the story, with help on the letters you haven't met. Say the sign into your microphone and the app tells you whether it heard the right word.
-- **A shelf for each language, and a streak.** See how much of each book you can already read, continue where you stopped, and count the days you read in a row.
+- **Check your progress** by matching letters to their sounds. Letters you miss twice go back to English and are taught again on the next page that uses them, even one you have already read.
+- **Remember what you read.** Finishing a book asks two questions about it, or four for a longer book. Reading it again asks about other pages. Coming back on another day starts with one question about the last page you finished.
+- **Read real signs.** Bus boards, shop boards, billboards and book covers follow the short stories and the modern ones. The words aren't in the story, but the story teaches all their letters. You can also try them before the story, with help on the letters you haven't met. Say the sign into your microphone and the app tells you whether it heard the right word.
+- **A shelf for each language, and a streak.** Each book says how hard it is. See how much of each book you can already read, continue where you stopped, and count the days you read in a row.
 - **Look up a letter** in a guide that shows every letter with each vowel.
 
 ## Coming next
@@ -130,7 +130,7 @@ uv run ruff check .
 node --test tests/
 ```
 
-`DAILY_CLIPS` in `.env` limits how many recordings all visitors can send in a day (400 by default). A recording costs Rs 0.25 at most. The count is kept in memory, so it starts again when the server restarts.
+`DAILY_CLIPS` in `.env` limits how many recordings all visitors can send in a day (400 by default). A recording costs Rs 0.25 at most. The count is kept in memory, so it starts again when the server restarts. One address can send 10 a minute and 80 a day.
 
 The tests do not call Sarvam or use credits. To check your key, run `uv run --env-file .env python -m scripts.probe page.pdf` with a PDF of a Telugu page. It calls all four products and uses a small amount of credit.
 
@@ -139,7 +139,7 @@ The tests do not call Sarvam or use credits. To check your key, run `uv run --en
 - It helps people who already understand the language when spoken. It does not teach a language from the beginning.
 - Uploaded books are private and cannot be shared.
 - Speech recognition can mishear, especially with strong dialects, so a line that isn't recognised doesn't mean you read it wrongly.
-- Progress is saved in one browser and does not move between devices. Clearing browser data deletes it.
+- Progress is saved in one browser and does not move between devices. Clearing browser data deletes it. The GitHub Pages and Render copies keep separate progress, so share the GitHub Pages address.
 
 ## Later
 

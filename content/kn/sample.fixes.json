@@ -1,5 +1,6 @@
 {
   "blurb": "Ravi finds a letter from his grandmother in an old box, and teaches himself to read it.",
+  "level": "Start here",
   "1": {
     "translation": "Ravi knows Kannada well. He and his mother speak only in Kannada. But he can't read it. One day, he saw an old box in the house.",
     "meanings": {
@@ -10,7 +11,7 @@
       "ಅಮ್ಮ": "mother",
       "ಮತ್ತು": "and",
       "ರವಿ": "Ravi",
-      "ಕನ್ನಡದಲ್ಲೇ": "in Kannada itself",
+      "ಕನ್ನಡದಲ್ಲೇ": "only in Kannada",
       "ಮಾತನಾಡುತ್ತಾರೆ": "they speak",
       "ಆದರೆ": "but",
       "ಅವನಿಗೆ": "to him",

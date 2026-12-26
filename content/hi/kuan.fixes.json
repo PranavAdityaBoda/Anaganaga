@@ -1,10 +1,31 @@
 {
   "blurb": "The water at home has gone bad, and Gangi’s caste bars her from the clean wells. Premchand, 1932, shortened.",
+  "level": "Medium",
   "credit": [
     [
-      "Source",
+      "Source on Wikisource",
       "https://hi.wikisource.org/wiki/मानसरोवर_१/ठाकुर_का_कुआँ"
     ]
+  ],
+  "scenes": [
+    {
+      "kind": "bus",
+      "ask": "Where is this bus going?",
+      "text": "जयपुर",
+      "meaning": "Jaipur, a city in Rajasthan"
+    },
+    {
+      "kind": "stall",
+      "ask": "What does this stall sell?",
+      "text": "जलेबी",
+      "meaning": "Jalebi, a syrupy fried sweet"
+    },
+    {
+      "kind": "billboard",
+      "ask": "What is this film called?",
+      "text": "नदी",
+      "meaning": "\"River\""
+    }
   ],
   "1": {
     "translation": "When Jokhu put the lota to his lips, the water had a strong stink. He said to Gangi, “What kind of water is this? It smells so bad that I can’t drink it. My throat is drying up and you give me rotten water!”",

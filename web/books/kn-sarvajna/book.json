@@ -65,7 +65,7 @@
     "ಸರ್ವಜ್ಞ": "Sarvajna, the poet’s own name"
    },
    "question": {
-    "q": "What does Sarvajna question in this verse?",
+    "q": "What does Sarvajna question when he says we all share one earth?",
     "options": [
      "Long journeys",
      "Caste and clan",
@@ -137,6 +137,7 @@
  "english": "Sarvajna’s verses",
  "blurb": "Three short verses by Sarvajna, the wandering Kannada poet. Each page is one verse.",
  "scenes": [],
+ "level": "Harder",
  "audio": {
   "ಮಾತಿನಿಂ": "0f06c5e585f4639e.mp3",
   "ನಗೆ": "f784534994a8660f.mp3",

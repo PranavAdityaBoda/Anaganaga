@@ -49,6 +49,7 @@ def heard(monkeypatch):
 
     monkeypatch.setattr(sarvam, "hear", hear)
     monkeypatch.setattr(main, "used", {"day": None, "clips": 0})
+    main.recent.clear()
     return state
 
 
@@ -98,3 +99,26 @@ def test_recordings_stop_at_the_daily_limit(heard, monkeypatch):
     assert len(heard["calls"]) == 2
     main.used["day"] = None  # the next day
     assert send().status_code == 200
+
+
+def test_one_address_cannot_use_everyones_recordings(heard, monkeypatch):
+    def ask(address):
+        headers = {"Content-Type": "audio/webm", "CF-Connecting-IP": address}
+        return client.post("/api/hear?lang=te-IN", content=b"", headers=headers).status_code
+
+    assert [ask("1.1.1.1") for _ in range(main.PER_MINUTE + 1)] == [422] * main.PER_MINUTE + [429]
+    assert ask("2.2.2.2") == 422  # someone else is not affected
+    clock = main.time.monotonic()
+    monkeypatch.setattr(main.time, "monotonic", lambda: clock + 61)
+    assert ask("1.1.1.1") == 422
+    monkeypatch.setattr(main, "PER_DAY", 11)
+    assert ask("1.1.1.1") == 429
+    assert heard["calls"] == []
+
+
+def test_pages_have_security_headers_and_no_api_docs():
+    headers = client.get("/").headers
+    assert "frame-ancestors 'none'" in headers["content-security-policy"]
+    assert headers["x-content-type-options"] == "nosniff"
+    assert "strict-transport-security" in headers
+    assert [client.get(p).status_code for p in ("/docs", "/redoc", "/openapi.json")] == [404] * 3

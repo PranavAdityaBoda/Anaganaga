@@ -2,7 +2,7 @@ import { deepStrictEqual as eq, ok } from 'node:assert'
 import { existsSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import {
-  alphabet, fadeWord, formsOf, letterCards, makeQuiz, nextSigns, readableShare, romanise, saidIt, signsOf, splitWord, tokens, without,
+  alphabet, fadeWord, formsOf, lesson, letterCards, makeQuiz, nextSigns, readableShare, romanise, saidIt, signsOf, splitWord, tokens, without,
 } from '../web/engine.js'
 
 const TE = 'te-IN'
@@ -49,6 +49,7 @@ test('spells Hindi as it is said, with the silent "a" left out', () => {
     राम: 'raam', कमल: 'kamal', बचपन: 'bachpan', लड़का: 'ladkaa', क्या: 'kyaa', मुझे: 'mujhe',
     न: 'na', एक: 'ek', अपना: 'apnaa', बोलता: 'boltaa', समझना: 'samajhnaa', संगठन: 'sangathan',
     शब्द: 'shabd', मित्र: 'mitra', पढ़नी: 'padhnee', रोज़: 'roz', हिंदी: 'hindee', नहीं: 'naheen',
+    आज्ञा: 'aagyaa', स्वयं: 'svayam', मृतप्राय: 'mritpraay', बदनसीब: 'badnaseeb', झाँकने: 'jhaankne', धुँधली: 'dhundhlee', पहुँचकर: 'pahunchkar', अच्छी: 'acchee',
     पढ़ूँगा: 'padhoongaa', कहानियाँ: 'kahaaniyaan', माँ: 'maa', में: 'mein', वह: 'voh', यह: 'yeh', पुराना: 'puraanaa', लंबा: 'lambaa',
   }
   for (const [w, want] of Object.entries(cases)) {
@@ -109,9 +110,9 @@ test('quiz options are unique, include the answer and use only shown signs', () 
     ok(quiz.length >= 1 && quiz.length <= 4)
     ok(quiz[0].signs.includes(fresh[0]), 'asks about the first new sign first')
     for (const q of quiz) {
-      const spellings = q.options.map((o) => o.roman)
+      const spellings = q.options.map((o) => `${o.roman} ${o.hint ?? ''}`)
       eq(new Set(spellings).size, spellings.length)
-      eq(spellings[q.answer], romanise(q.text, TE)[0])
+      ok(wordsOf(p).some((w) => splitWord(w, TE).some((s, i) => s === q.text && romanise(w, TE)[i] === q.options[q.answer].roman)), q.text)
       ok(q.signs.every((s) => shown.has(s)))
       for (const o of q.options) ok(o.sign === null || q.signs.includes(o.sign))
     }
@@ -119,19 +120,42 @@ test('quiz options are unique, include the answer and use only shown signs', () 
   eq(makeQuiz(pages[0], new Set(), ['మ'], TE), [])
 })
 
-test('sounds spelled the same in English are never rivals', () => {
-  const quiz = makeQuiz('తె', new Set(['త', 'ట', 'ె', 'ే']), ['త', 'ె'], TE, () => 0)
-  eq(quiz[0].options.filter((o) => o.roman === 'te').length, 1)
+test('letters spelled the same in English are rivals only when a hint tells them apart', () => {
+  const same = (known) => makeQuiz('తా', new Set(['త', 'ా', ...known]), ['త'], TE, () => 0)[0].options.filter((o) => o.roman === 'taa')
+  eq(same([]).map((o) => o.hint), [undefined]) // ట has not been met
+  eq(new Set(same(['ట']).map((o) => o.hint)), new Set(['tongue on the teeth', 'tongue curled back']))
+  eq(new Set(makeQuiz('తె', new Set(['త', 'ె', 'ే']), ['ె'], TE, () => 0)[0].options.map((o) => o.hint)), new Set(['short', 'long', undefined]))
+})
+
+test('a quiz spells a syllable the way its word does', () => {
+  const right = (text, sign, lang) => {
+    const [q] = makeQuiz(text, new Set(signsOf(text, lang)), [sign], lang, () => 0.4)
+    return q.options[q.answer].roman
+  }
+  eq(right('ఉంది', 'ం', TE), 'un')
+  eq(right('ముందు', 'ం', TE), 'mun')
+  eq(right('ಮುಂದಿನ', 'ಂ', 'kn-IN'), 'mun')
+  eq(right('में', 'म', 'hi-IN'), 'mein')
+  eq(right('झोंपड़ी', 'झ', 'hi-IN'), 'jhom')
+})
+
+test('forgotten letters come back on any page that uses them', () => {
+  const known = new Set(['మ', 'ా'])
+  eq(lesson('అమ్మ మా', known, new Set(['అ']), TE, ['మ', 'అ']), ['అ']) // a page opened before
+  eq(lesson('మా', known, new Set(['అ']), TE, ['మ']), []) // not on this page
+  eq(lesson('అమ్మ మా', known, new Set(['్మ']), TE), ['్మ', 'అ']) // first on a new page
+  eq(lesson('వి', known, new Set(['ి']), TE, []), []) // వ is not known, so ి could not be shown
+  eq(lesson('అమ్మ మా', known, new Set(), TE, ['మ']), [])
 })
 
 test('every sign uses only letters its story taught, in words the story never used', () => {
-  for (const id of ['te-sample', 'hi-sample', 'kn-sample']) {
+  for (const [id, signs] of [['te-sample', 4], ['hi-sample', 4], ['kn-sample', 4], ['hi-tokri', 3], ['hi-kuan', 3], ['kn-railu', 3]]) {
     const book = JSON.parse(readFileSync(new URL(`../web/books/${id}/book.json`, import.meta.url), 'utf8'))
     const known = new Set()
     for (const p of book.pages) for (const s of nextSigns(p.text, known, book.lang)) known.add(s)
     const words = (text) => tokens(text, book.lang).filter((t) => t.isWord).map((t) => t.text)
     const used = new Set(book.pages.flatMap((p) => words(p.text)))
-    eq(book.scenes.length, 4, id)
+    eq(book.scenes.length, signs, id)
     for (const { kind, ask, text, meaning } of book.scenes) {
       eq(readableShare(text, known, book.lang), 1, text)
       ok(words(text).some((w) => !used.has(w)), text)
@@ -171,8 +195,8 @@ test('a longer quiz can be asked for', () => {
 })
 
 test('checks a spoken sign against what Saaras heard', () => {
-  const right = [['వడ', 'వడా.', TE], ['కాకినాడ', 'కాకినాడ.', TE], ['వాన', 'అది వాన.', TE], ['नासिक', 'नासिक।', 'hi-IN'], ['सपना', 'सप ना।', 'hi-IN'], ['ವಡೆ', 'ವಡೆ.', 'kn-IN']]
-  const wrong = [['వడ', 'వాడా.', TE], ['వాన', 'వన.', TE], ['తెనాలి', 'తినాలి.', TE], ['सपना', 'सपनी।', 'hi-IN'], ['सपना', 'सपन।', 'hi-IN'], ['ನದಿ', 'ನಾದಿ.', 'kn-IN'], ['ವಡೆ', '', 'kn-IN'], ['ವಡೆ', 'vade', 'kn-IN']]
+  const right = [['వడ', 'వడా.', TE], ['వాన', 'వాణా.', TE], ['కాకినాడ', 'కకినాడ.', TE], ['కాకినాడ', 'కాకినాడ.', TE], ['వాన', 'అది వాన.', TE], ['नासिक', 'नासिक।', 'hi-IN'], ['सपना', 'सप ना।', 'hi-IN'], ['ವಡೆ', 'ವಡೆ.', 'kn-IN']]
+  const wrong = [['వడ', 'వాడా.', TE], ['కాకినాడ', 'కకినడ.', TE], ['కాకినాడ', 'కాకినాట.', TE], ['వాన', 'వన.', TE], ['తెనాలి', 'తినాలి.', TE], ['सपना', 'सपनी।', 'hi-IN'], ['सपना', 'सपन।', 'hi-IN'], ['ನದಿ', 'ನಾದಿ.', 'kn-IN'], ['ವಡೆ', '', 'kn-IN'], ['ವಡೆ', 'vade', 'kn-IN']]
   for (const [text, said, lang] of right) ok(saidIt(text, said, lang), `${text} ${said}`)
   for (const [text, said, lang] of wrong) ok(!saidIt(text, said, lang), `${text} ${said}`)
 })
