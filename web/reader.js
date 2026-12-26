@@ -2,21 +2,23 @@ import { el, twin } from './dom.js'
 import { alphabet, letterCards, makeQuiz, nextSigns, readableShare, romanise, signsOf, splitWord, tokens, without } from './engine.js'
 import { still, wait, writeIn } from './ink.js'
 import { LANGS } from './languages.js'
-import { finishPage, learnedSigns, recordAnswer, showSigns, shownSigns } from './progress.js'
+import { finishPage, learnedSigns, recordAnswer, returnQuestion, showSigns, shownSigns } from './progress.js'
 import { firstLine, mixed, setLines } from './story.js'
 
 const today = () => new Date().toLocaleDateString('en-CA') // YYYY-MM-DD, local time
 
 // A vowel sign or a lower letter means nothing alone, so it is shown in a syllable.
 export function describe(sign, example, lang) {
-  const { base, consonants, vowels, vowelSigns, notes = {} } = LANGS[lang]
+  const { base, consonants, vowels, vowelSigns, joined, notes = {} } = LANGS[lang]
   if (sign in consonants) return [sign, `${consonants[sign]}a`, notes[sign] ?? '']
   if (sign in vowels) return [sign, vowels[sign], notes[sign] ?? '']
   const sound = romanise(example, lang)[0]
   const before = without(example, sign, lang)
   if (sign in vowelSigns) return [example, sound, `${before} ending in “${vowelSigns[sign]}”`]
+  if (sign.length > 1 && joined) return [example, sound, `joined to “${consonants[sign.slice(1)]}”, with no “a” between them`]
   if (sign.length > 1) return [example, sound, `${before} with a small “${consonants[sign.at(-1)]}” underneath`]
-  if (sign.charCodeAt(0) - base === 2) return [example, sound, `${before} with a circle, which adds “n” or “m”`]
+  if (sign.charCodeAt(0) - base === 1) return [example, sound, `${before} said through the nose`]
+  if (sign.charCodeAt(0) - base === 2) return [example, sound, `${before} with a ${joined ? 'dot' : 'circle'}, which adds “n” or “m”`]
   return [example, sound, `${before} without the “a”`]
 }
 
@@ -32,10 +34,11 @@ export function openBook(root, book, index, state, { save, go, test }) {
   const short = lang.slice(0, 2)
   const key = `${book.id}:${index}`
   const last = index === book.pages.length - 1
-  const known = shownSigns(state.stats)
+  const known = shownSigns(state.stats, lang)
   const first = index === 0 && !known.size
   const place = (state.books[book.id] ??= { page: 0, opened: {} })
   place.page = index
+  state.last = book.id
   save()
 
   const hint = book.audio ? 'Tap a word for its sound and meaning' : 'Tap any word for its meaning'
@@ -126,7 +129,7 @@ export function openBook(root, book, index, state, { save, go, test }) {
   const opener = el('button', { class: 'opener', type: 'button', popovertarget: 'mine' })
   const mine = el('section', { class: 'mine', id: 'mine', popover: 'auto', 'aria-label': 'Your letters' })
   function myLetters() {
-    const met = alphabet(shownSigns(state.stats), lang)
+    const met = alphabet(shownSigns(state.stats, lang), lang)
     opener.hidden = !met.length
     opener.textContent = `Your letters (${met.length})`
     if (!met.length) return
@@ -184,7 +187,9 @@ export function openBook(root, book, index, state, { save, go, test }) {
     width = box.contentRect.width
   }).observe(story.parentElement)
 
-  if (test) {
+  const missed = test ? null : returnQuestion(book, index, state, today())
+  if (missed !== null) welcomeBack()
+  else if (test) {
     quieten()
     test === 'signs' ? scenes() : practice()
   } else if (place.opened[index] || !fresh.length) letters()
@@ -283,8 +288,8 @@ export function openBook(root, book, index, state, { save, go, test }) {
   function quiz() {
     quieten()
     story.inert = true // tapping a word would give the answers away
-    const shown = shownSigns(state.stats)
-    const learned = learnedSigns(state.stats)
+    const shown = shownSigns(state.stats, lang)
+    const learned = learnedSigns(state.stats, lang)
     const ask = [...fresh, ...[...shown].filter((s) => !learned.has(s) && !fresh.includes(s))]
     const items = makeQuiz(page.text, shown, ask, lang)
     askLetters(items, key, () => {
@@ -301,8 +306,8 @@ export function openBook(root, book, index, state, { save, go, test }) {
   // A test of every letter met so far, from any page. Missed ones come first, then ones not learned yet.
   function practice() {
     stage()
-    const shown = shownSigns(state.stats)
-    const learned = learnedSigns(state.stats)
+    const shown = shownSigns(state.stats, lang)
+    const learned = learnedSigns(state.stats, lang)
     const rank = (s) => (state.stats[s].misses ? 0 : learned.has(s) ? 2 : 1)
     const ask = [...shown].sort(() => Math.random() - 0.5).sort((a, b) => rank(a) - rank(b))
     const items = makeQuiz(book.pages.map((p) => p.text).join(' '), shown, ask, lang, Math.random, 8)
@@ -339,7 +344,7 @@ export function openBook(root, book, index, state, { save, go, test }) {
           save()
           if (correct && !q.again) firstTime++
           if (correct) return ['Right']
-          const kept = shownSigns(state.stats).has(sign)
+          const kept = shownSigns(state.stats, lang).has(sign)
           if (kept && !q.again) items.push({ ...q, again: true })
           return [kept
             ? `This one is “${right}”. ${q.again ? '' : 'You’ll see it again in a moment.'}`
@@ -354,6 +359,7 @@ export function openBook(root, book, index, state, { save, go, test }) {
     state.days = finishPage(state.days, today())
     state.pages = [...new Set([...state.pages, key])]
     if (last) place.done = true
+    place.read = today()
     save()
   }
 
@@ -375,29 +381,46 @@ export function openBook(root, book, index, state, { save, go, test }) {
       .slice(0, 2)
     const step = (n) => {
       if (n === asked.length) return scenes()
-      const { q, options, answer, evidence, page: from } = asked[n]
-      choose({
-        heading: 'Do you remember?', count: `${n + 1} of ${asked.length}`, long: true,
-        ask: el('p', { class: 'question' }, q), options, answer,
-        next: () => step(n + 1),
-        answered: (i) => {
-          state.recall = { ...state.recall, [id(from)]: i === answer }
-          save()
-          if (i === answer) return ['Right']
-          return [`The answer is on page ${from + 1}. `,
-            evidence ? el('span', { class: 'quote' }, ...mixed(evidence, lang, shownSigns(state.stats)).nodes) : null,
-            el('span', { class: 'quote' }, el('i', {}, book.pages[from].translation ?? ''))]
-        },
-      })
+      remember(asked[n].page, `${n + 1} of ${asked.length}`, () => step(n + 1))
     }
     step(0)
+  }
+
+  // One question about an earlier page. A wrong answer shows the line that holds the right one.
+  function remember(from, count, next) {
+    const { q, options, answer, evidence } = book.pages[from].question
+    choose({
+      heading: 'Do you remember?', count, long: true,
+      ask: el('p', { class: 'question' }, q), options, answer, next,
+      answered: (i) => {
+        state.recall = { ...state.recall, [`${book.id}:${from}`]: i === answer }
+        save()
+        if (i === answer) return ['Right']
+        return [`The answer is on page ${from + 1}. `,
+          evidence ? el('span', { class: 'quote' }, ...mixed(evidence, lang, shownSigns(state.stats, lang)).nodes) : null,
+          el('span', { class: 'quote' }, el('i', {}, book.pages[from].translation ?? ''))]
+      },
+    })
+  }
+
+  function welcomeBack() {
+    quieten()
+    stage()
+    const start = () => {
+      place.asked = today()
+      save()
+      openBook(root, book, index, state, { save, go, test })
+      root.focus({ preventScroll: true })
+    }
+    remember(missed, `From page ${missed + 1}, before you read on`, start)
+    act(button('Skip', start, 'quiet'))
   }
 
   // Signs in words that were never in the book, in letters the reader has met.
   // There are no choices to pick from, so the only way to know is to read it.
   function scenes() {
     stage()
-    const known = shownSigns(state.stats)
+    const known = shownSigns(state.stats, lang)
     const ready = (book.scenes ?? []).filter((s) => readableShare(s.text, known, lang) === 1)
     const finish = () => {
       if (!test) return ending()
@@ -432,7 +455,7 @@ export function openBook(root, book, index, state, { save, go, test }) {
   }
 
   function ending() {
-    const now = shownSigns(state.stats)
+    const now = shownSigns(state.stats, lang)
     const share = Math.round(100 * readableShare(book.pages.map((p) => p.text).join(' '), now, lang))
     const opening = firstLine(book.pages[0].text)
     const line = (text, letters) => el('figure', {}, el('figcaption', {}, text), el('p', {}, ...mixed(opening, lang, letters).nodes))

@@ -1,0 +1,290 @@
+{
+ "id": "te-pedda-bala-siksha",
+ "title": "పెద్ద బాలశిక్ష",
+ "lang": "te-IN",
+ "kind": "builtin",
+ "pages": [
+  {
+   "text": "తాత తోట పండు\nపులి మేక రాజు\nవాన అక్క ఊరు\nకన్ను కుక్క చీమ",
+   "translation": "Grandfather, garden, fruit. Tiger, goat, king. Rain, elder sister, village. Eye, dog, ant.",
+   "meanings": {
+    "తాత": "grandfather",
+    "తోట": "garden",
+    "పండు": "fruit",
+    "పులి": "tiger",
+    "మేక": "goat",
+    "రాజు": "king",
+    "వాన": "rain",
+    "అక్క": "elder sister",
+    "ఊరు": "village or town",
+    "కన్ను": "eye",
+    "కుక్క": "dog",
+    "చీమ": "ant"
+   },
+   "question": null,
+   "read": {
+    "clip": "bb5a86d86e5c4275.mp3",
+    "starts": [
+     0.09,
+     0.47,
+     0.79,
+     1.76,
+     2.05,
+     2.88,
+     3.91,
+     4.75,
+     5.2,
+     6.09,
+     6.39,
+     6.72
+    ]
+   }
+  },
+  {
+   "text": "ఆకులు అప్పము చెమంతి\nచంద్రుడు జాతర కానుక\nచిగురు చుట్టము గొంగడి\nజీతము",
+   "translation": "Leaves, appam, chrysanthemum. Moon, village fair, gift. New shoot, relative, blanket. Wages.",
+   "meanings": {
+    "ఆకులు": "leaves",
+    "అప్పము": "appam, a traditional rice cake or pancake",
+    "చెమంతి": "chrysanthemum; today usually “chaamanti”",
+    "చంద్రుడు": "the moon",
+    "జాతర": "village fair",
+    "కానుక": "gift",
+    "చిగురు": "new leaf or shoot",
+    "చుట్టము": "relative; today often “bandhuvu”",
+    "గొంగడి": "wool blanket",
+    "జీతము": "salary or wages; today “jeetam”"
+   },
+   "question": null,
+   "read": {
+    "clip": "016001aa9945df01.mp3",
+    "starts": [
+     0.08,
+     0.6,
+     1.53,
+     2.71,
+     3.48,
+     3.99,
+     4.68,
+     5.31,
+     5.81,
+     6.88
+    ]
+   }
+  },
+  {
+   "text": "గోలకొండ చిగురాకు కిరీటము\nపిన్నతల్లి పూలబంతి తోరణము\nధనియాలు బీరకాయ బెండకాయ\nబొంగరము",
+   "translation": "Golconda, tender leaf, crown. Aunt, ball of flowers, garland over a doorway. Coriander seeds, ridge gourd, okra. Spinning top.",
+   "meanings": {
+    "గోలకొండ": "Golconda; today usually “Golkonda”",
+    "చిగురాకు": "tender leaf",
+    "కిరీటము": "crown; today “kireetam”",
+    "పిన్నతల్లి": "mother’s younger sister; today usually “pinni”",
+    "పూలబంతి": "ball of flowers",
+    "తోరణము": "string of leaves or flowers hung over a doorway",
+    "ధనియాలు": "coriander seeds",
+    "బీరకాయ": "ridge gourd",
+    "బెండకాయ": "okra",
+    "బొంగరము": "spinning top; today “bongaram”"
+   },
+   "question": null,
+   "read": {
+    "clip": "0e2320add2657abd.mp3",
+    "starts": [
+     0.09,
+     0.69,
+     1.28,
+     2.41,
+     3.28,
+     3.91,
+     5.03,
+     6.06,
+     6.89,
+     8.08
+    ]
+   }
+  },
+  {
+   "text": "ఇంపు మాటలాడు\nఇచ్చి కీర్తి వేడు\nఉన్నచోట నుండు\nఊర గలసి మనుము",
+   "translation": "Speak kindly, with pleasant words. Seek a good name by giving. Stay where you are. Live together with your village.",
+   "meanings": {
+    "ఇంపు": "pleasant",
+    "మాటలాడు": "speak",
+    "ఇచ్చి": "by giving",
+    "కీర్తి": "fame, a good name",
+    "వేడు": "ask for, seek",
+    "ఉన్నచోట": "where you are",
+    "నుండు": "stay; the base word is ఉండు",
+    "ఊర": "in the village",
+    "గలసి": "together with others; the base word is కలసి",
+    "మనుము": "live"
+   },
+   "question": {
+    "q": "How does the primer say you should seek a good name?",
+    "options": [
+     "By winning",
+     "By studying",
+     "By giving"
+    ],
+    "answer": 2,
+    "evidence": "ఇచ్చి కీర్తి వేడు"
+   },
+   "read": {
+    "clip": "7c4b2bb51993d6e8.mp3",
+    "starts": [
+     0.09,
+     0.47,
+     1.6,
+     2.2,
+     2.58,
+     3.52,
+     4.1,
+     5.11,
+     5.34,
+     5.79
+    ]
+   }
+  },
+  {
+   "text": "ఎగ్గు దలచవద్దు\nఏకరీతి నొందు\nఐనవారి జేరు\nఒప్పు చాల బూను",
+   "translation": "Don’t think ill of others. Be consistent in how you behave. Keep close to your own people. Choose what is right and stand by it.",
+   "meanings": {
+    "ఎగ్గు": "harm, ill",
+    "దలచవద్దు": "don’t think of; the base word is తలచవద్దు",
+    "ఏకరీతి": "one steady way",
+    "నొందు": "reach, attain; the base word is ఒందు",
+    "ఐనవారి": "your own people, relatives",
+    "జేరు": "join, keep close to; the base word is చేరు",
+    "ఒప్పు": "what is right",
+    "చాల": "greatly, very much; today చాలా",
+    "బూను": "take up; the base word is పూను"
+   },
+   "question": {
+    "q": "Whom does the primer tell you to keep close to?",
+    "options": [
+     "Your own people",
+     "Rich people",
+     "Your teachers"
+    ],
+    "answer": 0,
+    "evidence": "ఐనవారి జేరు"
+   },
+   "read": {
+    "clip": "7951fbf780f77829.mp3",
+    "starts": [
+     0.09,
+     0.38,
+     1.6,
+     2.2,
+     3.0,
+     3.88,
+     4.8,
+     5.11,
+     5.88
+    ]
+   }
+  },
+  {
+   "text": "ఓటు మాట విడువు\nఓర్పు మించి నడువు\nకల్ల మాట వినకు",
+   "translation": "Give up false and empty talk. Behave with great patience. Don’t listen to lies.",
+   "meanings": {
+    "ఓటు": "empty, worthless; today it usually means “vote”",
+    "మాట": "word, talk",
+    "విడువు": "give up",
+    "ఓర్పు": "patience",
+    "మించి": "exceedingly, beyond the usual",
+    "నడువు": "go on, behave",
+    "కల్ల": "false, untrue",
+    "వినకు": "don’t listen to"
+   },
+   "question": {
+    "q": "What does the primer say about lies?",
+    "options": [
+     "Forgive them",
+     "Don’t listen to them",
+     "Laugh at them"
+    ],
+    "answer": 1,
+    "evidence": "కల్ల మాట వినకు"
+   },
+   "read": {
+    "clip": "248901d18dc912e5.mp3",
+    "starts": [
+     0.07,
+     0.39,
+     0.77,
+     1.7,
+     2.09,
+     2.4,
+     3.39,
+     3.67,
+     3.92
+    ]
+   }
+  }
+ ],
+ "english": "Pedda Bala Siksha",
+ "blurb": "Short words, longer words and sayings from a 1901 edition of the primer that taught generations of Telugu children to read.",
+ "scenes": [],
+ "audio": {
+  "తాత": "f716395784d88fd9.mp3",
+  "తోట": "48a0d86361ead79a.mp3",
+  "పండు": "dc4d4745d20e58f6.mp3",
+  "పులి": "de3049a872cae8f3.mp3",
+  "మేక": "862f458827a50e6a.mp3",
+  "రాజు": "9cbcabf678cd5a48.mp3",
+  "వాన": "5ce848c46a276858.mp3",
+  "అక్క": "c9495f89732084fc.mp3",
+  "ఊరు": "5f8f41554f26f713.mp3",
+  "కన్ను": "8f10d0695a5ab854.mp3",
+  "కుక్క": "eac021404cdd349a.mp3",
+  "చీమ": "de50eec05a2151ca.mp3",
+  "ఆకులు": "201e031566ac8b52.mp3",
+  "అప్పము": "b1746a160568a548.mp3",
+  "చెమంతి": "c377f9af1a2ebc64.mp3",
+  "చంద్రుడు": "b8c03b26e7d75cb8.mp3",
+  "జాతర": "7e7f498272d685ae.mp3",
+  "కానుక": "b3da867cc86865dd.mp3",
+  "చిగురు": "12246d7926df3e9f.mp3",
+  "చుట్టము": "aca8ed801732e587.mp3",
+  "గొంగడి": "6def91e2fabbf204.mp3",
+  "జీతము": "cbbe2e2af98b6bfe.mp3",
+  "గోలకొండ": "8c515f6f3c30c69c.mp3",
+  "చిగురాకు": "6eb86d2cc92bb413.mp3",
+  "కిరీటము": "e986800d4c08b05f.mp3",
+  "పిన్నతల్లి": "dfcdc70dc97eb253.mp3",
+  "పూలబంతి": "3e575b7fbe67e1ac.mp3",
+  "తోరణము": "67b0ee1008957229.mp3",
+  "ధనియాలు": "0c172458393bf3e6.mp3",
+  "బీరకాయ": "227389853604e10b.mp3",
+  "బెండకాయ": "cda8b8399b6c16ae.mp3",
+  "బొంగరము": "2f3bc179caab5103.mp3",
+  "ఇంపు": "f87bd1403bf23fa7.mp3",
+  "మాటలాడు": "73191a4df134394b.mp3",
+  "ఇచ్చి": "fbed032df3d2410a.mp3",
+  "కీర్తి": "6ad1344b683d9671.mp3",
+  "వేడు": "aa622fe758eccca9.mp3",
+  "ఉన్నచోట": "7829bcc8e59d9d37.mp3",
+  "నుండు": "03b53de632e41424.mp3",
+  "ఊర": "b102b09a8b21b872.mp3",
+  "గలసి": "b421fb14d405988b.mp3",
+  "మనుము": "e2514d7f0e19d53d.mp3",
+  "ఎగ్గు": "46724b04a1430001.mp3",
+  "దలచవద్దు": "f05e95eeb039773e.mp3",
+  "ఏకరీతి": "b06aa55d51d07492.mp3",
+  "నొందు": "30715892d6dbb6ae.mp3",
+  "ఐనవారి": "4c5571500207d7c8.mp3",
+  "జేరు": "6ab430dc2f7fc361.mp3",
+  "ఒప్పు": "790ea5f44f0d06eb.mp3",
+  "చాల": "707e5ea8a95879f5.mp3",
+  "బూను": "9dc05ea6763cf706.mp3",
+  "ఓటు": "bc6b0b2ffc3af14d.mp3",
+  "మాట": "349ba3949628abf0.mp3",
+  "విడువు": "e947c5d89eb67487.mp3",
+  "ఓర్పు": "5d0e9ede707b0321.mp3",
+  "మించి": "5e551c55b327c0fd.mp3",
+  "నడువు": "24bf0ca7a44603dd.mp3",
+  "కల్ల": "2e3d2f1aebd70b85.mp3",
+  "వినకు": "57a2a0061d72df0f.mp3"
+ }
+}

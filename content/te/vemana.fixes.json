@@ -1,0 +1,228 @@
+{
+  "blurb": "Eight short verses that many Telugu speakers know by heart. Each page is one verse.",
+  "1": {
+    "translation": "A melody grows more beautiful the more it is sung. Even bitter neem tastes sweet when you eat it often. With steady practice, work gets done in this world. Listen, Vema. (Every verse closes with this line.)",
+    "meanings": {
+      "అనగననగ": "as it is sung again and again",
+      "రాగమతిశయిల్లుచునుండు": "the melody keeps growing finer",
+      "తినగ": "as you keep eating",
+      "వేము": "neem",
+      "తీయనుండు": "becomes sweet",
+      "సాధనమున": "with practice",
+      "పనులు": "work, tasks",
+      "సమకూరు": "get done",
+      "ధరలోన": "in this world",
+      "విశ్వదాభిరామ": "a name in every verse's closing line; its meaning is debated",
+      "వినుర": "listen",
+      "వేమ": "Vema, the poet's own name"
+    },
+    "question": {
+      "q": "What happens to neem when you eat it often?",
+      "options": [
+        "It turns sweet",
+        "It makes you ill",
+        "It loses its smell"
+      ],
+      "answer": 0,
+      "evidence": "తినగ తినగ వేము తీయనుండు"
+    }
+  },
+  "2": {
+    "translation": "Salt and camphor look alike, but taste them and they are different. In the same way, truly good people stand apart from others.",
+    "meanings": {
+      "ఉప్పు": "salt",
+      "కప్పురంబు": "camphor",
+      "నొక్క": "one, the same; the base word is ఒక్క",
+      "పోలికనుండు": "look alike",
+      "చూడ": "as you look closely",
+      "రుచుల": "of tastes",
+      "జాడ": "trace, way",
+      "వేరు": "different",
+      "పురుషులందు": "among men, among people",
+      "పుణ్య": "good, virtuous",
+      "పురుషులు": "men, people",
+      "వేరయా": "are different",
+      "విశ్వదాభిరామ": "a name in every verse's closing line; its meaning is debated",
+      "వినుర": "listen",
+      "వేమ": "Vema, the poet's own name"
+    },
+    "question": {
+      "q": "What looks like salt but tastes different?",
+      "options": [
+        "Sugar",
+        "Camphor",
+        "Rice flour"
+      ],
+      "answer": 1,
+      "evidence": "ఉప్పు కప్పురంబు నొక్క పోలికనుండు"
+    }
+  },
+  "3": {
+    "translation": "A fig looks perfect outside, but open it and there are worms. The show of courage in a coward's heart is just like that.",
+    "meanings": {
+      "మేడిపండు": "cluster fig, a wild fig",
+      "చూడ": "when you look",
+      "మేలిమై": "fine, perfect",
+      "యుండును": "is; the base word is ఉండును",
+      "పొట్ట": "belly, the inside",
+      "విచ్చి": "opening it",
+      "పురుగులుండు": "there are worms",
+      "పిరికివాని": "a coward's",
+      "మదిని": "in the mind",
+      "విశ్వదాభిరామ": "a name in every verse's closing line; its meaning is debated",
+      "వినుర": "listen",
+      "వేమ": "Vema, the poet's own name",
+      "బింకమీలాగురా": "a show of courage (బింకము) is like this (ఈలాగురా)"
+    },
+    "question": {
+      "q": "What is inside the perfect-looking fig?",
+      "options": [
+        "Gold",
+        "Seeds",
+        "Worms"
+      ],
+      "answer": 2,
+      "evidence": "పొట్ట విచ్చి చూడ పురుగులుండు"
+    }
+  },
+  "4": {
+    "translation": "A ladleful of milk from a good cow is enough. What use is a potful of donkey's milk? Even a handful of food given with devotion is enough.",
+    "meanings": {
+      "గంగిగోవు": "a good, gentle cow",
+      "పాలు": "milk",
+      "గరిటెడైనను": "even a ladleful",
+      "చాలు": "is enough",
+      "కడివెడైన": "even a potful",
+      "నేమి": "what use; the base word is ఏమి",
+      "ఖరము": "donkey",
+      "భక్తి": "devotion",
+      "కలుగు": "having, with",
+      "కూడు": "food",
+      "పట్టెడైనను": "even a handful",
+      "విశ్వదాభిరామ": "a name in every verse's closing line; its meaning is debated",
+      "వినుర": "listen",
+      "వేమ": "Vema, the poet's own name"
+    },
+    "question": {
+      "q": "What is worth more than a potful of donkey's milk?",
+      "options": [
+        "A ladleful of a good cow's milk",
+        "A handful of salt",
+        "A jar of honey"
+      ],
+      "answer": 0,
+      "evidence": "గంగిగోవు పాలు గరిటెడైనను చాలు"
+    }
+  },
+  "5": {
+    "translation": "A small-minded person always speaks boastfully, but a good person speaks gently. Does gold ring as loudly as bronze?",
+    "meanings": {
+      "అల్పుడెపుడు": "a small-minded person always",
+      "పల్కు": "speaks",
+      "నాడంబరముగాను": "boastfully; the base word is ఆడంబరముగాను",
+      "సజ్జనుండు": "a good person",
+      "చల్లగాను": "gently",
+      "కంచు": "bronze",
+      "మ్రోగినట్లు": "the way it rings",
+      "కనకంబు": "gold",
+      "మ్రోగునా": "does it ring?",
+      "విశ్వదాభిరామ": "a name in every verse's closing line; its meaning is debated",
+      "వినుర": "listen",
+      "వేమ": "Vema, the poet's own name"
+    },
+    "question": {
+      "q": "How does a good person speak?",
+      "options": [
+        "Loudly",
+        "Rarely",
+        "Gently"
+      ],
+      "answer": 2,
+      "evidence": "సజ్జనుండు పల్కు చల్లగాను"
+    }
+  },
+  "6": {
+    "translation": "Don't claim to be great where it isn't the place for it. Being small is not a weakness. Doesn't even a mountain look small in a mirror?",
+    "meanings": {
+      "అనువుగాని": "unsuitable",
+      "చోట": "in a place",
+      "నధికులమనరాదు": "one shouldn't say \"we are great\"; the base word is అధికులమనరాదు",
+      "కొంచెముండుటెల్ల": "being small",
+      "కొదువ": "a shortcoming",
+      "కాదు": "is not",
+      "కొండ": "mountain",
+      "అద్దమందు": "in a mirror",
+      "కొంచెమై": "small",
+      "యుండదా": "doesn't it look?; the base word is ఉండదా",
+      "విశ్వదాభిరామ": "a name in every verse's closing line; its meaning is debated",
+      "వినుర": "listen",
+      "వేమ": "Vema, the poet's own name"
+    },
+    "question": {
+      "q": "What looks small in a mirror?",
+      "options": [
+        "A king",
+        "A mountain",
+        "An elephant"
+      ],
+      "answer": 1,
+      "evidence": "కొండ అద్దమందు కొంచెమై యుండదా"
+    }
+  },
+  "7": {
+    "translation": "What use is ritual without a pure heart? What use is cooking in an unclean pot? What use is worshipping Shiva without a pure mind?",
+    "meanings": {
+      "ఆత్మశుద్ధి": "purity of heart",
+      "లేని": "without",
+      "ఆచారమది": "that ritual",
+      "యేల": "what use; the base word is ఏల",
+      "భాండశుద్ధి": "cleanness of the pot",
+      "పాకమేల": "what use is cooking",
+      "చిత్తశుద్ధి": "a pure, sincere mind",
+      "శివపూజలేలరా": "what use is worshipping Shiva",
+      "విశ్వదాభిరామ": "a name in every verse's closing line; its meaning is debated",
+      "వినుర": "listen",
+      "వేమ": "Vema, the poet's own name"
+    },
+    "question": {
+      "q": "What does Vemana say about worshipping Shiva without a pure mind?",
+      "options": [
+        "It is no use",
+        "It takes practice",
+        "It is better than nothing"
+      ],
+      "answer": 0,
+      "evidence": "చిత్తశుద్ధి లేని శివపూజలేలరా"
+    }
+  },
+  "8": {
+    "translation": "When iron breaks, a blacksmith can heat it and join it two or three times over. When a heart breaks, can it be joined again?",
+    "meanings": {
+      "ఇనుము": "iron",
+      "విరిగెనేని": "if it breaks",
+      "ఇనుమారు": "two times",
+      "ముమ్మారు": "three times",
+      "కాచి": "heating it",
+      "అతుక": "to join",
+      "నేర్చు": "knows how",
+      "కమ్మరీడు": "blacksmith",
+      "మనసు": "heart",
+      "మరి": "again",
+      "యంట": "to stick together again; the base word is అంట",
+      "నేర్చునా": "can it?",
+      "విశ్వదాభిరామ": "a name in every verse's closing line; its meaning is debated",
+      "వినుర": "listen",
+      "వేమ": "Vema, the poet's own name"
+    },
+    "question": {
+      "q": "What can a blacksmith do that nobody can do for a heart?",
+      "options": [
+        "Weigh it",
+        "Join it again",
+        "Make it shine"
+      ],
+      "answer": 1,
+      "evidence": "మనసు విరిగెనేని మరి యంట నేర్చునా"
+    }
+  }
+}

@@ -18,8 +18,8 @@ from server import sarvam
 
 CACHE = Path(".cache")
 BOOKS = Path("web/books")
-LANGS = {"te": ("te-IN", "Telugu"), "hi": ("hi-IN", "Hindi")}
-WORD = re.compile(r"[\u0900-\u0963\u0c00-\u0c65\u200c\u200d]+")
+LANGS = {"te": ("te-IN", "Telugu"), "hi": ("hi-IN", "Hindi"), "kn": ("kn-IN", "Kannada")}
+WORD = re.compile(r"[\u0900-\u0963\u0c00-\u0c65\u0c80-\u0ce5\u200c\u200d]+")
 
 PROMPT = """You are preparing one page of a {name} story for a reader who understands spoken {name}.
 Reply with JSON only, in this shape:
@@ -81,8 +81,16 @@ def prepare(page: str, name: str) -> dict:
 def build(source: str, book_id: str, lang: str, fixes: dict) -> dict:
     name = next(n for code, n in LANGS.values() if code == lang)
     texts = read_pages(source)
+
+    def reply(number: int, page: str) -> dict:
+        fix = fixes.get(str(number), {})
+        checked = {"translation", "question"} <= fix.keys()
+        if checked and set(WORD.findall(page)) <= fix.get("meanings", {}).keys():
+            return {}  # nothing left for the model to do
+        return prepare(page, name)
+
     with ThreadPoolExecutor(4) as pool:
-        replies = list(pool.map(lambda p: prepare(p, name), texts))
+        replies = list(pool.map(reply, range(1, len(texts) + 1), texts))
     pages = [clean(r, t) for r, t in zip(replies, texts, strict=True)]
     for number, fix in fixes.items():
         page = pages[int(number) - 1]

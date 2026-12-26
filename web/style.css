@@ -3,6 +3,10 @@
 @font-face { font-family: Tiro; src: url(fonts/tiro-telugu-telugu-400-normal.woff2) format("woff2"); font-display: swap; unicode-range: U+0951-0952, U+0964-0965, U+0C00-0C7F, U+200C-200D, U+25CC; }
 @font-face { font-family: Anek; src: url(fonts/anek-telugu-latin-wght-normal.woff2) format("woff2"); font-weight: 100 800; font-display: swap; }
 @font-face { font-family: Anek; src: url(fonts/anek-telugu-telugu-wght-normal.woff2) format("woff2"); font-weight: 100 800; font-display: swap; unicode-range: U+0951-0952, U+0964-0965, U+0C00-0C7F, U+200C-200D, U+25CC; }
+@font-face { font-family: Tiro; src: url(fonts/tiro-devanagari-hindi-devanagari-400-normal.woff2) format("woff2"); font-display: swap; unicode-range: U+0900-097F, U+200C-200D, U+25CC; }
+@font-face { font-family: Anek; src: url(fonts/anek-devanagari-devanagari-wght-normal.woff2) format("woff2"); font-weight: 100 800; font-display: swap; unicode-range: U+0900-097F, U+200C-200D, U+25CC; }
+@font-face { font-family: Tiro; src: url(fonts/tiro-kannada-kannada-400-normal.woff2) format("woff2"); font-display: swap; unicode-range: U+0C80-0CFF, U+200C-200D, U+25CC; }
+@font-face { font-family: Anek; src: url(fonts/anek-kannada-kannada-wght-normal.woff2) format("woff2"); font-weight: 100 800; font-display: swap; unicode-range: U+0C80-0CFF, U+200C-200D, U+25CC; }
 
 /* Light orange is the colour of the site, plum is its ink, rani pink marks what is
    new or wrong, and green is only for a right answer. Anek speaks for the site, Tiro for the stories. */
@@ -349,7 +353,7 @@ figcaption { color: var(--pencil); }
 figure p { font: 400 1.375rem/1.7 var(--reading); }
 
 /* Meanings appear in a bar at the bottom, like a footnote. */
-.footnote { position: fixed; inset: auto 0 .75rem; width: fit-content; max-width: calc(100% - 1.5rem); margin-inline: auto; padding: .7rem 1.375rem .45rem; border-radius: var(--r-m); background: var(--ink); color: var(--paper); box-shadow: var(--lift); }
+.footnote { position: fixed; inset: auto 0 .75rem; width: fit-content; max-width: calc(100% - 1.5rem); margin-inline: auto; padding: .7rem 1.375rem .45rem; border-radius: var(--r-m); background: var(--ink); color: var(--paper); box-shadow: var(--lift); overflow-wrap: anywhere; }
 .footnote b { margin-right: .625rem; font: 600 1.5rem/1.5 var(--display); color: var(--apricot); }
 .footnote i { margin-right: .625rem; }
 

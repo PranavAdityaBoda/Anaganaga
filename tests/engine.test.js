@@ -44,6 +44,35 @@ test('spells Telugu in English letters', () => {
   for (const [w, want] of Object.entries(cases)) eq(romanise(w, TE).join(''), want)
 })
 
+test('spells Hindi as it is said, with the silent "a" left out', () => {
+  const cases = {
+    राम: 'raam', कमल: 'kamal', बचपन: 'bachpan', लड़का: 'ladkaa', क्या: 'kyaa', मुझे: 'mujhe',
+    न: 'na', एक: 'ek', अपना: 'apnaa', बोलता: 'boltaa', समझना: 'samajhnaa', संगठन: 'sangathan',
+    शब्द: 'shabd', मित्र: 'mitra', पढ़नी: 'padhnee', रोज़: 'roz', हिंदी: 'hindee', नहीं: 'naheen',
+    पढ़ूँगा: 'padhoongaa', कहानियाँ: 'kahaaniyaan', माँ: 'maa', में: 'mein', वह: 'voh', यह: 'yeh', पुराना: 'puraanaa', लंबा: 'lambaa',
+  }
+  for (const [w, want] of Object.entries(cases)) {
+    eq(romanise(w, 'hi-IN').join(''), want)
+    eq(romanise(w, 'hi-IN').length, splitWord(w, 'hi-IN').length)
+  }
+})
+
+test('spells Kannada in English letters', () => {
+  const cases = { ಅಮ್ಮ: 'amma', ಕಥೆ: 'kathe', ಕನ್ನಡ: 'kannada', ಬೆಂಗಳೂರು: 'bengalooru', ಅಜ್ಜಿ: 'ajji' }
+  for (const [w, want] of Object.entries(cases)) eq(romanise(w, 'kn-IN').join(''), want)
+})
+
+test('every word in every built-in book has a spelling, a clip and a meaning', () => {
+  const read = (path) => JSON.parse(readFileSync(new URL(`../web/books/${path}`, import.meta.url), 'utf8'))
+  for (const id of read('index.json')) {
+    const { pages, lang, audio } = read(`${id}/book.json`)
+    for (const p of pages) for (const w of wordsOf(p.text, lang)) {
+      ok(!romanise(w, lang).includes(null), `${id} ${w}`)
+      ok(audio[w] && p.meanings[w], `${id} ${w}`)
+    }
+  }
+})
+
 test('a syllable changes only when all its signs have been shown', () => {
   eq(fadeWord('అమ్మ', new Set(['మ', '్మ']), TE).map((s) => s.isNative), [false, true])
   eq(fadeWord('అమ్మ', new Set(['మ']), TE).map((s) => s.isNative), [false, false])

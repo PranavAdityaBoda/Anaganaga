@@ -1,5 +1,7 @@
 # Anaganaga (అనగనగా)
 
+**For adults who speak a language like Telugu but cannot read it.**
+
 Many of us can speak or understand a language like Telugu or Kannada but can't quite read it. We notice it on bus boards, shop signs and billboards, and in the books at home that we never open.
 
 **Try it: https://pranavadityaboda.github.io/Anaganaga/** (no account needed)
@@ -14,25 +16,34 @@ maa amma rojoo naaku oka katha cheppedi
 
 ("My mother used to tell me a story every day.")
 
-The aim is to read real books. Start with a short sample story, move on to selections from *Pedda Bala Siksha* (the classic Telugu primer) and Vemana's verses, or upload your own. Hindi will have Rahim's couplets and Kannada will have Sarvajna's vachanas. [SOURCES.md](content/SOURCES.md) says where each text comes from.
+The aim is to read real books. Start with a short story, then move on to selections from *Pedda Bala Siksha*, the classic Telugu primer, and Vemana's verses. [SOURCES.md](content/SOURCES.md) says where each text comes from.
 
 Built for the Read More Books track of the [Sarvam Year-End Hackathon](https://www.sarvam.ai/year-end-hackathon), December 2026.
 
-> **Status: in progress, 25 December 2026.** One Telugu story, *Grandmother's letter*, works from start to finish on the live site: changing letters, word sounds and meanings, listening to a whole page, the letter test, the questions and signs at the end, the letter guide, the streak and saved progress. A Telugu speaker has checked the story, the meanings and the signs. All four Sarvam products have been tested with real input: a microphone recording from Chrome, photos of a printed page, and the story text. Reading a line aloud (Saaras) and uploading your own book (Document AI) are not built yet. More books and Hindi are next.
+> **Status: in progress, 26 December 2026.** Three Telugu books and a Hindi story work from start to finish on the live site.
 
-## What it does
+## What to try
 
-- **Bookshelf.** See how much of each book you can already read, and continue where you stopped. The share rises as you learn letters.
-- **Upload a book.** Add up to 20 pages at a time as a PDF, a photo or text. On the public demo, anyone can try 2 pages a day, and a demo code raises that to 5.
-- **Keep a streak** by finishing one short page a day.
-- **Read a story.** Each page introduces up to four new letters. No account or microphone is needed.
-- **Tap any word** to hear it and see its meaning.
-- **Check your progress** by matching words in the script to their sounds. Letters you miss are introduced again later.
-- **Read a line aloud.** The app listens and lights up the words it heard. You can always skip it.
-- **Read real signs.** At the end of a book you read a bus board, a shop board, a billboard and a book cover. The words weren't in the story, but you have met all their letters.
-- **Look up a letter.** A pop-up on the reading page shows the letters you have met, and a guide shows every letter with each vowel.
-- **Practice.** Go back over your letters or read the signs again whenever you like.
-- **Remember what you read.** When you finish a book or come back to one, short questions bring back what you read.
+1. Open *Grandmother's letter* and read page 1. Press "Show my first letters" and watch them change.
+2. Tap any word to hear it, or press "Listen to this page".
+3. Finish the book, answer two questions about it, and read four street signs in letters you have just learned.
+
+## What works now
+
+- **Three Telugu books and a Hindi story:** a short story in both languages, *Pedda Bala Siksha* (1901) and eight of Vemana's verses. Each page introduces up to four new letters. No account is needed.
+- **Tap any word** to hear it and see its meaning, or listen to the whole page while the words light up.
+- **Check your progress** by matching letters to their sounds. Letters you miss are introduced again later.
+- **Remember what you read.** Finishing a book asks two questions about it. Coming back on another day starts with one question about the last page you finished.
+- **Read real signs.** After the story you read a bus board, a shop board, a billboard and a book cover. The words weren't in the story, but you have met all their letters.
+- **Bookshelf and streak.** See how much of each book you can already read, continue where you stopped, and count the days you read in a row.
+- **Look up a letter** in a guide that shows every letter with each vowel.
+
+## Coming next
+
+- Kannada as a beta. Its letter table is written, and its story needs a Kannada reader to check it. Rahim's couplets in Hindi.
+- Uploading your own book as a PDF, a photo or text (Document AI).
+- Reading a line aloud, with the words that were heard lighting up (Saaras).
+- Telling the story back in your own words, then reading them in the letters you know (Dictate).
 
 ## Quick start
 
@@ -44,7 +55,7 @@ uv sync
 uv run --env-file .env uvicorn server.main:app --reload
 ```
 
-Open http://localhost:8000. The built-in books work without an API key. Uploading and reading aloud need one.
+Open http://localhost:8000. The books work without an API key. You need one to build new books.
 
 Every push to `main` runs the letter tests and publishes `web/` on GitHub Pages. In the repo settings, set Pages to deploy from GitHub Actions once.
 
@@ -52,14 +63,16 @@ Every push to `main` runs the letter tests and publishes `web/` on GitHub Pages.
 
 | Product | Use |
 |---|---|
-| Saaras v4 | Times each word of the page audio, so words light up as they are read. Will also listen when you read a line aloud |
+| Saaras v4 | Times each word of the page audio, so words light up as they are read |
 | Bulbul v4 Flash | Reads the words and pages of the built-in books |
 | Sarvam 105B | Provides word meanings and recall questions |
-| Document AI | Reads uploaded PDFs and page photos |
+
+Document AI, Prism and Dictate have been tested and will be listed here when the features that use them are live.
 
 ## Project structure
 
 ```
+Dockerfile         the API server, without any key inside
 server/
   main.py          FastAPI routes, input limits and daily usage cap
   sarvam.py        calls to the Sarvam APIs

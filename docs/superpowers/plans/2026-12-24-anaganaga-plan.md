@@ -437,10 +437,10 @@ eq(streak(['2026-12-26', '2026-12-27'], '2026-12-26').current, 2)               
 **Files:** Create `Dockerfile`, `.dockerignore`, `.github/workflows/pages.yml`; modify `server/main.py`, `web/app.js`.
 
 - [ ] Publish `web/` on GitHub Pages. Put the API on Render. Render's free services sleep after about 15 minutes and take about a minute to wake, so the reading app must not depend on it. The owner creates the account and enters the key.
-- [ ] Allow browser requests only from the Pages address and localhost. This does not stop scripts, so the limits in Task 14 protect the credit.
+- [x] Allow browser requests only from the Pages address and localhost. This does not stop scripts, so the limits in Task 14 protect the credit.
 - [ ] On the deployed host, log what address the server sees for two different networks, and use the value a visitor cannot fake.
 - [ ] The app calls `/api/health` in the background when it opens, so the API is awake by the time someone uploads. If it is still waking, say "Starting up, about a minute".
-- [ ] Build and run the image locally; `/api/health` returns 200 and the image does not contain `.env`.
+- [x] Build and run the image locally; `/api/health` returns 200 and the image does not contain `.env`.
 - [ ] Deploy, with the owner's yes. Open the link on a phone using mobile data.
 
 ### Gate 3
@@ -462,10 +462,10 @@ eq(streak(['2026-12-26', '2026-12-27'], '2026-12-26').current, 2)               
 
 **Produces:** `recordRecall(log, bookId, page, correct) -> log`; `remembered(log) -> { right, total }`.
 
-- [ ] Write failing tests: answers add up correctly; repeating the same page replaces its old result.
-- [ ] Finishing a book asks two questions about earlier pages. This puts remembering inside the first session, where a judge will see it.
-- [ ] Returning to a book on a later visit shows one question about the last finished page. A wrong answer shows the evidence sentence. Both answers continue to the next page.
-- [ ] The shelf shows "Remembered 4 of 5". Commit.
+- [x] Write failing tests: answers add up correctly; repeating the same page replaces its old result.
+- [x] Finishing a book asks two questions about earlier pages. This puts remembering inside the first session, where a judge will see it.
+- [x] Returning to a book on a later visit shows one question about the last finished page. A wrong answer shows the evidence sentence. Both answers continue to the next page.
+- [x] The shelf shows how many answers were remembered. Commit.
 
 ### Task 12a: Signs at the end, and help with letters
 
@@ -486,11 +486,11 @@ eq(streak(['2026-12-26', '2026-12-27'], '2026-12-26').current, 2)               
 
 **Files:** Create `content/te/pedda-bala-siksha.txt`, `content/te/vemana.txt`, `content/SOURCES.md`, `web/books/te-pedda-bala-siksha/`, `web/books/te-vemana/`.
 
-- [ ] *Pedda Bala Siksha* (1901 edition, Madras): choose 6 pages. Pages 1 to 3 have about 12 familiar words each, going from two to four letters. Pages 4 to 6 have about 6 short sayings each, from the section that starts on printed page 24. Leave out letter tables, and words or sayings that are obscure or unsuitable.
-- [ ] Read the chosen scan pages with Document AI, then the owner corrects the text against the scan.
-- [ ] Vemana: use the 8 verses the owner chose. Compare each with Telugu Wikisource or a printed text. Use modern spelling: `ఱ` becomes `ర`, and `ఁ` is dropped. One verse per page, with a one-line meaning written for the app.
-- [ ] Record the edition, scan link and reuse terms for both in `content/SOURCES.md`.
-- [ ] Recall questions ask what a saying or verse means.
+- [x] *Pedda Bala Siksha* (1901 edition, Madras): choose 6 pages. Pages 1 to 3 have about 12 familiar words each, going from two to four letters. Pages 4 to 6 have about 6 short sayings each, from the section that starts on printed page 24. Leave out letter tables, and words or sayings that are obscure or unsuitable.
+- [x] Read the chosen scan pages with Document AI, then the owner corrects the text against the scan.
+- [x] Vemana: use the 8 verses the owner chose. Compare each with Telugu Wikisource or a printed text. Use modern spelling: `ఱ` becomes `ర`, and `ఁ` is dropped. One verse per page, with a one-line meaning written for the app.
+- [x] Record the edition, scan link and reuse terms for both in `content/SOURCES.md`.
+- [x] Recall questions ask what a saying or verse means.
 - [ ] Build both after the text is approved. The owner checks meanings, questions and audio. Commit each book separately.
 
 ### Gate 4
@@ -555,8 +555,8 @@ eq(streak(['2026-12-26', '2026-12-27'], '2026-12-26').current, 2)               
 
 **Files:** Modify `web/languages.js`, `web/engine.js`, `tests/engine.test.js`; create `content/hi/sample.txt`, `web/books/hi-sample/`.
 
-- [ ] Write failing tests on the joined spelling: `राम` raam, `कमल` kamal, `बचपन` bachpan, `लड़का` ladkaa, `क्या` kyaa, `मुझे` mujhe. The entries still match the syllables one to one.
-- [ ] Implement silent "a": drop it at the end of a word, and between a vowel plus consonant and a consonant plus vowel, working from right to left.
+- [x] Write failing tests on the joined spelling: `राम` raam, `कमल` kamal, `बचपन` bachpan, `लड़का` ladkaa, `क्या` kyaa, `मुझे` mujhe. The entries still match the syllables one to one.
+- [x] Implement silent "a": drop it at the end of a word, and between a vowel plus consonant and a consonant plus vowel, working from right to left.
 - [ ] The owner checks 40 words, including nasal sounds such as `माँ`. Add corrections as tests.
 - [ ] Build the sample story after the owner has corrected its text. Commit.
 
@@ -575,7 +575,7 @@ eq(streak(['2026-12-26', '2026-12-27'], '2026-12-26').current, 2)               
 
 **Files:** Modify `web/languages.js`, `tests/engine.test.js`; create `content/kn/sample.txt`, `web/books/kn-sample/`.
 
-- [ ] Test `ಅಮ್ಮ` amma and `ಕಥೆ` kathe, then add the table and show "beta" beside the name. Commit.
+- [x] Test `ಅಮ್ಮ` amma and `ಕಥೆ` kathe, then add the table and show "beta" beside the name. Commit.
 
 ### Gate 6
 

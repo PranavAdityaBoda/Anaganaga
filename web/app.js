@@ -24,7 +24,7 @@ function route() {
   const [, id, page] = location.hash.split('/')
   const book = books.find((b) => b.id === id)
   const place = state.books[id]
-  const test = (page === 'signs' && place?.done) || (page === 'letters' && shownSigns(state.stats).size) ? page : null
+  const test = (page === 'signs' && place?.done) || (page === 'letters' && shownSigns(state.stats, book?.lang ?? 'te-IN').size) ? page : null
   const index = test ? place?.page ?? 0 : Number(page) - 1
   if (book && !book.pages[index]) return location.replace(`#/${id}/${book.pages[place?.page] ? place.page + 1 : 1}`)
 

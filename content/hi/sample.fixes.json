@@ -1,0 +1,215 @@
+{
+  "blurb": "In Hindi. Ravi finds a letter from his grandmother in an old box, and teaches himself to read it.",
+  "1": {
+    "translation": "Ravi speaks Hindi well. He talks to his mother only in Hindi. But he can't read it. One day, he found an old box in the house.",
+    "meanings": {
+      "रवि": "Ravi",
+      "में": "in",
+      "एक": "a, one",
+      "से": "with, to (here); also \"from\"",
+      "है": "is",
+      "लेकिन": "but",
+      "नहीं": "not",
+      "वह": "he, that",
+      "हिंदी": "Hindi",
+      "अच्छी": "good",
+      "तरह": "way; अच्छी तरह means \"well\"",
+      "बोलता": "speaks",
+      "माँ": "mother",
+      "ही": "only, just (stresses the word before it)",
+      "बात": "talk",
+      "करता": "does",
+      "उसे": "to him",
+      "पढ़नी": "to read",
+      "आती": "comes; पढ़नी आती है means \"knows how to read\"",
+      "दिन": "day",
+      "घर": "house",
+      "पुराना": "old",
+      "बक्सा": "box",
+      "मिला": "was found"
+    },
+    "question": {
+      "q": "What did Ravi find in the house?",
+      "options": [
+        "An old box",
+        "A new book",
+        "A photograph"
+      ],
+      "answer": 0,
+      "evidence": "एक दिन उसे घर में एक पुराना बक्सा मिला।"
+    }
+  },
+  "2": {
+    "translation": "At the top of the box was a letter. It was written by his grandmother. Ravi opened it. But he couldn't read even one word. He thought of asking his mother. But he didn't ask.",
+    "meanings": {
+      "रवि": "Ravi",
+      "ने": "(marks who did it)",
+      "में": "in",
+      "एक": "a, one",
+      "की": "by (here); नानी की लिखी हुई means \"written by Grandmother\"",
+      "से": "with, to (here); also \"from\"",
+      "थी": "was",
+      "उसने": "he",
+      "लेकिन": "but",
+      "नहीं": "not",
+      "वह": "it",
+      "बक्से": "box (बक्सा becomes बक्से before में)",
+      "चिट्ठी": "letter you send",
+      "नानी": "mother's mother",
+      "लिखी": "written",
+      "हुई": "(goes with लिखी: written)",
+      "खोली": "opened",
+      "शब्द": "word",
+      "भी": "even",
+      "पढ़": "read",
+      "पाया": "was able to",
+      "सोचा": "thought",
+      "कि": "that",
+      "माँ": "mother",
+      "पूछ": "ask",
+      "ले": "(goes with पूछ: should ask)",
+      "पूछा": "asked",
+      "सबसे": "most; सबसे ऊपर means \"at the very top\"",
+      "ऊपर": "above, on top",
+      "पर": "but"
+    },
+    "question": {
+      "q": "Who wrote the letter?",
+      "options": [
+        "Ravi's mother",
+        "Ravi's grandmother",
+        "Ravi's teacher"
+      ],
+      "answer": 1,
+      "evidence": "वह नानी की लिखी हुई चिट्ठी थी।"
+    }
+  },
+  "3": {
+    "translation": "\"I'll read it myself,\" thought Ravi. Every day he began to learn a few letters. First he read the word \"maa\". Then he read his own name. Ravi was very happy.",
+    "meanings": {
+      "रवि": "Ravi",
+      "ने": "(marks who did it)",
+      "उसने": "he",
+      "वह": "he",
+      "मैं": "I",
+      "पढ़ूँगा": "will read",
+      "सोचा": "thought",
+      "रोज़": "every day",
+      "कुछ": "a few",
+      "अक्षर": "letters of the alphabet",
+      "सीखने": "to learn",
+      "लगा": "began",
+      "पहले": "first",
+      "माँ": "mother",
+      "शब्द": "word",
+      "पढ़ा": "read",
+      "फिर": "then",
+      "अपना": "his own",
+      "नाम": "name",
+      "बहुत": "very",
+      "हुआ": "became",
+      "ख़ुद": "myself",
+      "ख़ुश": "happy"
+    },
+    "question": {
+      "q": "Which word did Ravi read first?",
+      "options": [
+        "Ravi",
+        "Hindi",
+        "Maa"
+      ],
+      "answer": 2,
+      "evidence": "पहले उसने \"माँ\" शब्द पढ़ा।"
+    }
+  },
+  "4": {
+    "translation": "A few months later, Ravi opened the letter again. This time he read it slowly. \"Ravi, you will read this letter when you are grown up. I have so many stories to tell you.\"",
+    "meanings": {
+      "रवि": "Ravi",
+      "ने": "(marks who did it)",
+      "उसने": "he",
+      "कुछ": "a few",
+      "बाद": "after",
+      "चिट्ठी": "letter you send",
+      "फिर": "again",
+      "खोली": "opened",
+      "इस": "this",
+      "बार": "time, as in \"this time\"",
+      "धीरे": "slowly",
+      "पढ़ा": "read",
+      "जब": "when",
+      "तू": "you (very close, as to a child)",
+      "बड़ा": "big, grown up",
+      "हो": "become",
+      "जाएगा": "will; हो जाएगा means \"will become\"",
+      "तब": "then",
+      "यह": "this",
+      "पढ़ेगा": "will read",
+      "तुझे": "to you",
+      "सुनाने": "to tell",
+      "के": "for; के लिए means \"for\"",
+      "लिए": "for",
+      "मेरे": "my",
+      "पास": "with; मेरे पास means \"I have\"",
+      "बहुत": "many",
+      "कहानियाँ": "stories",
+      "हैं": "are",
+      "महीनों": "months",
+      "सारी": "(goes with बहुत) so many"
+    },
+    "question": {
+      "q": "What does Grandmother say she has for Ravi?",
+      "options": [
+        "Many stories to tell",
+        "A new pair of shoes",
+        "A train ticket"
+      ],
+      "answer": 0,
+      "evidence": "तुझे सुनाने के लिए मेरे पास बहुत सारी कहानियाँ हैं।"
+    }
+  },
+  "5": {
+    "translation": "\"My book is in this box. I have kept it for you. Read one page every day.\" In those letters, he could hear Grandmother's voice. At the bottom of the box was a book. Ravi opened the first page.",
+    "meanings": {
+      "रवि": "Ravi",
+      "ने": "(marks who did it)",
+      "में": "in",
+      "एक": "a, one",
+      "की": "of",
+      "थी": "was",
+      "है": "is",
+      "इस": "this",
+      "बक्से": "box (बक्सा becomes बक्से before में)",
+      "मेरी": "my",
+      "किताब": "book",
+      "मैंने": "I",
+      "उसे": "it; later on this page, \"to him\"",
+      "तेरे": "your; तेरे लिए means \"for you\"",
+      "लिए": "for",
+      "रखा": "kept",
+      "रोज़": "every day",
+      "पन्ना": "page",
+      "पढ़ना": "read",
+      "उन": "those",
+      "अक्षरों": "letters of the alphabet",
+      "नानी": "Grandmother",
+      "आवाज़": "voice",
+      "सुनाई": "heard; सुनाई दी means \"was heard\"",
+      "दी": "(goes with सुनाई)",
+      "नीचे": "below; सबसे नीचे means \"at the bottom\"",
+      "पहला": "first",
+      "खोला": "opened",
+      "सबसे": "most"
+    },
+    "question": {
+      "q": "What was at the bottom of the box?",
+      "options": [
+        "Some coins",
+        "A book",
+        "A photograph"
+      ],
+      "answer": 1,
+      "evidence": "बक्से में सबसे नीचे एक किताब थी।"
+    }
+  }
+}

@@ -1,5 +1,7 @@
 import json
 
+import pytest
+
 from scripts import build_book
 
 SOURCE = "శీర్షిక\n\n[1]\nఅమ్మ కథ.\n\n[2]\nఒకటి\nరెండు\n"
@@ -71,3 +73,10 @@ def test_word_starts_survive_words_saaras_joined_or_misheard():
     missed = [exact[0], exact[2]]
     starts = build_book.word_starts(words, missed)
     assert starts == sorted(starts) and starts[2] == 2
+
+
+def test_a_fully_corrected_page_does_not_ask_the_model(monkeypatch):
+    monkeypatch.setattr(build_book, "prepare", lambda *_: pytest.fail("asked the model"))
+    fix = {"translation": "Mother.", "meanings": {"అమ్మ": "mother"}, "question": None}
+    book = build_book.build("కథ\n\n[1]\nఅమ్మ", "te-x", "te-IN", {"1": fix})
+    assert book["pages"][0] == {"text": "అమ్మ", **fix}

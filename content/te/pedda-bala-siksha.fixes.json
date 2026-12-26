@@ -1,0 +1,125 @@
+{
+  "blurb": "Short words, longer words and sayings from a 1901 edition of the primer that taught generations of Telugu children to read.",
+  "1": {
+    "meanings": {
+      "తాత": "grandfather",
+      "తోట": "garden",
+      "పండు": "fruit",
+      "పులి": "tiger",
+      "మేక": "goat",
+      "రాజు": "king",
+      "వాన": "rain",
+      "అక్క": "elder sister",
+      "ఊరు": "village or town",
+      "కన్ను": "eye",
+      "కుక్క": "dog",
+      "చీమ": "ant"
+    },
+    "translation": "Grandfather, garden, fruit. Tiger, goat, king. Rain, elder sister, village. Eye, dog, ant.",
+    "question": null
+  },
+  "2": {
+    "meanings": {
+      "ఆకులు": "leaves",
+      "అప్పము": "appam, a traditional rice cake or pancake",
+      "చెమంతి": "chrysanthemum; today usually “chaamanti”",
+      "చంద్రుడు": "the moon",
+      "జాతర": "village fair",
+      "కానుక": "gift",
+      "చిగురు": "new leaf or shoot",
+      "చుట్టము": "relative; today often “bandhuvu”",
+      "గొంగడి": "wool blanket",
+      "జీతము": "salary or wages; today “jeetam”"
+    },
+    "translation": "Leaves, appam, chrysanthemum. Moon, village fair, gift. New shoot, relative, blanket. Wages.",
+    "question": null
+  },
+  "3": {
+    "meanings": {
+      "గోలకొండ": "Golconda; today usually “Golkonda”",
+      "చిగురాకు": "tender leaf",
+      "కిరీటము": "crown; today “kireetam”",
+      "పిన్నతల్లి": "mother's younger sister; today usually “pinni”",
+      "పూలబంతి": "ball of flowers",
+      "తోరణము": "string of leaves or flowers hung over a doorway",
+      "ధనియాలు": "coriander seeds",
+      "బీరకాయ": "ridge gourd",
+      "బెండకాయ": "okra",
+      "బొంగరము": "spinning top; today “bongaram”"
+    },
+    "translation": "Golconda, tender leaf, crown. Aunt, ball of flowers, garland over a doorway. Coriander seeds, ridge gourd, okra. Spinning top.",
+    "question": null
+  },
+  "4": {
+    "translation": "Speak kindly, with pleasant words. Seek a good name by giving. Stay where you are. Live together with your village.",
+    "meanings": {
+      "ఇంపు": "pleasant",
+      "మాటలాడు": "speak",
+      "ఇచ్చి": "by giving",
+      "కీర్తి": "fame, a good name",
+      "వేడు": "ask for, seek",
+      "ఉన్నచోట": "where you are",
+      "నుండు": "stay; the base word is ఉండు",
+      "ఊర": "in the village",
+      "గలసి": "together with others; the base word is కలసి",
+      "మనుము": "live"
+    },
+    "question": {
+      "q": "How does the primer say you should seek a good name?",
+      "options": [
+        "By winning",
+        "By studying",
+        "By giving"
+      ],
+      "answer": 2,
+      "evidence": "ఇచ్చి కీర్తి వేడు"
+    }
+  },
+  "5": {
+    "translation": "Don't think ill of others. Be consistent in how you behave. Keep close to your own people. Choose what is right and stand by it.",
+    "meanings": {
+      "ఎగ్గు": "harm, ill",
+      "దలచవద్దు": "don't think of; the base word is తలచవద్దు",
+      "ఏకరీతి": "one steady way",
+      "నొందు": "reach, attain; the base word is ఒందు",
+      "ఐనవారి": "your own people, relatives",
+      "జేరు": "join, keep close to; the base word is చేరు",
+      "ఒప్పు": "what is right",
+      "చాల": "greatly, very much; today చాలా",
+      "బూను": "take up; the base word is పూను"
+    },
+    "question": {
+      "q": "Whom does the primer tell you to keep close to?",
+      "options": [
+        "Your own people",
+        "Rich people",
+        "Your teachers"
+      ],
+      "answer": 0,
+      "evidence": "ఐనవారి జేరు"
+    }
+  },
+  "6": {
+    "translation": "Give up false and empty talk. Behave with great patience. Don't listen to lies.",
+    "meanings": {
+      "ఓటు": "empty, worthless; today it usually means \"vote\"",
+      "మాట": "word, talk",
+      "విడువు": "give up",
+      "ఓర్పు": "patience",
+      "మించి": "exceedingly, beyond the usual",
+      "నడువు": "go on, behave",
+      "కల్ల": "false, untrue",
+      "వినకు": "don't listen to"
+    },
+    "question": {
+      "q": "What does the primer say about lies?",
+      "options": [
+        "Forgive them",
+        "Don't listen to them",
+        "Laugh at them"
+      ],
+      "answer": 1,
+      "evidence": "కల్ల మాట వినకు"
+    }
+  }
+}

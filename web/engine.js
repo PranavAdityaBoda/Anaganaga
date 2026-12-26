@@ -41,7 +41,7 @@ export const signsOf = (syllable, lang) =>
   syllable.split(ZWNJ).flatMap((part) => part.replace(JOINERS, '').match(script(lang).sign) ?? [])
 
 function spell(syllable, next, lang) {
-  const { consonants, vowels, vowelSigns, base } = LANGS[lang]
+  const { consonants, vowels, vowelSigns, base, silentA } = LANGS[lang]
   const { virama, anusvara } = script(lang)
   const stem = []
   let vowel = null
@@ -56,9 +56,11 @@ function spell(syllable, next, lang) {
     else if (sign === virama) vowel = ''
     else if (sign === anusvara) {
       const place = next ? next.charCodeAt(0) - base : -1
-      tail += place >= 0x15 && place <= 0x28 ? 'n' : 'm' // n before k, ch, t and d sounds
+      const lips = place >= 0x2a && place <= 0x2e // p, b and m sounds
+      tail += (silentA && !lips) || (place >= 0x15 && place <= 0x28) ? 'n' : 'm' // n before k, ch, t and d sounds
     } else if (sign === String.fromCharCode(base + 3)) tail += 'h'
     else if (sign !== String.fromCharCode(base + 1)) return null // not in our table
+    else if (silentA) tail += 'n'
   }
   let start = stem.join('')
   start = start.replace(/^chch/, 'cch').replace(/^jny/, 'gn')
@@ -68,7 +70,30 @@ function spell(syllable, next, lang) {
 // One spelling per syllable. null means the table has no spelling for it.
 export function romanise(word, lang) {
   const parts = splitWord(word, lang)
-  return parts.map((p, i) => spell(p, parts[i + 1], lang))
+  const { silentA, words } = LANGS[lang]
+  if (words && Object.hasOwn(words, word)) return words[word]
+  const spelt = parts.map((p, i) => spell(p, parts[i + 1], lang))
+  if (silentA) for (const i of silent(parts, lang)) spelt[i] = spelt[i].slice(0, -1)
+  return spelt
+}
+
+// Hindi leaves out the "a" of a consonant at the end of a word, and of one between
+// two spoken vowels. Working from the right gives बचपन "bachpan". Returns syllable numbers.
+function silent(parts, lang) {
+  const { consonants } = LANGS[lang]
+  const signs = parts.map((p) => signsOf(p, lang))
+  const last = parts.length - 1
+  const cluster = (i) => signs[i].filter((s) => s.at(-1) in consonants || s in consonants).length > 1
+  const plain = (i) => signs[i].every((s) => s in consonants || s.slice(1) in consonants)
+  const dropped = new Set()
+  for (let i = last; i > 0; i--) {
+    if (!plain(i)) continue
+    const ends = i === last && !(cluster(i) && 'यरलव'.includes(signs[i].at(-1).at(-1)))
+    const between = i < last && !cluster(i) && !dropped.has(i + 1) && signs[i + 1][0] in consonants && !cluster(i + 1)
+      && !/[ँंः]$/.test(parts[i - 1])
+    if (ends || between) dropped.add(i)
+  }
+  return dropped
 }
 
 const readable = (syllable, shown, lang) => signsOf(syllable, lang).every((s) => shown.has(s))

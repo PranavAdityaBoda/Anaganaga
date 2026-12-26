@@ -5,11 +5,12 @@ import { shownSigns } from './progress.js'
 
 // Every letter of a script, in all its shapes, built from the same table the stories use.
 export function guide(root, lang, state, books) {
-  const { name, title, base, consonants, vowels, vowelSigns, notes } = LANGS[lang]
+  const { name, title, base, consonants, vowels, vowelSigns, notes, joined, beta } = LANGS[lang]
   const short = lang.slice(0, 2)
-  const met = shownSigns(state.stats)
+  const met = shownSigns(state.stats, lang)
   const at = (n) => String.fromCharCode(base + n)
-  const [anusvara, visarga, virama] = [at(2), at(3), at(0x4d)]
+  const [nasal, anusvara, visarga, virama] = [at(1), at(2), at(3), at(0x4d)]
+  const [first] = Object.keys(consonants)
   const sound = (text) => romanise(text, lang).join('')
   const cell = (tag, props, glyph, note, sign) => el(tag, { ...props, class: met.has(sign) ? 'met' : '' },
     el('b', { lang: short }, glyph), el('i', {}, sound(glyph)), note ? el('small', {}, note) : null)
@@ -30,22 +31,25 @@ export function guide(root, lang, state, books) {
 
   const section = (heading, text, ...rest) => el('section', { class: 'band' },
     el('div', { class: 'intro' }, el('h2', {}, heading), el('p', {}, text)), el('div', {}, ...rest))
-  const [id, place] = Object.entries(state.books).find(([key, b]) => !b.done && books.some((x) => x.id === key)) ?? []
+  const [id, place] = Object.entries(state.books).find(([key, b]) => !b.done && books.some((x) => x.id === key && x.lang === lang)) ?? []
 
   root.replaceChildren(el('div', { class: 'guide' },
     el('section', { class: 'band' },
       el('div', { class: 'intro' },
         el('h1', {}, title ? twin(`All the ${name} letters`, title, short) : `All the ${name} letters`),
-        el('p', {}, `You don’t need to learn this page. It’s here for when a letter puzzles you.${met.size ? ' The ones you’ve met are in orange.' : ''}`),
+        el('p', {}, `You don’t need to learn this page. It’s here for when a letter puzzles you.${beta ? ` ${name} is a beta: nobody who reads it has checked it yet.` : ''}${met.size ? ' The ones you’ve met are in orange.' : ''}`),
         id ? el('a', { class: 'action', href: `#/${id}/${place.page + 1}` }, 'Back to the story') : null)),
     section('Consonants', 'Each one ends in “a” when it’s written alone. Its shape changes a little for every other vowel. Tap one to see all its shapes.',
       forms, el('div', { class: 'cells' }, ...letters.map(([, tile]) => tile))),
     section('Vowels on their own', 'These are used when a word starts with a vowel.',
       el('ul', { class: 'cells' }, ...Object.keys(vowels).map((v) => cell('li', {}, v, notes[v], v)))),
-    section('Letters written underneath', 'When two consonants meet with no vowel between them, the second one goes below the first, often in a new shape.',
+    section(...(joined
+      ? ['Letters joined together', 'When two consonants meet with no vowel between them, they join. The first one usually loses its upright line.']
+      : ['Letters written underneath', 'When two consonants meet with no vowel between them, the second one goes below the first, often in a new shape.']),
       el('ul', { class: 'cells' }, ...Object.keys(consonants).map((c) => cell('li', {}, c + virama + c, '', virama + c)))),
-    section('Two extra endings', 'These add a sound after the vowel.',
+    section('Extra endings', 'These add a sound after the vowel.',
       el('ul', { class: 'cells' },
-        cell('li', {}, `క${anusvara}`, '“n” or “m”, depending on the next letter', anusvara),
-        cell('li', {}, `క${visarga}`, 'a light “h”', visarga)))))
+        joined ? cell('li', {}, `${first}${nasal}`, 'said through the nose', nasal) : null,
+        cell('li', {}, `${first}${anusvara}`, '“n” or “m”, depending on the next letter', anusvara),
+        cell('li', {}, `${first}${visarga}`, 'a light “h”', visarga)))))
 }

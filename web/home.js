@@ -70,9 +70,9 @@ function openSpread(book, [{ fresh, known }]) {
 
 // One sentence going from English letters to the script, a few letters at a time,
 // picked by the same code as the stories. It plays once it is on screen.
-const LINE = { text: 'చిరిగిన చొక్కా అయినా తొడుక్కో, కానీ ఒక మంచి పుస్తకం కొనుక్కో.', meaning: 'Wear a torn shirt if you must, but buy a good book.' }
+const LINE = { lang: 'te-IN', text: 'చిరిగిన చొక్కా అయినా తొడుక్కో, కానీ ఒక మంచి పుస్తకం కొనుక్కో.', meaning: 'Wear a torn shirt if you must, but buy a good book.' }
 
-function growth(lang) {
+function growth({ lang }) {
   const line = el('p', { class: 'story' })
   const all = new Set(signsOf(LINE.text, lang))
   let syllables = []
@@ -148,7 +148,7 @@ function entry(book, at, known) {
       el('p', { class: 'blurb' }, book.blurb ?? ''),
       el('p', { class: 'under' }, `${count(book.pages.length, 'page')}. ${status}${known.size ? `, ${share(book, known)}% in ${LANGS[book.lang].name} script for you` : ''}.`),
       el('div', { class: 'actions' },
-        el('a', { class: 'action', href }, at?.done ? 'Read it again' : at ? 'Continue reading' : 'Read this story'),
+        el('a', { class: 'action', href }, at?.done ? 'Read it again' : at ? 'Continue reading' : 'Start reading'),
         at?.done && signsFor(book, known) ? el('a', { class: 'action second', href: `#/${book.id}/signs` }, 'Read the signs') : null)))
 }
 
@@ -161,32 +161,38 @@ function tests(book, at, known, href) {
   const signs = at?.done ? signsFor(book, known) : 0
   const start = (text) => el('a', { class: 'action', href }, text)
   return el('ul', { class: 'tests' },
-    card(el('p', { class: 'sample', lang: book.lang.slice(0, 2), 'aria-hidden': 'true' }, 'క కి కా'), 'Your letters',
+    card(el('p', { class: 'sample', lang: book.lang.slice(0, 2), 'aria-hidden': 'true' }, SAMPLES[book.lang][0]), 'Your letters',
       known.size ? 'Up to eight questions on the letters you’ve met. The ones you’re less sure of come first.' : 'Read the first page of a story, then test the letters you met there.',
       known.size ? el('a', { class: 'action', href: `#/${book.id}/letters` }, 'Test my letters') : start('Read the first page')),
-    card(el('p', { class: 'sample led', lang: book.lang.slice(0, 2), 'aria-hidden': 'true' }, 'బస్సు'), 'Signs on the street',
+    card(el('p', { class: 'sample led', lang: book.lang.slice(0, 2), 'aria-hidden': 'true' }, SAMPLES[book.lang][1]), 'Signs on the street',
       signs ? `${count(signs, 'sign')} to read out loud. The words aren’t in the story, but you’ve met all their letters.` : `Finish ${book.english}, then read a bus board, a shop board and a billboard with the letters you met.`,
       signs ? el('a', { class: 'action', href: `#/${book.id}/signs` }, 'Read the signs') : start(at ? 'Go to the story' : 'Read the story')))
 }
 
 const QUESTIONS = [
-  ['Do I need to speak Telugu?', 'It works best if you understand spoken Telugu, because you can hear each word in your head before you can read it. If you don’t, every page has an English translation and a meaning for each word.'],
+  ['Do I need to speak the language?', 'It works best if you understand it when it’s spoken, because you can hear each word in your head before you can read it. If you don’t, every page has an English translation and a meaning for each word.'],
   ['Do I need an account?', 'No. Your place and your letters are saved in this browser, on this device.'],
   ['What if I forget a letter?', 'Miss it twice in a row and it goes back to English letters. The story teaches it to you again later.'],
   ['Can I skip the tests?', 'Yes. Every page has a link to the next one, so you can just keep reading.'],
 ]
 
+// Pictures of a letter's shapes, and of "bus", for the practice cards.
+const SAMPLES = { 'te-IN': ['క కి కా', 'బస్సు'], 'hi-IN': ['क कि का', 'बस'], 'kn-IN': ['ಕ ಕಿ ಕಾ', 'ಬಸ್ಸು'] }
+
 export function home(root, books, state, { saves, today }) {
-  const known = shownSigns(state.stats)
-  const learned = learnedSigns(state.stats)
+  // The page follows the language of the book read last.
+  const lang = books.find((b) => b.id === state.last)?.lang ?? books[0].lang
+  const shelf = books.filter((b) => b.lang === lang)
+  const known = shownSigns(state.stats, lang)
+  const learned = learnedSigns(state.stats, lang)
   const { current } = streak(state.days, today)
   const answers = Object.values(state.recall)
-  const started = books.find((b) => state.books[b.id] && !state.books[b.id].done)
-  const target = started ?? books.find((b) => !state.books[b.id]) ?? books[0]
+  const started = shelf.find((b) => b.id === state.last && !state.books[b.id].done) ?? shelf.find((b) => state.books[b.id] && !state.books[b.id].done)
+  const target = started ?? shelf.find((b) => !state.books[b.id]) ?? shelf[0]
   const page = started ? state.books[started.id].page : 0
   const href = `#/${target.id}/${page + 1}`
-  const label = page ? `Continue from page ${page + 1}` : state.books[target.id]?.done ? 'Read the story again' : 'Read the first story'
-  const book = books[0]
+  const label = page ? `Continue from page ${page + 1}` : state.books[target.id]?.done ? 'Read the story again' : target === shelf[0] ? 'Read the first story' : `Read ${target.english}`
+  const book = shelf[0]
   const taught = lessons(book)
   const letters = (signs) => alphabet(signs, book.lang)
   const mastered = letters(known).filter((l) => learned.has(l.sign)).length
@@ -196,7 +202,7 @@ export function home(root, books, state, { saves, today }) {
     el('section', { class: 'hero' },
       el('div', { class: 'hero-text' },
         el('h1', {}, 'Learn to read the language you already speak'),
-        el('p', { class: 'pitch' }, 'You understand Telugu, but the bus board and the billboard are still just shapes. Read a story that starts in English letters and turns into the real script, a few letters on every page. Telugu is here now. Hindi and Kannada are next.'),
+        el('p', { class: 'pitch' }, `You understand ${LANGS[lang].name}, but the bus board and the billboard are still just shapes. Read a story that starts in English letters and turns into the real script, a few letters on every page. Telugu and Hindi are here now. Kannada is next.`),
         el('div', { class: 'actions' },
           el('a', { class: 'action', href }, label),
           el('a', { class: 'quiet', href: '#how' }, 'See how it works'))),
@@ -206,14 +212,14 @@ export function home(root, books, state, { saves, today }) {
       el('div', { class: 'intro' },
         el('h2', {}, 'Watch one sentence change'),
         el('p', {}, 'Every story here works like this. You learn up to four letters at a time, and the words fill in as you go.')),
-      growth(book.lang)),
+      growth(LINE)),
 
     el('section', { class: 'band wide tint', id: 'stories' },
       el('div', { class: 'intro' },
         el('h2', {}, 'Stories'),
-        el('p', {}, 'Selections from Pedda Bala Siksha, the classic Telugu primer, and Vemana’s verses are being prepared.')),
+        el('p', {}, 'Start with the short story. Then read from Pedda Bala Siksha, the classic Telugu primer, and Vemana’s verses. There’s a story in Hindi too.')),
       el('div', {},
-        el('ol', { class: 'shelf' }, ...books.map((b) => entry(b, state.books[b.id], known))),
+        el('ol', { class: 'shelf' }, ...books.map((b) => entry(b, state.books[b.id], shownSigns(state.stats, b.lang)))),
         state.pages.length ? el('p', { class: 'tally' }, [
           `You’ve read ${count(state.pages.length, 'page')}${current > 1 ? `, ${current} days in a row` : ''}.`,
           answers.length ? `You remembered ${answers.filter(Boolean).length} of ${count(answers.length, 'answer')} about the stories.` : '',
@@ -233,7 +239,7 @@ export function home(root, books, state, { saves, today }) {
           ? `The dark ones are yours. ${mastered ? `You’ve got ${mastered} of them right more than once.` : 'Get one right on two pages, or on a page and in a test, and it counts as learned.'}`
           : 'You won’t memorise a chart. Each letter arrives inside a word you already know.')),
       el('div', {}, board(book, taught, known),
-        el('a', { class: 'quiet more', href: `#/guide/${book.lang}` }, 'See all Telugu letters'))),
+        el('a', { class: 'quiet more', href: `#/guide/${book.lang}` }, `See all ${LANGS[book.lang].name} letters`))),
 
     el('section', { class: 'band', id: 'faq' },
       el('div', { class: 'intro' }, el('h2', {}, 'FAQ')),
