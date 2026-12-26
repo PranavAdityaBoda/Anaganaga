@@ -11,14 +11,15 @@ export function mixed(text, lang, known, tap) {
   let last = group()
   for (const t of tokens(text, lang)) {
     if (!t.isWord) {
-      // Quotes and full stops stay on the same line as the word they touch.
-      const [, after, gap, before] = t.text.match(/^(\S*)(\s*)([^]*)$/)
-      last.append(after)
-      if (gap) {
-        nodes.push(gap.includes('\n') ? el('br') : ' ')
-        last = group()
+      // Quotes and full stops stay on the same line as the word they touch. A line can break at any
+      // space, because a page of the reader's own may have whole sentences in another script.
+      for (const part of t.text.split(/(\s+)/).filter(Boolean)) {
+        if (part.trim()) last.append(part)
+        else {
+          nodes.push(part.includes('\n') ? el('br') : ' ')
+          last = group()
+        }
       }
-      last.append(before)
       continue
     }
     const parts = fadeWord(t.text, known, lang)
@@ -63,6 +64,7 @@ export function setLines(story, syllables, shownSoon) {
   let x = 0
   groups.forEach((g, i) => {
     const w = Math.max(now[i], later[i])
+    g.classList.toggle('long', w > room) // wider than a whole line, so it has to break somewhere
     if (g.previousSibling?.nodeName === 'BR') x = 0
     else if (x && x + space + w > room) {
       g.before(el('br', { class: 'turn' }))
