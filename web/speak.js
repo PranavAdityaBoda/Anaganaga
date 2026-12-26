@@ -27,7 +27,21 @@ export async function record() {
   return { clip, stop }
 }
 
+// Saaras makes up a sound when it is sent silence, so check for a voice first.
+async function silent(clip) {
+  const audio = new AudioContext()
+  try {
+    const sound = await audio.decodeAudioData(await clip.arrayBuffer())
+    return sound.getChannelData(0).every((x) => Math.abs(x) < 0.01)
+  } catch {
+    return false // this browser can’t check its own recording, so let the server try
+  } finally {
+    audio.close()
+  }
+}
+
 export async function hear(clip, lang) {
+  if (await silent(clip)) throw new Error('We didn’t hear anything. Check your microphone and try again.')
   let reply
   try {
     reply = await fetch(`${API}/api/hear?lang=${lang}`, {

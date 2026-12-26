@@ -160,6 +160,9 @@ People who speak a language but cannot read it notice this most on signs. So a b
 - Signs only, no people talking. The reader already understands the spoken language, so speech would test nothing.
 - A sign is shown only if the reader has met all its letters. If none qualify, the book goes straight to its ending.
 - *Grandmother's letter* has కాకినాడ, వడ, వాన and తెనాలి. A test checks that the story teaches their letters and never uses the words.
+- The reader says the sign into the microphone. Saaras writes down what it heard and plain code compares that with the sign. A wrong or misheard word shows "We heard" with its sounds, and the reader can try again or show the answer. It never changes which letters count as learned.
+- The length of a final vowel is ignored, because Saaras wrote వడ as వడా. In a test with made-up voices on 26 December, all 12 correct signs matched and 22 of 24 misread ones did not. Saaras corrected the other two misread signs by itself. Real voices are still to be tested.
+- A recording stops after five seconds. A silent one is not sent, because Saaras makes up a sound for it. The server does not save recordings.
 - The home page links straight to the signs in each language. They can be tried before the story, and letters the reader hasn't met come with their sounds.
 - Another entry, Board Padho, teaches from photos of shop signs. Here the signs use only letters the story teaches, and the story stays the main thing.
 

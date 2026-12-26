@@ -492,7 +492,7 @@ export function openBook(root, book, index, state, { save, go, test }) {
           if (answered || !speak.isConnected) return
           if (saidIt(text, said, lang)) return answer(true)
           const sounds = tokens(said, lang).filter((t) => t.isWord).map((t) => romanise(t.text, lang).join('')).join(' ')
-          tell('We heard ', el('i', {}, sounds || said), '. That isn’t what the sign says. Try again, or show the answer.')
+          tell('We heard ', el('i', {}, sounds || said), ', which doesn’t match the sign. Try again, or show the answer.')
         } catch (error) {
           tell(error.message)
         } finally {

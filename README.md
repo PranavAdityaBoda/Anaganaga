@@ -34,7 +34,7 @@ Built for the Read More Books track of the [Sarvam Year-End Hackathon](https://w
 - **Tap any word** to hear it and see its meaning, or listen to the whole page while the words light up.
 - **Check your progress** by matching letters to their sounds. Letters you miss are introduced again later.
 - **Remember what you read.** Finishing a book asks two questions about it. Coming back on another day starts with one question about the last page you finished.
-- **Read real signs.** Each language has a bus board, a shop board, a billboard and a book cover. The words aren't in the story, but the story teaches all their letters. You can also try them before the story, with help on the letters you haven't met.
+- **Read real signs.** Each language has a bus board, a shop board, a billboard and a book cover. The words aren't in the story, but the story teaches all their letters. You can also try them before the story, with help on the letters you haven't met. Say the sign into your microphone and the app tells you whether it heard the right word.
 - **A shelf for each language, and a streak.** See how much of each book you can already read, continue where you stopped, and count the days you read in a row.
 - **Look up a letter** in a guide that shows every letter with each vowel.
 
@@ -63,7 +63,7 @@ Every push to `main` runs the letter tests and publishes `web/` on GitHub Pages.
 
 | Product | Use |
 |---|---|
-| Saaras v4 | Times each word of the page audio, so words light up as they are read |
+| Saaras v4 | Times each word of the page audio, so words light up as they are read. Also writes down what you say when you read a sign, and plain code compares it with the sign |
 | Bulbul v4 Flash | Reads the words and pages of the built-in books |
 | Sarvam 105B | Provides word meanings and recall questions |
 
@@ -91,6 +91,7 @@ web/
   home.js          home page: hero, changing sentence, letters, stories, tests, FAQ
   guide.js         every letter in all its shapes, for looking things up
   scenes/          drawings for the signs at the end of a book
+  speak.js         records the microphone and asks the server what was said
   reader.js        reading page, letter test, closing questions, signs and ending
   story.js         text in mixed letters, and fixed line breaks
   ink.js           the letter-change animation
@@ -128,6 +129,8 @@ uv run pytest
 uv run ruff check .
 node --test tests/
 ```
+
+`DAILY_CLIPS` in `.env` limits how many recordings all visitors can send in a day (400 by default). A recording costs Rs 0.25 at most. The count is kept in memory, so it starts again when the server restarts.
 
 The tests do not call Sarvam or use credits. To check your key, run `uv run --env-file .env python -m scripts.probe page.pdf` with a PDF of a Telugu page. It calls all four products and uses a small amount of credit.
 
