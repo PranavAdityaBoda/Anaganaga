@@ -4,7 +4,11 @@
 
 Many of us can speak or understand a language like Telugu or Kannada but can't quite read it. We notice it on bus boards, shop signs and billboards, and in the books at home that we never open.
 
-**Try it: https://pranavadityaboda.github.io/Anaganaga/** (no account needed)
+**Try it: https://anaganaga.onrender.com/** (no account needed)
+
+Watch the two-minute demo:
+
+https://github.com/user-attachments/assets/da7acc2f-6f8b-4840-acf4-e3636389ef8a
 
 Anaganaga helps you read it through stories. A book starts in English letters, and the real script replaces them a few letters at a time. You already know the words, so the letters are the only new part. Telugu comes first, then Hindi, then Kannada as a beta. The same method can work for other Indian scripts. In Telugu:
 
@@ -82,6 +86,8 @@ server/
   sarvam.py        calls to the Sarvam APIs
   prepare.py       English, meanings and a question for a page, and the Prism check
   voice.py         reads a page out loud and times its words
+  pdf.py           cuts pages out of a PDF, in a process with time and memory limits
+  counts.py        how much everyone has used today, in memory
 scripts/
   probe.py         calls each Sarvam product once
   build_book.py    turns a checked text into a finished book
@@ -137,14 +143,15 @@ uv run ruff check .
 node --test tests/
 ```
 
-`DAILY_CLIPS` in `.env` limits how many recordings all visitors can send in a day (400 by default). A recording costs Rs 0.25 at most. The count is kept in memory, so it starts again when the server restarts. One address can send 10 a minute and 80 a day. `DAILY_PHOTOS` (100) and `DAILY_PAGES` (500) do the same for photos and for preparing pages, and one address can send 10 photos a day. A photo costs Rs 0.50. `DAILY_PDFS` (10) does it for PDFs, and one address can send 3 a day. A PDF costs up to Rs 5, because each of its ten pages costs as much as a photo. `DAILY_READINGS` (40) limits pages read out loud, which cost about Rs 1 each, and `DAILY_WORDS` (2000) limits single words, about Rs 0.02 each. One address can ask for 15 pages and 300 words a day. The browser saves each sound, so playing it again is free.
+`DAILY_CLIPS` in `.env` limits how many recordings all visitors can send in a day (400 by default). A recording costs Rs 0.25 at most. The counts are kept in memory, so they start again when the server restarts. One address can send 10 a minute and 80 a day. `DAILY_PHOTOS` (100) and `DAILY_PAGES` (500) do the same for photos and for preparing pages, and one address can send 10 photos a day. A photo costs Rs 0.50. `DAILY_PDFS` (10) does it for PDFs, and one address can send 3 a day. A PDF costs up to Rs 5, because each of its ten pages costs as much as a photo. `DAILY_READINGS` (40) limits pages read out loud, which cost about Rs 1 each, and `DAILY_WORDS` (2000) limits single words, about Rs 0.02 each. One address can ask for 15 pages and 300 words a day. The browser saves each sound, so playing it again is free.
 
 The tests do not call Sarvam or use credits. To check your key, run `uv run --env-file .env python -m scripts.probe page.pdf` with a PDF of a Telugu page. It calls all four products and uses a small amount of credit.
 
 ## Limits
 
 - It helps people who already understand the language when spoken. It does not teach a language from the beginning.
-- Your own pages are private and cannot be shared. Nobody proofreads them.
+- Your own pages are saved only in your browser and cannot be shared. Nobody proofreads them.
+- A photo or PDF passes through our server to Sarvam, and we don't store it. Sarvam's Document AI [keeps files for 45 days by default](https://docs.sarvam.ai/doc-ai/resources/data-retention), so don't send private documents.
 - Speech recognition can mishear, especially with strong dialects, so a line that isn't recognised doesn't mean you read it wrongly.
 - Progress is saved in one browser and does not move between devices. Clearing browser data deletes it. The GitHub Pages and Render copies keep separate progress, so share the GitHub Pages address.
 

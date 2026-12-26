@@ -3,7 +3,13 @@ name = "anaganaga"
 version = "0.1.0"
 description = "Books that start in English letters and turn into your own script as you read"
 requires-python = ">=3.12"
-dependencies = ["fastapi", "uvicorn", "python-multipart", "sarvamai>=0.1.50", "pypdf"]
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "python-multipart",
+    "sarvamai>=0.1.50",
+    "pypdf",
+]
 
 [dependency-groups]
 dev = ["pytest", "ruff", "httpx"]

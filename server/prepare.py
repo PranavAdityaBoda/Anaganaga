@@ -34,7 +34,9 @@ def prompt_for(page: str, name: str) -> str:
 
 def clean(reply: dict, page: str) -> dict:
     words = set(WORD.findall(page))
-    question = reply.get("question") or {}
+    question, meanings = reply.get("question"), reply.get("meanings")
+    question = question if isinstance(question, dict) else {}
+    meanings = meanings if isinstance(meanings, dict) else {}
     ok = (
         isinstance(question.get("q"), str)
         and len(question.get("options") or []) == 3
@@ -43,7 +45,7 @@ def clean(reply: dict, page: str) -> dict:
     return {
         "text": page,
         "translation": reply.get("translation"),
-        "meanings": {w: m for w, m in (reply.get("meanings") or {}).items() if w in words},
+        "meanings": {w: m for w, m in meanings.items() if w in words},
         "question": question if ok else None,
     }
 

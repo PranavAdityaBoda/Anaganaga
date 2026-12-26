@@ -206,6 +206,6 @@ export function addPage(root, state, { add, go }) {
     el('div', { class: 'intro' },
       el('h1', {}, 'Read a page of your own'),
       el('p', {}, 'Take a photo of a page from any book, magazine or letter, or add a PDF. It opens like the stories here: English letters first, then the ones you know in the real script.'),
-      el('p', { class: 'note' }, 'Your photo or PDF goes to Sarvam to be read, and so does the text, for its meanings and its sound. We don’t keep either. What you read is saved only in this browser.')),
+      el('p', { class: 'note' }, 'Your photo or PDF goes to Sarvam to be read, and so does the text, for its meanings and its sound. We don’t keep any of it, but Sarvam keeps photos and PDFs for 45 days by default, so don’t send anything private. What you read is saved only in this browser.')),
     el('div', {}, langs.node, photos, pdfs, work, status))))
 }

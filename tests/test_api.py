@@ -1,13 +1,16 @@
 import base64
 import io
+from datetime import date
 
 import pytest
 from fastapi.testclient import TestClient
 from pypdf import PdfReader, PdfWriter
 from sarvamai.core.api_error import ApiError
 
-from server import main, sarvam
+from server import counts, main, sarvam
+from server import pdf as pdfs
 from server.main import app
+from server.prepare import clean
 
 client = TestClient(app)
 
@@ -52,7 +55,7 @@ def heard(monkeypatch):
         return state["reply"]
 
     monkeypatch.setattr(sarvam, "hear", hear)
-    monkeypatch.setattr(main, "used", {"day": None})
+    monkeypatch.setattr(counts, "used", {})
     main.recent.clear()
     return state
 
@@ -101,7 +104,7 @@ def test_recordings_stop_at_the_daily_limit(heard, monkeypatch):
     monkeypatch.setenv("DAILY_CLIPS", "2")
     assert [send().status_code for _ in range(3)] == [200, 200, 429]
     assert len(heard["calls"]) == 2
-    main.used["day"] = None  # the next day
+    counts.add_one("clips", date(2100, 1, 1))  # a new day clears the old one
     assert send().status_code == 200
 
 
@@ -165,7 +168,7 @@ def reader(monkeypatch):
     monkeypatch.setattr(sarvam, "parse_result", lambda job: give("result"))
     monkeypatch.setattr(sarvam, "ask_json", ask_json)
     monkeypatch.setattr(sarvam, "sure", sure)
-    monkeypatch.setattr(main, "used", {"day": None})
+    monkeypatch.setattr(counts, "used", {})
     main.recent.clear()
     return state
 
@@ -369,3 +372,53 @@ def test_one_word_can_be_said_but_not_a_sentence(voice):
     assert say("అమ్మ").headers["content-type"] == "audio/mpeg"
     assert [say(t).status_code for t in ("అమ్మ కథ", "hello", "అ" * 61)] == [422] * 3
     assert voice == ["అమ్మ"]
+
+
+def test_one_ipv6_network_counts_as_one_visitor(voice):
+    def say(n):
+        where = {"cf-connecting-ip": f"2001:db8:1:2::{n:x}"}
+        return client.post("/api/say", json={"text": "అమ్మ", "lang": "te-IN"}, headers=where)
+
+    codes = [say(n).status_code for n in range(31)]
+    assert codes == [200] * 30 + [429]
+    other = {"cf-connecting-ip": "2001:db8:1:3::1"}
+    r = client.post("/api/say", json={"text": "అమ్మ", "lang": "te-IN"}, headers=other)
+    assert r.status_code == 200
+
+
+def test_asking_for_a_result_again_and_again_is_slowed_down(reader, monkeypatch):
+    monkeypatch.setattr(sarvam, "parse_result", lambda job: ("running", ""))
+    codes = [client.get("/api/photos/job-12345").status_code for _ in range(91)]
+    assert codes == [200] * 90 + [429]
+
+
+@pytest.mark.parametrize("text", ["NaN", '"\\ud800"', "5"])
+def test_a_broken_request_gets_a_plain_answer(reader, text):
+    sent = f'{{"text": {text}, "lang": "te-IN"}}'
+    r = client.post("/api/say", content=sent, headers={"content-type": "application/json"})
+    assert r.status_code == 422
+    assert isinstance(r.json()["detail"], str)
+
+
+@pytest.mark.parametrize("reply", [{"question": "why?"}, {"meanings": ["mother"]}])
+def test_a_reply_in_the_wrong_shape_is_dropped(reply):
+    page = clean({"translation": "Mother."} | reply, "అమ్మ")
+    assert page["question"] is None and page["meanings"] == {}
+
+
+def test_a_pdf_that_takes_too_long_is_given_up(reader, monkeypatch):
+    monkeypatch.setattr(pdfs, "SECONDS", 0.001)
+    r = pdf(a_pdf(1))
+    assert r.status_code == 422 and "too long" in r.json()["detail"]
+    monkeypatch.setattr(pdfs, "SECONDS", 30)
+    assert pdf(a_pdf(1)).status_code == 200  # the next one still works
+
+
+def test_a_pdf_that_needs_too_much_memory_is_given_up(reader, monkeypatch):
+    monkeypatch.setitem(main.LIMITS, "pdfs", (9, 9, 9))
+    greedy = "import server.pdf as p; p.pages_from = lambda *_: b'x' * 10**9; p.main()"
+    run = pdfs.subprocess.run
+    monkeypatch.setattr(
+        pdfs.subprocess, "run", lambda args, **kw: run([args[0], "-c", greedy, args[-1]], **kw)
+    )
+    assert pdf(a_pdf(1)).json()["detail"] == pdfs.DAMAGED
