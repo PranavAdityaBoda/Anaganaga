@@ -173,6 +173,8 @@ i { font-family: var(--reading); font-style: italic; }
 
 /* A shelf per language. On a phone each book gets its own board. */
 .rack + .rack { margin-top: 3rem; }
+.rack[data-lang] { margin-top: 0; }
+.rack[data-lang]:not(.on) { display: none; } /* one language at a time */
 .rack header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1.5rem; margin-bottom: 1rem; }
 .rack h3 { font-size: clamp(1.75rem, 3.4vw, 2.5rem); line-height: 1.3; }
 .rack h3 span { margin-left: .35em; color: var(--rani); }
@@ -450,8 +452,6 @@ figure p { font: 400 1.375rem/1.7 var(--reading); }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important; } }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
-.shelves { display: none; }
-
 /* A page of the reader's own */
 .own { display: grid; justify-items: start; gap: .75rem; margin-block: 1.5rem; }
 .own canvas { max-width: 100%; max-height: 60vh; border-radius: var(--r-m); }
@@ -498,11 +498,6 @@ figure p { font: 400 1.375rem/1.7 var(--reading); }
   .blurb { margin: .25rem 0; font-size: 1rem; line-height: 1.45; }
   .under { font-size: .9375rem; }
   .shelf .action { min-height: 2.75rem; padding: .75rem 1.125rem .4rem; white-space: nowrap; }
-
-  /* One shelf at a time */
-  .shelves { display: flex; margin-bottom: 1.5rem; }
-  .rack[data-lang] { margin-top: 0; }
-  .rack[data-lang]:not(.on) { display: none; }
 
   /* Letter chart notes */
   .cells small { font-size: .875rem; }

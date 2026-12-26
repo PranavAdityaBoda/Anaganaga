@@ -329,8 +329,6 @@ export function home(root, books, state, { save, saves, today, remove }) {
   const lead = el('p')
   const letters = el('div')
   const pickers = [0, 1, 2].map(() => picker(langs, choose))
-  // A phone shows one shelf at a time. Wider screens show them all, without the buttons.
-  pickers[2].node.classList.add('shelves')
   const racks = langs.map((l) => rack(l, books, state))
   function choose(to) {
     state.lang = to
