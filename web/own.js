@@ -17,7 +17,10 @@ export async function forget(book) {
   const { [book.id]: _, ...rest } = await shelf()
   await put('own', rest)
   const texts = book.pages.flatMap((p) => [p.text, ...tokens(p.text, book.lang).filter((t) => t.isWord).map((t) => t.text)])
-  await drop([...new Set(texts)].map((t) => clipKey(t, book.lang)))
+  const keys = [...new Set(texts)].map((t) => clipKey(t, book.lang))
+  await drop(keys)
+  // A sound still on its way would be saved after this, so it goes too.
+  for (const key of keys) busy.get(key)?.then(() => drop([key]), () => {})
 }
 
 async function ask(path, options, patience = 90000) {
@@ -62,9 +65,9 @@ export function prepare(book, index) {
   if (!busy.has(key)) {
     busy.set(key, ask('pages', {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: page.text, lang: book.lang }),
-    }).then(({ translation, meanings, question, checked }) => {
+    }).then(async ({ translation, meanings, question, checked }) => {
       Object.assign(page, { translation, meanings, question, checked })
-      return keep(book)
+      if (book.id in await shelf()) await keep(book) // unless it was removed meanwhile
     }).finally(() => busy.delete(key)))
   }
   return busy.get(key)
@@ -180,7 +183,7 @@ export function addPage(root, state, { add, go }) {
     langs.node.hidden = true
     say()
     const part = of > 1 ? ` from page${last > first ? 's' : ''} ${first}${last > first ? ` to ${last}` : ''} of ${of}` : ''
-    const note = el('p', {}, `Here’s what we read${part}. ${partial ? 'Some pages couldn’t be read, so they’re missing. ' : ''}Fix anything that looks wrong, and take out what isn’t part of the story.`)
+    const note = el('p', { tabindex: '-1' }, `Here’s what we read${part}. ${partial ? 'Some pages couldn’t be read, so they’re missing. ' : ''}Fix anything that looks wrong, and take out what isn’t part of the story.`)
     work.replaceChildren(note,
       el('label', { for: 'own-text' }, part ? 'The pages' : 'The page'), box,
       el('label', { for: 'own-name' }, 'What should we call it?'), name,
@@ -198,7 +201,8 @@ export function addPage(root, state, { add, go }) {
         add(book)
         go(book.id, 0)
       }), ...choices(true)))
-    box.focus({ preventScroll: true })
+    note.focus({ preventScroll: true })
+    note.scrollIntoView({ block: 'start' }) // the page may be scrolled down to the button
   }
 
   work.append(el('div', { class: 'actions' }, ...choices()))
@@ -206,6 +210,6 @@ export function addPage(root, state, { add, go }) {
     el('div', { class: 'intro' },
       el('h1', {}, 'Read a page of your own'),
       el('p', {}, 'Take a photo of a page from any book, magazine or letter, or add a PDF. It opens like the stories here: English letters first, then the ones you know in the real script.'),
-      el('p', { class: 'note' }, 'Your photo or PDF goes to Sarvam to be read, and so does the text, for its meanings and its sound. We don’t keep any of it, but Sarvam keeps photos and PDFs for 45 days by default, so don’t send anything private. What you read is saved only in this browser.')),
+      el('p', { class: 'note' }, 'Your photo or PDF goes to Sarvam to be read, and so does the text, for its meanings and its sound. We don’t keep any of it, but Sarvam keeps photos and PDFs, and the text in them, for 45 days by default, so don’t send anything private. What you read is saved only in this browser.')),
     el('div', {}, langs.node, photos, pdfs, work, status))))
 }

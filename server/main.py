@@ -3,6 +3,7 @@ import logging
 import os
 import time
 from collections import defaultdict, deque
+from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 from functools import lru_cache
 from ipaddress import IPv6Network, ip_address
@@ -103,20 +104,40 @@ def visitor(request: Request) -> str:
     return str(IPv6Network((int(ip), 64), strict=False)) if ip.version == 6 else address
 
 
-def slow_down(who: str, kind: str) -> None:
-    """Stop one address from using up everyone's share. Every request counts, even a bad one."""
+# Files we turn away don't use up a day's share, but opening them takes time, so there is a limit:
+TRIES = 5  # times the day's share
+
+
+def slow_down(who: str, kind: str) -> list:
+    """Stop one address from using up everyone's share. Every request counts, even a bad one.
+
+    Returns this request's entry, [when, whether it counts towards the day].
+    """
     per_minute, per_day, _ = LIMITS[kind]
     now = time.monotonic()
     if len(recent) > 5000:  # keep the list small if someone sends made-up addresses
         recent.clear()
     times = recent[who, kind]
-    while times and now - times[0] > 86400:
+    while times and now - times[0][0] > 86400:
         times.popleft()
-    if len(times) >= per_day:
+    if sum(counted for _, counted in times) >= per_day or len(times) >= per_day * TRIES:
         raise HTTPException(429, f"You’ve used today’s {NOUNS[kind]}. {FALLBACK[kind]}")
-    if len(times) >= per_minute and now - times[-per_minute] < 60:
+    if len(times) >= per_minute and now - times[-per_minute][0] < 60:
         raise HTTPException(429, f"That’s a lot of {NOUNS[kind]} at once. Try again in a minute.")
-    times.append(now)
+    entry = [now, True]
+    times.append(entry)
+    return entry
+
+
+@contextmanager
+def upload(request: Request, kind: str):
+    """Limit uploads. A file we turn away doesn't count towards the visitor's day."""
+    entry = slow_down(visitor(request), kind)
+    try:
+        yield
+    except HTTPException:
+        entry[1] = False
+        raise
 
 
 def take(kind: str) -> None:
@@ -178,12 +199,12 @@ SARVAM_DOWN = (ApiError, httpx.HTTPError, sarvam.SarvamError, KeyError)  # KeyEr
 @app.post("/api/photos")
 async def read_photo(request: Request, lang: str):
     """Start reading a photo of a page. The photo is passed on and not saved here."""
-    slow_down(visitor(request), "photos")
-    if lang not in sarvam.VOICES:
-        raise HTTPException(422, "We can’t read that language yet.")
-    photo = await body(request, PHOTO_BYTES, "That photo is too big. Try a smaller one.")
-    if not photo.startswith(b"\xff\xd8\xff"):  # the app always sends a JPEG
-        raise HTTPException(415, "We can’t use this kind of photo.")
+    with upload(request, "photos"):
+        if lang not in sarvam.VOICES:
+            raise HTTPException(422, "We can’t read that language yet.")
+        photo = await body(request, PHOTO_BYTES, "That photo is too big. Try a smaller one.")
+        if not photo.startswith(b"\xff\xd8\xff"):  # the app always sends a JPEG
+            raise HTTPException(415, "We can’t use this kind of photo.")
     await run_in_threadpool(take, "photos")
     return {"job": await start(photo, "page.jpg", "image/jpeg", lang, "photo")}
 
@@ -200,18 +221,20 @@ async def start(data: bytes, name: str, kind: str, lang: str, what: str) -> str:
 @app.post("/api/pdfs")
 async def read_pdf(request: Request, lang: str, first: Annotated[int, Query(ge=1)] = 1):
     """Start reading up to ten pages of a PDF. The rest of it goes nowhere, and none is saved."""
-    slow_down(visitor(request), "pdfs")
-    if lang not in sarvam.VOICES:
-        raise HTTPException(422, "We can’t read that language yet.")
-    data = await body(request, PDF_BYTES, "That PDF is too big. The most we can take is 20 MB.")
-    if b"%PDF-" not in data[:1024]:
-        raise HTTPException(415, "That file isn’t a PDF.")
-    try:
-        part, last, total = await run_in_threadpool(pdf.cut, data, first)
-    except pdf.Unreadable as problem:
-        raise HTTPException(422, str(problem)) from None
-    except pdf.Busy:
-        raise HTTPException(503, "We’re busy with another PDF. Try again in a minute.") from None
+    with upload(request, "pdfs"):
+        if lang not in sarvam.VOICES:
+            raise HTTPException(422, "We can’t read that language yet.")
+        data = await body(request, PDF_BYTES, "That PDF is too big. The most we can take is 20 MB.")
+        if b"%PDF-" not in data[:1024]:
+            raise HTTPException(415, "That file isn’t a PDF.")
+        try:
+            part, last, total = await run_in_threadpool(pdf.cut, data, first)
+        except pdf.Unreadable as problem:
+            raise HTTPException(422, str(problem)) from None
+        except pdf.Busy:
+            raise HTTPException(
+                503, "We’re busy with another PDF. Try again in a minute."
+            ) from None
     await run_in_threadpool(take, "pdfs")
     job = await start(part, "book.pdf", "application/pdf", lang, "PDF")
     return {"job": job, "first": first, "last": last, "of": total}

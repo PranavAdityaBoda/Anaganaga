@@ -244,6 +244,8 @@ test('a reader’s own text is split at sentence ends and loses no words', () =>
 test('lines broken by the printer are joined, and verses and page numbers are handled', () => {
   const long = 'తెలుగు చదవడం రాదు. ఒక రోజు ఇంట్లో ఒక పాత'
   eq(unwrap(`${long}\nపెట్టె కనిపించింది.\n\n47`), `${long} పెట్టె కనిపించింది.`)
+  // prose in a narrow column: joined, but a new paragraph keeps its line
+  eq(unwrap('रवि घर आया। उसने एक\nपुराना बक्सा देखा।\nमाँ ने पूछा, “क्या\nहै?”'), 'रवि घर आया। उसने एक पुराना बक्सा देखा।\nमाँ ने पूछा, “क्या है?”')
   eq(unwrap('ఉప్పు కప్పురంబు\nనొక్క పోలికనుండు'), 'ఉప్పు కప్పురంబు\nనొక్క పోలికనుండు')
   eq(unwrap('जब कभी उसे अपनी पूर्वस्थिति की याद आती, फूट-\nफूटकर रोती।\n४७'), 'जब कभी उसे अपनी पूर्वस्थिति की याद आती, फूट-फूटकर रोती।')
 })

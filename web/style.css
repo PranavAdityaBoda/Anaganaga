@@ -429,7 +429,9 @@ figure p { font: 400 1.375rem/1.7 var(--reading); }
      The English opens below it, and the strip at the bottom is for the meaning of a word. */
   .page { --tall: max(100dvh - 9.75rem, 22rem); grid-template-columns: minmax(0, 40rem) 22rem; justify-content: center; gap: 1.5rem 4rem; padding-block: 1.5rem 4.25rem; }
   .sheet { display: block; }
-  .page article { height: calc(var(--tall) - 4.75rem); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--apricot-deep) transparent; }
+  .page article { height: calc(var(--tall) - 4.75rem); padding-bottom: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--apricot-deep) transparent; }
+  /* The space under the text. It stays at the foot of the box, so text that goes on fades out there. */
+  .page article::after { content: ""; position: sticky; bottom: 0; display: block; height: 2.5rem; background: linear-gradient(transparent, var(--paper) 85%); pointer-events: none; }
   .side, .side:has(.verdict) { min-height: var(--tall); }
   .stage .side { min-height: min(100dvh - 8rem, 40rem); }
   .bar { bottom: 1.5rem; }

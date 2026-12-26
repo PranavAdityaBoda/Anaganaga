@@ -164,6 +164,9 @@ export function openBook(root, book, index, state, { save, go, test }) {
       el('i', {}, spelling),
       page.meanings?.[text] ?? (!book.own ? 'No meaning saved for this word' : page.meanings ? 'We aren’t sure what this word means here' : 'We’re still looking this word up'),
     )
+    // On a small phone the meaning can land on the word itself.
+    const under = word.getBoundingClientRect().bottom - footnote.getBoundingClientRect().top
+    if (under > 0) scrollBy({ top: under + 8, behavior: still() ? 'auto' : 'smooth' })
   }
 
   const label = el('summary', {}, '')
@@ -246,7 +249,7 @@ export function openBook(root, book, index, state, { save, go, test }) {
   function bring(nodes) {
     const box = paper.getBoundingClientRect()
     if (!nodes.length || paper.scrollHeight <= paper.clientHeight) return
-    const seen = (r) => r.top >= box.top && r.bottom <= box.bottom
+    const seen = (r) => r.top >= box.top && r.bottom <= box.bottom - 40 // the foot of the box fades out
     const spots = nodes.map((n) => n.getBoundingClientRect())
     if (!spots.some(seen)) paper.scrollBy({ top: spots[0].top - box.top - box.height / 3, behavior: still() ? 'auto' : 'smooth' })
   }
@@ -313,7 +316,9 @@ export function openBook(root, book, index, state, { save, go, test }) {
   function natives() {
     return syllables.filter((s) => s.signs.every((x) => soon.has(x))).map((s) => s.native)
   }
-  const example = (sign) => natives().find((s) => signsOf(s, lang).includes(sign)) ?? sign
+  function example(sign) {
+    return natives().find((s) => signsOf(s, lang).includes(sign)) ?? sign
+  }
   function cards() {
     return letterCards(taught, natives(), lang)
   }

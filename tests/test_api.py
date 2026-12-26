@@ -264,6 +264,16 @@ def test_bad_pdfs_never_reach_sarvam(reader, monkeypatch):
     assert reader["photos"] == 0
 
 
+def test_files_we_turn_away_do_not_use_up_the_day(reader, monkeypatch):
+    monkeypatch.setitem(main.LIMITS, "pdfs", (99, 1, 99))
+    assert [pdf(JPEG).status_code for _ in range(2)] == [415, 415]
+    assert pdf(a_pdf(1, password="x")).status_code == 422
+    assert pdf(a_pdf(1)).status_code == 200
+    assert pdf(a_pdf(1)).status_code == 429
+    main.recent.clear()
+    assert [pdf(JPEG).status_code for _ in range(6)] == [415] * 5 + [429]  # not without end
+
+
 def test_pdfs_have_their_own_limits(reader, monkeypatch):
     monkeypatch.setitem(main.LIMITS, "pdfs", (9, 9, 1))
     assert [pdf(a_pdf(1)).status_code for _ in range(2)] == [200, 429]

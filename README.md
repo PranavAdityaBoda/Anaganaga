@@ -121,6 +121,7 @@ content/           book texts and corrections, before they are built
 tests/
   engine.test.js   letter logic
   test_api.py      API routes with a fake Sarvam client
+  test_browser.py  the reading and upload pages in a real browser
 docs/superpowers/specs/   design document
 ```
 
@@ -143,7 +144,16 @@ uv run ruff check .
 node --test tests/
 ```
 
-`DAILY_CLIPS` in `.env` limits how many recordings all visitors can send in a day (400 by default). A recording costs Rs 0.25 at most. The counts are kept in memory, so they start again when the server restarts. One address can send 10 a minute and 80 a day. `DAILY_PHOTOS` (100) and `DAILY_PAGES` (500) do the same for photos and for preparing pages, and one address can send 10 photos a day. A photo costs Rs 0.50. `DAILY_PDFS` (10) does it for PDFs, and one address can send 3 a day. A PDF costs up to Rs 5, because each of its ten pages costs as much as a photo. `DAILY_READINGS` (40) limits pages read out loud, which cost about Rs 1 each, and `DAILY_WORDS` (2000) limits single words, about Rs 0.02 each. One address can ask for 15 pages and 300 words a day. The browser saves each sound, so playing it again is free.
+The browser tests are skipped unless Playwright is there. To run them:
+
+```bash
+uv run --with playwright playwright install chromium
+uv run --with playwright pytest tests/test_browser.py
+```
+
+Set `CHROMIUM` to the path of a Chromium program to use that one instead.
+
+`DAILY_CLIPS` in `.env` limits how many recordings all visitors can send in a day (400 by default). A recording costs Rs 0.25 at most. The counts are kept in memory, so they start again when the server restarts. One address can send 10 a minute and 80 a day. `DAILY_PHOTOS` (100) and `DAILY_PAGES` (500) do the same for photos and for preparing pages, and one address can send 10 photos a day. A photo costs Rs 0.50. `DAILY_PDFS` (10) does it for PDFs, and one address can send 3 a day. A PDF costs up to Rs 5, because each of its ten pages costs as much as a photo. A photo or PDF that our server turns away, such as one locked with a password, doesn't count towards that address's day. `DAILY_READINGS` (40) limits pages read out loud, which cost about Rs 1 each, and `DAILY_WORDS` (2000) limits single words, about Rs 0.02 each. One address can ask for 15 pages and 300 words a day. The browser saves each sound, so playing it again is free.
 
 The tests do not call Sarvam or use credits. To check your key, run `uv run --env-file .env python -m scripts.probe page.pdf` with a PDF of a Telugu page. It calls all four products and uses a small amount of credit.
 
@@ -151,7 +161,7 @@ The tests do not call Sarvam or use credits. To check your key, run `uv run --en
 
 - It helps people who already understand the language when spoken. It does not teach a language from the beginning.
 - Your own pages are saved only in your browser and cannot be shared. Nobody proofreads them.
-- A photo or PDF passes through our server to Sarvam, and we don't store it. Sarvam's Document AI [keeps files for 45 days by default](https://docs.sarvam.ai/doc-ai/resources/data-retention), so don't send private documents.
+- A photo or PDF passes through our server to Sarvam, and we don't store it. Sarvam's Document AI [keeps files, and the text it reads from them, for 45 days by default](https://docs.sarvam.ai/doc-ai/resources/data-retention), so don't send private documents.
 - Speech recognition can mishear, especially with strong dialects, so a line that isn't recognised doesn't mean you read it wrongly.
 - Progress is saved in one browser and does not move between devices. Clearing browser data deletes it. The GitHub Pages and Render copies keep separate progress, so share the GitHub Pages address.
 

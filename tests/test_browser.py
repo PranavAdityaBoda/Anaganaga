@@ -1,0 +1,118 @@
+"""The reading page in a real browser. Skipped unless Playwright is installed; see the README."""
+
+import os
+import socket
+import threading
+import time
+
+import pytest
+import uvicorn
+
+from server.main import app
+
+playwright = pytest.importorskip("playwright.sync_api")
+
+
+@pytest.fixture(scope="module")
+def site():
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        port = s.getsockname()[1]
+    server = uvicorn.Server(uvicorn.Config(app, port=port, log_level="error"))
+    thread = threading.Thread(target=server.run, daemon=True)
+    thread.start()
+    while not server.started:
+        time.sleep(0.05)
+    yield f"http://127.0.0.1:{port}"
+    server.should_exit = True
+    thread.join()
+
+
+@pytest.fixture
+def page(site):
+    with playwright.sync_playwright() as p:
+        browser = p.chromium.launch(executable_path=os.environ.get("CHROMIUM"))
+        context = browser.new_context(base_url=site, reduced_motion="reduce")
+        context.set_default_timeout(8000)
+        page = context.new_page()
+        page.errors = []
+        page.on("pageerror", lambda e: page.errors.append(str(e)))
+        page.on("console", lambda m: m.type == "error" and page.errors.append(m.text))
+        yield page
+        browser.close()
+
+
+def test_a_page_opened_before_still_has_its_letters_and_buttons(page):
+    page.goto("/#/te-sample/1")
+    page.get_by_role("button", name="Show my first letters").click()
+    page.get_by_role("button", name="Test me on these").wait_for()
+    page.reload()
+    page.locator(".story").wait_for()
+    assert page.locator(".letter").count() > 0
+    assert page.get_by_role("button", name="Next page").is_visible()
+    assert page.errors == []
+
+
+PAGE = {"translation": "Mother", "meanings": {"అమ్మ": "mother"}, "question": None, "checked": True}
+
+
+def test_a_removed_book_does_not_come_back(page):
+    page.goto("/#/")
+    page.locator("#stories").wait_for()
+    left = page.evaluate(
+        """async (reply) => {
+          const own = await import('./own.js')
+          const { get, put } = await import('./store.js')
+          const book = { id: 'own-1', own: true, lang: 'te-IN', pages: [{ text: 'అమ్మ' }] }
+          await put('own', { [book.id]: book })
+          let answer
+          window.fetch = () => new Promise((done) => (answer = done))
+          const json = (x) => new Response(JSON.stringify(x), { headers: { 'content-type': 'application/json' } })
+          const meanings = own.prepare(book, 0)
+          await own.forget(book)
+          answer(json(reply))
+          await meanings
+          const shelf = Object.keys(await get('own'))
+          await put('own', { [book.id]: book })
+          const sound = own.pageSound('అమ్మ', 'te-IN')
+          await new Promise((done) => setTimeout(done, 50))
+          await own.forget(book)
+          answer(json({ audio: '', starts: [0] }))
+          await sound
+          await new Promise((done) => setTimeout(done, 50))
+          return [shelf, await get('clip:te-IN:అమ్మ') ?? null]
+        }""",
+        PAGE,
+    )
+    assert left == [[], None]
+
+
+def test_a_meaning_never_covers_its_word(page):
+    page.set_viewport_size({"width": 360, "height": 640})
+    page.goto("/#/te-sample/1")
+    words = page.locator(".story .word")
+    words.first.wait_for()
+    note = page.locator(".footnote")
+    for n in range(words.count()):
+        # Put the word at the very bottom of the screen, where the meaning opens.
+        words.nth(n).evaluate(
+            "w => scrollBy(0, w.getBoundingClientRect().bottom - innerHeight + 90)"
+        )
+        words.nth(n).click()
+        assert words.nth(n).bounding_box()["y"] + words.nth(n).bounding_box()["height"] <= (
+            note.bounding_box()["y"] + 1
+        )
+
+
+def test_what_was_read_is_shown_from_the_top(page):
+    page.set_viewport_size({"width": 360, "height": 640})
+    reply = {"done": True, "text": "అమ్మ కథ చెప్పింది.", "partial": False}
+    page.route("**/api/photos?*", lambda r: r.fulfill(json={"job": "job-12345678"}))
+    page.route("**/api/photos/*", lambda r: r.fulfill(json=reply))
+    page.goto("/#/add")
+    page.locator("input[type=file]").first.set_input_files("web/icon-180.png")
+    page.get_by_role("button", name="Read this page").click()
+    read = page.get_by_text("Here’s what we read")
+    read.wait_for()
+    assert 64 <= read.bounding_box()["y"] < 200
+    assert page.errors == []

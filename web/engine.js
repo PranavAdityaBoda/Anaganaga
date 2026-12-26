@@ -161,10 +161,18 @@ export function scriptOf(text) {
 
 // A printed page breaks its lines wherever they fill up. Join those again, keep the short lines
 // of a verse or a list, and leave out a line that is only a page number.
+// A sentence that ends in the middle of a line means prose in a narrow column. There, a short line
+// is kept only when it ends a sentence too.
 export function unwrap(text) {
-  return text.trim().split(/\n\s*\n/).map((part) => part.split('\n').map((l) => l.trim()).filter((l) => !/^\p{Nd}+$/u.test(l))
-    .reduce((all, line, i, lines) => all + (!i ? '' : lines[i - 1].length < 35 ? '\n' : /\p{L}\p{M}*-$/u.test(lines[i - 1]) ? '' : ' ') + line, ''))
-    .filter(Boolean).join('\n\n')
+  return text.trim().split(/\n\s*\n/).map((part) => {
+    const lines = part.split('\n').map((l) => l.trim()).filter((l) => !/^\p{Nd}+$/u.test(l))
+    const prose = lines.some((l) => /\p{L}\p{M}*[.।?!]["”’)]*\s+\S/u.test(l))
+    const stays = (line) => line.length < 35 && (!prose || /[.।॥?!]["”’)]*$/.test(line))
+    return lines.reduce((all, line, i) => {
+      const above = lines[i - 1]
+      return all + (!i ? '' : stays(above) ? '\n' : /\p{L}\p{M}*-$/u.test(above) ? '' : ' ') + line
+    }, '')
+  }).filter(Boolean).join('\n\n')
 }
 
 // Split a reader's own text into pages of about `most` words, at the ends of sentences where it can.
