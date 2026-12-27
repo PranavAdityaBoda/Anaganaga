@@ -32,6 +32,20 @@ def test_browsers_check_for_new_files():
     assert r.headers["cache-control"] == "no-cache"
 
 
+def test_fonts_are_kept_but_a_missing_one_is_not():
+    font = "/fonts/anek-telugu-latin-wght-normal.woff2"
+    assert "max-age=2592000" in client.get(font).headers["cache-control"]
+    assert client.get("/fonts/missing.woff2").headers["cache-control"] == "no-cache"
+
+
+def test_an_unknown_address_gets_a_page_with_a_way_home():
+    r = client.get("/some/old/page")
+    assert r.status_code == 404
+    assert 'href="/Anaganaga/"' in r.text
+    assert client.get("/Anaganaga/").text == client.get("/").text
+    assert client.get("/Anaganaga/style.css").status_code == 200
+
+
 def test_only_our_site_may_call_the_api_from_a_browser():
     def allowed(origin):
         r = client.get("/api/health", headers={"Origin": origin})

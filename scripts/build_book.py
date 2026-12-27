@@ -43,6 +43,7 @@ def typeset(value):
         return [typeset(v) for v in value]
     if isinstance(value, str):
         value = re.sub(r'(^|[\s(\[])"', "\\1“", value).replace('"', "”")
+        value = re.sub(r"(^|[\s(\[“])'", "\\1‘", value)
         return value.replace("'", "’")
     return value
 

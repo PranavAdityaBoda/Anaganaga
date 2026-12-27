@@ -49,6 +49,7 @@ def test_typeset_makes_quotes_curly_everywhere():
         "options": ["Ravi’s box"],
         "answer": 0,
     }
+    assert build_book.typeset("'கா' என்றால் \"'அது'\"") == "‘கா’ என்றால் “‘அது’”"
 
 
 def test_each_word_is_spoken_once_and_old_clips_are_removed(tmp_path, monkeypatch):

@@ -163,8 +163,9 @@ export function openBook(root, book, index, state, { save, go, test }) {
     word.setAttribute('aria-pressed', 'true')
     say(text)
     note(
-      el('b', { lang: short }, text),
-      el('i', {}, spelling),
+      // The spaces let a phone start a new line between these, not in the middle of a word.
+      el('b', { lang: short }, text), ' ',
+      el('i', {}, spelling), ' ',
       page.meanings?.[text] ?? (!book.own ? 'No meaning saved for this word' : page.meanings ? 'We aren’t sure what this word means here' : 'We’re still looking this word up'),
     )
     // On a phone the English can be in view where the meaning opens. Then the meaning goes just above it.

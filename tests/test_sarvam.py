@@ -38,6 +38,13 @@ def test_zip_text_joins_pages_in_number_order_and_strips_markdown():
     assert sarvam.zip_text(buf.getvalue()) == "రెండు మాట\n\nపది"
 
 
+def test_zip_text_drops_rules_and_footnote_marks():
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        z.writestr("page_1.md", "వాన పడింది.\n\n---\n\n[^1]: రవి నవ్వాడు.\n- ఒకటి")
+    assert sarvam.zip_text(buf.getvalue()) == "వాన పడింది.\n\nరవి నవ్వాడు.\n- ఒకటి"
+
+
 def test_ask_json_uses_json_mode(monkeypatch):
     sent = {}
 

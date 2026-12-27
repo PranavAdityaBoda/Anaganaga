@@ -128,6 +128,8 @@ def zip_text(data: bytes) -> str:
         flags=re.MULTILINE,
     )
     text = re.sub(r"<table>.*?</table>", table_text, text, flags=re.DOTALL)
+    # Lines drawn across the page, and the marks of footnotes.
+    text = re.sub(r"^[ \t]*[-_]{3,}[ \t]*$|\[\^\d+\]:?[ \t]*", "", text, flags=re.MULTILINE)
     text = re.sub(r"^#+\s*|\*+|`", "", text, flags=re.MULTILINE)
     return re.sub(r"\n{3,}", "\n\n", text).strip()
 

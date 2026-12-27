@@ -327,7 +327,13 @@ async def add_headers(request, call_next):
     response = await call_next(request)
     for name, value in HEADERS.items():
         response.headers.setdefault(name, value)
+    if response.status_code == 200 and request.url.path.startswith("/fonts/"):
+        response.headers["Cache-Control"] = "public, max-age=2592000"  # 30 days: fonts don't change
     return response
 
 
-app.mount("/", StaticFiles(directory=Path(__file__).parent.parent / "web", html=True))
+# "html" also shows web/404.html for an unknown address. That page's links start with /Anaganaga/,
+# as on GitHub Pages, so the site answers there too.
+site = StaticFiles(directory=Path(__file__).parent.parent / "web", html=True)
+app.mount("/Anaganaga", site)
+app.mount("/", site)

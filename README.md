@@ -117,6 +117,7 @@ web/
   ink.js           the letter-change animation
   dom.js           small helper for building the page
   fonts/           Tiro and Anek for each script, with their licences
+  404.html         shown for an address that doesn't exist
   style.css        design values at the top, then each part of the site
   icon.svg, icon-180.png   the logo, also used as the tab and phone icon
   books/           built-in books with questions, meanings and audio
@@ -136,6 +137,7 @@ docs/superpowers/specs/   design document
 
 - **Plain code controls the letters.** A language model does not decide which letters to show or whether an answer is correct.
 - **A syllable changes to the script only when the reader has been introduced to every sign in it.** This includes consonants written below another letter, which look different and are taught separately.
+- **What goes where is on one page.** "Privacy and terms", linked in the footer, says what stays in the browser, what goes to Sarvam and what the server remembers.
 - **Our server stores no uploads.** It passes pages and voice clips to Sarvam for processing, and the finished book is saved only in the reader's browser. Limits, below, says how long Sarvam keeps a file.
 - **Reading aloud never decides which letters you know.** Speech recognition can correct a mistake by itself, so the letter test decides that.
 - **No book is locked.** Letters you do not know yet appear in English, so you can open any book.
@@ -170,7 +172,7 @@ The tests do not call Sarvam or use credits. To check your key, run `uv run --en
 - It helps people who already understand the language when spoken. It does not teach a language from the beginning.
 - Your own pages are saved only in your browser and cannot be shared. Nobody proofreads them.
 - A photo or PDF passes through our server to Sarvam, and we don't store it. Sarvam's Document AI [keeps files, and the text it reads from them, for 45 days by default](https://docs.sarvam.ai/doc-ai/resources/data-retention), so don't send private documents.
-- A sign can be misread. In our test, 20 of 25 signs in Telugu, Tamil, Hindi and Punjabi came back fully right, each cut out closely. Kannada (2 of 5) and Marathi (3 of 5) did worse, so signs in those two are turned off. The app shows how the words sound before you start, and you can fix the text.
+- A sign can be misread. In our test, 20 of 25 signs in Telugu, Tamil, Hindi and Punjabi came back fully right, each cut out closely. In a later review with six other photos, Sarvam described three of the signs instead of reading them. The app then says so and asks for another photo. Kannada (2 of 5) and Marathi (3 of 5) did worse, so signs in those two are turned off. The app shows how the words sound before you start, and you can fix the text.
 - Speech recognition can mishear, especially with strong dialects, so a sign that isn't recognised doesn't mean you read it wrongly.
 - Progress is saved in one browser and does not move between devices. Clearing browser data deletes it. The site also has a copy on GitHub Pages, which keeps separate progress, so share the address at the top of this page.
 

@@ -113,7 +113,7 @@
     }
   },
   "4": {
-    "translation": "\"Kaahakaa\" means \"Let's fight.\" \"Haakaa\" means \"I'll kick you.\" There is no time now to tell others all of it.",
+    "translation": "\"Kaahagaa\" means \"Let's fight.\" \"Haagaa\" means \"I'll kick you.\" There is no time now to tell others all of it.",
     "meanings": {
       "காஹகா": "kaa-ha-kaa, a crow's call",
       "என்றால்": "if you say, means",
@@ -130,7 +130,7 @@
       "சாவகாசமில்லை": "there is no time"
     },
     "question": {
-      "q": "What does \"haakaa\" mean?",
+      "q": "What does \"haagaa\" mean?",
       "options": [
         "Let's fight",
         "I'll kick you",
@@ -191,7 +191,7 @@
       "ஏதாவது": "any",
       "சண்டைகள்": "fights",
       "நேரிட்டால்": "if they happen",
-      "என்னிடம்": "with me; என்னிடம் இருக்கின்றன means \"I have\"",
+      "என்னிடம்": "to me",
       "மத்தியஸ்தம்": "settling a quarrel",
       "தீர்க்க": "to settle",
       "வருகிறீர்கள்": "you come",

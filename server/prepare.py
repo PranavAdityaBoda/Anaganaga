@@ -19,7 +19,7 @@ NAMES = {
     "pa-IN": "Punjabi",
 }
 WORD = re.compile(
-    r"[\u0900-\u0963\u0a00-\u0a65\u0a70\u0a71\u0b80-\u0be5\u0c00-\u0c65\u0c80-\u0ce5\u200c\u200d]+"
+    r"[\u0900-\u0963\u0972\u0a00-\u0a65\u0a70\u0a71\u0b80-\u0be5\u0c00-\u0c65\u0c80-\u0ce5\u200c\u200d]+"
 )
 SURE = 0.6  # Right Telugu meanings scored 0.92 or more in our test, and wrong ones 0.08 or less.
 

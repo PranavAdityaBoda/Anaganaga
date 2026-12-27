@@ -236,7 +236,7 @@
       "ਉਸਨੇ": "he (who did it)",
       "ਆਲ੍ਹਣਾ": "nest",
       "ਬਣਾਉਣ": "to build",
-      "ਲਈ": "for, to",
+      "ਲਈ": "for, to; ਲੱਭ ਲਈ means \"found\"",
       "ਸ਼ਹਿਰ": "city",
       "ਵਿੱਚ": "in",
       "ਇੱਕ": "a, one",
@@ -515,7 +515,7 @@
       "kind": "stall",
       "ask": "What does this stall sell?",
       "text": "ਸਮੋਸਾ",
-      "meaning": "Samosa"
+      "meaning": "Samosa, a fried pastry with a spiced filling"
     },
     {
       "kind": "billboard",

@@ -323,4 +323,20 @@ test('a sign keeps its own words and drops what Sarvam says about the photo', ()
   eq(signText('తిరుపతి 12733 CDO/TPTY హౌరా\nధర 25', 'te-IN'), 'తిరుపతి హౌరా\nధర 25')
   eq(signText('ਇਹ ਤਸਵੀਰ ਇੱਕ ਬੋਰਡ ਦੀ ਹੈ।\nਚੀਮਾ\nਚੀਮਾ', 'pa-IN'), 'ਚੀਮਾ')
   eq(signText('41-48', 'te-IN'), '')
+  // English on the same line goes, and the Indian words stay
+  eq(signText('Bata బాటా', 'te-IN'), 'బాటా')
+  eq(signText('MEDICAL मेडिकल\nHotel', 'hi-IN'), 'मेडिकल')
+  eq(signText('The photo shows "सहारनपुर जं."', 'hi-IN'), '')
+  eq(signText('Yellow railway board with black letters that say "सहारनपुर" near a platform', 'hi-IN'), '')
+})
+
+test('addak with nothing after it to double', () => {
+  eq(romanise('ਸੱ', 'pa-IN'), ['sa'])
+  eq(romanise('ਇੱਕ', 'pa-IN').join(''), 'ikk')
+})
+
+test('Marathi drops the “a” after an n sound and has a letter for “app”', () => {
+  eq(romanise('चांगली', 'mr-IN').join(''), 'chaanglee')
+  eq(romanise('ॲप', 'mr-IN').join(''), 'ap')
+  eq(romanise('कॅमेरा', 'mr-IN').join(''), 'kameraa')
 })

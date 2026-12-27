@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /api/
+
+Sitemap: https://pranavadityaboda.github.io/Anaganaga/sitemap.xml

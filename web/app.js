@@ -4,7 +4,7 @@ import { updateHeader } from './header.js'
 import { home } from './home.js'
 import { still } from './ink.js'
 import { LANGS } from './languages.js'
-import { namePage, written } from './name.js'
+import { namePage, privacyPage, written } from './name.js'
 import { addPage, forget, ownBooks } from './own.js'
 import { openBook } from './reader.js'
 import { absorb, shownSigns } from './progress.js'
@@ -76,6 +76,13 @@ function route() {
     scrollTo(0, 0)
     document.title = 'About | Anaganaga'
     namePage(root, '#stories')
+    updateHeader()
+    return root.focus({ preventScroll: true })
+  }
+  if (id === 'privacy') {
+    scrollTo(0, 0)
+    document.title = 'Privacy and terms | Anaganaga'
+    privacyPage(root)
     updateHeader()
     return root.focus({ preventScroll: true })
   }

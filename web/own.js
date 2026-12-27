@@ -1,6 +1,6 @@
 // Pages of a reader's own, from a photo or a PDF: read by Sarvam, and kept only in this browser.
 import { el, picker } from './dom.js'
-import { paginate, scriptOf, signText, tokens, unwrap } from './engine.js'
+import { describes, paginate, scriptOf, signText, tokens, unwrap } from './engine.js'
 import { LANGS, ORDER } from './languages.js'
 import { credit, SAMPLES } from './signs.js'
 import { API, wake } from './speak.js'
@@ -239,10 +239,12 @@ export function addPage(root, state, { add, go }) {
       const found = scriptOf(result.text, lang)
       if (about.photo) {
         const words = found && signText(result.text, found)
+        // Its quotes from the sign can be wrong, so they aren't offered as the sign's words.
+        if (!words && result.text.split('\n').some((l) => describes(l.trim()))) throw new Error('Sarvam described this sign instead of reading it. Try another photo.')
         if (!words) throw new Error(`We couldn’t find any ${LANGS[lang].name} there. Draw the box closer around the sign, or try a sharper photo.`)
         result.text = words
       }
-      if (!found) throw new Error(`We couldn’t find any ${LANGS[lang].name} there. Try ${about.from === 'PDF' ? 'other pages' : 'a sharper photo'}.`)
+      if (!found) throw new Error(`We couldn’t find any ${LANGS[lang].name} there. Try ${about.from === 'PDF' ? 'other pages' : 'another photo'}.`)
       if (found !== lang) langs.press((lang = found))
       if (about.photo && noSigns()) throw new Error(noSigns())
       check(result, about)
@@ -289,7 +291,7 @@ export function addPage(root, state, { add, go }) {
   }
 
   work.append(el('div', { class: 'actions' }, ...choices()),
-    el('p', { class: 'note' }, 'No sign nearby? Try one of these.'),
+    el('p', { class: 'note' }, 'Signs work in Telugu, Tamil, Hindi and Punjabi for now. No sign nearby? Try one of these.'),
     el('div', { class: 'samples' }, ...Object.entries(SAMPLES).map(([of, { file }]) => el('button', { type: 'button', onclick: () => trySample(of) },
       el('img', { src: `signs/${file}`, alt: '' }), `${LANGS[of].name} sign`))))
   root.replaceChildren(el('div', { class: 'guide' }, el('section', { class: 'band' },

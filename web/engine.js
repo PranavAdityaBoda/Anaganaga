@@ -9,13 +9,13 @@ function script(lang) {
   const at = (n) => String.fromCharCode(LANGS[lang].base + n)
   const range = (a, b) => `${at(a)}-${at(b)}`
   const nukta = `${at(0x3c)}?`
-  const { separate, extra = '' } = LANGS[lang]
+  const { separate, extra = '', extraVowel = '' } = LANGS[lang]
   const cons = `[${range(0x15, 0x39)}${range(0x58, 0x5f)}]${nukta}`
   const virama = at(0x4d)
-  const vowel = `[${range(0x05, 0x14)}${range(0x60, 0x61)}]`
+  const vowel = `[${range(0x05, 0x14)}${range(0x60, 0x61)}${extraVowel}]`
   const marks = `[${range(0x01, 0x03)}${range(0x3e, 0x4d)}${range(0x55, 0x56)}${range(0x62, 0x63)}${extra}\u200C\u200D]`
   const under = separate ? '' : `(?:${virama}\u200D?${cons})*` // Tamil writes joined letters side by side
-  const letters = `${range(0x01, 0x39)}${at(0x3c)}${range(0x3e, 0x4d)}${range(0x55, 0x63)}${extra}\u200C\u200D`
+  const letters = `${range(0x01, 0x39)}${at(0x3c)}${range(0x3e, 0x4d)}${range(0x55, 0x63)}${extra}${extraVowel}\u200C\u200D`
   return (cache[lang] = {
     virama,
     anusvara: at(0x02),
@@ -59,7 +59,7 @@ function spell(syllable, next, lang, before) {
     } else if (sign in vowels) vowel = vowels[sign]
     else if (sign in vowelSigns) vowel = vowelSigns[sign]
     else if (sign === virama) vowel = ''
-    else if (sign === '\u0a71') tail += next && letterSound(next, lang)[0] // addak doubles the next letter
+    else if (sign === '\u0a71') tail += letterSound(next ?? '', lang)[0] ?? '' // addak doubles the next letter
     else if (sign === anusvara || sign === '\u0a70') {
       const place = next ? next.charCodeAt(0) - base : -1
       const lips = place >= 0x2a && place <= 0x2e // p, b and m sounds
@@ -86,7 +86,7 @@ export function romanise(word, lang) {
 // Hindi, Marathi and Punjabi leave out the "a" of a consonant at the end of a word, and of one between
 // two spoken vowels. Working from the right gives बचपन "bachpan". Returns syllable numbers.
 function silent(parts, lang) {
-  const { consonants, keepsA } = LANGS[lang]
+  const { consonants, keepsA, dropsAfterN } = LANGS[lang]
   const signs = parts.map((p) => signsOf(p, lang))
   const last = parts.length - 1
   const cluster = (i) => signs[i].filter((s) => s !== '\u0a4d\u0a39' && (s.at(-1) in consonants || s in consonants)).length > 1
@@ -96,7 +96,7 @@ function silent(parts, lang) {
     if (!plain(i)) continue
     const ends = i === last && !(cluster(i) && (keepsA || 'यरलव'.includes(signs[i].at(-1).at(-1))))
     const between = i < last && !cluster(i) && !dropped.has(i + 1) && signs[i + 1][0] in consonants && !cluster(i + 1)
-      && !/[ंः]$/.test(parts[i - 1])
+      && (dropsAfterN || !/[ंः]$/.test(parts[i - 1]))
     if (ends || between) dropped.add(i)
   }
   return dropped
@@ -168,16 +168,16 @@ export function scriptOf(text, chosen) {
 }
 
 // The words on a sign. Sarvam sometimes describes the photo as well, in English or in the
-// language of the sign. Those lines aren't on the board, so they go. So do
+// language of the sign. Those lines aren't on the board, so they go: they start in a known way, or
+// have more than six English words in small letters, which a sign rarely has. So do
 // train numbers, phone numbers and words in English letters, which nobody needs help with.
 // ponytail: matches the openings seen in 35 test photos; the reader can delete others by hand.
-const DESCRIBES = /^(ఈ చిత్ర|చిత్రంలో|இந்தப்? பட|படத்தில்|इस चित्र|यह चित्र|इस तस्वीर|यह तस्वीर|ਇਹ ਤਸਵੀਰ|ਇਸ ਤਸਵੀਰ)/
+const DESCRIBES = /^((this|the|an?) (image|photo|picture|sign|close-up)\b|ఈ చిత్ర|చిత్రంలో|இந்தப்? பட|படத்தில்|इस चित्र|यह चित्र|इस तस्वीर|यह तस्वीर|ਇਹ ਤਸਵੀਰ|ਇਸ ਤਸਵੀਰ)/i
+export const describes = (line) => DESCRIBES.test(line) || (line.match(/\b[a-z]{2,}/g) ?? []).length > 6
 export function signText(text, lang) {
-  const letters = (line) => tokens(line, lang).reduce((n, t) => n + (t.isWord ? t.text.length : 0), 0)
-  const lines = text.split('\n').map((l) => l.trim())
-    .filter((l) => letters(l) > (l.match(/[a-z]/gi) ?? []).length && !DESCRIBES.test(l))
+  const lines = text.split('\n').map((l) => l.trim()).filter((l) => !describes(l))
   const plain = lines.map((l) => l.replace(/\S*[a-z]\S*|\S*\d{4}\S*/gi, '').replace(/ {2,}/g, ' ').trim())
-  return [...new Set(plain)].join('\n')
+  return [...new Set(plain)].filter((l) => tokens(l, lang).some((t) => t.isWord)).join('\n')
 }
 
 // A printed page breaks its lines wherever they fill up. Join those again, keep the short lines

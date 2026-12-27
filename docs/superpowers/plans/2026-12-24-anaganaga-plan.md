@@ -103,6 +103,7 @@ Token Factory, Voice Agents, Content Studio and Cowork have no job here. A produ
 - [x] A photo of a board goes through the upload route and opens as one short page, with known letters in the script. The reader can correct the text.
 
 - [x] Added on 27 Dec: four sample signs on the upload page, and one real sign at the end of each language's practice.
+- [x] Fixed on 27 Dec after a review: a sign with English on the same line keeps its Indian words, and a sign that Sarvam only describes gets a message that says so. An automatic second try is not built, because nobody has tested whether it helps.
 
 ### Task 28: Check meanings and questions with Prism
 

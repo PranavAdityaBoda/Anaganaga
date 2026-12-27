@@ -78,6 +78,7 @@ export const LANGS = {
       ...hint('ष', 'retroflex: tongue curled back'),
       ...hint('ङञ', 'nasal; rare on its own'),
       ...hint('ऑॉ', 'as in “doctor”, for English words'),
+      व: 'but वह is said “voh”', य: 'but यह is said “yeh”',
       'ड\u093c': 'a quick flap of the tongue, as in लड़का', 'ढ\u093c': 'a quick flap with a breath, as in पढ़ना',
     },
   },
@@ -97,15 +98,19 @@ LANGS['mr-IN'] = {
   beta: true,
   gya: 'dny', // ज्ञ is said “dnya”
   keepsA: true, // शब्द is said "shabda"
+  extraVowel: 'ॲ', // stands apart from the other vowels in Unicode
+  dropsAfterN: true, // चांगली is said "chaanglee"
   consonants: { ...hi.consonants, ळ: 'l', ऱ: 'r' },
-  vowels: { ...hi.vowels, ऋ: 'ru' },
-  vowelSigns: { ...hi.vowelSigns, 'ृ': 'ru' },
+  vowels: { ...hi.vowels, ऋ: 'ru', ॲ: 'a' },
+  vowelSigns: { ...hi.vowelSigns, 'ृ': 'ru', 'ॅ': 'a' },
   words: { झाला: ['zaa', 'laa'], झाली: ['zaa', 'lee'], झाले: ['zaa', 'le'], झालास: ['zaa', 'laa', 's'], एकही: ['e', 'ka', 'hee'], हळूहळू: ['ha', 'loo', 'ha', 'loo'] },
   joins: 'क्क ग्य च्च च्या ज्य ट्ट त्त त्या द्ध न्न न्ह प्प ब्द म्ह ल्ल ळ्य व्य श्व ष्ट स्त स्थ',
   changed: { ...hi.changed, 'ज्ञ': 'ज and ञ, said “dnya”', 'ऱ्य': '“r” first: a curl before य' },
   notes: {
     ...hi.notes,
-    ...hint('चजझ', 'in some words the tongue is on the teeth: “ts”, “dz” or “z”'),
+    ...hint('चज', 'in some words the tongue is on the teeth: “ts”, “dz” or “z”'),
+    झ: 'often “z”, as in झाला, said “zaalaa”', ...hint('ॲॅ', 'as in “app”, for English words'),
+    व: undefined, य: undefined, // the Hindi words these explain aren't Marathi
     ळ: 'retroflex: tongue curled back', ऱ: 'only before य or ह, as in साऱ्या',
   },
 }
@@ -132,7 +137,7 @@ LANGS['pa-IN'] = {
   // An “h” after a short vowel changes how that vowel is said.
   words: {
     ਮਾਂ: ['maa'], ਉਹ: ['o', 'h'], ਇਹ: ['e', 'h'], ਬਾਅਦ: ['ba', 'a', 'd'], ਪਹਿਲਾਂ: ['pe', 'h', 'laan'], ਪਹਿਲਾ: ['pe', 'h', 'laa'], ਪਹਿਰਾ: ['pe', 'h', 'raa'],
-    ਸ਼ਹਿਰ: ['she', 'ha', 'r'], ਸ਼ਹਿਤੂਤ: ['she', 'h', 'too', 't'], ਰਹਿੰਦਾ: ['re', 'hn', 'daa'], ਰਹਿਣ: ['re', 'h', 'n'],
+    ਸ਼ਹਿਰ: ['she', 'ha', 'r'], ਸ਼ਹਿਤੂਤ: ['she', 'h', 'too', 't'], ਰਹਿੰਦਾ: ['re', 'hn', 'daa'], ਰਹਿੰਦੀ: ['re', 'hn', 'dee'], ਰਹਿਣ: ['re', 'h', 'n'],
     ਦੋਸਤ: ['do', 's', 't'], ਏਟੀਐਮ: ['e', 'tee', 'e', 'm'], ਪਾਰਕ: ['paa', 'r', 'k'], ਚਟਪਟਾ: ['cha', 't', 'pa', 'taa'], ਫ਼ਿਲਮ: ['fi', 'l', 'm'],
   },
   joins: 'ੜ੍ਹ ਨ੍ਹ ਲ੍ਹ ਮ੍ਹ ਰ੍ਹ ਪ੍ਰ ਕ੍ਰ ਗ੍ਰ ਤ੍ਰ ਦ੍ਰ ਸ੍ਰ ਸ੍ਵ',
@@ -198,7 +203,7 @@ LANGS['ta-IN'] = {
   vowels: { அ: 'a', ஆ: 'aa', இ: 'i', ஈ: 'ee', உ: 'u', ஊ: 'oo', எ: 'e', ஏ: 'e', ஐ: 'ai', ஒ: 'o', ஓ: 'o', ஔ: 'au' },
   vowelSigns: { 'ா': 'aa', 'ி': 'i', 'ீ': 'ee', 'ு': 'u', 'ூ': 'oo', 'ெ': 'e', 'ே': 'e', 'ை': 'ai', 'ொ': 'o', 'ோ': 'o', 'ௌ': 'au' },
   words: { இட்லி: ['i', 'd', 'li'], சென்னை: ['che', 'n', 'nai'], மத்தியஸ்தம்: ['ma', 'dh', 'dhi', 'ya', 's', 'tha', 'm'],
-    தர்மம்: ['dha', 'r', 'ma', 'm'], பயம்: ['ba', 'ya', 'm'], துரை: ['dhu', 'rai'], கம்பெனியிலே: ['ka', 'm', 'pe', 'ni', 'yi', 'le'] },
+    தர்மம்: ['dha', 'r', 'ma', 'm'], பயம்: ['ba', 'ya', 'm'], துரை: ['dhu', 'rai'], மகாராஜா: ['ma', 'haa', 'raa', 'jaa'], கம்பெனியிலே: ['ka', 'm', 'pe', 'ni', 'yi', 'le'] },
   joins: 'க்க ங்க ச்ச ஞ்ச ட்ட ண்ட த்த ந்த ப்ப ம்ப ற்ற ன்ற',
   endings: {},
   notes: {
