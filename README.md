@@ -7,8 +7,8 @@ Many of us can speak or understand a language like Telugu or Kannada but can't q
 **Try it: https://anaganaga.onrender.com/** (no account needed)
 
 Watch the two-minute demo:
+https://github.com/user-attachments/assets/084630ea-4a43-44c2-859b-39fc0d719c1d
 
-https://github.com/user-attachments/assets/da7acc2f-6f8b-4840-acf4-e3636389ef8a
 
 Anaganaga helps you read it through stories. A book starts in English letters, and the real script replaces them a few letters at a time. You already know the words, so the letters are the only new part. It works in Telugu, Kannada, Tamil, Hindi, Marathi and Punjabi. The same method can work for other Indian scripts. In Telugu:
 
