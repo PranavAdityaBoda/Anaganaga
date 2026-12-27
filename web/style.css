@@ -76,8 +76,8 @@ i { font-family: var(--reading); font-style: italic; }
 }
 
 /* Header: always solid, so the page never shows through it */
-.site { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 1rem; height: 5rem; padding-inline: var(--gutter); background: var(--paper); transition: height .35s var(--ease), box-shadow .35s; view-transition-name: header; }
-.site.scrolled { height: 4rem; box-shadow: 0 1px 0 var(--rule), 0 12px 28px -20px #2a123059; }
+.site { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; min-height: 5rem; padding: .5rem var(--gutter); background: var(--paper); transition: min-height .35s var(--ease), box-shadow .35s; view-transition-name: header; }
+.site.scrolled { min-height: 4rem; box-shadow: 0 1px 0 var(--rule), 0 12px 28px -20px #2a123059; }
 .brand { display: inline-flex; align-items: center; gap: .75rem; min-height: 2.75rem; text-decoration: none; }
 .brand img { display: block; }
 .mark { position: relative; display: block; perspective: 220px; transition: transform .35s var(--ease); transform-origin: left center; }
@@ -171,7 +171,7 @@ i { font-family: var(--reading); font-style: italic; }
 
 .letterbox { display: grid; gap: 1rem; }
 .says { display: grid; align-content: center; min-height: 19rem; padding: 1.5rem 1.75rem; border-radius: var(--r-l); background: var(--orange); }
-.says b { font: 700 clamp(9rem, 17vw, 13rem)/1.3 var(--display); animation: write .55s var(--ease); }
+.says b { font: 700 clamp(min(9rem, 50vw), 17vw, 13rem)/1.3 var(--display); animation: write .55s var(--ease); }
 @keyframes write { from { clip-path: inset(-10% 100% -10% 0); } to { clip-path: inset(-10% -10% -10% 0); } }
 .says i { margin-right: .75rem; font-size: 2rem; line-height: 1.3; }
 .board { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
@@ -524,7 +524,7 @@ figure p { font: 400 1.375rem/1.7 var(--reading); }
   .native { font-size: 1.125rem; line-height: 1.5; }
   .blurb { margin: .25rem 0; font-size: 1rem; line-height: 1.45; }
   .under { font-size: .9375rem; }
-  .shelf .action { min-height: 2.75rem; padding: .75rem 1.125rem .4rem; white-space: nowrap; }
+  .shelf .action { min-height: 2.75rem; padding: .75rem 1.125rem .4rem; }
 
   /* Letter chart notes */
   .cells small { font-size: .875rem; }

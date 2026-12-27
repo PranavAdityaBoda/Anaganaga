@@ -87,6 +87,16 @@ def test_a_removed_book_does_not_come_back(page):
     assert left == [[], None]
 
 
+def test_listening_closes_the_meaning_of_a_word(page):
+    page.goto("/#/te-sample/1")
+    page.locator(".story .word").first.click()
+    page.locator(".story [aria-pressed=true]").wait_for()
+    page.get_by_role("button", name="Listen to this page").click()
+    page.locator(".listen.on").wait_for()
+    assert page.locator(".story [aria-pressed=true]").count() == 0
+    assert "idle" in page.locator(".footnote").get_attribute("class")
+
+
 def test_a_meaning_never_covers_its_word(page):
     page.set_viewport_size({"width": 360, "height": 640})
     page.goto("/#/te-sample/1")
@@ -116,6 +126,18 @@ def test_what_was_read_is_shown_from_the_top(page):
     read.wait_for()
     assert 64 <= read.bounding_box()["y"] < 200
     assert page.errors == []
+
+
+@pytest.mark.parametrize("size", [100, 125, 150, 200])
+def test_large_text_never_runs_off_the_side(page, size):
+    page.set_viewport_size({"width": 360, "height": 720})
+    for route, ready in [("/#/", ".shelf"), ("/#/add", ".samples")]:
+        page.goto(route)
+        page.locator(ready).first.wait_for()
+        page.evaluate("s => (document.documentElement.style.fontSize = s + '%')", size)
+        menu = page.locator(".menu").bounding_box()
+        assert menu["x"] + menu["width"] <= 360
+        assert page.evaluate("document.documentElement.scrollWidth") <= 360
 
 
 @pytest.mark.parametrize("width", [360, 1280])

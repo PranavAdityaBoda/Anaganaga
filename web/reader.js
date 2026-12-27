@@ -111,6 +111,7 @@ export function openBook(root, book, index, state, { save, go, test }) {
   async function readOut() {
     sound.pause()
     wanted = null
+    closeNote() // so only the word being read is lit
     const mine = ++asked
     let starts = page.read?.starts
     if (book.own) {
@@ -152,14 +153,17 @@ export function openBook(root, book, index, state, { save, go, test }) {
     follow()
   }
 
+  function closeNote() {
+    story.querySelector('[aria-pressed]')?.removeAttribute('aria-pressed')
+    footnote.classList.add('idle')
+    footnote.replaceChildren(hint)
+  }
+
   function explain(word, text, spelling) {
     if (listen) hush()
     const again = word.getAttribute('aria-pressed') === 'true'
-    story.querySelector('[aria-pressed]')?.removeAttribute('aria-pressed')
-    if (again) {
-      footnote.classList.add('idle')
-      return footnote.replaceChildren(hint)
-    }
+    closeNote()
+    if (again) return
     word.setAttribute('aria-pressed', 'true')
     say(text)
     note(
