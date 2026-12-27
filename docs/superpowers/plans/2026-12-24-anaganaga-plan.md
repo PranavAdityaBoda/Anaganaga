@@ -66,7 +66,7 @@ Tested on the evening of 25 December with our own story, whose meanings the owne
 | Sarvam 105B, Saaras, Bulbul | Meanings and questions, word timings, voice | In use | Counted now |
 | Document AI | Reads PDFs and photos | Read a page photo with no wrong words found in about 100 | F |
 | Sarvam Prism | Checks meanings and questions made by Sarvam 105B | Telugu: 20 right meanings scored 0.92 or more, 20 wrong ones 0.08 or less, in about a second. It chose the right answer to all 5 questions | G |
-| Dictate | Turns a spoken retelling into clean text | On one Telugu clip made with Bulbul, it removed "um", repeats and a correction ("mother, no, no, grandmother"). Not tried with a real voice | I |
+| Dictate | Turns a spoken retelling into clean text | On one Telugu clip made with Bulbul, it removed "um", repeats and a correction ("mother, no, no, grandmother"). With a real voice on 27 December, Telugu and Hindi both kept the story, with a few wrong words | I |
 | Sarvam Translate and Mayura | None | Not used. Sarvam 105B gave a better translation of a story page, and both of these mistranslated the name *Pedda Bala Siksha* | None |
 
 In a small Hindi test Prism scored right meanings 0.83 or more, but gave 0.47 to "drawer" for "box" and 0.42 to "tore" for "opened". In Kannada, 4 right and 4 wrong meanings were clearly apart. So a meaning is shown only at 0.6 or more.
@@ -125,12 +125,14 @@ After a book, the reader says in their own language what happened. Dictate clean
 
 **Produces:** `POST /api/retell` (`file`, `lang`) returning `{ text }`.
 
-- [ ] Test first: the owner retells one story in Telugu and one in Hindi. Build this only if both come back with nothing important wrong.
-- [ ] Write failing tests: over 30 seconds is refused; silence, which Dictate returns as empty text, says "We didn't hear anything. Try again"; when Dictate reports `degraded`, the raw words are still returned; the free limits apply. Dictate costs Rs 0.50 a minute.
-- [ ] After the two questions, "Tell the story back" records up to 30 seconds. It can always be skipped.
-- [ ] Show the result with the letters the reader knows in the script. Say that it was written from their voice and may have mistakes. Offer "Record again" and "Keep it".
-- [ ] A kept retelling is saved in this browser with the book. The next visit shows it before the return question.
-- [ ] It never changes which letters count as learned. Use the same note about audio as Task 25.
+- [x] Test first: the owner retells one story in Telugu and one in Hindi. Build this only if both come back with nothing important wrong.
+- [x] Write failing tests: over 30 seconds is refused; silence, which Dictate returns as empty text, says "We didn't hear anything. Try again"; when Dictate reports `degraded`, the raw words are still returned; the free limits apply. Dictate costs Rs 0.50 a minute.
+- [x] After the two questions, "Tell the story back" records up to 30 seconds. It can always be skipped.
+- [x] Show the result with the letters the reader knows in the script. Say that it was written from their voice and may have mistakes. Offer "Record again" and "Keep it".
+- [x] A kept retelling is saved in this browser with the book. The next visit shows it before the return question.
+- [x] It never changes which letters count as learned. Use the same note about audio as Task 25.
+
+Built on 27 December. With the owner's voice, Dictate kept both stories, with a few wrong words. It refuses clips over 30 seconds, so the recorder stops at 29 and counts down.
 
 ### Task 25: Read a line aloud
 

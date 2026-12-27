@@ -5,7 +5,7 @@ import { LANGS } from './languages.js'
 import { pageSound, prepare, wordSound } from './own.js'
 import { closingPages, finishPage, forgottenSigns, learnedSigns, recordAnswer, returnQuestion, showSigns, shownSigns } from './progress.js'
 import { credit, REAL, SAMPLES } from './signs.js'
-import { canRecord, hear, record, wake } from './speak.js'
+import { canRecord, hear, record, retell, STORY, wake } from './speak.js'
 import { bestLine, mixed, setLines } from './story.js'
 
 const today = () => new Date().toLocaleDateString('en-CA') // YYYY-MM-DD, local time
@@ -172,14 +172,16 @@ export function openBook(root, book, index, state, { save, go, test }) {
       el('i', {}, spelling), ' ',
       page.meanings?.[text] ?? (!book.own ? 'No meaning saved for this word' : page.meanings ? 'We aren’t sure what this word means here' : 'We’re still looking this word up'),
     )
-    // On a phone the English can be in view where the meaning opens. Then the meaning goes just above it.
+    // On a phone the meaning can land on the word, or on the English and its button. Then it goes
+    // just above the English, or above the word when there's no room between them.
     const beside = getComputedStyle(footnote).position === 'absolute' // on a computer it has its own place
     const spot = footnote.getBoundingClientRect()
-    const translation = english.lastChild.getBoundingClientRect()
-    if (!beside && english.open && translation.top < spot.bottom && translation.bottom > spot.top) footnote.style.translate = `0 ${translation.top - spot.bottom - 8}px`
-    // On a small phone the meaning can land on the word itself.
-    const under = word.getBoundingClientRect().bottom - footnote.getBoundingClientRect().top
-    if (under > 0) (beside ? paper : window).scrollBy({ top: under + 8, behavior: still() ? 'auto' : 'smooth' })
+    const boxes = [english, word].map((node) => node.getBoundingClientRect())
+    const free = beside ? undefined : [spot.top, ...boxes.map((b) => b.top - spot.height - 8)]
+      .find((top) => top >= root.querySelector('.folio').offsetHeight && boxes.every((b) => b.bottom <= top || b.top >= top + spot.height))
+    if (free !== undefined) footnote.style.translate = `0 ${free - spot.top}px`
+    const under = boxes[1].bottom - spot.top
+    if (free === undefined && under > 0) (beside ? paper : window).scrollBy({ top: under + 8, behavior: still() ? 'auto' : 'smooth' })
   }
 
   const label = el('summary', {}, '')
@@ -261,6 +263,8 @@ export function openBook(root, book, index, state, { save, go, test }) {
     el('div', { class: 'sheet' }, paper, el('div', { class: 'after' }, looking, english,
       index ? el('a', { class: 'quiet', href: `#/${book.id}/${index}` }, 'Previous page') : null, footnote)),
     el('div', { class: 'side' }, margin, opener, mine, bar))
+  // With large text or a narrow phone the buttons take two lines, and the meaning sits above them.
+  new ResizeObserver(() => sheet.style.setProperty('--bar', `${bar.offsetHeight}px`)).observe(bar)
   // Scroll the white box to the first of these, unless one is already in view. On a phone
   // the box is as long as its text, so nothing moves.
   function bring(nodes) {
@@ -301,7 +305,9 @@ export function openBook(root, book, index, state, { save, go, test }) {
   }).observe(story.parentElement)
 
   const missed = test ? null : returnQuestion(book, index, state, today())
-  if (missed !== null) welcomeBack()
+  const { retold } = place
+  if (!test && retold && ![retold.day, retold.seen].includes(today())) showRetold()
+  else if (missed !== null) welcomeBack()
   else if (test) {
     quieten()
     test === 'signs' ? scenes() : practice()
@@ -506,7 +512,7 @@ export function openBook(root, book, index, state, { save, go, test }) {
     stage()
     const asked = closingPages(book, state.recall)
     const step = (n) => {
-      if (n === asked.length) return scenes()
+      if (n === asked.length) return tellBack()
       remember(asked[n], `${n + 1} of ${asked.length}`, () => step(n + 1))
     }
     step(0)
@@ -527,6 +533,95 @@ export function openBook(root, book, index, state, { save, go, test }) {
           el('span', { class: 'quote' }, el('i', {}, book.pages[from].translation ?? ''))]
       },
     })
+  }
+
+  // The story in the reader's own words, spoken and then written with the letters they know.
+  // It isn't scored, and it never changes which letters they know.
+  function tellBack() {
+    if (!canRecord()) return scenes()
+    wake()
+    let take = null
+    const status = el('div', { class: 'verdict', role: 'status' })
+    const clock = el('p', { class: 'clock' })
+    const start = button('Start recording', () => (take ? take.stop() : listenTo()))
+    const tell = (message) => {
+      status.replaceChildren(el('p', {}, message))
+      show(status)
+    }
+    async function listenTo() {
+      status.replaceChildren()
+      start.disabled = true
+      try {
+        take = await record(STORY)
+      } catch {
+        start.disabled = false
+        return tell('We can’t use the microphone. Allow it for this site in your browser, or skip this.')
+      }
+      start.disabled = false
+      start.textContent = 'Stop'
+      start.classList.add('on')
+      const end = Date.now() + STORY
+      const tick = () => {
+        if (!start.isConnected) take?.stop() // skipped, or on another page
+        clock.textContent = `${Math.max(0, Math.ceil((end - Date.now()) / 1000))} seconds left`
+      }
+      tick()
+      const ticking = setInterval(tick, 250)
+      const clip = await take.clip
+      take = null
+      clearInterval(ticking)
+      clock.textContent = ''
+      if (!start.isConnected) return
+      start.classList.remove('on')
+      start.textContent = 'Writing it down'
+      start.disabled = true
+      const slow = setTimeout(() => tell('The server is waking up. This can take a minute.'), 8000)
+      try {
+        const text = await retell(clip, lang)
+        if (!start.isConnected) return
+        if (!tokens(text, lang).some((t) => t.isWord)) throw new Error(`We didn’t hear any ${LANGS[lang].name}. Try again, or skip this.`)
+        return written(text)
+      } catch (error) {
+        if (start.isConnected) tell(error.message)
+      } finally {
+        clearTimeout(slow)
+        start.disabled = false
+        start.textContent = 'Record again'
+      }
+    }
+    const title = panel('Tell the story back',
+      el('p', { class: 'note' }, `Say what happened, in ${LANGS[lang].name} and in your own words. You have 30 seconds. Then you’ll read it in the letters you know.`),
+      el('p', { class: 'note' }, 'Your recording goes to Sarvam to be turned into text. We don’t keep it.'),
+      clock, status)
+    act(start, button('Skip', scenes, 'quiet'))
+    arrive(title)
+  }
+
+  function inYourLetters(text) {
+    return el('figure', {}, el('p', {}, ...mixed(text, lang, shownSigns(state.stats, lang)).nodes))
+  }
+  function written(text) {
+    const title = panel('Your story, in your words', inYourLetters(text),
+      el('p', { class: 'note' }, 'This was written down from your voice, so it may have mistakes. If you keep it, it’s saved in this browser, and you’ll see it the next day you open this book.'))
+    act(button('Keep it', () => {
+      place.retold = { text, day: today() }
+      save()
+      scenes()
+    }), button('Record again', tellBack, 'quiet'), button('Skip', scenes, 'quiet'))
+    arrive(title)
+  }
+
+  function showRetold() {
+    quieten()
+    stage()
+    panel('How you told this story', inYourLetters(retold.text),
+      el('p', { class: 'note' }, `The more letters you learn, the more of it turns into ${LANGS[lang].name} script.`))
+    act(button('Continue', () => {
+      retold.seen = today()
+      save()
+      openBook(root, book, index, state, { save, go, test })
+      root.focus({ preventScroll: true })
+    }))
   }
 
   function welcomeBack() {

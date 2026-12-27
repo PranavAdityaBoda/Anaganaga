@@ -31,7 +31,11 @@ def site():
 @pytest.fixture
 def page(site):
     with playwright.sync_playwright() as p:
-        browser = p.chromium.launch(executable_path=os.environ.get("CHROMIUM"))
+        browser = p.chromium.launch(
+            executable_path=os.environ.get("CHROMIUM"),
+            # A microphone that beeps, allowed without asking.
+            args=["--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream"],
+        )
         context = browser.new_context(base_url=site, reduced_motion="reduce")
         context.set_default_timeout(8000)
         page = context.new_page()
@@ -97,21 +101,64 @@ def test_listening_closes_the_meaning_of_a_word(page):
     assert "idle" in page.locator(".footnote").get_attribute("class")
 
 
-def test_a_meaning_never_covers_its_word(page):
-    page.set_viewport_size({"width": 360, "height": 640})
+def apart(a, b):
+    return a["y"] + a["height"] <= b["y"] + 1 or b["y"] + b["height"] <= a["y"] + 1
+
+
+@pytest.mark.parametrize("width", [320, 360, 390])
+def test_a_meaning_covers_neither_its_word_nor_the_buttons(page, width):
+    page.set_viewport_size({"width": width, "height": 640})
     page.goto("/#/te-sample/1")
     words = page.locator(".story .word")
     words.first.wait_for()
+    page.get_by_role("button", name="Show my first letters").click()
+    page.get_by_role("button", name="Test me on these").wait_for()
     note = page.locator(".footnote")
-    for n in range(words.count()):
-        # Put the word at the very bottom of the screen, where the meaning opens.
-        words.nth(n).evaluate(
-            "w => scrollBy(0, w.getBoundingClientRect().bottom - innerHeight + 90)"
-        )
-        words.nth(n).click()
-        assert words.nth(n).bounding_box()["y"] + words.nth(n).bounding_box()["height"] <= (
-            note.bounding_box()["y"] + 1
-        )
+    for low in (90, 170, 260):  # how far up the screen the word is
+        for n in range(words.count()):
+            words.nth(n).evaluate(
+                f"w => scrollBy(0, w.getBoundingClientRect().bottom - innerHeight + {low})"
+            )
+            words.nth(n).evaluate("w => w.click()")
+            box = note.bounding_box()
+            assert apart(box, words.nth(n).bounding_box()), (low, n)
+            assert apart(box, page.locator(".bar").bounding_box()), (low, n)
+            assert apart(box, page.locator(".english").bounding_box()), (low, n)
+            words.nth(n).evaluate("w => w.click()")
+
+
+def test_the_start_links_show_before_the_books_load(page):
+    page.route("**/book.json", lambda route: None)  # held back
+    page.goto("/")
+    page.get_by_role("link", name="Read in Kannada").click()
+    page.wait_for_timeout(300)
+    page.unroute("**/book.json")  # which lets them go
+    page.get_by_role("button", name="Show my first letters").wait_for()
+    assert "kn-sample" in page.url
+
+
+def test_a_story_told_back_is_kept_and_shown_another_day(page):
+    page.clock.install(time="2026-12-27T10:00:00")
+    page.route("**/api/retell?*", lambda r: r.fulfill(json={"text": "రవికి ఒక పెట్టె దొరికింది."}))
+    page.goto("/#/te-sample/5")
+    page.get_by_role("button", name="Finish the book").click()
+    for _ in range(2):
+        page.locator(".options button").first.click()
+        page.get_by_role("button", name="Continue").click()
+    page.get_by_text("Tell the story back").wait_for()
+    page.get_by_role("button", name="Start recording").click()
+    page.get_by_text("seconds left").wait_for()
+    page.wait_for_timeout(1500)  # the microphone beeps once a second
+    page.get_by_role("button", name="Stop").click()
+    page.get_by_text("Your story, in your words").wait_for()
+    page.get_by_role("button", name="Keep it").click()
+    page.get_by_text("Your story, in your words").wait_for(state="detached")
+    page.clock.set_system_time("2026-12-28T10:00:00")
+    page.goto("/#/te-sample/1")
+    page.get_by_text("How you told this story").wait_for()
+    page.get_by_role("button", name="Continue").click()
+    page.locator(".story .word").first.wait_for()
+    assert page.errors == []
 
 
 def test_what_was_read_is_shown_from_the_top(page):

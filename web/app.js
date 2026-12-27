@@ -15,6 +15,8 @@ const load = (path) => fetch(path).then((r) => (r.ok ? r.json() : Promise.reject
 
 const saved = await get('state').catch(() => undefined)
 const state = { stats: {}, days: [], pages: [], recall: {}, books: {}, ...saved }
+// Someone who has read before gets a link to their page in place of these.
+if (state.last) document.querySelector('.hero-text .actions')?.remove()
 // Other open tabs take in every change, so the last one to save doesn’t undo the rest.
 const tabs = new BroadcastChannel('anaganaga')
 tabs.onmessage = ({ data }) => absorb(state, data)

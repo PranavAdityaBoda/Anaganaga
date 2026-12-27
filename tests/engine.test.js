@@ -53,7 +53,7 @@ test('spells Hindi as it is said, with the silent "a" left out', () => {
     न: 'na', एक: 'ek', अपना: 'apnaa', बोलता: 'boltaa', समझना: 'samajhnaa', संगठन: 'sangathan',
     शब्द: 'shabd', मित्र: 'mitra', पढ़नी: 'padhnee', रोज़: 'roz', हिंदी: 'hindee', नहीं: 'naheen',
     आज्ञा: 'aagyaa', स्वयं: 'svayam', मृतप्राय: 'mritpraay', बदनसीब: 'badnaseeb', झाँकने: 'jhaankne', धुँधली: 'dhundhlee', पहुँचकर: 'pahunchkar', अच्छी: 'acchee',
-    पढ़ूँगा: 'padhoongaa', कहानियाँ: 'kahaaniyaan', माँ: 'maa', में: 'mein', वह: 'voh', यह: 'yeh', पुराना: 'puraanaa', लंबा: 'lambaa',
+    पढ़ूँगा: 'padhoongaa', कहानियाँ: 'kahaaniyaan', माँ: 'maa', में: 'mein', वह: 'voh', यह: 'yeh', पहले: 'pehle', दुःख: 'dukh', एक्सप्रेस: 'ekspres', पुराना: 'puraanaa', लंबा: 'lambaa',
   }
   for (const [w, want] of Object.entries(cases)) {
     eq(romanise(w, 'hi-IN').join(''), want)
@@ -63,7 +63,7 @@ test('spells Hindi as it is said, with the silent "a" left out', () => {
 
 test('spells Marathi as it is said, which differs from Hindi', () => {
   const cases = {
-    मराठी: 'maraathee', शब्द: 'shabda', पत्र: 'patra', पुस्तक: 'pustak', उघडले: 'ughadle', सगळ्यात: 'sagalyaat',
+    मराठी: 'maraathee', शब्द: 'shabda', पत्र: 'patra', पुस्तक: 'pustak', उघडले: 'ughadle', सगळ्यात: 'saglyaat', माझ्याकडे: 'maajhyaakade', झांथस: 'zaanthas',
     हळूहळू: 'haloohaloo', एकही: 'ekahee', झालास: 'zaalaas', आज्ञा: 'aadnyaa', कृपा: 'krupaa', साऱ्या: 'saaryaa', अक्षरांत: 'aksharaant',
   }
   for (const [w, want] of Object.entries(cases)) eq(romanise(w, 'mr-IN').join(''), want)
@@ -72,7 +72,7 @@ test('spells Marathi as it is said, which differs from Hindi', () => {
 test('spells Punjabi, where one mark doubles the next letter and another adds “n” or “m”', () => {
   const cases = {
     ਪੰਜਾਬੀ: 'panjaabee', ਇੱਕ: 'ikk', ਚਿੱਠੀ: 'chitthee', ਬੱਚੇ: 'bacche', ਅੱਖਰ: 'akkhar', ਨਿੰਮ: 'nimm', ਨਹੀਂ: 'naheen', ਤੂੰ: 'toon',
-    ਪੜ੍ਹਨੀ: 'padhnee', ਪੜ੍ਹ: 'padh', ਆਲ੍ਹਣਾ: 'aalhnaa', ਕਰਦਾ: 'kardaa', ਸ਼ਬਦ: 'shabad', ਰੋਜ਼: 'roz', ਉੱਪਰ: 'uppar', ਬਰਗਰ: 'bargar', ਉਹ: 'oh',
+    ਪੜ੍ਹਨੀ: 'padhnee', ਪੜ੍ਹ: 'padh', ਆਲ੍ਹਣਾ: 'aalhnaa', ਕਰਦਾ: 'kardaa', ਸ਼ਬਦ: 'shabad', ਰੋਜ਼: 'roz', ਉੱਪਰ: 'uppar', ਬਰਗਰ: 'bargar', ਉਹ: 'oh', ਆਇਆ: 'aayaa', ਸਕੂਲ: 'skool',
   }
   for (const [w, want] of Object.entries(cases)) eq(romanise(w, 'pa-IN').join(''), want)
 })
@@ -315,6 +315,8 @@ test('lines broken by the printer are joined, and verses and page numbers are ha
 test('index.html loads every script at once', () => {
   const page = readFileSync(new URL('../web/index.html', import.meta.url), 'utf8')
   const scripts = readdirSync(new URL('../web/', import.meta.url)).filter((f) => f.endsWith('.js') && f !== 'start.js')
+  // The start links are in the page itself, so they show before the books load.
+  eq([...page.matchAll(/class="action" href="#\/(\w+)-sample\/1"/g)].map((m) => `${m[1]}-IN`), ORDER)
   eq([...page.matchAll(/modulepreload" href="([^"]+)"/g)].map((m) => m[1]).sort(), scripts.sort())
 })
 

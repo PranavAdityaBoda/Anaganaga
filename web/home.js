@@ -313,7 +313,7 @@ const QUESTIONS = [
 const SAMPLES = { 'te-IN': ['క కి కా', 'బస్సు'], 'kn-IN': ['ಕ ಕಿ ಕಾ', 'ಬಸ್ಸು'], 'ta-IN': ['க கி கா', 'பேருந்து'], 'hi-IN': ['क कि का', 'बस'], 'mr-IN': ['क कि का', 'बस'], 'pa-IN': ['ਕ ਕਿ ਕਾ', 'ਬੱਸ'] }
 
 // The opening words are in index.html, so they show before the books have loaded.
-const opening = [...document.querySelectorAll('.hero-text > *')]
+const opening = [...document.querySelectorAll('.hero-text > :not(.actions)')]
 
 export function home(root, books, state, { save, saves, today, remove }) {
   const langs = [...new Set(books.map((b) => b.lang))]

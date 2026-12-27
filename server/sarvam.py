@@ -51,6 +51,17 @@ def hear(audio: bytes, filename: str, lang: str) -> str:
     return r.transcript or ""
 
 
+def retell(audio: bytes, filename: str, lang: str) -> str:
+    """Up to 30 seconds of someone telling a story, as clean sentences. Empty when nobody spoke."""
+    r = client().dictate.transcribe(
+        file=(filename, audio),
+        language_code=lang,
+        # A reader who is learning letters can't sound out "7".
+        style={"rules": "Write numbers as words in the same script, never as digits."},
+    )
+    return r.text or ""  # the words as they were said, when Dictate couldn't tidy them
+
+
 def speak(text: str, lang: str) -> bytes:
     r = client().text_to_speech.convert(
         text=text,
@@ -62,9 +73,9 @@ def speak(text: str, lang: str) -> bytes:
     return base64.b64decode(r.audios[0])
 
 
-def ask_json(prompt: str) -> dict:
-    # Reasoning can use up the reply and leave content empty, so try twice.
-    for _ in range(2):
+def ask_json(prompt: str, tries: int = 2) -> dict:
+    # Reasoning can use up the reply and leave content empty, so try again.
+    for _ in range(tries):
         r = client().chat.completions(
             model="sarvam-105b",
             messages=[{"role": "user", "content": prompt}],

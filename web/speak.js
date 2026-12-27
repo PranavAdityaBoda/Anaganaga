@@ -3,14 +3,15 @@
 // GitHub Pages only serves files, so there the server is on another address.
 export const API = location.hostname.endsWith('.github.io') ? 'https://anaganaga.onrender.com' : ''
 const LONGEST = 5000 // a sign is one word
+export const STORY = 29000 // Dictate refuses more than 30 seconds
 
 export const canRecord = () => !!(navigator.mediaDevices?.getUserMedia && window.MediaRecorder)
 
 // The free server sleeps when nobody visits, so wake it before it is needed.
 export const wake = () => fetch(`${API}/api/health`).catch(() => {})
 
-// Starts at once. `clip` arrives after stop(), or after five seconds.
-export async function record() {
+// Starts at once. `clip` arrives after stop(), or when the time is up.
+export async function record(longest = LONGEST) {
   const stream = await navigator.mediaDevices.getUserMedia({ audio: true })
   const recorder = new MediaRecorder(stream, { audioBitsPerSecond: 32000 })
   const parts = []
@@ -23,7 +24,7 @@ export async function record() {
   })
   const stop = () => recorder.state === 'recording' && recorder.stop()
   recorder.start()
-  setTimeout(stop, LONGEST)
+  setTimeout(stop, longest)
   return { clip, stop }
 }
 
@@ -40,17 +41,20 @@ async function silent(clip) {
   }
 }
 
-export async function hear(clip, lang) {
+export const hear = (clip, lang) => send('hear', clip, lang, 'or show the answer')
+export const retell = (clip, lang) => send('retell', clip, lang, 'or skip this')
+
+async function send(path, clip, lang, instead) {
   if (await silent(clip)) throw new Error('We didn’t hear anything. Check your microphone and try again.')
   let reply
   try {
-    reply = await fetch(`${API}/api/hear?lang=${lang}`, {
+    reply = await fetch(`${API}/api/${path}?lang=${lang}`, {
       method: 'POST', headers: { 'Content-Type': clip.type }, body: clip, signal: AbortSignal.timeout(90000),
     })
   } catch {
-    throw new Error('We couldn’t reach the server. Try again in a minute, or show the answer.')
+    throw new Error(`We couldn’t reach the server. Try again in a minute, ${instead}.`)
   }
   const { text, detail } = await reply.json().catch(() => ({}))
-  if (!reply.ok) throw new Error(typeof detail === 'string' ? detail : 'That didn’t work. Try again, or show the answer.')
+  if (!reply.ok) throw new Error(typeof detail === 'string' ? detail : `That didn’t work. Try again, ${instead}.`)
   return text
 }

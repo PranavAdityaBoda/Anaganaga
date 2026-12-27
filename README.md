@@ -49,6 +49,7 @@ Built for the Read More Books track of the [Sarvam Year-End Hackathon](https://w
 - **Tap any word** to hear it and see its meaning, or listen to the whole page while the words light up.
 - **Check your progress** by matching letters to their sounds. Letters you miss twice go back to English and are taught again on the next page that uses them, even one you have already read.
 - **Remember what you read.** Finishing a book asks two questions about it, or four for a longer book. Reading it again asks about other pages. Coming back on another day starts with one question about the last page you finished.
+- **Tell the story back.** At the end of a book you can say what happened in your own words, for up to 30 seconds. The app writes it down and shows it in the letters you know. If you keep it, you see it again the next day you open the book, with any letters you've learned since. It isn't scored, and you can skip it.
 - **Read real signs.** Bus boards, shop boards, billboards and book covers follow the short stories and the modern ones. The words aren't in the story, but the story teaches all their letters. You can also try them before the story, with help on the letters you haven't met. Say the sign into your microphone and the app tells you whether it heard the right word.
 - **End practice on a real sign.** The last sign in each language's practice is a photo of a real one, such as a farmers' market board or a police station.
 - **Read a sign you saw.** Take a photo of a real sign in Telugu, Tamil, Hindi or Punjabi and drag a box around it. It opens as one short page with your photo above the words. If there's no sign nearby, try one of the four sample photos.
@@ -59,7 +60,6 @@ Built for the Read More Books track of the [Sarvam Year-End Hackathon](https://w
 ## Coming next
 
 - A check of the Kannada, Tamil, Marathi and Punjabi books by people who read them.
-- Telling the story back in your own words, then reading them in the letters you know (Dictate).
 
 ## Quick start
 
@@ -73,7 +73,7 @@ uv run --env-file .env uvicorn server.main:app --reload
 
 Open http://localhost:8000. The books work without an API key. You need one to build new books.
 
-Every push to `main` runs the letter tests and publishes `web/` on GitHub Pages. In the repo settings, set Pages to deploy from GitHub Actions once.
+Every push to `main` runs the letter and server tests and publishes `web/` on GitHub Pages. In the repo settings, set Pages to deploy from GitHub Actions once.
 
 ## Sarvam products used
 
@@ -83,9 +83,8 @@ Every push to `main` runs the letter tests and publishes `web/` on GitHub Pages.
 | Bulbul v4 Flash | Reads words and whole pages out loud, in the built-in books and in your own pages |
 | Sarvam 105B | Provides word meanings and recall questions, for the built-in books and for your own pages |
 | Document AI | Reads photos of pages and signs, and PDFs, into text |
+| Dictate | Writes down your retelling of a story as clean sentences, without the pauses and repeats |
 | Sarvam Prism | Checks each meaning and question made for your own page. Anything it scores under 0.6 is left out |
-
-Dictate has been tested and will be listed here when the feature that uses it is live.
 
 ## Project structure
 
@@ -153,7 +152,7 @@ The full reasoning is in the [design document](docs/superpowers/specs/2026-12-24
 ```bash
 uv run pytest
 uv run ruff check .
-node --test tests/
+node --test
 ```
 
 The browser tests are skipped unless Playwright is there. To run them:
@@ -165,7 +164,7 @@ uv run --with playwright pytest tests/test_browser.py
 
 Set `CHROMIUM` to the path of a Chromium program to use that one instead.
 
-`DAILY_CLIPS` in `.env` limits how many recordings all visitors can send in a day (400 by default). A recording costs Rs 0.25 at most. The counts are kept in memory, so they start again when the server restarts. One address can send 10 a minute and 80 a day. `DAILY_PHOTOS` (100) and `DAILY_PAGES` (500) do the same for photos and for preparing pages, and one address can send 10 photos a day. A photo costs Rs 0.50. `DAILY_PDFS` (10) does it for PDFs, and one address can send 3 a day. A PDF costs up to Rs 5, because each of its ten pages costs as much as a photo. A photo or PDF that our server turns away, such as one locked with a password, doesn't count towards that address's day. `DAILY_READINGS` (40) limits pages read out loud, which cost about Rs 1 each, and `DAILY_WORDS` (2000) limits single words, about Rs 0.02 each. One address can ask for 15 pages and 300 words a day. The browser saves each sound, so playing it again is free.
+`DAILY_CLIPS` in `.env` limits how many recordings all visitors can send in a day (400 by default). A recording costs Rs 0.25 at most. The counts are kept in memory, so they start again when the server restarts. One address can send 10 a minute and 80 a day. `DAILY_RETELLS` (200) does the same for stories told back, which cost Rs 0.25 each, and one address can send 15 a day. `DAILY_PHOTOS` (200) and `DAILY_PAGES` (500) do the same for photos and for preparing pages, and one address can send 10 photos a day. A photo costs Rs 0.50. `DAILY_PDFS` (20) does it for PDFs, and one address can send 3 a day. A PDF costs up to Rs 5, because each of its ten pages costs as much as a photo. A photo or PDF that our server turns away, such as one locked with a password, doesn't count towards that address's day. A call to Sarvam that fails doesn't count towards the shared limit, and neither does a word whose sound the server already has. PDFs can be up to 10 MB. `DAILY_READINGS` (100) limits pages read out loud, which cost about Rs 1 each, and `DAILY_WORDS` (2000) limits single words, about Rs 0.02 each. One address can ask for 15 pages and 300 words a day. The browser saves each sound, so playing it again is free.
 
 The live site was also checked on a real phone on 27 December (OnePlus 13, Chrome 159, mobile data). All 148 pages opened with nothing cut off. The first text showed in about 1.4 seconds with nothing saved. Uploads, sample signs, sound and the messages for a lost connection worked too. It has not been tried on an iPhone or in Safari. A browser test checks that text can be enlarged to 200% on the home and upload pages without anything running off the side.
 
@@ -177,7 +176,7 @@ The tests do not call Sarvam or use credits. To check your key, run `uv run --en
 - Your own pages are saved only in your browser and cannot be shared. Nobody proofreads them.
 - A photo or PDF passes through our server to Sarvam, and we don't store it. Sarvam's Document AI [keeps files, and the text it reads from them, for 45 days by default](https://docs.sarvam.ai/doc-ai/resources/data-retention), so don't send private documents.
 - A sign can be misread. In our test, 20 of 25 signs in Telugu, Tamil, Hindi and Punjabi came back fully right, each cut out closely. In a later review with six other photos, Sarvam described three of the signs instead of reading them. The app then says so and asks for another photo. Kannada (2 of 5) and Marathi (3 of 5) did worse, so signs in those two are turned off. The app shows how the words sound before you start, and you can fix the text.
-- Speech recognition can mishear, especially with strong dialects, so a sign that isn't recognised doesn't mean you read it wrongly.
+- Speech recognition can mishear, especially with strong dialects, so a sign that isn't recognised doesn't mean you read it wrongly. A story told back can have wrong words too. In our test with one real voice, Telugu and Hindi both kept the story, but a few words came back wrong, such as గడ్డి మీద for గడ్డిమేటు. The other four languages haven't been tried with a real voice.
 - Progress is saved in one browser and does not move between devices. Clearing browser data deletes it. The site also has a copy on GitHub Pages, which keeps separate progress, so share the address at the top of this page.
 
 ## Later

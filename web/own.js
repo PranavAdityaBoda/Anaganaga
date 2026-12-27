@@ -9,7 +9,7 @@ import { mixed } from './story.js'
 
 const LONG_SIDE = 3000 // pixels, enough to read small print
 const PATIENCE = 180000
-const PDF_MB = 20
+const PDF_MB = 10
 // In these four, 20 of 25 real signs came back fully right. In Kannada it was 2 of 5, in Marathi 3 of 5.
 const SIGNS = ['te-IN', 'ta-IN', 'hi-IN', 'pa-IN']
 
@@ -298,7 +298,7 @@ export function addPage(root, state, { add, go }) {
   root.replaceChildren(el('div', { class: 'guide' }, el('section', { class: 'band' },
     el('div', { class: 'intro' },
       el('h1', {}, 'Read a page or a sign of your own'),
-      el('p', {}, 'Take a photo of a page from any book, magazine or letter, or of a sign on the street, or add a PDF. It opens like the stories here: English letters first, then the ones you know in the real script.'),
-      el('p', { class: 'note' }, 'Your photo or PDF goes to Sarvam to be read, and so does the text, for its meanings and its sound. We don’t keep any of it, but Sarvam keeps photos and PDFs, and the text in them, for 45 days by default, so don’t send anything private. What you read is saved only in this browser.')),
+      el('p', {}, 'Add a page or a street sign. It opens like the stories here, in the letters you know.'),
+      el('p', { class: 'note' }, 'Sarvam reads it and keeps it for 45 days by default, so don’t send anything private. We don’t keep it. ', el('a', { href: '#/privacy' }, 'What happens to your files'))),
     el('div', {}, langs.node, photos, pdfs, signs, work, status))))
 }

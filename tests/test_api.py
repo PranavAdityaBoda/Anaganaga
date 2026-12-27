@@ -1,7 +1,9 @@
+import asyncio
 import base64
 import io
 from datetime import date
 
+import httpx
 import pytest
 from fastapi.testclient import TestClient
 from pypdf import PdfReader, PdfWriter
@@ -114,6 +116,50 @@ def test_sarvam_errors_get_a_plain_message(heard, error, status):
     assert "SARVAM" not in r.text
 
 
+@pytest.fixture
+def retold(heard, monkeypatch):
+    """Stand in for Dictate. Set retold["reply"] to a text or an error."""
+
+    def retell(audio, filename, lang):
+        heard["calls"].append((audio, filename, lang))
+        if isinstance(heard["reply"], Exception):
+            raise heard["reply"]
+        return heard["reply"]
+
+    monkeypatch.setattr(sarvam, "retell", retell)
+    heard["reply"] = "ఒక రాజు ఉన్నాడు."
+    return heard
+
+
+def tell(clip=b"story", kind="audio/webm;codecs=opus", lang="te-IN"):
+    return client.post(f"/api/retell?lang={lang}", content=clip, headers={"Content-Type": kind})
+
+
+def test_a_story_told_back_comes_back_as_text(retold):
+    assert tell().json() == {"text": "ఒక రాజు ఉన్నాడు."}
+    assert retold["calls"] == [(b"story", "clip.webm", "te-IN")]
+
+
+def test_bad_retellings_get_a_plain_message(retold, monkeypatch):
+    monkeypatch.setitem(main.LIMITS, "retells", (9, 9, 9))
+    assert tell(kind="text/plain").status_code == 415
+    assert tell(lang="fr-FR").status_code == 422
+    assert tell(clip=b"x" * (main.RETELL_BYTES + 1)).status_code == 413
+    assert retold["calls"] == []
+    retold["reply"] = ApiError(status_code=400)  # Dictate refuses more than 30 seconds
+    assert "30 seconds" in tell().json()["detail"]
+    retold["reply"] = ApiError(status_code=500)
+    assert tell().status_code == 503
+    retold["reply"] = ""
+    assert "didn’t hear" in tell().json()["detail"]
+
+
+def test_retellings_have_their_own_limits(retold, monkeypatch):
+    monkeypatch.setitem(main.LIMITS, "retells", (9, 9, 1))
+    assert [tell().status_code for _ in range(2)] == [200, 429]
+    assert send().status_code == 200
+
+
 def test_recordings_stop_at_the_daily_limit(heard, monkeypatch):
     monkeypatch.setenv("DAILY_CLIPS", "2")
     assert [send().status_code for _ in range(3)] == [200, 200, 429]
@@ -170,7 +216,7 @@ def reader(monkeypatch):
         state["sent"] = args
         return give("job")
 
-    def ask_json(prompt):
+    def ask_json(prompt, tries=2):
         reply = give("reply")
         return reply.pop(0) if isinstance(reply, list) else reply
 
@@ -187,8 +233,9 @@ def reader(monkeypatch):
     return state
 
 
-def photo(data=JPEG, lang="te-IN"):
-    return client.post(f"/api/photos?lang={lang}", content=data)
+def photo(data=JPEG, lang="te-IN", kind="image/jpeg", **headers):
+    headers = {"Content-Type": kind} | headers
+    return client.post(f"/api/photos?lang={lang}", content=data, headers=headers)
 
 
 def test_a_photo_becomes_text(reader):
@@ -217,6 +264,7 @@ def test_a_photo_becomes_text(reader):
 def test_bad_photos_never_reach_sarvam(reader, monkeypatch):
     monkeypatch.setitem(main.LIMITS, "photos", (9, 9, 9))
     assert photo(b"%PDF-1.7").status_code == 415
+    assert photo(kind="text/plain").status_code == 415
     assert photo(lang="fr-FR").status_code == 422
     assert photo(JPEG + b"x" * main.PHOTO_BYTES).status_code == 413
     assert reader["photos"] == 0
@@ -241,8 +289,9 @@ def a_pdf(pages, password=None):
     return out.getvalue()
 
 
-def pdf(data, first=1, lang="te-IN"):
-    return client.post(f"/api/pdfs?lang={lang}&first={first}", content=data)
+def pdf(data, first=1, lang="te-IN", kind="application/pdf"):
+    url = f"/api/pdfs?lang={lang}&first={first}"
+    return client.post(url, content=data, headers={"Content-Type": kind})
 
 
 def test_only_the_asked_for_pages_of_a_pdf_are_read(reader, monkeypatch):
@@ -269,6 +318,7 @@ def test_bad_pdfs_never_reach_sarvam(reader, monkeypatch):
     monkeypatch.setitem(main.LIMITS, "pdfs", (99, 99, 99))
     monkeypatch.setattr(main, "PDF_BYTES", 5000)
     assert pdf(JPEG).status_code == 415
+    assert pdf(a_pdf(1), kind="text/plain").status_code == 415
     assert pdf(b"%PDF-1.7 broken").status_code == 422
     assert "password" in pdf(a_pdf(1, password="x")).json()["detail"]
     assert "3 pages" in pdf(a_pdf(3), first=4).json()["detail"]
@@ -377,7 +427,7 @@ def voice(reader, monkeypatch):
         raise ApiError(status_code=400)
 
     monkeypatch.setattr(sarvam, "speak", speak)
-    monkeypatch.setattr(main, "word_sound", speak)
+    main.word_sound.cache_clear()
     monkeypatch.setattr(sarvam, "transcribe", transcribe)
     return spoken
 
@@ -408,6 +458,15 @@ def test_one_word_can_be_said_but_not_a_sentence(voice):
     assert voice == ["అమ్మ"]
 
 
+def test_a_saved_word_does_not_use_up_the_day(voice, monkeypatch):
+    monkeypatch.setitem(main.LIMITS, "words", (9, 9, 1))
+
+    def say(text):
+        return client.post("/api/say", json={"text": text, "lang": "te-IN"}).status_code
+
+    assert [say("అమ్మ"), say("అమ్మ"), say("కథ")] == [200, 200, 429]
+
+
 def test_one_ipv6_network_counts_as_one_visitor(voice):
     def say(n):
         where = {"cf-connecting-ip": f"2001:db8:1:2::{n:x}"}
@@ -424,6 +483,55 @@ def test_asking_for_a_result_again_and_again_is_slowed_down(reader, monkeypatch)
     monkeypatch.setattr(sarvam, "parse_result", lambda job: ("running", ""))
     codes = [client.get("/api/photos/job-12345").status_code for _ in range(91)]
     assert codes == [200] * 90 + [429]
+
+
+def test_other_websites_are_refused(reader):
+    assert photo(Origin="https://evil.example").status_code == 403
+    assert photo(Origin="null").status_code == 403
+    assert reader["photos"] == 0
+    assert photo(Origin="https://pranavadityaboda.github.io").status_code == 200
+    assert photo(Origin="http://testserver").status_code == 200  # the site this server sends out
+
+
+def test_a_call_that_fails_does_not_use_up_the_day(reader, monkeypatch):
+    monkeypatch.setitem(main.LIMITS, "photos", (9, 9, 1))
+    reader["job"] = ApiError(status_code=500)
+    assert photo().status_code == 503
+    reader["job"] = "job-12345678"
+    assert [photo().status_code for _ in range(2)] == [200, 429]
+
+
+def test_addresses_are_forgotten_after_a_day(monkeypatch):
+    main.recent.clear()
+    main.slow_down("1.1.1.1", "clips")
+    clock = main.time.monotonic()
+    monkeypatch.setattr(main.time, "monotonic", lambda: clock + 80000)
+    main.slow_down("2.2.2.2", "clips")
+    assert len(main.recent) == 2
+    monkeypatch.setattr(main.time, "monotonic", lambda: clock + 90000)
+    main.slow_down("3.3.3.3", "clips")
+    assert {who for who, _ in main.recent} == {"2.2.2.2", "3.3.3.3"}
+
+
+def test_a_slow_upload_is_given_up(reader, monkeypatch):
+    monkeypatch.setattr(main, "UPLOAD_SECONDS", 0)
+
+    async def parts():
+        yield JPEG
+        await asyncio.sleep(5)
+
+    async def go():
+        transport = httpx.ASGITransport(app)
+        async with httpx.AsyncClient(transport=transport, base_url="http://testserver") as c:
+            headers = {"Content-Type": "image/jpeg"}
+            return await c.post("/api/photos?lang=te-IN", content=parts(), headers=headers)
+
+    assert asyncio.run(go()).status_code == 408
+    assert reader["photos"] == 0
+
+
+def test_replies_from_the_api_are_never_saved():
+    assert client.get("/api/health").headers["cache-control"] == "no-store"
 
 
 @pytest.mark.parametrize("text", ["NaN", '"\\ud800"', "5"])

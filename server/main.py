@@ -1,14 +1,17 @@
+import asyncio
 import base64
 import logging
 import os
+import re
 import time
 from collections import defaultdict, deque
-from contextlib import contextmanager
+from contextlib import asynccontextmanager, contextmanager
 from datetime import datetime, timedelta, timezone
 from functools import lru_cache
 from ipaddress import IPv6Network, ip_address
 from pathlib import Path
 from typing import Annotated
+from urllib.parse import urlsplit
 
 import httpx
 from fastapi import FastAPI, HTTPException, Query, Request, Response
@@ -28,11 +31,14 @@ from server.voice import read_out, words_of
 app = FastAPI(title="Anaganaga", docs_url=None, redoc_url=None, openapi_url=None)
 log = logging.getLogger(__name__)
 
+OUR_SITE = "https://pranavadityaboda.github.io"
+OUR_COMPUTERS = r"http://(localhost|127\.0\.0\.1)(:\d+)?"
+
 # This stops other websites, not scripts. The daily limits protect the credit from those.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["https://pranavadityaboda.github.io"],
-    allow_origin_regex=r"http://(localhost|127\.0\.0\.1)(:\d+)?",
+    allow_origins=[OUR_SITE],
+    allow_origin_regex=OUR_COMPUTERS,
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )
@@ -53,22 +59,27 @@ IST = timezone(timedelta(hours=5, minutes=30))
 CLIP_TYPES = {"audio/webm": "webm", "audio/mp4": "mp4", "audio/ogg": "ogg"}
 # Five seconds is far less, even when a browser ignores the bit rate we ask for.
 CLIP_BYTES = 200_000
+RETELL_BYTES = 800_000  # 30 seconds, with the same room
 PHOTO_BYTES = 6_000_000
-PDF_BYTES = 20_000_000
+PDF_BYTES = 10_000_000
+UPLOAD_SECONDS = 120
 # What one address may ask for in a minute and in a day, and what everyone together may in a day.
-# A photo costs Rs 0.50, and so does each page of a PDF. Either becomes a few pages to read. Preparing a page costs about Rs 0.10.
+# A photo costs Rs 0.50, and so does each page of a PDF. Either becomes a few pages to read. Preparing a page costs about Rs 0.10,
+# or three times that when 105B has to be asked again.
 # One person can finish every sign many times over within these.
 LIMITS = {
     "clips": (10, 80, 400),
-    "photos": (3, 10, 100),
-    "pdfs": (2, 3, 10),
+    "retells": (4, 15, 200),  # Rs 0.25 each
+    "photos": (3, 10, 200),
+    "pdfs": (2, 3, 20),
     "pages": (15, 60, 500),
-    "readings": (4, 15, 40),  # about Rs 1 each
+    "readings": (4, 15, 100),  # about Rs 1 each
     "words": (30, 300, 2000),  # about Rs 0.02 each
     "checks": (90, 2000, 0),  # is it read yet? Free and asked every two seconds, so no shared limit
 }
 NOUNS = {
     "clips": "recordings",
+    "retells": "story recordings",
     "photos": "photos",
     "pdfs": "PDFs",
     "pages": "page meanings",
@@ -78,6 +89,7 @@ NOUNS = {
 }
 FALLBACK = {
     "clips": "You can still show the answer.",
+    "retells": "You can still finish the book.",
     "photos": "The books on the shelves still work.",
     "pdfs": "You can still add a photo of a page.",
     "pages": "You can still read the page.",
@@ -86,6 +98,7 @@ FALLBACK = {
     "checks": "The books on the shelves still work.",
 }
 recent: dict[tuple[str, str], deque] = defaultdict(deque)
+swept = 0.0  # when addresses older than a day were last removed
 
 
 def visitor(request: Request) -> str:
@@ -113,10 +126,15 @@ def slow_down(who: str, kind: str) -> list:
 
     Returns this request's entry, [when, whether it counts towards the day].
     """
+    global swept
     per_minute, per_day, _ = LIMITS[kind]
     now = time.monotonic()
-    if len(recent) > 5000:  # keep the list small if someone sends made-up addresses
-        recent.clear()
+    if not 0 <= now - swept < 3600:
+        swept = now
+        for old in [
+            k for k, times in list(recent.items()) if not times or now - times[-1][0] > 86400
+        ]:
+            recent.pop(old, None)
     times = recent[who, kind]
     while times and now - times[0][0] > 86400:
         times.popleft()
@@ -129,15 +147,20 @@ def slow_down(who: str, kind: str) -> list:
     return entry
 
 
-@contextmanager
-def upload(request: Request, kind: str):
+# A file is held in memory while it is checked, and Render's free server has little. Others wait.
+two_at_a_time = {"photos": asyncio.Semaphore(2), "pdfs": asyncio.Semaphore(2)}
+
+
+@asynccontextmanager
+async def upload(request: Request, kind: str):
     """Limit uploads. A file we turn away doesn't count towards the visitor's day."""
     entry = slow_down(visitor(request), kind)
-    try:
-        yield
-    except HTTPException:
-        entry[1] = False
-        raise
+    async with two_at_a_time[kind]:
+        try:
+            yield
+        except HTTPException:
+            entry[1] = False
+            raise
 
 
 def take(kind: str) -> None:
@@ -147,45 +170,77 @@ def take(kind: str) -> None:
         raise HTTPException(429, f"Today’s free {NOUNS[kind]} are used up. {FALLBACK[kind]}")
 
 
+@contextmanager
+def share(kind: str):
+    """Count one request, unless Sarvam refuses it or can't be reached."""
+    take(kind)
+    try:
+        yield
+    except (ApiError, httpx.HTTPError, KeyError):
+        counts.give_back(kind, datetime.now(IST).date())
+        raise
+
+
+def counted(kind: str, call, *args):
+    with share(kind):
+        return call(*args)
+
+
+def content_type(request: Request) -> str:
+    return request.headers.get("content-type", "").split(";")[0]
+
+
 async def body(request: Request, most: int, too_long: str) -> bytes:
     data = bytearray()
-    async for part in request.stream():
-        data += part
-        if len(data) > most:
-            raise HTTPException(413, too_long)
+    try:
+        async with asyncio.timeout(UPLOAD_SECONDS):
+            async for part in request.stream():
+                data += part
+                if len(data) > most:
+                    raise HTTPException(413, too_long)
+    except TimeoutError:
+        raise HTTPException(408, "That took too long to arrive. Try a faster connection.") from None
     return bytes(data)
+
+
+async def written_down(request: Request, lang: str, kind: str, most: int, too_long: str) -> dict:
+    """Turn a recording into text. The recording is not saved."""
+    slow_down(visitor(request), kind)
+    if lang not in sarvam.VOICES:
+        raise HTTPException(422, "We can’t listen in that language yet.")
+    ending = CLIP_TYPES.get(content_type(request))
+    if not ending:
+        raise HTTPException(415, "We can’t use this kind of recording.")
+    clip = await body(request, most, too_long)
+    if not clip:
+        raise HTTPException(422, "We didn’t hear anything. Try again.")
+    listen = sarvam.retell if kind == "retells" else sarvam.hear
+    down = f"Listening isn’t working right now. {FALLBACK[kind]}"
+    try:
+        text = await run_in_threadpool(counted, kind, listen, clip, f"clip.{ending}", lang)
+    except ApiError as error:
+        log.warning("Sarvam could not transcribe a clip: %s", error.status_code)
+        if error.status_code in (400, 422):
+            raise HTTPException(422, f"We couldn’t use that recording. {too_long}") from None
+        raise HTTPException(503, down) from None
+    except (httpx.HTTPError, KeyError) as error:  # KeyError: the server has no API key
+        log.warning("Could not reach Sarvam: %s", type(error).__name__)
+        raise HTTPException(503, down) from None
+    if not text.strip():
+        raise HTTPException(422, "We didn’t hear anything. Try again.")
+    return {"text": text}
 
 
 @app.post("/api/hear")
 async def hear(request: Request, lang: str):
-    """Turn one short recording into text. The recording is not saved."""
-    slow_down(visitor(request), "clips")
-    if lang not in sarvam.VOICES:
-        raise HTTPException(422, "We can’t listen in that language yet.")
-    ending = CLIP_TYPES.get(request.headers.get("content-type", "").split(";")[0])
-    if not ending:
-        raise HTTPException(415, "We can’t use this kind of recording.")
-    clip = await body(request, CLIP_BYTES, "That recording is too long. Say just the sign.")
-    if not clip:
-        raise HTTPException(422, "We didn’t hear anything. Try again.")
-    await run_in_threadpool(take, "clips")
-    try:
-        text = await run_in_threadpool(sarvam.hear, clip, f"clip.{ending}", lang)
-    except ApiError as error:
-        log.warning("Sarvam could not transcribe a clip: %s", error.status_code)
-        if error.status_code in (400, 422):
-            raise HTTPException(422, "We couldn’t use that recording. Try again.") from None
-        raise HTTPException(
-            503, "Listening isn’t working right now. You can still show the answer."
-        ) from None
-    except (httpx.HTTPError, KeyError) as error:  # KeyError: the server has no API key
-        log.warning("Could not reach Sarvam: %s", type(error).__name__)
-        raise HTTPException(
-            503, "Listening isn’t working right now. You can still show the answer."
-        ) from None
-    if not text.strip():
-        raise HTTPException(422, "We didn’t hear anything. Try again.")
-    return {"text": text}
+    """What someone read from a sign."""
+    return await written_down(request, lang, "clips", CLIP_BYTES, "Say just the sign.")
+
+
+@app.post("/api/retell")
+async def retell(request: Request, lang: str):
+    """A story told back by the reader."""
+    return await written_down(request, lang, "retells", RETELL_BYTES, "Keep it under 30 seconds.")
 
 
 def unavailable(what: str, error: Exception) -> HTTPException:
@@ -199,19 +254,22 @@ SARVAM_DOWN = (ApiError, httpx.HTTPError, sarvam.SarvamError, KeyError)  # KeyEr
 @app.post("/api/photos")
 async def read_photo(request: Request, lang: str):
     """Start reading a photo of a page. The photo is passed on and not saved here."""
-    with upload(request, "photos"):
+    async with upload(request, "photos"):
         if lang not in sarvam.VOICES:
             raise HTTPException(422, "We can’t read that language yet.")
-        photo = await body(request, PHOTO_BYTES, "That photo is too big. Try a smaller one.")
-        if not photo.startswith(b"\xff\xd8\xff"):  # the app always sends a JPEG
+        if content_type(request) != "image/jpeg":  # the app always sends a JPEG
             raise HTTPException(415, "We can’t use this kind of photo.")
-    await run_in_threadpool(take, "photos")
+        photo = await body(request, PHOTO_BYTES, "That photo is too big. Try a smaller one.")
+        if not photo.startswith(b"\xff\xd8\xff"):
+            raise HTTPException(415, "We can’t use this kind of photo.")
     return {"job": await start(photo, "page.jpg", "image/jpeg", lang, "photo")}
 
 
 async def start(data: bytes, name: str, kind: str, lang: str, what: str) -> str:
     try:
-        return await run_in_threadpool(sarvam.start_parse, data, name, kind, lang)
+        return await run_in_threadpool(
+            counted, f"{what.lower()}s", sarvam.start_parse, data, name, kind, lang
+        )
     except SARVAM_DOWN as error:
         if isinstance(error, ApiError) and error.status_code in (400, 422):
             raise HTTPException(422, f"We couldn’t read that {what}. Try another.") from None
@@ -221,10 +279,12 @@ async def start(data: bytes, name: str, kind: str, lang: str, what: str) -> str:
 @app.post("/api/pdfs")
 async def read_pdf(request: Request, lang: str, first: Annotated[int, Query(ge=1)] = 1):
     """Start reading up to ten pages of a PDF. The rest of it goes nowhere, and none is saved."""
-    with upload(request, "pdfs"):
+    async with upload(request, "pdfs"):
         if lang not in sarvam.VOICES:
             raise HTTPException(422, "We can’t read that language yet.")
-        data = await body(request, PDF_BYTES, "That PDF is too big. The most we can take is 20 MB.")
+        if content_type(request) != "application/pdf":
+            raise HTTPException(415, "That file isn’t a PDF.")
+        data = await body(request, PDF_BYTES, "That PDF is too big. The most we can take is 10 MB.")
         if b"%PDF-" not in data[:1024]:
             raise HTTPException(415, "That file isn’t a PDF.")
         try:
@@ -235,7 +295,6 @@ async def read_pdf(request: Request, lang: str, first: Annotated[int, Query(ge=1
             raise HTTPException(
                 503, "We’re busy with another PDF. Try again in a minute."
             ) from None
-    await run_in_threadpool(take, "pdfs")
     job = await start(part, "book.pdf", "application/pdf", lang, "PDF")
     return {"job": job, "first": first, "last": last, "of": total}
 
@@ -268,9 +327,8 @@ def prepare_page(page: Page, request: Request):
     slow_down(visitor(request), "pages")
     if page.lang not in sarvam.VOICES or not WORD.search(page.text):
         raise HTTPException(422, "There’s nothing on this page we can look up.")
-    take("pages")
     try:
-        return prepare(page.text, page.lang, page.sign)
+        return counted("pages", prepare, page.text, page.lang, page.sign)
     except SARVAM_DOWN as error:
         raise unavailable("a page", error) from None
 
@@ -281,15 +339,17 @@ def read_page(page: Page, request: Request):
     slow_down(visitor(request), "readings")
     if page.lang not in sarvam.VOICES or not words_of(page.text, page.lang):
         raise HTTPException(422, "There’s nothing on this page we can read out.")
-    take("readings")
     try:
-        audio, starts = read_out(page.text, page.lang)
+        audio, starts = counted("readings", read_out, page.text, page.lang)
     except SARVAM_DOWN as error:
         raise unavailable("reading a page", error) from None
     return {"audio": base64.b64encode(audio).decode(), "starts": starts}
 
 
-word_sound = lru_cache(maxsize=1000)(sarvam.speak)  # about 15 KB each
+@lru_cache(maxsize=1000)  # about 15 KB each
+def word_sound(text: str, lang: str) -> bytes:
+    """A saved sound costs nothing, so only a new one counts towards the day."""
+    return counted("words", sarvam.speak, text, lang)
 
 
 class Word(BaseModel):
@@ -303,7 +363,6 @@ def say_word(word: Word, request: Request):
     slow_down(visitor(request), "words")
     if word.lang not in sarvam.VOICES or not WORD.fullmatch(word.text):
         raise HTTPException(422, "We can’t say that word.")
-    take("words")
     try:
         return Response(word_sound(word.text, word.lang), media_type="audio/mpeg")
     except SARVAM_DOWN as error:
@@ -322,9 +381,26 @@ HEADERS = {
 }
 
 
+def from_another_site(request: Request) -> bool:
+    """Whether a page that isn't ours made this request. A script can hide this; a browser can't."""
+    origin = request.headers.get("origin")
+    return bool(
+        origin
+        and origin != OUR_SITE
+        and not re.fullmatch(OUR_COMPUTERS, origin)
+        and urlsplit(origin).netloc != request.headers.get("host")
+    )
+
+
 @app.middleware("http")
 async def add_headers(request, call_next):
-    response = await call_next(request)
+    api = request.url.path.startswith("/api/")
+    if api and request.method == "POST" and from_another_site(request):
+        response = JSONResponse({"detail": "Open Anaganaga’s own site to use this."}, 403)
+    else:
+        response = await call_next(request)
+    if api:
+        response.headers["Cache-Control"] = "no-store"
     for name, value in HEADERS.items():
         response.headers.setdefault(name, value)
     if response.status_code == 200 and request.url.path.startswith("/fonts/"):

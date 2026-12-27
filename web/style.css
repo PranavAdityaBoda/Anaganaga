@@ -316,7 +316,8 @@ summary::-webkit-details-marker { display: none; }
 @keyframes pop { 40% { transform: scale(1.05); } }
 .options button.wrong { color: var(--rani); box-shadow: inset 0 0 0 1.5px var(--rani); text-decoration: line-through; }
 .verdict { margin: .5rem 0 1.25rem; max-width: var(--measure); }
-.verdict:empty { display: none; }
+.verdict:empty, .clock:empty { display: none; }
+.clock { margin: .5rem 0; font: 600 2rem/1.3 var(--display); font-variant-numeric: tabular-nums; }
 .verdict.good { color: var(--leaf); font-size: 1.25rem; font-weight: 600; }
 .quote { display: block; margin-top: .5rem; font: 400 1.125rem/1.6 var(--reading); }
 .quote .group, figure .group { white-space: normal; }
@@ -502,7 +503,7 @@ figure p { font: 400 1.375rem/1.7 var(--reading); }
   .bar { position: fixed; inset: auto 0 0; z-index: 4; min-height: 0; padding: .625rem var(--edge) calc(.625rem + env(safe-area-inset-bottom)); box-shadow: 0 -1px 0 var(--rule); }
   .bar:empty { display: none; }
   .page:has(.footnote:not(.idle, [hidden])) .bar { padding-bottom: calc(.625rem + env(safe-area-inset-bottom)); }
-  .footnote { bottom: calc(5.25rem + env(safe-area-inset-bottom)); z-index: 4; }
+  .footnote { bottom: calc(var(--bar, 4.75rem) + .5rem); z-index: 4; }
 
   /* Quiz. The large bottom margin scrolls the question up, so the answers fit above the bar. */
   .margin > h2 { scroll-margin-bottom: min(27rem, 72dvh); }

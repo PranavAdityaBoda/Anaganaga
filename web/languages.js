@@ -67,7 +67,11 @@ export const LANGS = {
       'ा': 'aa', 'ि': 'i', 'ी': 'ee', 'ु': 'u', 'ू': 'oo', 'ृ': 'ri', 'े': 'e', 'ै': 'ai', 'ॉ': 'o', 'ो': 'o', 'ौ': 'au',
     },
     // Words the rules spell differently from how people say them, one spelling per syllable.
-    words: { माँ: ['maa'], वह: ['vo', 'h'], यह: ['ye', 'h'], लिए: ['li', 'ye'], स्वयं: ['sva', 'yam'], मृतप्राय: ['mri', 't', 'praa', 'y'], बदनसीब: ['ba', 'd', 'na', 'see', 'b'] },
+    words: {
+      माँ: ['maa'], वह: ['vo', 'h'], यह: ['ye', 'h'], लिए: ['li', 'ye'], स्वयं: ['sva', 'yam'], मृतप्राय: ['mri', 't', 'praa', 'y'], बदनसीब: ['ba', 'd', 'na', 'see', 'b'],
+      एक्सप्रेस: ['e', 'ks', 'pre', 's'], पहले: ['pe', 'h', 'le'], पहला: ['pe', 'h', 'laa'], रहने: ['re', 'h', 'ne'],
+      कहने: ['ke', 'h', 'ne'], कहकर: ['ke', 'h', 'ka', 'r'], बहने: ['be', 'h', 'ne'], दुःख: ['du', 'kh'], सिंह: ['sin', 'gh'],
+    },
     joins: 'क्क क्ख ग्य च्च च्छ ज्ज ट्ट ट्ठ ड्ड त्त त्थ त्म द्द द्ध न्न न्त न्द प्प ब्ब म्म ल्ल श्व ष्ट ष्ठ स्त स्थ स्स ह्म',
     // These no longer look like the letters they are made of.
     changed: { 'क्ष': 'क and ष', 'त्र': 'त and र', 'ज्ञ': 'ज and ञ, said “gya”', 'श्र': 'श and र', 'र्क': '“r” first: a hook on top', 'क्र': '“r” second: a slanted line below', 'ट्र': '“r” under a round letter' },
@@ -103,7 +107,15 @@ LANGS['mr-IN'] = {
   consonants: { ...hi.consonants, ळ: 'l', ऱ: 'r' },
   vowels: { ...hi.vowels, ऋ: 'ru', ॲ: 'a' },
   vowelSigns: { ...hi.vowelSigns, 'ृ': 'ru', 'ॅ': 'a' },
-  words: { झाला: ['zaa', 'laa'], झाली: ['zaa', 'lee'], झाले: ['zaa', 'le'], झालास: ['zaa', 'laa', 's'], एकही: ['e', 'ka', 'hee'], हळूहळू: ['ha', 'loo', 'ha', 'loo'] },
+  words: {
+    झाला: ['zaa', 'laa'], झाली: ['zaa', 'lee'], झाले: ['zaa', 'le'], झालास: ['zaa', 'laa', 's'], एकही: ['e', 'ka', 'hee'], हळूहळू: ['ha', 'loo', 'ha', 'loo'],
+    एक्सप्रेस: ['e', 'ks', 'pre', 's'], वजीर: ['va', 'zee', 'r'], माझ्याकडे: ['maa', 'jhyaa', 'ka', 'de'],
+    त्याच्याजवळ: ['tyaa', 'chyaa', 'ja', 'va', 'l'], आमच्याजवळ: ['aa', 'm', 'chyaa', 'ja', 'va', 'l'],
+    उलटीकडून: ['u', 'l', 'tee', 'ka', 'doo', 'n'], सगळ्या: ['sa', 'g', 'lyaa'], सगळ्यात: ['sa', 'g', 'lyaa', 't'],
+    सगळ्यांना: ['sa', 'g', 'lyaan', 'naa'], चांगल्या: ['chaan', 'g', 'lyaa'], दुसऱ्या: ['du', 's', 'ryaa'],
+    नवऱ्याने: ['na', 'v', 'ryaa', 'ne'], एकुलत्या: ['e', 'ku', 'l', 'tyaa'], जितक्या: ['ji', 't', 'kyaa'],
+    तितक्या: ['ti', 't', 'kyaa'], झांथस: ['zaan', 'tha', 's'], झांथसने: ['zaan', 'tha', 's', 'ne'],
+  },
   joins: 'क्क ग्य च्च च्या ज्य ट्ट त्त त्या द्ध न्न न्ह प्प ब्द म्ह ल्ल ळ्य व्य श्व ष्ट स्त स्थ',
   changed: { ...hi.changed, 'ज्ञ': 'ज and ञ, said “dnya”', 'ऱ्य': '“r” first: a curl before य' },
   notes: {
@@ -139,6 +151,8 @@ LANGS['pa-IN'] = {
     ਮਾਂ: ['maa'], ਉਹ: ['o', 'h'], ਇਹ: ['e', 'h'], ਬਾਅਦ: ['ba', 'a', 'd'], ਪਹਿਲਾਂ: ['pe', 'h', 'laan'], ਪਹਿਲਾ: ['pe', 'h', 'laa'], ਪਹਿਰਾ: ['pe', 'h', 'raa'],
     ਸ਼ਹਿਰ: ['she', 'ha', 'r'], ਸ਼ਹਿਤੂਤ: ['she', 'h', 'too', 't'], ਰਹਿੰਦਾ: ['re', 'hn', 'daa'], ਰਹਿੰਦੀ: ['re', 'hn', 'dee'], ਰਹਿਣ: ['re', 'h', 'n'],
     ਦੋਸਤ: ['do', 's', 't'], ਏਟੀਐਮ: ['e', 'tee', 'e', 'm'], ਪਾਰਕ: ['paa', 'r', 'k'], ਚਟਪਟਾ: ['cha', 't', 'pa', 'taa'], ਫ਼ਿਲਮ: ['fi', 'l', 'm'],
+    ਸਟੇਸ਼ਨ: ['s', 'te', 'sha', 'n'], ਸਕੂਲ: ['s', 'koo', 'l'], ਕਹਿਣਾ: ['ke', 'h', 'naa'], ਆਇਆ: ['aa', 'y', 'aa'],
+    ਖਾਇਆ: ['khaa', 'y', 'aa'], ਹੋਇਆ: ['ho', 'y', 'aa'], ਬਣਾਇਆ: ['ba', 'naa', 'y', 'aa'],
   },
   joins: 'ੜ੍ਹ ਨ੍ਹ ਲ੍ਹ ਮ੍ਹ ਰ੍ਹ ਪ੍ਰ ਕ੍ਰ ਗ੍ਰ ਤ੍ਰ ਦ੍ਰ ਸ੍ਰ ਸ੍ਵ',
   endings: { 'ੰ': 'adds “n” or “m”', 'ੱ': 'doubles the next letter', 'ਂ': 'makes the vowel nasal' },
@@ -203,8 +217,13 @@ LANGS['ta-IN'] = {
   consonants: consonants('கஙசஞடணதநபமயரலவழளறனஜஷஸஹ', 'k ng s ny t n th n p m y r l v zh l r n j sh s h'),
   vowels: { அ: 'a', ஆ: 'aa', இ: 'i', ஈ: 'ee', உ: 'u', ஊ: 'oo', எ: 'e', ஏ: 'e', ஐ: 'ai', ஒ: 'o', ஓ: 'o', ஔ: 'au' },
   vowelSigns: { 'ா': 'aa', 'ி': 'i', 'ீ': 'ee', 'ு': 'u', 'ூ': 'oo', 'ெ': 'e', 'ே': 'e', 'ை': 'ai', 'ொ': 'o', 'ோ': 'o', 'ௌ': 'au' },
-  words: { இட்லி: ['i', 'd', 'li'], சென்னை: ['che', 'n', 'nai'], மத்தியஸ்தம்: ['ma', 'dh', 'dhi', 'ya', 's', 'tha', 'm'],
-    தர்மம்: ['dha', 'r', 'ma', 'm'], பயம்: ['ba', 'ya', 'm'], துரை: ['dhu', 'rai'], மகாராஜா: ['ma', 'haa', 'raa', 'jaa'], கம்பெனியிலே: ['ka', 'm', 'pe', 'ni', 'yi', 'le'] },
+  words: {
+    இட்லி: ['i', 'd', 'li'], சென்னை: ['che', 'n', 'nai'], மத்தியஸ்தம்: ['ma', 'dh', 'dhi', 'ya', 's', 'tha', 'm'],
+    தர்மம்: ['dha', 'r', 'ma', 'm'], பயம்: ['ba', 'ya', 'm'], துரை: ['dhu', 'rai'], மகாராஜா: ['ma', 'haa', 'raa', 'jaa'], கம்பெனியிலே: ['ka', 'm', 'pe', 'ni', 'yi', 'le'],
+    தோசை: ['dho', 'sai'], தினமும்: ['dhi', 'na', 'mu', 'm'], குடுகுடு: ['ku', 'du', 'ku', 'du'],
+    வேதபுரத்தில்: ['ve', 'dha', 'pu', 'ra', 't', 'thi', 'l'], தேசங்கள்: ['dhe', 'sa', 'n', 'ga', 'l'], பாஷை: ['baa', 'shai'],
+    பாஷையைப்: ['baa', 'shai', 'yai', 'p'], பாஷையைக்: ['baa', 'shai', 'yai', 'k'], பாஷைகளைப்: ['baa', 'shai', 'ga', 'lai', 'p'],
+  },
   joins: 'க்க ங்க ச்ச ஞ்ச ட்ட ண்ட த்த ந்த ப்ப ம்ப ற்ற ன்ற',
   endings: {},
   notes: {

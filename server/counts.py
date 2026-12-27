@@ -17,3 +17,10 @@ def add_one(kind: str, today: date) -> int:
             del used[old]
         used[today, kind] = used.get((today, kind), 0) + 1
         return used[today, kind]
+
+
+def give_back(kind: str, today: date) -> None:
+    """Take one off again, for a call that failed."""
+    with lock:
+        if used.get((today, kind)):
+            used[today, kind] -= 1
