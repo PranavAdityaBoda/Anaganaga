@@ -48,7 +48,8 @@ Built for the Read More Books track of the [Sarvam Year-End Hackathon](https://w
 - **Check your progress** by matching letters to their sounds. Letters you miss twice go back to English and are taught again on the next page that uses them, even one you have already read.
 - **Remember what you read.** Finishing a book asks two questions about it, or four for a longer book. Reading it again asks about other pages. Coming back on another day starts with one question about the last page you finished.
 - **Read real signs.** Bus boards, shop boards, billboards and book covers follow the short stories and the modern ones. The words aren't in the story, but the story teaches all their letters. You can also try them before the story, with help on the letters you haven't met. Say the sign into your microphone and the app tells you whether it heard the right word.
-- **Read a sign you saw.** Take a photo of a real sign in Telugu, Tamil, Hindi or Punjabi and drag a box around it. It opens as one short page with your photo above the words.
+- **End practice on a real sign.** The last sign in each language's practice is a photo of a real one, such as a farmers' market board or a police station.
+- **Read a sign you saw.** Take a photo of a real sign in Telugu, Tamil, Hindi or Punjabi and drag a box around it. It opens as one short page with your photo above the words. If there's no sign nearby, try one of the four sample photos.
 - **Read pages of your own.** Take a photo of a page in any of the six languages, or choose a PDF and the page to start from. The app reads the photo, or up to ten pages of the PDF, you fix anything that looks wrong, and it opens in English letters like the other stories. Every word gets a meaning, except the ones the app isn't sure about. You can listen to the whole page or tap a word to hear it. The page is saved only in your browser.
 - **A shelf for each language, and a streak.** Each book says how hard it is. See how much of each book you can already read, continue where you stopped, and count the days you read in a row.
 - **Look up a letter** in a guide that shows every letter with each vowel.
@@ -107,6 +108,8 @@ web/
   home.js          home page: hero, changing sentence, letters, stories, tests, FAQ
   guide.js         every letter in all its shapes, for looking things up
   scenes/          drawings for the signs at the end of a book
+  signs/           photos of real signs, and how the practice ones sound
+  signs.js         what those photos say, and who took them
   speak.js         records the microphone and asks the server what was said
   own.js           reads a photo or PDF and keeps its pages in the browser
   reader.js        reading page, letter test, closing questions, signs and ending

@@ -6,6 +6,7 @@ import {
   tokens, unwrap, without,
 } from '../web/engine.js'
 import { LANGS, ORDER } from '../web/languages.js'
+import { REAL, SAMPLES } from '../web/signs.js'
 
 const TE = 'te-IN'
 const story = readFileSync(new URL('./fixtures/te-story.txt', import.meta.url), 'utf8')
@@ -221,6 +222,21 @@ test('every sign uses only letters its story taught, in words the story never us
       ok(words(text).every((w) => existsSync(new URL(`../web/books/${id}/audio/${book.audio[w]}`, import.meta.url))), text)
       ok(ask && meaning && existsSync(new URL(`../web/scenes/${kind}.svg`, import.meta.url)), text)
     }
+  }
+})
+
+test('a word typed with an invisible joiner matches what Saaras writes', () => {
+  ok(saidIt('గౌతమి ఎక్స్‌ప్రెస్', 'గౌతమి ఎక్స్ప్రెస్.', TE))
+})
+
+test('every language ends its practice with a photo of a real sign', () => {
+  for (const lang of ORDER) {
+    const { file, clip, ask, text, meaning } = REAL[lang]
+    ok(ask && meaning && saidIt(text, `${text}.`, lang), text)
+    for (const f of [file, clip]) ok(existsSync(new URL(`../web/signs/${f}`, import.meta.url)), f)
+  }
+  for (const { file, box: [x, y, w, h] } of Object.values(SAMPLES)) {
+    ok(x + w <= 1 && y + h <= 1 && existsSync(new URL(`../web/signs/${file}`, import.meta.url)), file)
   }
 })
 

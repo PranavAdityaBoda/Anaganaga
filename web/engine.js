@@ -270,7 +270,8 @@ export function saidIt(text, said, lang) {
     const off = x.filter((s, i) => s !== y[i])
     return x.length >= 4 && x.length === y.length && off.length === 1 && level(a) === level(b)
   }
-  const words = (t) => tokens(t, lang).filter((x) => x.isWord).map((x) => x.text)
+  // Saaras leaves out the invisible joiners that some words are typed with.
+  const words = (t) => tokens(t.replace(/[\u200c\u200d]/g, ''), lang).filter((x) => x.isWord).map((x) => x.text)
   const want = plain(words(text).join(''))
   const heard = words(said)
   return heard.length > 0 && [heard.join(''), ...heard].some((w) => plain(w) === want || near(plain(w), want))

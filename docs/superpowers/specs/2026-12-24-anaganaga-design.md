@@ -172,6 +172,7 @@ People who speak a language but cannot read it notice this most on signs. So a b
 - The length of a final vowel is ignored, because Saaras wrote వడ as వడా. In a test with made-up voices on 26 December, all 12 correct signs matched and 22 of 24 misread ones did not. Saaras corrected the other two misread signs by itself. Real voices are still to be tested.
 - A recording stops after five seconds. A silent one is not sent, because Saaras makes up a sound for it. The server does not save recordings.
 - The home page links straight to the signs in each language. They can be tried before the story, and letters the reader hasn't met come with their sounds.
+- Added on 27 December: practice ends with a photo of a real sign, one per language. Its words are typed in, so nothing has to read the photo, and Kannada and Marathi have one too. After a story it shows only if the reader has met all its letters.
 - Another entry, Board Padho, teaches from photos of shop signs. Here the signs use only letters the story teaches, and the story stays the main thing.
 
 ### Help with letters
@@ -216,7 +217,7 @@ This stays under the 30-second limit of the simple Saaras endpoint, so there are
 
 Built on 26 December: one photo at a time, or up to ten pages of a PDF from a page the reader chooses, steps 2 to 5. A page or a word can be heard. A page is read in parts of about 20 seconds, because Saaras only times the words of clips up to 30 seconds, and the browser saves the result. If Saaras fails, the time is shared out by the length of each word. Text files are not built yet. One address can send 10 photos and 3 PDFs a day. A PDF can be up to 20 MB, and one locked with a password is refused.
 
-A photo of a sign was added on 27 December. Document AI reads documents, so on a whole street photo it often described the scene or returned nothing. The reader drags a box around the sign, and the browser puts that part on a white page before sending it. Plain code then drops descriptions of the photo, long numbers and English words. The cut-out photo is kept with the page in the browser.
+A photo of a sign was added on 27 December. Document AI reads documents, so on a whole street photo it often described the scene or returned nothing. The reader drags a box around the sign, and the browser puts that part on a white page before sending it. Plain code then drops descriptions of the photo, long numbers and English words. The cut-out photo is kept with the page in the browser. Four sample photos, in Telugu, Tamil, Hindi and Punjabi, are there for someone with no sign nearby. Each opens with the box already drawn and is read by Sarvam like any other photo. They differ from the practice photos, and each shows its photographer and licence.
 
 1. The reader picks a language and uploads a PDF, a page photo or a text file.
 2. Sarvam Document AI turns PDFs and photos into text. Text files skip this step.

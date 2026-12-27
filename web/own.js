@@ -2,6 +2,7 @@
 import { el, picker } from './dom.js'
 import { paginate, scriptOf, signText, tokens, unwrap } from './engine.js'
 import { LANGS, ORDER } from './languages.js'
+import { credit, SAMPLES } from './signs.js'
 import { API, wake } from './speak.js'
 import { drop, get, put } from './store.js'
 import { mixed } from './story.js'
@@ -98,7 +99,7 @@ export function addPage(root, state, { add, go }) {
   const button = (text, onclick, kind = 'action') => el('button', { class: kind, type: 'button', onclick }, text)
   const langs = picker(ORDER, (to) => langs.press((lang = to)))
   langs.press(lang)
-  const canvas = el('canvas', { role: 'img', 'aria-label': 'Your photo' })
+  const canvas = el('canvas', { role: 'img', 'aria-label': 'The photo' })
   const frame = el('div', { class: 'frame', hidden: true })
   const cutter = el('div', { class: 'cutter' }, canvas, frame)
   // Two inputs, because a phone offers its camera only when photos are all that's asked for.
@@ -173,7 +174,20 @@ export function addPage(root, state, { add, go }) {
   }
   const noSigns = () => !SIGNS.includes(lang) && `We read signs in Telugu, Tamil, Hindi and Punjabi for now. In our tests, too many ${LANGS[lang].name} signs came back wrong.`
 
-  async function load(chosen, ofSign) {
+  // For someone with no sign nearby. It is read by Sarvam like any other photo.
+  async function trySample(to) {
+    try {
+      const reply = await fetch(`signs/${SAMPLES[to].file}`)
+      if (!reply.ok) throw new Error()
+      const photo = await reply.blob()
+      langs.press((lang = to))
+      await load(photo, true, SAMPLES[to])
+    } catch {
+      say('The photo didn’t load. Check your connection, then try again.')
+    }
+  }
+
+  async function load(chosen, ofSign, sample) {
     try {
       picture = await createImageBitmap(chosen)
     } catch {
@@ -183,14 +197,16 @@ export function addPage(root, state, { add, go }) {
     sign = ofSign
     cutter.classList.toggle('sign', sign)
     draw()
+    if (sample) mark(sample.box)
     say()
-    work.replaceChildren(sign ? el('p', {}, 'Drag a box around the sign, as close as you can. It reads best with nothing else in the box.') : '', cutter, el('div', { class: 'actions' },
+    const how = sample ? 'We’ve drawn a box around the sign. Drag to draw your own, or read it as it is.' : 'Drag a box around the sign, as close as you can. It reads best with nothing else in the box.'
+    work.replaceChildren(sign ? el('p', { tabindex: '-1' }, how) : '', cutter, sample ? credit(sample) : '', el('div', { class: 'actions' },
       button(sign ? 'Read this sign' : 'Read this page', () => {
         if (sign && noSigns()) return say(noSigns())
         read(async () => {
           const photo = await new Promise((done) => (sign ? signOnly(1400, 150) : canvas).toBlob(done, 'image/jpeg', 0.85))
           return readFile(`photos?lang=${lang}`, 'image/jpeg', photo)
-        }, sign ? { from: 'photo of a sign', name: 'A sign I saw', photo: signOnly(900, 0).toDataURL('image/jpeg', 0.8) } : { from: 'photo', name: 'My page' })
+        }, sign ? { from: sample ? 'sample sign' : 'photo of a sign', name: sample ? 'A sample sign' : 'A sign I saw', sample: sample && lang, photo: signOnly(900, 0).toDataURL('image/jpeg', 0.8) } : { from: 'photo', name: 'My page' })
       }),
       button('Turn the photo', () => {
         turns++
@@ -251,7 +267,7 @@ export function addPage(root, state, { add, go }) {
     const spell = () => sounds?.replaceChildren(...mixed(box.value, lang, new Set()).nodes)
     box.addEventListener('input', spell)
     spell()
-    work.replaceChildren(...[note, about.photo ? el('img', { src: about.photo, alt: 'Your photo of the sign' }) : null, sounds].filter(Boolean),
+    work.replaceChildren(...[note, about.photo ? el('img', { src: about.photo, alt: 'The photo of the sign' }) : null, about.sample ? credit(SAMPLES[about.sample]) : null, sounds].filter(Boolean),
       el('label', { for: 'own-text' }, about.photo ? 'The sign' : part ? 'The pages' : 'The page'), box,
       el('label', { for: 'own-name' }, 'What should we call it?'), name,
       el('div', { class: 'actions' }, button('Start reading', async () => {
@@ -262,7 +278,7 @@ export function addPage(root, state, { add, go }) {
           title: words.slice(0, 3).map((t) => t.text).join(' '),
           english: name.value.trim() || 'My page',
           blurb: `From your ${about.from}. It’s saved only in this browser.`,
-          pages: paginate(box.value, lang).map((t, i) => (about.photo && !i ? { text: t, photo: about.photo } : { text: t })),
+          pages: paginate(box.value, lang).map((t, i) => (about.photo && !i ? { text: t, photo: about.photo, sample: about.sample } : { text: t })),
         }
         await keep(book)
         add(book)
@@ -272,7 +288,10 @@ export function addPage(root, state, { add, go }) {
     note.scrollIntoView({ block: 'start' }) // the page may be scrolled down to the button
   }
 
-  work.append(el('div', { class: 'actions' }, ...choices()))
+  work.append(el('div', { class: 'actions' }, ...choices()),
+    el('p', { class: 'note' }, 'No sign nearby? Try one of these.'),
+    el('div', { class: 'samples' }, ...Object.entries(SAMPLES).map(([of, { file }]) => el('button', { type: 'button', onclick: () => trySample(of) },
+      el('img', { src: `signs/${file}`, alt: '' }), `${LANGS[of].name} sign`))))
   root.replaceChildren(el('div', { class: 'guide' }, el('section', { class: 'band' },
     el('div', { class: 'intro' },
       el('h1', {}, 'Read a page or a sign of your own'),

@@ -23,3 +23,20 @@
 | *ਆਲਸੀ ਮਾਣੋ ਬਿੱਲੀ*, Iqbal Singh Hamjapur, 2013 | *ਸ਼ਹਿਰ ਗਿਆ ਕਾਂ*, [Punjabi Wikisource](https://pa.wikisource.org/wiki/ਸ਼ਹਿਰ_ਗਿਆ_ਕਾਂ/ਆਲਸੀ_ਮਾਣੋ_ਬਿੱਲੀ), revision 137105. Shortened, with some sentences joined or simplified, and ਵਿਚ and ਇਕ spelled ਵਿੱਚ and ਇੱਕ. Our shortened text, its translation, questions and audio are under the same licence | CC BY-SA 4.0 | Not yet |
 
 Rahim's couplets are a draft that was dropped on 26 December in favour of modern stories. The Kannada, Tamil, Marathi and Punjabi books are on the site, labelled "beta" until people who read those languages have checked them.
+
+## Photos of signs
+
+All from Wikimedia Commons, cropped or made smaller. Our copies keep the licence of the original. We typed the words on the practice signs ourselves. Nobody who reads Kannada, Tamil, Marathi or Punjabi has checked them yet.
+
+| Language | Used in | File in `web/signs/` | Photographer | Licence |
+|---|---|---|---|---|
+| Telugu | Sample | [`te-try.jpg`](<https://commons.wikimedia.org/wiki/File:Goutami_Express_Sign_board_in_Telugu_01.jpg>) | Adityamadhav83 | CC BY-SA 3.0 |
+| Telugu | Practice | [`te.jpg`](<https://commons.wikimedia.org/wiki/File:Raitubazar_krishnalanka.jpg>) | Khyathi Kancharla | CC0 |
+| Kannada | Practice | [`kn.jpg`](<https://commons.wikimedia.org/wiki/File:Kurmagiri_kshetra_sign_board.jpg>) | Sathyanveshane | CC0 |
+| Tamil | Sample | [`ta-try.jpg`](<https://commons.wikimedia.org/wiki/File:Police_station(NAME_BOARD)TAMILNADU39INDIA.jpg>) | த\*உழவன் | CC BY-SA 3.0 |
+| Tamil | Practice | [`ta.jpg`](<https://commons.wikimedia.org/wiki/File:Alampattu_South_Entrance.jpg>) | Staravindan | CC BY-SA 3.0 |
+| Hindi | Sample | [`hi-try.jpg`](<https://commons.wikimedia.org/wiki/File:12205_Nanda_Devi_AC_express_-_Train_board.jpg>) | Pareekabhijay | CC BY 4.0 |
+| Hindi | Practice | [`hi.jpg`](<https://commons.wikimedia.org/wiki/File:6_coacher_was_powered_by_WDM3A._Does_it_need_so_much_power_-_Flickr_-_Dr._Santulan_Mahanta.jpg>) | Santulan Mahanta | CC BY 2.0 |
+| Marathi | Practice | [`mr.jpg`](<https://commons.wikimedia.org/wiki/File:Marathi_sign_board.JPG>) | महाराष्ट्रीयन | CC BY-SA 3.0 |
+| Punjabi | Sample | [`pa-try.jpg`](<https://commons.wikimedia.org/wiki/File:Aloona_Tola_Sign_board_near_house_of_D.Aspis.JPG>) | D.aspis9394 | CC BY-SA 3.0 |
+| Punjabi | Practice | [`pa.jpg`](<https://commons.wikimedia.org/wiki/File:ਅਨੰਦਪੁਰ_ਸਾਹਿਬ_ਰੇਲਵੇ_ਸਟੇਸ਼ਨ.jpg>) | Gurtej Chauhan | CC BY-SA 3.0 |

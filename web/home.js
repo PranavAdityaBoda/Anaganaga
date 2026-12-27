@@ -4,6 +4,7 @@ import { still, wait, writeIn } from './ink.js'
 import { LANGS } from './languages.js'
 import { learnedSigns, shownSigns, streak } from './progress.js'
 import { describe, pairs } from './reader.js'
+import { REAL } from './signs.js'
 import { mixed, setLines } from './story.js'
 
 const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
@@ -290,13 +291,14 @@ function ownRack(books, state, remove) {
 function tests(book, latest, known) {
   const { lang, scenes = [] } = book
   const card = (picture, heading, text, link) => el('li', {}, picture, el('div', {}, el('h3', {}, heading), el('p', {}, text), link))
-  const ready = scenes.every((s) => readableShare(s.text, known, lang) === 1)
+  const signs = scenes.length ? [...scenes, REAL[lang]] : []
+  const ready = signs.every((s) => readableShare(s.text, known, lang) === 1)
   return el('ul', { class: 'tests' },
     card(el('p', { class: 'sample', lang: lang.slice(0, 2), 'aria-hidden': 'true' }, SAMPLES[lang][0]), 'Your letters',
       known.size ? 'Up to eight questions on the letters you’ve met. The ones you’re less sure of come first.' : `Read the first page of a ${LANGS[lang].name} story, then test the letters you met there.`,
       known.size ? el('a', { class: 'action', href: `#/${latest.id}/letters` }, 'Test my letters') : el('a', { class: 'action', href: `#/${book.id}/1` }, 'Read the first page')),
     card(el('p', { class: 'sample led', lang: lang.slice(0, 2), 'aria-hidden': 'true' }, SAMPLES[lang][1]), 'Signs on the street',
-      `${count(scenes.length, 'sign')} to read out loud. ${ready ? 'The words aren’t in the story, but you’ve met all their letters.' : 'You can try them now. Letters you haven’t met yet come with their sounds.'}`,
+      `${count(signs.length, 'sign')} to read out loud, the last from a real photo. ${ready ? 'The words aren’t in the story, but you’ve met all their letters.' : 'You can try them now. Letters you haven’t met yet come with their sounds.'}`,
       el('a', { class: 'action', href: `#/${book.id}/signs` }, 'Read the signs')))
 }
 

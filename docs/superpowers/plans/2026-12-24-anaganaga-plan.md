@@ -102,6 +102,8 @@ Token Factory, Voice Agents, Content Studio and Cowork have no job here. A produ
 - [x] Test first: read 5 or more real boards per language with Document AI. Build this only if at least 4 in 5 come back right. Done with photos from Wikimedia Commons, sent the way the app sends them: Telugu 5 of 8, Tamil 4 of 5, Hindi 6 of 7, Punjabi 5 of 5, so 20 of 25 together. Telugu alone is under the bar: each of its three misses was a letter or two, which the reader can fix, so it stays on. Kannada (2 of 5) and Marathi (3 of 5) are off.
 - [x] A photo of a board goes through the upload route and opens as one short page, with known letters in the script. The reader can correct the text.
 
+- [x] Added on 27 Dec: four sample signs on the upload page, and one real sign at the end of each language's practice.
+
 ### Task 28: Check meanings and questions with Prism
 
 **Files:** Modify `server/sarvam.py`, `server/main.py`, `scripts/build_book.py`, `web/reader.js`, `tests/test_api.py`, `tests/test_build_book.py`.

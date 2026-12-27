@@ -181,3 +181,33 @@ def test_a_sign_opens_with_its_photo_above_the_words(page):
     )
     assert 1.8 < size < 2.2
     assert len(sent) == 1 and page.errors == []
+
+
+def test_a_sample_sign_opens_with_its_box_drawn(page):
+    page.goto("/#/add")
+    page.get_by_role("button", name="Tamil sign").click()
+    playwright.expect(page.locator(".frame")).to_be_visible()
+    playwright.expect(page.get_by_role("button", name="Tamil", exact=True)).to_have_attribute(
+        "aria-pressed", "true"
+    )
+    playwright.expect(page.locator(".credit")).to_contain_text("CC BY-SA 3.0")
+    assert page.errors == []
+
+
+def test_practice_ends_with_a_real_sign(page):
+    page.goto("/#/te-sample/signs")
+    for _ in range(4):
+        page.get_by_role("button", name="Show the answer").or_(
+            page.get_by_role("button", name="Check my reading")
+        ).click()
+        page.get_by_role("button", name="Next").click()
+    page.get_by_text("What is this place?").wait_for()
+    shown = page.locator(".scene img").evaluate("i => i.decode().then(() => i.naturalWidth)")
+    assert shown == 800
+    page.get_by_role("button", name="Show the answer").or_(
+        page.get_by_role("button", name="Check my reading")
+    ).click()
+    page.get_by_text("Rythu Bazar").wait_for()
+    page.get_by_role("button", name="Finish").click()
+    page.get_by_text("That’s all the signs").wait_for()
+    assert page.errors == []

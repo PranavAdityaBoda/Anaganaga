@@ -4,6 +4,7 @@ import { still, wait, writeIn } from './ink.js'
 import { LANGS } from './languages.js'
 import { pageSound, prepare, wordSound } from './own.js'
 import { closingPages, finishPage, forgottenSigns, learnedSigns, recordAnswer, returnQuestion, showSigns, shownSigns } from './progress.js'
+import { credit, REAL, SAMPLES } from './signs.js'
 import { canRecord, hear, record, wake } from './speak.js'
 import { bestLine, mixed, setLines } from './story.js'
 
@@ -250,7 +251,7 @@ export function openBook(root, book, index, state, { save, go, test }) {
   // On a computer the text is in a white box that scrolls by itself, with the English below it.
   const paper = el('article', {}, prompt,
       el('button', { class: 'skip', type: 'button', onclick: () => margin.querySelector('h2, button').focus() }, 'Skip to the letters'),
-      page.photo ? el('img', { class: 'snap', src: page.photo, alt: 'Your photo of the sign' }) : '', listen, story, el('p', { class: 'note tip' }, hint))
+      page.photo ? el('img', { class: 'snap', src: page.photo, alt: 'The photo of the sign' }) : '', SAMPLES[page.sample] ? credit(SAMPLES[page.sample]) : '', listen, story, el('p', { class: 'note tip' }, hint))
   const sheet = el('div', { class: 'page' },
     el('div', { class: 'sheet' }, paper, el('div', { class: 'after' }, looking, english,
       index ? el('a', { class: 'quiet', href: `#/${book.id}/${index}` }, 'Previous page') : null, footnote)),
@@ -542,7 +543,8 @@ export function openBook(root, book, index, state, { save, go, test }) {
   function scenes() {
     stage()
     const known = shownSigns(state.stats, lang)
-    const ready = (book.scenes ?? []).filter((s) => test || readableShare(s.text, known, lang) === 1)
+    const all = book.scenes?.length ? [...book.scenes, REAL[lang]] : []
+    const ready = all.filter((s) => test || readableShare(s.text, known, lang) === 1)
     const finish = () => {
       if (!test) return ending()
       const title = panel('That’s all the signs', el('p', { class: 'verdict' }, 'Next time you’re out, try a real one.'))
@@ -553,7 +555,7 @@ export function openBook(root, book, index, state, { save, go, test }) {
     if (mic && ready.length) wake()
     const step = (n) => {
       if (n === ready.length) return finish()
-      const { kind, ask, text, meaning } = ready[n]
+      const { kind, ask, text, meaning, file, clip: spoken, height = 450 } = ready[n]
       const verdict = el('div', { class: 'verdict', role: 'status' })
       const spelt = (want) => tokens(text, lang).filter((t) => t.isWord).map((t) => {
         const sounds = romanise(t.text, lang)
@@ -567,7 +569,10 @@ export function openBook(root, book, index, state, { save, go, test }) {
         help?.remove() // the answer takes its place
         verdict.replaceChildren(right ? el('p', { class: 'verdict good' }, 'Right') : '',
           el('p', { class: 'spelt' }, ...spelt(() => true)), el('p', {}, meaning))
-        say(text)
+        if (spoken) {
+          sound.src = `signs/${spoken}`
+          sound.play().catch(() => {}) // no network, or the next sign was opened
+        } else say(text)
         const more = n + 1 < ready.length
         act(button(more ? 'Next' : 'Finish', () => step(n + 1)), more ? button('Skip the rest', finish, 'quiet') : null)
         bar.firstChild.focus({ preventScroll: true })
@@ -618,7 +623,9 @@ export function openBook(root, book, index, state, { save, go, test }) {
       }
       const title = panel(ask,
         el('p', { class: 'note' }, `${n + 1} of ${ready.length}. ${help ? 'Some letters are new to you, so their sounds are below. Read it out loud.' : n ? 'Read it out loud.' : 'These words weren’t in the story, but you’ve met every letter. Read each one out loud.'}`),
-        el('div', { class: `scene ${kind}` }, el('img', { src: `scenes/${kind}.svg`, alt: '', width: 480, height: 320 }), el('p', { lang: short }, text)),
+        file ? el('div', { class: 'scene' }, el('img', { src: `signs/${file}`, alt: 'A photo of a real sign', width: 800, height })) : null,
+        file ? credit(ready[n]) : null,
+        file ? null : el('div', { class: `scene ${kind}` }, el('img', { src: `scenes/${kind}.svg`, alt: '', width: 480, height: 320 }), el('p', { lang: short }, text)),
         help,
         mic && !n ? el('p', { class: 'note' }, 'When you press “Say it”, your recording goes to Sarvam to be turned into text. We don’t keep it.') : null,
         verdict)
