@@ -1,0 +1,287 @@
+{
+  "blurb": "A hungry jackal hears a terrifying sound in the forest and goes to see what makes it. A tale from the Panchatantra, in our own words.",
+  "level": "Easy",
+  "scenes": [
+    {
+      "kind": "bus",
+      "ask": "Where is this bus going?",
+      "text": "आगरा",
+      "meaning": "Agra, the city of the Taj Mahal"
+    },
+    {
+      "kind": "stall",
+      "ask": "What does this stall sell?",
+      "text": "ढोकला",
+      "meaning": "Dhokla, a steamed snack"
+    },
+    {
+      "kind": "billboard",
+      "ask": "What is this film called?",
+      "text": "ओस",
+      "meaning": "\"Dew\""
+    }
+  ],
+  "1": {
+    "translation": "A jackal lived in a forest. It was the hot season. Little food was found in this season. The jackal had been hungry for two days.",
+    "meanings": {
+      "एक": "one, a",
+      "जंगल": "forest",
+      "में": "in",
+      "सियार": "jackal",
+      "रहता": "living",
+      "था": "was",
+      "गरमी": "heat, summer",
+      "की": "of",
+      "ऋतु": "season",
+      "थी": "was",
+      "इस": "this",
+      "खाना": "food",
+      "कम": "less, little",
+      "मिलता": "was found",
+      "दो": "two",
+      "दिन": "day",
+      "से": "from; “for” with time",
+      "भूखा": "hungry"
+    },
+    "question": {
+      "q": "How long had the jackal been hungry?",
+      "options": [
+        "Two days",
+        "A week",
+        "One hour"
+      ],
+      "answer": 0,
+      "evidence": "सियार दो दिन से भूखा था।"
+    }
+  },
+  "2": {
+    "translation": "He began to wander all around in search of food. Just then a sound came from one side: \"Dham! Dham! Dham!\"",
+    "meanings": {
+      "वह": "he, she, that",
+      "खाने": "food",
+      "की": "of",
+      "खोज": "search",
+      "में": "in",
+      "चारों": "all four",
+      "ओर": "side, direction; चारों ओर means “all around”",
+      "घूमने": "to wander",
+      "लगा": "began",
+      "तभी": "just then",
+      "एक": "one, a",
+      "से": "from; “for” with time",
+      "आवाज़": "sound",
+      "आई": "came",
+      "ढम": "dham, the beat of a drum"
+    },
+    "question": {
+      "q": "What was the jackal looking for?",
+      "options": [
+        "Water",
+        "Food",
+        "A friend"
+      ],
+      "answer": 1,
+      "evidence": "वह खाने की खोज में"
+    }
+  },
+  "3": {
+    "translation": "The jackal got scared. \"Oh! Whose sound is this?\" he thought. \"It must surely be some big animal. Shall I run away?\"",
+    "meanings": {
+      "सियार": "jackal",
+      "डर": "fear; डर गया means “got scared”",
+      "गया": "went; also completes an action",
+      "ओह": "oh",
+      "यह": "this",
+      "किसकी": "whose",
+      "आवाज़": "sound",
+      "है": "is",
+      "उसने": "he",
+      "सोचा": "thought",
+      "ज़रूर": "surely",
+      "कोई": "some, a",
+      "बड़ा": "big",
+      "जानवर": "animal",
+      "होगा": "must be",
+      "मैं": "I",
+      "भाग": "run",
+      "जाऊँ": "may I go; भाग जाऊँ means “shall I run away”"
+    },
+    "question": {
+      "q": "What did he think made the sound?",
+      "options": [
+        "A big animal",
+        "The wind",
+        "A cloud"
+      ],
+      "answer": 0,
+      "evidence": "ज़रूर कोई बड़ा जानवर होगा।"
+    }
+  },
+  "4": {
+    "translation": "Then he thought, \"It isn't right to be afraid without looking.\" Slowly, he went that way. The sound came again: \"Dham! Dham!\"",
+    "meanings": {
+      "फिर": "then, again",
+      "उसने": "he",
+      "सोचा": "thought",
+      "बिना": "without",
+      "देखे": "seeing",
+      "डरना": "to be afraid",
+      "ठीक": "right",
+      "नहीं": "not",
+      "वह": "he, she, that",
+      "धीरे": "slowly",
+      "उस": "that",
+      "ओर": "side, direction; चारों ओर means “all around”",
+      "गया": "went; also completes an action",
+      "आवाज़": "sound",
+      "आई": "came",
+      "ढम": "dham, the beat of a drum"
+    },
+    "question": {
+      "q": "What did the jackal do?",
+      "options": [
+        "Ran home",
+        "Went towards the sound",
+        "Climbed a tree"
+      ],
+      "answer": 1,
+      "evidence": "वह धीरे-धीरे उस ओर गया।"
+    }
+  },
+  "5": {
+    "translation": "A big drum lay under a tree. When the wind blew, a branch would hit the drum. Then the drum would say, \"Dham! Dham!\"",
+    "meanings": {
+      "पेड़": "tree",
+      "के": "of",
+      "नीचे": "below",
+      "एक": "one, a",
+      "बड़ा": "big",
+      "ढोल": "drum",
+      "पड़ा": "lying",
+      "था": "was",
+      "हवा": "wind",
+      "चलती": "blew, moved",
+      "तो": "then",
+      "डाली": "branch",
+      "पर": "on",
+      "लगती": "would hit",
+      "तब": "then",
+      "बोलता": "would speak",
+      "ढम": "dham, the beat of a drum"
+    },
+    "question": {
+      "q": "What hit the drum?",
+      "options": [
+        "A branch",
+        "A man",
+        "A stone"
+      ],
+      "answer": 0,
+      "evidence": "एक डाली ढोल पर लगती।"
+    }
+  },
+  "6": {
+    "translation": "\"Oho! So it's a drum!\" The jackal burst out laughing. He beat the drum too. \"Dham! Dham! Dham!\"",
+    "meanings": {
+      "ओहो": "oho",
+      "तो": "then",
+      "यह": "this",
+      "ढोल": "drum",
+      "है": "is",
+      "सियार": "jackal",
+      "हँस": "laugh; हँस पड़ा means “burst out laughing”",
+      "पड़ा": "lying",
+      "उसने": "he",
+      "भी": "also",
+      "बजाया": "played, beat",
+      "ढम": "dham, the beat of a drum"
+    },
+    "question": {
+      "q": "What did the jackal do with the drum?",
+      "options": [
+        "Hid it",
+        "Beat it",
+        "Sold it"
+      ],
+      "answer": 1,
+      "evidence": "उसने भी ढोल बजाया।"
+    }
+  },
+  "7": {
+    "translation": "\"Such a big drum! There must be a lot of food inside it,\" thought the jackal. He cut the drum on one side and went in. The drum was empty! Completely empty!",
+    "meanings": {
+      "इतना": "so, this much",
+      "बड़ा": "big",
+      "ढोल": "drum",
+      "इसके": "of this",
+      "अंदर": "inside",
+      "बहुत": "a lot of",
+      "खाना": "food",
+      "होगा": "must be",
+      "सियार": "jackal",
+      "ने": "(marks who did it)",
+      "सोचा": "thought",
+      "उसने": "he",
+      "को": "(marks what the action is done to)",
+      "एक": "one, a",
+      "ओर": "side, direction; चारों ओर means “all around”",
+      "से": "from; “for” with time",
+      "काटा": "cut",
+      "और": "and",
+      "गया": "went; also completes an action",
+      "ख़ाली": "empty",
+      "था": "was",
+      "बिलकुल": "completely"
+    },
+    "question": {
+      "q": "What was inside the drum?",
+      "options": [
+        "Food",
+        "A mouse",
+        "Nothing"
+      ],
+      "answer": 2,
+      "evidence": "ढोल ख़ाली था!"
+    }
+  },
+  "8": {
+    "translation": "He found no food, but the jackal's fear went away. Then the rainy season came. The clouds thundered, \"Dham! Dham!\" The jackal laughed and said, \"Oho! This is the sky's drum!\"",
+    "meanings": {
+      "खाना": "food",
+      "नहीं": "not",
+      "मिला": "was found",
+      "पर": "but",
+      "सियार": "jackal",
+      "का": "of",
+      "डर": "fear; डर गया means “got scared”",
+      "चला": "went; चला गया means “went away”",
+      "गया": "went; also completes an action",
+      "फिर": "then, again",
+      "बरसात": "rains",
+      "की": "of",
+      "ऋतु": "season",
+      "आई": "came",
+      "बादल": "clouds",
+      "गरजे": "thundered",
+      "ढम": "dham, the beat of a drum",
+      "हँसकर": "laughing",
+      "बोला": "said",
+      "ओहो": "oho",
+      "यह": "this",
+      "तो": "then",
+      "आसमान": "sky",
+      "ढोल": "drum",
+      "है": "is"
+    },
+    "question": {
+      "q": "What did he call the thunder?",
+      "options": [
+        "The sky's drum",
+        "A tiger",
+        "The end of the rain"
+      ],
+      "answer": 0,
+      "evidence": "यह तो आसमान का ढोल है!"
+    }
+  }
+}

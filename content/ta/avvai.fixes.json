@@ -1,0 +1,268 @@
+{
+  "blurb": "A boy in a jamun tree asks the poet Avvaiyar if she wants hot fruit or cold. A tale many Tamil speakers heard as children, in our own words.",
+  "level": "Easy",
+  "scenes": [
+    {
+      "kind": "bus",
+      "ask": "Where is this bus going?",
+      "text": "கும்பகோணம்",
+      "meaning": "Kumbakonam, a temple town"
+    },
+    {
+      "kind": "stall",
+      "ask": "What does this stall sell?",
+      "text": "சுண்டல்",
+      "meaning": "Sundal, spiced chickpeas"
+    },
+    {
+      "kind": "billboard",
+      "ask": "What is this film called?",
+      "text": "ஞாயிறு",
+      "meaning": "\"Sunday\""
+    }
+  ],
+  "1": {
+    "translation": "Avvaiyar was a great poet. She used to walk from town to town. \"How much wisdom Avvaiyar has!\" everyone would say.",
+    "meanings": {
+      "ஔவையார்": "Avvaiyar, a famous Tamil poet",
+      "ஒரு": "a, one",
+      "பெரிய": "big, great",
+      "புலவர்": "poet",
+      "ஊர்": "town, village",
+      "ஊராக": "town after town (with ஊர்)",
+      "நடந்து": "walking",
+      "போவார்": "used to go",
+      "ஔவையாருக்கு": "to Avvaiyar; “Avvaiyar has”",
+      "எவ்வளவு": "how much",
+      "ஞானம்": "wisdom",
+      "என்று": "(ends what was said or thought)",
+      "எல்லாரும்": "everyone",
+      "சொல்வார்கள்": "they say, used to say"
+    },
+    "question": {
+      "q": "How did Avvaiyar go from town to town?",
+      "options": [
+        "By cart",
+        "On foot",
+        "By boat"
+      ],
+      "answer": 1,
+      "evidence": "ஔவையார் ஊர் ஊராக நடந்து போவார்."
+    }
+  },
+  "2": {
+    "translation": "One day the sun was very hot. After walking for five hours, Avvaiyar grew tired. On the way there was a jamun tree. Five fruits caught her eye.",
+    "meanings": {
+      "ஒரு": "a, one",
+      "நாள்": "day",
+      "வெயில்": "hot sun",
+      "அதிகம்": "a lot, much",
+      "ஐந்து": "five",
+      "மணி": "hour",
+      "நேரம்": "time",
+      "நடந்து": "walking",
+      "ஔவையார்": "Avvaiyar, a famous Tamil poet",
+      "களைத்துப்": "tired out; களைத்துப் போனார் means “grew tired”",
+      "போனார்": "went",
+      "வழியில்": "on the way",
+      "நாவல்": "jamun, a purple fruit",
+      "மரம்": "tree",
+      "இருந்தது": "was there",
+      "பழங்கள்": "fruits",
+      "கண்ணில்": "in the eye; கண்ணில் பட்டன means “caught the eye”",
+      "பட்டன": "touched, fell on"
+    },
+    "question": {
+      "q": "How long had she walked?",
+      "options": [
+        "One hour",
+        "Five hours",
+        "Two days"
+      ],
+      "answer": 1,
+      "evidence": "ஐந்து மணி நேரம் நடந்து"
+    }
+  },
+  "3": {
+    "translation": "There was a boy up in the tree. \"Grandmother, do you want fruit?\" he asked. \"Yes, drop me five,\" said Avvaiyar.",
+    "meanings": {
+      "மரத்தின்": "of the tree",
+      "மேல்": "on, on top",
+      "ஒரு": "a, one",
+      "சிறுவன்": "boy",
+      "இருந்தான்": "was there (a boy)",
+      "பாட்டி": "grandmother",
+      "பழம்": "fruit",
+      "வேண்டுமா": "do you want?",
+      "என்று": "(ends what was said or thought)",
+      "கேட்டான்": "he asked",
+      "ஆமாம்": "yes",
+      "ஐந்து": "five",
+      "போடு": "drop, put",
+      "என்றார்": "she said (with respect)",
+      "ஔவையார்": "Avvaiyar, a famous Tamil poet"
+    },
+    "question": {
+      "q": "Who was in the tree?",
+      "options": [
+        "A boy",
+        "A monkey",
+        "A bird"
+      ],
+      "answer": 0,
+      "evidence": "மரத்தின் மேல் ஒரு சிறுவன் இருந்தான்."
+    }
+  },
+  "4": {
+    "translation": "\"Do you want heated fruit or unheated fruit?\" asked the boy. Avvaiyar did not understand. Would anyone roast a fruit? \"Drop me unheated fruit,\" she said.",
+    "meanings": {
+      "சுட்ட": "heated, roasted",
+      "பழம்": "fruit",
+      "வேண்டுமா": "do you want?",
+      "சுடாத": "not heated",
+      "என்று": "(ends what was said or thought)",
+      "கேட்டான்": "he asked",
+      "சிறுவன்": "boy",
+      "ஔவையாருக்குப்": "to Avvaiyar",
+      "புரியவில்லை": "did not understand",
+      "பழத்தை": "the fruit",
+      "யாராவது": "anyone",
+      "சுடுவார்களா": "would they roast?",
+      "போடு": "drop, put",
+      "என்றார்": "she said (with respect)"
+    },
+    "question": {
+      "q": "Which fruit did she ask for?",
+      "options": [
+        "Heated",
+        "Unheated",
+        "Both"
+      ],
+      "answer": 1,
+      "evidence": "சுடாத பழம் போடு"
+    }
+  },
+  "5": {
+    "translation": "The boy shook the branch. The fruits fell on the ground. A fly came flying. Avvaiyar chased the fly away. She picked up a fruit and blew off the sand on it.",
+    "meanings": {
+      "சிறுவன்": "boy",
+      "கிளையை": "the branch",
+      "ஆட்டினான்": "he shook",
+      "பழங்கள்": "fruits",
+      "மண்ணில்": "on the ground, in the sand",
+      "விழுந்தன": "they fell",
+      "ஒரு": "a, one",
+      "ஈ": "fly (the insect)",
+      "பறந்து": "flying",
+      "வந்தது": "came",
+      "ஔவையார்": "Avvaiyar, a famous Tamil poet",
+      "ஈயை": "the fly",
+      "விரட்டினார்": "chased away",
+      "பழத்தை": "the fruit",
+      "எடுத்து": "picking up",
+      "அதில்": "on it, in it",
+      "இருந்த": "that was there",
+      "மண்ணை": "the sand",
+      "ஊதினார்": "blew"
+    },
+    "question": {
+      "q": "Why did she blow on the fruit?",
+      "options": [
+        "To cool it",
+        "To clean off the sand",
+        "To wake the boy"
+      ],
+      "answer": 1,
+      "evidence": "அதில் இருந்த மண்ணை ஊதினார்"
+    }
+  },
+  "6": {
+    "translation": "The boy laughed. \"Grandmother, is the fruit hot? Blow on it well!\" he said. We only blow on things that are hot, don't we!",
+    "meanings": {
+      "சிறுவன்": "boy",
+      "சிரித்தான்": "he laughed",
+      "பாட்டி": "grandmother",
+      "பழம்": "fruit",
+      "சுடுகிறதா": "is it hot?",
+      "நன்றாக": "well",
+      "ஊதுங்கள்": "please blow",
+      "என்றான்": "he said",
+      "சூடாக": "hot",
+      "இருப்பதைத்தானே": "only what is (hot)",
+      "நாம்": "we",
+      "ஊதுவோம்": "we blow on"
+    },
+    "question": {
+      "q": "What did the boy ask her?",
+      "options": [
+        "Is the fruit hot?",
+        "Is the fruit sweet?",
+        "Are you tired?"
+      ],
+      "answer": 0,
+      "evidence": "பாட்டி, பழம் சுடுகிறதா?"
+    }
+  },
+  "7": {
+    "translation": "Avvaiyar was amazed. \"I thought I had a lot of wisdom. Today a boy taught me a lesson,\" she said. People say that the boy was Murugan.",
+    "meanings": {
+      "ஔவையார்": "Avvaiyar, a famous Tamil poet",
+      "வியந்தார்": "was amazed",
+      "எனக்கு": "to me; “I have”",
+      "ஞானம்": "wisdom",
+      "அதிகம்": "a lot, much",
+      "என்று": "(ends what was said or thought)",
+      "நினைத்தேன்": "I thought",
+      "இன்று": "today",
+      "ஒரு": "a, one",
+      "சிறுவன்": "boy",
+      "எனக்குப்": "to me",
+      "பாடம்": "lesson",
+      "சொன்னான்": "he told, taught",
+      "என்றார்": "she said (with respect)",
+      "அந்தச்": "that",
+      "முருகன்": "Murugan, a Tamil god",
+      "சொல்வார்கள்": "they say, used to say"
+    },
+    "question": {
+      "q": "Who taught Avvaiyar a lesson?",
+      "options": [
+        "A king",
+        "A teacher",
+        "A boy"
+      ],
+      "answer": 2,
+      "evidence": "இன்று ஒரு சிறுவன் எனக்குப் பாடம் சொன்னான்"
+    }
+  },
+  "8": {
+    "translation": "There is a proverb: \"What we have learned is a handful of sand. What we have not learned is as big as the world.\" What we have learned is a little. There is still a lot to learn.",
+    "meanings": {
+      "கற்றது": "what has been learned",
+      "அளவு": "amount",
+      "கல்லாதது": "what has not been learned",
+      "உலகளவு": "as big as the world",
+      "என்று": "(ends what was said or thought)",
+      "ஒரு": "a, one",
+      "பழமொழி": "proverb",
+      "உண்டு": "there is",
+      "நாம்": "we",
+      "கொஞ்சம்": "a little",
+      "இன்னும்": "still, more",
+      "கற்க": "to learn",
+      "நிறைய": "a lot",
+      "இருக்கிறது": "is there",
+      "கைமண்": "a handful of sand"
+    },
+    "question": {
+      "q": "What is as big as the world?",
+      "options": [
+        "What we have learned",
+        "What we haven't learned",
+        "A handful of sand"
+      ],
+      "answer": 1,
+      "evidence": "கல்லாதது உலகளவு"
+    }
+  }
+}

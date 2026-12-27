@@ -1,0 +1,643 @@
+{
+ "id": "kn-rushi",
+ "title": "ಋಷಿ ಮತ್ತು ಇಲಿ",
+ "lang": "kn-IN",
+ "kind": "builtin",
+ "pages": [
+  {
+   "text": "ಇದು ಒಂದು ಹಳೆಯ ಕಥೆ. ಒಂದು ಕಾಡಿನಲ್ಲಿ ಒಬ್ಬ ಋಷಿ ಇದ್ದನು. ಋಷಿ ದಿನವೂ ಮಕ್ಕಳಿಗೆ ಪಾಠ ಹೇಳುತ್ತಿದ್ದನು. ಪಾಠ ಮುಗಿದ ಮೇಲೆ ಕಥೆ ಹೇಳುತ್ತಿದ್ದನು.",
+   "translation": "This is an old story. In a forest there lived a sage. Every day the sage taught children a lesson. When the lesson was over he told them a story.",
+   "meanings": {
+    "ಇದು": "this",
+    "ಒಂದು": "one, a",
+    "ಹಳೆಯ": "old",
+    "ಕಥೆ": "story",
+    "ಕಾಡಿನಲ್ಲಿ": "in the forest",
+    "ಒಬ್ಬ": "one (person)",
+    "ಋಷಿ": "sage",
+    "ಇದ್ದನು": "there was (a man)",
+    "ದಿನವೂ": "every day",
+    "ಮಕ್ಕಳಿಗೆ": "to children",
+    "ಪಾಠ": "lesson",
+    "ಹೇಳುತ್ತಿದ್ದನು": "he used to tell, teach",
+    "ಮುಗಿದ": "finished",
+    "ಮೇಲೆ": "after (here); also “above”"
+   },
+   "question": {
+    "q": "What came after the lesson?",
+    "options": [
+     "A story",
+     "Lunch",
+     "A song"
+    ],
+    "answer": 0,
+    "evidence": "ಪಾಠ ಮುಗಿದ ಮೇಲೆ ಕಥೆ ಹೇಳುತ್ತಿದ್ದನು."
+   },
+   "read": {
+    "clip": "f9e49dab1149142a.mp3",
+    "starts": [
+     0.07,
+     0.61,
+     0.97,
+     1.44,
+     2.05,
+     2.42,
+     3.39,
+     3.66,
+     4.0,
+     4.58,
+     5.01,
+     5.58,
+     6.37,
+     6.72,
+     7.68,
+     8.15,
+     8.49,
+     8.91,
+     9.21
+    ]
+   }
+  },
+  {
+   "text": "ಒಂದು ದಿನ ಕಾಗೆಯ ಬಾಯಿಂದ ಒಂದು ಇಲಿ ಮರಿ ಕೆಳಗೆ ಬಿತ್ತು. ಋಷಿ ಅದಕ್ಕೆ ಐದು ದಿನ ಔಷಧ ಹಚ್ಚಿದನು. ಔಷಧ ಕೆಲಸ ಮಾಡಿತು. ಐದು ದಿನದ ಮೇಲೆ ಇಲಿ ಓಡಾಡಿತು.",
+   "translation": "One day a baby mouse fell from a crow’s mouth. The sage put medicine on it for five days. The medicine worked. After five days the mouse ran about.",
+   "meanings": {
+    "ಒಂದು": "one, a",
+    "ದಿನ": "day",
+    "ಕಾಗೆಯ": "crow’s",
+    "ಬಾಯಿಂದ": "from the mouth",
+    "ಇಲಿ": "mouse",
+    "ಮರಿ": "baby animal",
+    "ಕೆಳಗೆ": "down",
+    "ಬಿತ್ತು": "fell",
+    "ಋಷಿ": "sage",
+    "ಅದಕ್ಕೆ": "to it",
+    "ಐದು": "five",
+    "ಔಷಧ": "medicine",
+    "ಹಚ್ಚಿದನು": "he put on, applied",
+    "ಕೆಲಸ": "work; ಕೆಲಸ ಮಾಡಿತು means “worked”",
+    "ಮಾಡಿತು": "it did",
+    "ದಿನದ": "of (five) days",
+    "ಮೇಲೆ": "after (here); also “above”",
+    "ಓಡಾಡಿತು": "ran about"
+   },
+   "question": {
+    "q": "Where did the baby mouse fall from?",
+    "options": [
+     "A tree",
+     "A crow’s mouth",
+     "A roof"
+    ],
+    "answer": 1,
+    "evidence": "ಕಾಗೆಯ ಬಾಯಿಂದ ಒಂದು ಇಲಿ ಮರಿ ಕೆಳಗೆ ಬಿತ್ತು"
+   },
+   "read": {
+    "clip": "9b72b583dc5902d1.mp3",
+    "starts": [
+     0.07,
+     0.43,
+     0.9,
+     1.38,
+     1.95,
+     2.39,
+     2.69,
+     3.04,
+     3.41,
+     3.97,
+     4.66,
+     5.36,
+     5.78,
+     6.22,
+     6.75,
+     7.49,
+     8.08,
+     8.45,
+     9.09,
+     9.46,
+     9.86,
+     10.45,
+     10.81
+    ]
+   }
+  },
+  {
+   "text": "ಋಷಿ ಇಲಿಗೆ ದಿನವೂ ಒಂದು ಫಲ ಕೊಡುತ್ತಿದ್ದನು. ಇಲಿ ಫಲ ತಿಂದು ಸುಖವಾಗಿ ಇತ್ತು.",
+   "translation": "Every day the sage gave the mouse a fruit. The mouse ate the fruit and lived happily.",
+   "meanings": {
+    "ಋಷಿ": "sage",
+    "ಇಲಿಗೆ": "to the mouse",
+    "ದಿನವೂ": "every day",
+    "ಒಂದು": "one, a",
+    "ಫಲ": "fruit",
+    "ಕೊಡುತ್ತಿದ್ದನು": "he used to give",
+    "ಇಲಿ": "mouse",
+    "ತಿಂದು": "eating",
+    "ಸುಖವಾಗಿ": "happily, in comfort",
+    "ಇತ್ತು": "was"
+   },
+   "question": {
+    "q": "What did the sage give the mouse?",
+    "options": [
+     "Milk",
+     "Rice",
+     "A fruit"
+    ],
+    "answer": 2,
+    "evidence": "ಋಷಿ ಇಲಿಗೆ ದಿನವೂ ಒಂದು ಫಲ ಕೊಡುತ್ತಿದ್ದನು."
+   },
+   "read": {
+    "clip": "756d11755dcbc1ae.mp3",
+    "starts": [
+     0.09,
+     0.53,
+     1.01,
+     1.52,
+     1.85,
+     2.15,
+     3.05,
+     3.74,
+     4.1,
+     4.49,
+     5.13
+    ]
+   }
+  },
+  {
+   "text": "ಒಂದು ದಿನ ಒಂದು ಬೆಕ್ಕು ಬಂತು. ಇಲಿಯ ಮುಖ ಬಾಡಿತು. “ನನ್ನನ್ನೂ ಬೆಕ್ಕನ್ನಾಗಿ ಮಾಡಿ!” ಎಂದಿತು. ಋಷಿ ಇಲಿಯನ್ನು ಬೆಕ್ಕನ್ನಾಗಿ ಮಾಡಿದನು.",
+   "translation": "One day a cat came. The mouse’s face fell. “Make me a cat too!” it said. The sage made the mouse a cat.",
+   "meanings": {
+    "ಒಂದು": "one, a",
+    "ದಿನ": "day",
+    "ಬೆಕ್ಕು": "cat",
+    "ಬಂತು": "came",
+    "ಇಲಿಯ": "mouse’s",
+    "ಮುಖ": "face",
+    "ಬಾಡಿತು": "fell, wilted",
+    "ನನ್ನನ್ನೂ": "me too",
+    "ಮಾಡಿ": "please make",
+    "ಎಂದಿತು": "it said",
+    "ಋಷಿ": "sage",
+    "ಇಲಿಯನ್ನು": "the mouse",
+    "ಮಾಡಿದನು": "he made",
+    "ಬೆಕ್ಕನ್ನಾಗಿ": "into a cat"
+   },
+   "question": {
+    "q": "What did the mouse ask to be?",
+    "options": [
+     "A crow",
+     "A cat",
+     "A child"
+    ],
+    "answer": 1,
+    "evidence": "ನನ್ನನ್ನೂ ಬೆಕ್ಕನ್ನಾಗಿ ಮಾಡಿ!"
+   },
+   "read": {
+    "clip": "a46da3e7107b31b0.mp3",
+    "starts": [
+     0.07,
+     0.37,
+     0.79,
+     1.1,
+     1.48,
+     2.11,
+     2.46,
+     2.83,
+     3.59,
+     4.23,
+     4.89,
+     5.55,
+     6.29,
+     6.95,
+     7.59,
+     8.33
+    ]
+   }
+  },
+  {
+   "text": "ಆಮೇಲೆ ಒಂದು ನಾಯಿ ಬಂತು. ಬೆಕ್ಕಿನ ಮುಖ ಬಾಡಿತು. ಋಷಿ ಅದನ್ನು ನಾಯಿಯನ್ನಾಗಿ ಮಾಡಿದನು. ಆಮೇಲೆ ಒಂದು ಹುಲಿ ಬಂತು. ನಾಯಿಯ ಮುಖ ಬಾಡಿತು. ಋಷಿ ಅದನ್ನು ಹುಲಿಯನ್ನಾಗಿ ಮಾಡಿದನು!",
+   "translation": "Then a dog came. The cat’s face fell. The sage made it a dog. Then a tiger came. The dog’s face fell. The sage made it a tiger!",
+   "meanings": {
+    "ಆಮೇಲೆ": "then",
+    "ಒಂದು": "one, a",
+    "ನಾಯಿ": "dog",
+    "ಬಂತು": "came",
+    "ಬೆಕ್ಕಿನ": "cat’s",
+    "ಮುಖ": "face",
+    "ಬಾಡಿತು": "fell, wilted",
+    "ಋಷಿ": "sage",
+    "ಅದನ್ನು": "it",
+    "ಮಾಡಿದನು": "he made",
+    "ಹುಲಿ": "tiger",
+    "ನಾಯಿಯ": "dog’s",
+    "ನಾಯಿಯನ್ನಾಗಿ": "into a dog",
+    "ಹುಲಿಯನ್ನಾಗಿ": "into a tiger"
+   },
+   "question": {
+    "q": "What did the dog become?",
+    "options": [
+     "A tiger",
+     "A mouse",
+     "A cat"
+    ],
+    "answer": 0,
+    "evidence": "ಋಷಿ ಅದನ್ನು ಹುಲಿಯನ್ನಾಗಿ ಮಾಡಿದನು!"
+   },
+   "read": {
+    "clip": "4793412fba75a417.mp3",
+    "starts": [
+     0.07,
+     0.62,
+     0.92,
+     1.3,
+     1.86,
+     2.45,
+     2.9,
+     3.65,
+     4.3,
+     4.76,
+     5.64,
+     6.35,
+     6.95,
+     7.22,
+     7.56,
+     8.12,
+     8.68,
+     9.06,
+     9.79,
+     10.21,
+     10.61,
+     11.4
+    ]
+   }
+  },
+  {
+   "text": "ಈಗ ಎಲ್ಲರೂ ಹುಲಿಗೆ ಹೆದರಿದರು. ಅದು ಮೇಘದ ಹಾಗೆ ಗುಡುಗುತ್ತಿತ್ತು. ಹುಲಿ ಬಂದರೆ ಊರಿನಲ್ಲಿ “ಢಂ! ಢಂ! ಢಂ!” ಎಂದು ಡೋಲು ಬಾರಿಸುತ್ತಿದ್ದರು.",
+   "translation": "Now everyone was afraid of the tiger. It thundered like a cloud. If the tiger came, the village would beat a drum: “Dham! Dham! Dham!”",
+   "meanings": {
+    "ಈಗ": "now",
+    "ಎಲ್ಲರೂ": "everyone",
+    "ಹುಲಿಗೆ": "to the tiger; “of the tiger” with fear",
+    "ಹೆದರಿದರು": "they were afraid",
+    "ಅದು": "it",
+    "ಮೇಘದ": "of a cloud",
+    "ಹಾಗೆ": "like",
+    "ಗುಡುಗುತ್ತಿತ್ತು": "used to thunder",
+    "ಹುಲಿ": "tiger",
+    "ಬಂದರೆ": "if it came",
+    "ಊರಿನಲ್ಲಿ": "in the village",
+    "ಢಂ": "dham, the beat of the drum",
+    "ಎಂದು": "(ends the words or sound quoted)",
+    "ಡೋಲು": "drum",
+    "ಬಾರಿಸುತ್ತಿದ್ದರು": "they used to beat"
+   },
+   "question": {
+    "q": "What did the village do when the tiger came?",
+    "options": [
+     "Beat a drum",
+     "Rang a bell",
+     "Sang"
+    ],
+    "answer": 0,
+    "evidence": "ಎಂದು ಡೋಲು ಬಾರಿಸುತ್ತಿದ್ದರು"
+   },
+   "read": {
+    "clip": "4ae187c1d144816b.mp3",
+    "starts": [
+     0.07,
+     0.44,
+     1.1,
+     1.55,
+     2.36,
+     2.75,
+     3.38,
+     3.76,
+     4.77,
+     5.03,
+     5.65,
+     6.33,
+     6.85,
+     7.27,
+     7.83,
+     8.14,
+     8.59
+    ]
+   }
+  },
+  {
+   "text": "ಆದರೆ ಮಕ್ಕಳು ನಕ್ಕರು. “ಛೇ! ಇದು ಹುಲಿ ಅಲ್ಲ. ಇದು ಋಷಿಯ ಇಲಿ!” ಹುಲಿಗೆ ಕೋಪ ಬಂತು. “ಛೇ! ಋಷಿ ಇರುವ ತನಕ ಎಲ್ಲರೂ ಈ ಕಥೆ ಹೇಳುತ್ತಾರೆ.”",
+   "translation": "But the children laughed. “Chhe! This is not a tiger. This is the sage’s mouse!” The tiger got angry. “Chhe! As long as the sage is here, everyone will tell this story.”",
+   "meanings": {
+    "ಆದರೆ": "but",
+    "ಮಕ್ಕಳು": "children",
+    "ನಕ್ಕರು": "they laughed",
+    "ಛೇ": "chhe, a sound of scorn",
+    "ಇದು": "this",
+    "ಹುಲಿ": "tiger",
+    "ಅಲ್ಲ": "is not",
+    "ಋಷಿಯ": "sage’s",
+    "ಇಲಿ": "mouse",
+    "ಹುಲಿಗೆ": "to the tiger; “of the tiger” with fear",
+    "ಕೋಪ": "anger",
+    "ಬಂತು": "came",
+    "ಋಷಿ": "sage",
+    "ಇರುವ": "being there",
+    "ತನಕ": "until, as long as",
+    "ಎಲ್ಲರೂ": "everyone",
+    "ಈ": "this",
+    "ಕಥೆ": "story",
+    "ಹೇಳುತ್ತಾರೆ": "they tell, will tell"
+   },
+   "question": {
+    "q": "What did the children call the tiger?",
+    "options": [
+     "The king",
+     "The sage’s mouse",
+     "A cat"
+    ],
+    "answer": 1,
+    "evidence": "ಇದು ಋಷಿಯ ಇಲಿ!"
+   },
+   "read": {
+    "clip": "641003e254277d3a.mp3",
+    "starts": [
+     0.07,
+     0.52,
+     1.1,
+     1.88,
+     2.52,
+     2.85,
+     3.35,
+     4.0,
+     4.37,
+     5.0,
+     5.6,
+     6.29,
+     6.64,
+     7.22,
+     7.87,
+     8.23,
+     8.57,
+     9.04,
+     9.65,
+     9.9,
+     10.19
+    ]
+   }
+  },
+  {
+   "text": "“ನಾನು ಋಷಿಯನ್ನು ತಿನ್ನುತ್ತೇನೆ” ಎಂದುಕೊಂಡಿತು ಹುಲಿ. ಮೇಘದ ಹಾಗೆ ಗುಡುಗಿ ಹತ್ತಿರ ಬಂತು. ಋಷಿ ಹೆದರಲಿಲ್ಲ.",
+   "translation": "“I will eat the sage,” thought the tiger. Thundering like a cloud, it came near. The sage was not afraid.",
+   "meanings": {
+    "ನಾನು": "I",
+    "ಋಷಿಯನ್ನು": "the sage",
+    "ತಿನ್ನುತ್ತೇನೆ": "will eat",
+    "ಎಂದುಕೊಂಡಿತು": "it thought",
+    "ಹುಲಿ": "tiger",
+    "ಮೇಘದ": "of a cloud",
+    "ಹಾಗೆ": "like",
+    "ಗುಡುಗಿ": "thundering",
+    "ಹತ್ತಿರ": "near",
+    "ಬಂತು": "came",
+    "ಋಷಿ": "sage",
+    "ಹೆದರಲಿಲ್ಲ": "was not afraid"
+   },
+   "question": {
+    "q": "Whom did the tiger want to eat?",
+    "options": [
+     "The children",
+     "The crow",
+     "The sage"
+    ],
+    "answer": 2,
+    "evidence": "ನಾನು ಋಷಿಯನ್ನು ತಿನ್ನುತ್ತೇನೆ"
+   },
+   "read": {
+    "clip": "b53c4d2d149e6816.mp3",
+    "starts": [
+     0.07,
+     0.45,
+     1.05,
+     2.01,
+     2.78,
+     3.33,
+     3.98,
+     4.33,
+     4.9,
+     5.37,
+     5.97,
+     6.49
+    ]
+   }
+  },
+  {
+   "text": "“ಛೇ! ಮತ್ತೆ ಇಲಿಯಾಗು!” ಎಂದನು ಋಷಿ. ಹುಲಿ ಮತ್ತೆ ಇಲಿಯಾಯಿತು.",
+   "translation": "“Chhe! Become a mouse again!” said the sage. The tiger became a mouse again.",
+   "meanings": {
+    "ಛೇ": "chhe, a sound of scorn",
+    "ಮತ್ತೆ": "again",
+    "ಇಲಿಯಾಗು": "become a mouse",
+    "ಎಂದನು": "he said",
+    "ಋಷಿ": "sage",
+    "ಹುಲಿ": "tiger",
+    "ಇಲಿಯಾಯಿತು": "became a mouse"
+   },
+   "question": {
+    "q": "What did the tiger turn into?",
+    "options": [
+     "A mouse",
+     "A dog",
+     "A stone"
+    ],
+    "answer": 0,
+    "evidence": "ಹುಲಿ ಮತ್ತೆ ಇಲಿಯಾಯಿತು."
+   },
+   "read": {
+    "clip": "45e398079b5f1efe.mp3",
+    "starts": [
+     0.09,
+     0.62,
+     1.06,
+     1.99,
+     2.5,
+     3.0,
+     3.7,
+     4.28
+    ]
+   }
+  },
+  {
+   "text": "ಇಲಿ ನಾಚಿತು. ಋಷಿ ನಕ್ಕು ಒಂದು ಫಲ ಕೊಟ್ಟನು. “ಇಲಿಯಾಗಿಯೂ ಸುಖವಾಗಿ ಇರಬಹುದು. ಇದೇ ಇಂದಿನ ಪಾಠ” ಎಂದನು.",
+   "translation": "The mouse felt ashamed. The sage laughed and gave it a fruit. “One can be happy even as a mouse. This is today’s lesson,” he said.",
+   "meanings": {
+    "ಇಲಿ": "mouse",
+    "ನಾಚಿತು": "felt ashamed",
+    "ಋಷಿ": "sage",
+    "ನಕ್ಕು": "laughing",
+    "ಒಂದು": "one, a",
+    "ಫಲ": "fruit",
+    "ಕೊಟ್ಟನು": "he gave",
+    "ಇಲಿಯಾಗಿಯೂ": "even as a mouse",
+    "ಸುಖವಾಗಿ": "happily, in comfort",
+    "ಇರಬಹುದು": "one can be",
+    "ಇದೇ": "this itself",
+    "ಇಂದಿನ": "today’s",
+    "ಪಾಠ": "lesson",
+    "ಎಂದನು": "he said"
+   },
+   "question": {
+    "q": "What was the day’s lesson?",
+    "options": [
+     "Tigers are strong",
+     "A mouse can be happy too",
+     "Never eat fruit"
+    ],
+    "answer": 1,
+    "evidence": "ಇಲಿಯಾಗಿಯೂ ಸುಖವಾಗಿ ಇರಬಹುದು."
+   },
+   "read": {
+    "clip": "16af9b21ad7073b8.mp3",
+    "starts": [
+     0.07,
+     0.44,
+     1.29,
+     1.69,
+     2.37,
+     2.74,
+     3.09,
+     3.8,
+     4.6,
+     5.34,
+     6.2,
+     6.69,
+     7.21,
+     7.92
+    ]
+   }
+  }
+ ],
+ "english": "The sage and the mouse",
+ "blurb": "A sage turns a frightened mouse into a cat, a dog and then a tiger. A tale from the Hitopadesha, in our own words.",
+ "scenes": [
+  {
+   "kind": "bus",
+   "ask": "Where is this bus going?",
+   "text": "ಬೇಲೂರು",
+   "meaning": "Belur, a temple town in Hassan district"
+  },
+  {
+   "kind": "stall",
+   "ask": "What does this stall sell?",
+   "text": "ಕಾಫಿ",
+   "meaning": "Coffee"
+  },
+  {
+   "kind": "billboard",
+   "ask": "What is this film called?",
+   "text": "ಛಲ",
+   "meaning": "“Determination”"
+  }
+ ],
+ "level": "Easy",
+ "audio": {
+  "ಇದು": "de9953923dc51fa1.mp3",
+  "ಒಂದು": "446850ccc98e2892.mp3",
+  "ಹಳೆಯ": "7a4d37145208b5bc.mp3",
+  "ಕಥೆ": "55c3070427294418.mp3",
+  "ಕಾಡಿನಲ್ಲಿ": "22cbde5c429d226e.mp3",
+  "ಒಬ್ಬ": "d190702a9a036b26.mp3",
+  "ಋಷಿ": "9b59dc524c646862.mp3",
+  "ಇದ್ದನು": "b180424a19020517.mp3",
+  "ದಿನವೂ": "e834a8e0097ee152.mp3",
+  "ಮಕ್ಕಳಿಗೆ": "cdaca96b8925284e.mp3",
+  "ಪಾಠ": "5b39148648a15f30.mp3",
+  "ಹೇಳುತ್ತಿದ್ದನು": "205a545d316cb33d.mp3",
+  "ಮುಗಿದ": "04f5b9ce8bbf8fac.mp3",
+  "ಮೇಲೆ": "abf841a254cd5202.mp3",
+  "ದಿನ": "b09b3654f145f6e9.mp3",
+  "ಕಾಗೆಯ": "dec3d5e128fb6d43.mp3",
+  "ಬಾಯಿಂದ": "b5f085343d3d37d9.mp3",
+  "ಇಲಿ": "a5aaa80e5f371b6b.mp3",
+  "ಮರಿ": "14d666ab6a7b2559.mp3",
+  "ಕೆಳಗೆ": "bd68665eb882b54d.mp3",
+  "ಬಿತ್ತು": "8d007d18d61bce58.mp3",
+  "ಅದಕ್ಕೆ": "9b14d4f7705f0044.mp3",
+  "ಐದು": "eb639d5b8cbe4c86.mp3",
+  "ಔಷಧ": "c3e7e6e4c1c4415b.mp3",
+  "ಹಚ್ಚಿದನು": "f2959035cf1a745d.mp3",
+  "ಕೆಲಸ": "e5f4cabe07258f01.mp3",
+  "ಮಾಡಿತು": "1a687bfda793158a.mp3",
+  "ದಿನದ": "9f5f6b90724c0f3e.mp3",
+  "ಓಡಾಡಿತು": "0fdd881929cce0f4.mp3",
+  "ಇಲಿಗೆ": "a2deb395670187ff.mp3",
+  "ಫಲ": "5e1e6e55f62b06b8.mp3",
+  "ಕೊಡುತ್ತಿದ್ದನು": "dc50daa3861d6ebb.mp3",
+  "ತಿಂದು": "a011fa5925653581.mp3",
+  "ಸುಖವಾಗಿ": "bd6a773f100cc517.mp3",
+  "ಇತ್ತು": "21913aa7a07a1707.mp3",
+  "ಬೆಕ್ಕು": "dd145080802ea3b0.mp3",
+  "ಬಂತು": "851a7b72feb47419.mp3",
+  "ಇಲಿಯ": "7d16285f099670c7.mp3",
+  "ಮುಖ": "5ea38812369c4ec4.mp3",
+  "ಬಾಡಿತು": "8141d285a4453533.mp3",
+  "ನನ್ನನ್ನೂ": "9d07173d620108b6.mp3",
+  "ಬೆಕ್ಕನ್ನಾಗಿ": "4777e8d49d3a1fcb.mp3",
+  "ಮಾಡಿ": "97c255b967273196.mp3",
+  "ಎಂದಿತು": "02fb28f6b5f98ae9.mp3",
+  "ಇಲಿಯನ್ನು": "ec717562ba370bb5.mp3",
+  "ಮಾಡಿದನು": "c41f78e9a22ea9ac.mp3",
+  "ಆಮೇಲೆ": "109516d045c3c3e1.mp3",
+  "ನಾಯಿ": "81bd93c29bc419b9.mp3",
+  "ಬೆಕ್ಕಿನ": "5aeaf33df23ad697.mp3",
+  "ಅದನ್ನು": "23381d6b5d484d0f.mp3",
+  "ನಾಯಿಯನ್ನಾಗಿ": "3187eada64c1f4e2.mp3",
+  "ಹುಲಿ": "0d940ad52691f75f.mp3",
+  "ನಾಯಿಯ": "ae02151962627c11.mp3",
+  "ಹುಲಿಯನ್ನಾಗಿ": "d386baab50f77de0.mp3",
+  "ಈಗ": "912505cf017089dd.mp3",
+  "ಎಲ್ಲರೂ": "d25ea4b937cdc3d9.mp3",
+  "ಹುಲಿಗೆ": "bc2bf064be0b089a.mp3",
+  "ಹೆದರಿದರು": "4afc065821172aed.mp3",
+  "ಅದು": "62a6444f51424768.mp3",
+  "ಮೇಘದ": "91e22df810c7d75d.mp3",
+  "ಹಾಗೆ": "8f9deca509c2fa50.mp3",
+  "ಗುಡುಗುತ್ತಿತ್ತು": "227a72c4c791c7b6.mp3",
+  "ಬಂದರೆ": "f7aa281f1ddb2be5.mp3",
+  "ಊರಿನಲ್ಲಿ": "8fbcdb9cceccf20a.mp3",
+  "ಢಂ": "a05a1128ff34e61b.mp3",
+  "ಎಂದು": "a8971479466b6a34.mp3",
+  "ಡೋಲು": "eae79e51c5149a09.mp3",
+  "ಬಾರಿಸುತ್ತಿದ್ದರು": "6b45e5d9fcbb3a19.mp3",
+  "ಆದರೆ": "f98db8a59a1e838a.mp3",
+  "ಮಕ್ಕಳು": "ad202ca00104b51c.mp3",
+  "ನಕ್ಕರು": "fc51f2ffbc08fc66.mp3",
+  "ಛೇ": "f40d9c1f83de8b89.mp3",
+  "ಅಲ್ಲ": "0f2f08e41d291bdf.mp3",
+  "ಋಷಿಯ": "c580acdb09bd2130.mp3",
+  "ಕೋಪ": "3eff3d83d81c4755.mp3",
+  "ಇರುವ": "cff491c48c921dcc.mp3",
+  "ತನಕ": "5cd574fd5cb1aa6a.mp3",
+  "ಈ": "2a185a91fe9855dc.mp3",
+  "ಹೇಳುತ್ತಾರೆ": "f53bec1a533a4080.mp3",
+  "ನಾನು": "181210ab1a2fed87.mp3",
+  "ಋಷಿಯನ್ನು": "ee08215cdf0e8607.mp3",
+  "ತಿನ್ನುತ್ತೇನೆ": "eaa42b0ed3062ec9.mp3",
+  "ಎಂದುಕೊಂಡಿತು": "f29eddeb1b23c294.mp3",
+  "ಗುಡುಗಿ": "99a9cc6c0d423f12.mp3",
+  "ಹತ್ತಿರ": "e0311b7fe33b3aa9.mp3",
+  "ಹೆದರಲಿಲ್ಲ": "f594edf37dc4f968.mp3",
+  "ಮತ್ತೆ": "2030de428e94c126.mp3",
+  "ಇಲಿಯಾಗು": "0d7d2f20c29271c6.mp3",
+  "ಎಂದನು": "4f75fb677b83d5ec.mp3",
+  "ಇಲಿಯಾಯಿತು": "5a17eaa9eb02cac5.mp3",
+  "ನಾಚಿತು": "e206d6ef5ba02dd0.mp3",
+  "ನಕ್ಕು": "d45ce231b24e74f1.mp3",
+  "ಕೊಟ್ಟನು": "f7b53ace0f5c7edd.mp3",
+  "ಇಲಿಯಾಗಿಯೂ": "52405c4c06a30100.mp3",
+  "ಇರಬಹುದು": "790902ed8edcb049.mp3",
+  "ಇದೇ": "119d3b24aef210dd.mp3",
+  "ಇಂದಿನ": "deeac5aaf4a6f166.mp3",
+  "ಬೇಲೂರು": "83f6b15714bbf024.mp3",
+  "ಕಾಫಿ": "027018b399d55c76.mp3",
+  "ಛಲ": "35bea46b9aea0118.mp3"
+ }
+}

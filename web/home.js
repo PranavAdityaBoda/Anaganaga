@@ -35,8 +35,9 @@ const exampleOf = (sign, text, known, lang) =>
 
 // The open book in the hero: page 1 of a story, taught while you watch.
 function openSpread(book, number) {
-  const [{ fresh, known }] = lessons(book)
   const { lang, pages: [page] } = book
+  const fresh = nextSigns(page.text, new Set(), lang)
+  const known = new Set(fresh)
   const { nodes, syllables } = mixed(page.text, lang, new Set())
   const text = el('p', { class: 'story' }, ...nodes)
   const natives = syllables.filter((s) => s.signs.every((x) => known.has(x))).map((s) => s.native)
@@ -128,6 +129,10 @@ const LINES = {
   'hi-IN': { text: 'पढ़ोगे लिखोगे बनोगे नवाब।', meaning: 'Read and write, and you’ll be a nawab.' },
   'mr-IN': { text: 'वाचाल तर वाचाल.', meaning: 'If you read, you’ll be saved. वाचाल means both.' },
   'pa-IN': { text: 'ਕਿਤਾਬਾਂ ਸਾਡੀਆਂ ਸਭ ਤੋਂ ਚੰਗੀਆਂ ਦੋਸਤ ਹਨ।', meaning: 'Books are our best friends.' },
+  'ml-IN': { text: 'വായിച്ചു വളരുക.', meaning: 'Read and grow. The slogan of Kerala’s library movement.' },
+  'gu-IN': { text: 'વાંચે ગુજરાત.', meaning: 'Gujarat reads. The name of a reading campaign in the state.' },
+  'or-IN': { text: 'ବହି ପଢ଼ନ୍ତୁ, ଆଗକୁ ବଢ଼ନ୍ତୁ।', meaning: 'Read books, move ahead.' },
+  'bn-IN': { text: 'লেখাপড়া করে যে, গাড়ি ঘোড়া চড়ে সে।', meaning: 'Those who study will ride in cars and on horses.' },
 }
 
 function growth(lang, again, stop) {
@@ -278,25 +283,25 @@ function rack(lang, books, state) {
     el('ol', { class: 'shelf' }, ...books.filter((b) => b.lang === lang && !b.own).map((b) => entry(b, state.books[b.id], known))))
 }
 
-// Pages the reader photographed, on a shelf of their own.
+// Pages the reader added, on a shelf of their own.
 function ownRack(books, state, remove) {
   return el('section', { class: 'rack' },
     el('header', {}, el('h3', {}, 'Your own pages')),
     books.length ? el('ol', { class: 'shelf' }, ...books.map((b) => entry(b, state.books[b.id], shownSigns(state.stats, b.lang), remove))) : null,
-    el('p', {}, 'Take a photo of a page you’ve always wanted to read, or of a sign you pass every day, or add a PDF. It opens like the stories above.'),
+    el('p', {}, 'Take a photo of a page you’ve always wanted to read, or of a sign you pass every day, add a PDF, or paste some text. It opens like the stories above.'),
     el('a', { class: 'action', href: '#/add' }, books.length ? 'Add another page or sign' : 'Add a page or a sign'))
 }
 
 // Two tests to come back to: the letters met so far, and signs with words from outside the story.
-function tests(book, latest, known) {
+function tests(book, tested, known) {
   const { lang, scenes = [] } = book
   const card = (picture, heading, text, link) => el('li', {}, picture, el('div', {}, el('h3', {}, heading), el('p', {}, text), link))
   const signs = scenes.length ? [...scenes, REAL[lang]] : []
   const ready = signs.every((s) => readableShare(s.text, known, lang) === 1)
   return el('ul', { class: 'tests' },
     card(el('p', { class: 'sample', lang: lang.slice(0, 2), 'aria-hidden': 'true' }, SAMPLES[lang][0]), 'Your letters',
-      known.size ? 'Up to eight questions on the letters you’ve met. The ones you’re less sure of come first.' : `Read the first page of a ${LANGS[lang].name} story, then test the letters you met there.`,
-      known.size ? el('a', { class: 'action', href: `#/${latest.id}/letters` }, 'Test my letters') : el('a', { class: 'action', href: `#/${book.id}/1` }, 'Read the first page')),
+      tested ? 'Up to eight questions on the letters you’ve met. The ones you’re less sure of come first.' : `Read the first page of a ${LANGS[lang].name} story, then test the letters you met there.`,
+      tested ? el('a', { class: 'action', href: `#/${tested.id}/letters` }, 'Test my letters') : el('a', { class: 'action', href: `#/${book.id}/1` }, 'Read the first page')),
     card(el('p', { class: 'sample led', lang: lang.slice(0, 2), 'aria-hidden': 'true' }, SAMPLES[lang][1]), 'Signs on the street',
       `${count(signs.length, 'sign')} to read out loud, the last from a real photo. ${ready ? 'The words aren’t in the story, but you’ve met all their letters.' : 'You can try them now. Letters you haven’t met yet come with their sounds.'}`,
       el('a', { class: 'action', href: `#/${book.id}/signs` }, 'Read the signs')))
@@ -306,11 +311,12 @@ const QUESTIONS = [
   ['Do I need to speak the language?', 'It works best if you understand it when it’s spoken, because you can hear each word in your head before you can read it. If you don’t, every page has an English translation and a meaning for each word.'],
   ['Do I need an account?', 'No. Your place and your letters are saved in this browser, on this device. The site has two addresses, pranavadityaboda.github.io/Anaganaga and anaganaga.onrender.com, and each one saves separately, so keep to one of them.'],
   ['What if I forget a letter?', 'Miss it twice in a row and it goes back to English letters. The next page that uses it teaches it to you again, even one you’ve already read.'],
+  ['Will I learn every letter?', 'Nearly. The stories in each language teach at least nine in ten of its letters. Most of the ones left out are rare, and the guide to all the letters shows them too.'],
   ['Can I skip the tests?', 'Yes. Every page has a link to the next one, so you can just keep reading.'],
 ]
 
 // Pictures of a letter's shapes, and of "bus", for the practice cards.
-const SAMPLES = { 'te-IN': ['క కి కా', 'బస్సు'], 'kn-IN': ['ಕ ಕಿ ಕಾ', 'ಬಸ್ಸು'], 'ta-IN': ['க கி கா', 'பேருந்து'], 'hi-IN': ['क कि का', 'बस'], 'mr-IN': ['क कि का', 'बस'], 'pa-IN': ['ਕ ਕਿ ਕਾ', 'ਬੱਸ'] }
+const SAMPLES = { 'te-IN': ['క కి కా', 'బస్సు'], 'kn-IN': ['ಕ ಕಿ ಕಾ', 'ಬಸ್ಸು'], 'ta-IN': ['க கி கா', 'பேருந்து'], 'hi-IN': ['क कि का', 'बस'], 'mr-IN': ['क कि का', 'बस'], 'pa-IN': ['ਕ ਕਿ ਕਾ', 'ਬੱਸ'], 'ml-IN': ['ക കി കാ', 'ബസ്'], 'gu-IN': ['ક કિ કા', 'બસ'], 'or-IN': ['କ କି କା', 'ବସ୍'], 'bn-IN': ['ক কি কা', 'বাস'] }
 
 // The opening words are in index.html, so they show before the books have loaded.
 const opening = [...document.querySelectorAll('.hero-text > :not(.actions)')]
@@ -357,7 +363,9 @@ export function home(root, books, state, { save, saves, today, remove }) {
     const mastered = met.filter((l) => learned.has(l.sign)).length
     pickers.forEach((p) => p.press(lang))
     racks.forEach((r) => r.classList.toggle('on', r.dataset.lang === lang))
-    practice.replaceChildren(tests(book, latest?.lang === lang ? latest : book, known))
+    // The questions come from one book, so it has to use some of the letters met.
+    const tested = [latest, ...books].find((b) => b?.lang === lang && readableShare(allText(b), known, lang))
+    practice.replaceChildren(tests(book, tested, known))
     heading.textContent = known.size ? `You’ve met ${count(met.length, `${name} letter`)} so far` : `${alphabet(taught.at(-1).known, lang).length} letters in the first ${name} story`
     lead.textContent = known.size
       ? `The dark ones are yours. ${mastered ? `You’ve got ${mastered} of them right more than once.` : 'Get one right on two pages, or on a page and in a test, and it counts as learned.'}`
@@ -389,7 +397,7 @@ export function home(root, books, state, { save, saves, today, remove }) {
     el('section', { class: 'band wide tint', id: 'stories' },
       el('div', { class: 'intro' },
         el('h2', {}, 'Stories'),
-        el('p', {}, 'Choose the shelf of the language you speak. Start with its short story, then go along the shelf. Each book says how hard it is.')),
+        el('p', {}, 'Choose the shelf of the language you speak. Start with its short story, then go along the shelf. By the end you’ll have met at least nine in ten of that language’s letters. Each book says how hard it is.')),
       el('div', {},
         pickers[2].node,
         ...racks,

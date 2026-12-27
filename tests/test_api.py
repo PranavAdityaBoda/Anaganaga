@@ -1,6 +1,8 @@
 import asyncio
 import base64
 import io
+import json
+import subprocess
 import threading
 from datetime import date
 
@@ -10,10 +12,11 @@ from fastapi.testclient import TestClient
 from pypdf import PdfReader, PdfWriter
 from sarvamai.core.api_error import ApiError
 
-from server import counts, main, sarvam
+from server import counts, main, owl, sarvam
 from server import pdf as pdfs
 from server.main import app
 from server.prepare import FOR_A_SIGN, PROMPT, clean, prompt_for
+from server.voice import words_of
 
 client = TestClient(app)
 
@@ -365,8 +368,9 @@ def test_an_unfair_question_is_dropped(reader, scores):
     assert prepared()["question"] is None
 
 
-def test_a_page_still_opens_when_prism_fails(reader):
-    reader["sure"] = ApiError(status_code=500)
+@pytest.mark.parametrize("fault", [ApiError(status_code=500), KeyError("m1"), TypeError()])
+def test_a_page_still_opens_when_prism_fails(reader, fault):
+    reader["sure"] = fault
     page = prepared()
     assert page["checked"] is False
     assert page["meanings"] == {"అమ్మ": "mother", "కథ": "tale"}
@@ -591,3 +595,68 @@ def test_a_sign_is_not_called_a_story():
     assert all(words in PROMPT for words in FOR_A_SIGN)
     assert "story" not in prompt_for("అమ్మ", "Telugu", sign=True)
     assert prompt_for("అమ్మ", "Telugu") == PROMPT.format(name="Telugu", words="అమ్మ", page="అమ్మ")
+
+
+def ask_gooba(**body):
+    return client.post("/api/ask", json={"question": "Who is Ravi?"} | body)
+
+
+def test_the_owl_answers_from_the_page(monkeypatch):
+    seen = []
+    monkeypatch.setattr(
+        sarvam,
+        "chat",
+        lambda system, question: seen.append((system, question)) or "**A boy**\nwho reads. ",
+    )
+    monkeypatch.setitem(main.LIMITS, "questions", (9, 9, 9))
+    page = {
+        "title": "Grandmother’s letter",
+        "text": "రవికి తెలుగు బాగా వచ్చు.",
+        "translation": "Ravi knows Telugu well.",
+    }
+    r = ask_gooba(**page)
+    assert (r.status_code, r.json()) == (200, {"answer": "A boy who reads."})
+    assert "Ravi knows Telugu well." in seen[0][0] and seen[0][1] == "Who is Ravi?"
+    assert ask_gooba().status_code == 200
+    assert "The home page." in seen[1][0]
+
+
+@pytest.mark.parametrize(
+    "reply, shown", [(f"It’s free. {owl.HELP}", "It’s free."), (owl.HELP, owl.HELP)]
+)
+def test_the_owl_says_what_it_helps_with_only_when_it_has_no_answer(monkeypatch, reply, shown):
+    monkeypatch.setattr(sarvam, "chat", lambda *_: reply)
+    assert owl.answer("Is this free?", {}) == shown
+
+
+def test_the_owl_turns_down_long_empty_and_too_many_questions(monkeypatch):
+    monkeypatch.setattr(sarvam, "chat", lambda *_: "Yes.")
+    monkeypatch.setitem(main.LIMITS, "questions", (9, 9, 1))
+    monkeypatch.setattr(counts, "used", {})
+    assert ask_gooba(question="  ").status_code == 422
+    assert ask_gooba(question="a" * 201).status_code == 422
+    assert ask_gooba(text="క", meanings={"క": "x" * 12_000}).status_code == 422
+    assert [ask_gooba().status_code for _ in range(2)] == [200, 429]
+
+
+def test_the_owl_says_so_when_sarvam_is_down(monkeypatch):
+    def down(*_):
+        raise sarvam.SarvamError("empty")
+
+    monkeypatch.setattr(sarvam, "chat", down)
+    monkeypatch.setitem(main.LIMITS, "questions", (9, 9, 9))
+    assert ask_gooba().status_code == 503
+
+
+def test_meanings_are_found_however_a_dotted_letter_is_typed():
+    page = "\u0998\u09cb\u09a1\u09bc\u09be"  # ঘোড়া as the browser sends it, with a separate dot
+    reply = {"translation": "Horse", "meanings": {"\u0998\u09cb\u09dc\u09be": "horse"}}
+    assert clean(reply, page)["meanings"] == {page: "horse"}
+
+
+@pytest.mark.parametrize("text", ["ॐ नमः शिवाय", "সোঽহং রাম"])
+def test_the_server_splits_words_where_the_browser_does(text):
+    split = "import('./web/engine.js').then((e) => console.log(JSON.stringify(e.tokens(process.argv[1], process.argv[2]).filter((t) => t.isWord).map((t) => t.text))))"
+    lang = "hi-IN" if "न" in text else "bn-IN"
+    done = subprocess.run(["node", "-e", split, text, lang], capture_output=True, check=True)
+    assert words_of(text, lang) == json.loads(done.stdout)

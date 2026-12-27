@@ -1,0 +1,389 @@
+{
+  "blurb": "A thief who thinks he is clever is caught by his own ring. Retold from Vasanavikriti (1891) by Vengayil Kunhiraman Nayanar, often called the first short story in Malayalam.",
+  "level": "Medium",
+  "credit": [
+    [
+      "The original on Wikisource",
+      "https://ml.wikisource.org/wiki/വാസനാവികൃതി"
+    ]
+  ],
+  "scenes": [
+    {
+      "kind": "bus",
+      "ask": "Where is this bus going?",
+      "text": "ആലുവ",
+      "meaning": "Aluva, a city near Kochi"
+    },
+    {
+      "kind": "stall",
+      "ask": "What does this stall sell?",
+      "text": "പുട്ട്",
+      "meaning": "Puttu, steamed rolls of rice flour and coconut"
+    },
+    {
+      "kind": "billboard",
+      "ask": "What is this film called?",
+      "text": "നിലാവ്",
+      "meaning": "\"Moonlight\""
+    }
+  ],
+  "1": {
+    "translation": "My name is Ikkanda Kurup. I was a thief. There can't be another fool like me. Listen to my story.",
+    "meanings": {
+      "എന്റെ": "my",
+      "പേര്": "name",
+      "ഇക്കണ്ടക്കുറുപ്പ്": "Ikkanda Kurup, his name",
+      "ഞാൻ": "I",
+      "ഒരു": "a, one",
+      "കള്ളനായിരുന്നു": "was a thief",
+      "എന്നെപ്പോലെ": "like me",
+      "വിഡ്ഢി": "fool",
+      "വേറെ": "other",
+      "ഉണ്ടാവില്ല": "there won't be",
+      "കഥ": "story",
+      "കേൾക്കൂ": "listen to"
+    },
+    "question": {
+      "q": "What was Ikkanda Kurup?",
+      "options": [
+        "A policeman",
+        "A thief",
+        "A teacher"
+      ],
+      "answer": 1,
+      "evidence": "ഞാൻ ഒരു കള്ളനായിരുന്നു."
+    }
+  },
+  "2": {
+    "translation": "My house was at the edge of a forest. I didn't know what fear was. I studied a little. I was clever too. But what I liked was stealing.",
+    "meanings": {
+      "കാടിന്റെ": "of the forest",
+      "അരികിലായിരുന്നു": "was beside",
+      "എന്റെ": "my",
+      "വീട്": "house",
+      "എനിക്ക്": "to me",
+      "ഭയം": "fear",
+      "എന്താണെന്ന്": "what it is",
+      "അറിയില്ലായിരുന്നു": "didn't know",
+      "ഞാൻ": "I",
+      "കുറച്ചൊക്കെ": "a little",
+      "പഠിച്ചു": "studied",
+      "ബുദ്ധിയും": "cleverness too",
+      "ഉണ്ടായിരുന്നു": "was there; had",
+      "പക്ഷേ": "but",
+      "ഇഷ്ടം": "liking",
+      "മോഷണമായിരുന്നു": "was stealing"
+    },
+    "question": {
+      "q": "What did he like?",
+      "options": [
+        "Studying",
+        "Hunting",
+        "Stealing"
+      ],
+      "answer": 2,
+      "evidence": "പക്ഷേ എനിക്ക് ഇഷ്ടം മോഷണമായിരുന്നു."
+    }
+  },
+  "3": {
+    "translation": "One night I got into a wealthy house. The son of that house helped me. He gave his father a sleeping medicine in milk. I took a jewel box.",
+    "meanings": {
+      "ഒരു": "a, one",
+      "രാത്രി": "night",
+      "ഞാൻ": "I",
+      "ഐശ്വര്യമുള്ള": "wealthy",
+      "വീട്ടിൽ": "into a house",
+      "കയറി": "got into",
+      "ആ": "that",
+      "വീട്ടിലെ": "of the house",
+      "മകൻ": "son",
+      "എന്നെ": "me",
+      "സഹായിച്ചു": "helped",
+      "ഉറങ്ങാനുള്ള": "for sleeping",
+      "ഔഷധം": "medicine",
+      "അവൻ": "he",
+      "അച്ഛന്": "to his father",
+      "പാലിൽ": "in milk",
+      "കൊടുത്തു": "gave",
+      "ആഭരണപ്പെട്ടി": "jewel box",
+      "എടുത്തു": "took"
+    },
+    "question": {
+      "q": "Who helped the thief?",
+      "options": [
+        "The son of the house",
+        "A servant",
+        "A policeman"
+      ],
+      "answer": 0,
+      "evidence": "ആ വീട്ടിലെ മകൻ എന്നെ സഹായിച്ചു."
+    }
+  },
+  "4": {
+    "translation": "I gave the box to Kalyanikutty. I liked her very much. She took a ring from it and put it on my finger. The ring was a little loose. Even so, I didn't take it off.",
+    "meanings": {
+      "പെട്ടി": "box",
+      "ഞാൻ": "I",
+      "കല്യാണിക്കുട്ടിക്ക്": "to Kalyanikutty",
+      "കൊടുത്തു": "gave",
+      "എനിക്ക്": "to me; എനിക്ക് ഇഷ്ടമായിരുന്നു means \"I liked\"",
+      "അവളെ": "her",
+      "വളരെ": "very much",
+      "ഇഷ്ടമായിരുന്നു": "liked",
+      "അവൾ": "she",
+      "അതിൽനിന്ന്": "from it",
+      "ഒരു": "a, one",
+      "മോതിരം": "ring",
+      "എടുത്ത്": "taking",
+      "എന്റെ": "my",
+      "വിരലിൽ": "on my finger",
+      "ഇട്ടു": "put",
+      "കുറച്ച്": "a little",
+      "അയഞ്ഞതായിരുന്നു": "was loose",
+      "എങ്കിലും": "even so",
+      "അത്": "it",
+      "ഊരിയില്ല": "didn't take off"
+    },
+    "question": {
+      "q": "What was wrong with the ring?",
+      "options": [
+        "It was broken",
+        "It was a little loose",
+        "It was too tight"
+      ],
+      "answer": 1,
+      "evidence": "മോതിരം കുറച്ച് അയഞ്ഞതായിരുന്നു."
+    }
+  },
+  "5": {
+    "translation": "The police began to suspect me. They started an investigation. I quickly went to Madras. I decided not to steal for some time.",
+    "meanings": {
+      "പോലീസിന്": "to the police",
+      "എന്നെ": "me",
+      "സംശയമായി": "became suspicious",
+      "അവർ": "they",
+      "അന്വേഷണം": "investigation",
+      "തുടങ്ങി": "began",
+      "ഞാൻ": "I",
+      "വേഗം": "quickly",
+      "മദിരാശിക്ക്": "to Madras, now Chennai",
+      "പോയി": "went",
+      "കുറച്ചുകാലം": "for some time",
+      "മോഷണം": "stealing",
+      "വേണ്ട": "no, not wanted",
+      "എന്ന്": "that (marks what was thought or said)",
+      "നിശ്ചയിച്ചു": "decided"
+    },
+    "question": {
+      "q": "Why did he go to Madras?",
+      "options": [
+        "To see Kalyanikutty",
+        "To sell the ring",
+        "Because the police suspected him"
+      ],
+      "answer": 2,
+      "evidence": "പോലീസിന് എന്നെ സംശയമായി."
+    }
+  },
+  "6": {
+    "translation": "One day I saw a big crowd in a shop. A man was standing there with his mouth open. When I saw his face, I forgot my decision. I slowly put my hand in his pocket. I got a notebook.",
+    "meanings": {
+      "ഒരു": "a, one",
+      "ദിവസം": "day",
+      "കടയിൽ": "in a shop",
+      "വലിയ": "big",
+      "തിരക്ക്": "crowd",
+      "കണ്ടു": "saw",
+      "അവിടെ": "there",
+      "ഒരാൾ": "a man",
+      "വായും": "his mouth",
+      "തുറന്ന്": "open",
+      "നിൽക്കുന്നു": "is standing",
+      "അയാളുടെ": "his",
+      "മുഖം": "face",
+      "കണ്ടപ്പോൾ": "when I saw",
+      "ഞാൻ": "I",
+      "എന്റെ": "my",
+      "നിശ്ചയം": "decision",
+      "മറന്നു": "forgot",
+      "പതുക്കെ": "slowly",
+      "പോക്കറ്റിൽ": "in the pocket",
+      "കൈയിട്ടു": "put my hand in",
+      "നോട്ടുപുസ്തകം": "notebook",
+      "കിട്ടി": "got"
+    },
+    "question": {
+      "q": "What did he take from the man's pocket?",
+      "options": [
+        "A notebook",
+        "A ring",
+        "Some money"
+      ],
+      "answer": 0,
+      "evidence": "ഒരു നോട്ടുപുസ്തകം കിട്ടി."
+    }
+  },
+  "7": {
+    "translation": "At night I dreamt of Kalyanikutty and woke up. I looked at my finger. The ring wasn't there! Where had it gone? I didn't remember. In the morning I searched all the roads I had walked. It was no use.",
+    "meanings": {
+      "രാത്രി": "night",
+      "കല്യാണിക്കുട്ടിയെ": "Kalyanikutty",
+      "സ്വപ്നം": "dream",
+      "കണ്ട്": "seeing",
+      "ഞാൻ": "I",
+      "ഉണർന്നു": "woke up",
+      "വിരലിൽ": "on my finger",
+      "നോക്കി": "looked",
+      "മോതിരം": "ring",
+      "ഇല്ല": "is not there",
+      "എവിടെ": "where",
+      "പോയി": "went, had gone",
+      "ഓർമ്മയില്ല": "I don't remember",
+      "രാവിലെ": "in the morning",
+      "നടന്ന": "that I had walked",
+      "വഴികളിലെല്ലാം": "on all the roads",
+      "ഒരു": "a, one",
+      "ഫലവും": "result, use",
+      "ഉണ്ടായില്ല": "there was not"
+    },
+    "question": {
+      "q": "What did he find out when he woke up?",
+      "options": [
+        "The notebook was gone",
+        "The ring was gone",
+        "Kalyanikutty had come"
+      ],
+      "answer": 1,
+      "evidence": "മോതിരം ഇല്ല!"
+    }
+  },
+  "8": {
+    "translation": "In the end, without thinking, I went to the police station and made a complaint. In the afternoon a policeman came to my room. My ring was in his hand.",
+    "meanings": {
+      "ഒടുവിൽ": "in the end",
+      "ബുദ്ധിയില്ലാതെ": "without thinking, foolishly",
+      "ഞാൻ": "I",
+      "പോലീസ്": "police",
+      "സ്റ്റേഷനിൽ": "to the station",
+      "പോയി": "going",
+      "പരാതി": "complaint",
+      "കൊടുത്തു": "gave",
+      "ഉച്ച": "noon; ഉച്ച കഴിഞ്ഞ് means \"in the afternoon\"",
+      "കഴിഞ്ഞ്": "after",
+      "ഒരു": "a, one",
+      "പോലീസുകാരൻ": "policeman",
+      "എന്റെ": "my",
+      "മുറിയിൽ": "to my room",
+      "വന്നു": "came",
+      "അയാളുടെ": "his",
+      "കൈയിൽ": "in the hand",
+      "മോതിരം": "ring",
+      "ഉണ്ടായിരുന്നു": "was there; had"
+    },
+    "question": {
+      "q": "What did the policeman have in his hand?",
+      "options": [
+        "The ring",
+        "The notebook",
+        "A letter"
+      ],
+      "answer": 0,
+      "evidence": "അയാളുടെ കൈയിൽ എന്റെ മോതിരം ഉണ്ടായിരുന്നു."
+    }
+  },
+  "9": {
+    "translation": "I was overjoyed. I took out five rupees to give as a reward. \"Do you know how I got this ring?\" he asked, curious. I stood like a pillar.",
+    "meanings": {
+      "എനിക്ക്": "to me",
+      "ഏറെ": "much",
+      "സന്തോഷമായി": "became happy",
+      "സമ്മാനം": "reward, gift",
+      "കൊടുക്കാൻ": "to give",
+      "ഞാൻ": "I",
+      "അഞ്ച്": "five",
+      "രൂപ": "rupees",
+      "എടുത്തു": "took out",
+      "ഈ": "this",
+      "മോതിരം": "ring",
+      "എങ്ങനെ": "how",
+      "കിട്ടി": "was got; എനിക്ക് കിട്ടി means \"I got\"",
+      "എന്ന്": "that (marks what was thought or said)",
+      "അറിയാമോ": "do you know?",
+      "അയാൾ": "he",
+      "കൗതുകത്തോടെ": "with curiosity",
+      "ചോദിച്ചു": "asked",
+      "ഒരു": "a, one",
+      "തൂണുപോലെ": "like a pillar",
+      "നിന്നു": "stood"
+    },
+    "question": {
+      "q": "What did he want to give the policeman?",
+      "options": [
+        "The notebook",
+        "Five rupees",
+        "A cup of tea"
+      ],
+      "answer": 1,
+      "evidence": "സമ്മാനം കൊടുക്കാൻ ഞാൻ അഞ്ച് രൂപ എടുത്തു."
+    }
+  },
+  "10": {
+    "translation": "He searched me. The notebook was in my pocket. For my foolishness I got six months in prison.",
+    "meanings": {
+      "അയാൾ": "he",
+      "എന്റെ": "my",
+      "ദേഹം": "body",
+      "പരിശോധിച്ചു": "searched",
+      "ആ": "that",
+      "നോട്ടുപുസ്തകം": "notebook",
+      "പോക്കറ്റിൽ": "in the pocket",
+      "ഉണ്ടായിരുന്നു": "was there; had",
+      "വിഡ്ഢിത്തത്തിന്": "for my foolishness",
+      "ആറ്": "six",
+      "മാസം": "months",
+      "ജയിൽശിക്ഷ": "prison sentence",
+      "കിട്ടി": "got"
+    },
+    "question": {
+      "q": "What did the policeman find on him?",
+      "options": [
+        "The notebook",
+        "The jewel box",
+        "Nothing"
+      ],
+      "answer": 0,
+      "evidence": "ആ നോട്ടുപുസ്തകം എന്റെ പോക്കറ്റിൽ ഉണ്ടായിരുന്നു."
+    }
+  },
+  "11": {
+    "translation": "Now I'm out of prison. Everyone says stealing is bad. From now on I won't be foolish. Let me try changing my line of work.",
+    "meanings": {
+      "ഇപ്പോൾ": "now",
+      "ഞാൻ": "I",
+      "ജയിലിൽനിന്ന്": "from prison",
+      "പുറത്ത്": "out",
+      "വന്നു": "came",
+      "മോഷണം": "stealing",
+      "ചീത്തയാണെന്ന്": "that it is bad",
+      "എല്ലാവരും": "everyone",
+      "പറയുന്നു": "says",
+      "ഇനി": "from now on",
+      "വിഡ്ഢിത്തം": "foolishness",
+      "കാണിക്കില്ല": "won't show, won't do",
+      "എന്റെ": "my",
+      "തൊഴിൽ": "line of work",
+      "ഒന്ന്": "once; just",
+      "മാറ്റിനോക്കട്ടെ": "let me try changing"
+    },
+    "question": {
+      "q": "What will he do now?",
+      "options": [
+        "Steal again",
+        "Go back to Madras",
+        "Try another line of work"
+      ],
+      "answer": 2,
+      "evidence": "എന്റെ തൊഴിൽ ഒന്ന് മാറ്റിനോക്കട്ടെ."
+    }
+  }
+}

@@ -1,0 +1,281 @@
+{
+  "blurb": "A monkey shares his jamun with a crocodile, until the crocodile’s wife wants something else to eat. An old tale from the Panchatantra, in our own words.",
+  "level": "Easy",
+  "scenes": [
+    {
+      "kind": "bus",
+      "ask": "Where is this bus going?",
+      "text": "ବରଗଡ଼",
+      "meaning": "Bargarh, a town in western Odisha"
+    },
+    {
+      "kind": "stall",
+      "ask": "What does this stall sell?",
+      "text": "ମାଛ",
+      "meaning": "Fish"
+    },
+    {
+      "kind": "billboard",
+      "ask": "What is this film called?",
+      "text": "ସାଥୀ",
+      "meaning": "\"Companion\""
+    }
+  ],
+  "1": {
+    "translation": "There was a jamun tree on the river bank. A monkey lived in that tree. Every day he ate sweet jamuns.",
+    "meanings": {
+      "ନଈ": "river",
+      "କୂଳରେ": "on the bank",
+      "ଗୋଟିଏ": "one, a",
+      "ଜାମୁ": "jamun, a dark purple fruit",
+      "ଗଛ": "tree",
+      "ଥିଲା": "was, had",
+      "ସେହି": "that same",
+      "ଗଛରେ": "in the tree",
+      "ମାଙ୍କଡ଼": "monkey",
+      "ରହୁଥିଲା": "lived",
+      "ସେ": "he, she, that",
+      "ପ୍ରତିଦିନ": "every day",
+      "ମିଠା": "sweet",
+      "ଖାଉଥିଲା": "was eating, used to eat"
+    },
+    "question": {
+      "q": "What did the monkey eat every day?",
+      "options": [
+        "Mangoes",
+        "Jamuns",
+        "Bananas"
+      ],
+      "answer": 1,
+      "evidence": "ସେ ପ୍ରତିଦିନ ମିଠା ଜାମୁ ଖାଉଥିଲା।"
+    }
+  },
+  "2": {
+    "translation": "One day a crocodile came to the foot of the tree. \"I'm very hungry,\" said the crocodile. The monkey gave him jamuns. The two became friends.",
+    "meanings": {
+      "ଦିନେ": "one day",
+      "ଗୋଟିଏ": "one, a",
+      "କୁମ୍ଭୀର": "crocodile",
+      "ଗଛ": "tree",
+      "ତଳକୁ": "to the foot of, down to",
+      "ଆସିଲା": "came",
+      "ମୋତେ": "to me",
+      "ବଡ଼": "big",
+      "ଭୋକ": "hunger",
+      "ଲାଗୁଛି": "is felt; ଭୋକ ଲାଗୁଛି means \"I'm hungry\"",
+      "କହିଲା": "said",
+      "ମାଙ୍କଡ଼": "monkey",
+      "ତାକୁ": "it, to him, to her",
+      "ଜାମୁ": "jamun, a dark purple fruit",
+      "ଦେଲା": "gave",
+      "ଦୁହେଁ": "both",
+      "ସାଙ୍ଗ": "friend, friends",
+      "ହେଲେ": "became, when (you) become"
+    },
+    "question": {
+      "q": "Why did the monkey give him jamuns?",
+      "options": [
+        "He was hungry",
+        "He paid for them",
+        "He was angry"
+      ],
+      "answer": 0,
+      "evidence": "ମୋତେ ବଡ଼ ଭୋକ ଲାଗୁଛି"
+    }
+  },
+  "3": {
+    "translation": "The crocodile came every day. One day he took some jamuns home. His wife ate them and was happy.",
+    "meanings": {
+      "କୁମ୍ଭୀର": "crocodile",
+      "ସବୁଦିନ": "every day",
+      "ଆସିଲା": "came",
+      "ଦିନେ": "one day",
+      "ସେ": "he, she, that",
+      "କିଛି": "some, a few",
+      "ଜାମୁ": "jamun, a dark purple fruit",
+      "ଘରକୁ": "home, to the house",
+      "ନେଲା": "took",
+      "ତା": "his",
+      "ସ୍ତ୍ରୀ": "wife",
+      "ଖାଇ": "eating, having eaten",
+      "ଖୁସି": "happy",
+      "ହେଲା": "became"
+    },
+    "question": {
+      "q": "Who ate the jamuns at home?",
+      "options": [
+        "The crocodile's wife",
+        "The crocodile's mother",
+        "Nobody"
+      ],
+      "answer": 0,
+      "evidence": "ତା ସ୍ତ୍ରୀ ଜାମୁ ଖାଇ ଖୁସି ହେଲା।"
+    }
+  },
+  "4": {
+    "translation": "His wife said, \"The monkey eats such sweet fruit every day. How sweet his heart must be! I will eat that heart.\"",
+    "meanings": {
+      "ସ୍ତ୍ରୀ": "wife",
+      "କହିଲା": "said",
+      "ମାଙ୍କଡ଼": "monkey",
+      "ସବୁଦିନ": "every day",
+      "ଏତେ": "so much, such",
+      "ମିଠା": "sweet",
+      "ଫଳ": "fruit",
+      "ଖାଏ": "eats",
+      "ତାର": "his",
+      "ହୃଦୟ": "heart",
+      "କେତେ": "how much, how",
+      "ହୋଇଥିବ": "must be",
+      "ମୁଁ": "I",
+      "ସେହି": "that same",
+      "ଖାଇବି": "will eat"
+    },
+    "question": {
+      "q": "What did the wife want to eat?",
+      "options": [
+        "More jamuns",
+        "The monkey's heart",
+        "Fish"
+      ],
+      "answer": 1,
+      "evidence": "ମୁଁ ସେହି ହୃଦୟ ଖାଇବି।"
+    }
+  },
+  "5": {
+    "translation": "The crocodile went sadly to the river bank. \"Friend, there is a feast at my house today. Sit on my back,\" he said. The monkey leapt down and sat on his back.",
+    "meanings": {
+      "କୁମ୍ଭୀର": "crocodile",
+      "ଦୁଃଖରେ": "sadly",
+      "ନଈ": "river",
+      "କୂଳକୁ": "to the bank",
+      "ଗଲା": "went",
+      "ସାଙ୍ଗ": "friend, friends",
+      "ଆଜି": "today",
+      "ମୋ": "my",
+      "ଘରେ": "at home, in the house",
+      "ଭୋଜି": "feast",
+      "ଅଛି": "is, are",
+      "ପିଠିରେ": "on the back",
+      "ବସ": "sit (asking someone to)",
+      "ସେ": "he, she, that",
+      "କହିଲା": "said",
+      "ମାଙ୍କଡ଼": "monkey",
+      "ଡେଇଁପଡ଼ି": "leaping",
+      "ବସିଲା": "sat"
+    },
+    "question": {
+      "q": "What did the crocodile say there was at his house?",
+      "options": [
+        "A feast",
+        "A wedding",
+        "A tree"
+      ],
+      "answer": 0,
+      "evidence": "ଆଜି ମୋ ଘରେ ଭୋଜି ଅଛି।"
+    }
+  },
+  "6": {
+    "translation": "In the middle of the river the crocodile told the truth. \"My wife wants to eat your heart.\" The monkey got scared. But he quickly thought of a way out.",
+    "meanings": {
+      "ନଈ": "river",
+      "ମଝିରେ": "in the middle",
+      "କୁମ୍ଭୀର": "crocodile",
+      "ସତ": "true",
+      "କଥା": "talk, story, matter",
+      "କହିଲା": "said",
+      "ମୋ": "my",
+      "ସ୍ତ୍ରୀ": "wife",
+      "ତୁମ": "your",
+      "ହୃଦୟ": "heart",
+      "ଖାଇବାକୁ": "to eat",
+      "ଚାହେଁ": "wants",
+      "ମାଙ୍କଡ଼": "monkey",
+      "ଡରିଗଲା": "got scared",
+      "କିନ୍ତୁ": "but",
+      "ସେ": "he, she, that",
+      "ଶୀଘ୍ର": "quickly",
+      "ଗୋଟିଏ": "one, a",
+      "ଉପାୟ": "way out, idea",
+      "ଭାବିଲା": "thought"
+    },
+    "question": {
+      "q": "Where did the crocodile tell the truth?",
+      "options": [
+        "At his house",
+        "In the middle of the river",
+        "Under the tree"
+      ],
+      "answer": 1,
+      "evidence": "ନଈ ମଝିରେ କୁମ୍ଭୀର ସତ କଥା କହିଲା।"
+    }
+  },
+  "7": {
+    "translation": "\"Oh, friend, why didn't you tell me before?\" laughed the monkey. \"I left my heart in the tree. Come on, let's go back.\"",
+    "meanings": {
+      "ଆରେ": "oh, hey",
+      "ସାଙ୍ଗ": "friend, friends",
+      "ଆଗରୁ": "before, earlier",
+      "କହିଲ": "told",
+      "ନାହିଁ": "not",
+      "କାହିଁକି": "why",
+      "ମାଙ୍କଡ଼": "monkey",
+      "ହସିଲା": "laughed",
+      "ମୁଁ": "I",
+      "ମୋ": "my",
+      "ହୃଦୟ": "heart",
+      "ଗଛରେ": "in the tree",
+      "ରଖି": "keeping; ରଖି ଆସିଛି means \"have left behind\"",
+      "ଆସିଛି": "have come",
+      "ଚାଲ": "come on",
+      "ଫେରିଯିବା": "let's go back"
+    },
+    "question": {
+      "q": "Where did the monkey say his heart was?",
+      "options": [
+        "In the river",
+        "In the tree",
+        "At the crocodile's house"
+      ],
+      "answer": 1,
+      "evidence": "ମୁଁ ମୋ ହୃଦୟ ଗଛରେ ରଖି ଆସିଛି।"
+    }
+  },
+  "8": {
+    "translation": "The crocodile went back to the bank. In one leap the monkey climbed up the tree. \"Silly crocodile! Does anyone keep a heart in a tree?\" he said. \"You won't get any more jamuns now.\"",
+    "meanings": {
+      "କୁମ୍ଭୀର": "crocodile",
+      "କୂଳକୁ": "to the bank",
+      "ଫେରିଲା": "returned",
+      "ମାଙ୍କଡ଼": "monkey",
+      "ଏକ": "one",
+      "ଡିଆଁରେ": "in a leap",
+      "ଗଛ": "tree",
+      "ଉପରକୁ": "up to the top",
+      "ଚଢ଼ିଗଲା": "climbed up",
+      "ବୋକା": "silly, stupid",
+      "ହୃଦୟ": "heart",
+      "କେହି": "anyone",
+      "ଗଛରେ": "in the tree",
+      "ରଖେ": "keeps",
+      "ସେ": "he, she, that",
+      "କହିଲା": "said",
+      "ଏବେ": "now",
+      "ଆଉ": "more, any more",
+      "ଜାମୁ": "jamun, a dark purple fruit",
+      "ମିଳିବ": "will be had",
+      "ନାହିଁ": "not",
+      "କି": "marks a yes or no question"
+    },
+    "question": {
+      "q": "What will the crocodile not get any more?",
+      "options": [
+        "Fish",
+        "Jamuns",
+        "A ride"
+      ],
+      "answer": 1,
+      "evidence": "ଏବେ ଆଉ ଜାମୁ ମିଳିବ ନାହିଁ।"
+    }
+  }
+}

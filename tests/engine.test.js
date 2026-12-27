@@ -103,9 +103,67 @@ test('spells Kannada in English letters', () => {
   for (const [w, want] of Object.entries(cases)) eq(romanise(w, 'kn-IN').join(''), want)
 })
 
-test('every language has three books, in the agreed order', () => {
+test('spells Malayalam in English letters', () => {
+  const cases = {
+    അമ്മ: 'amma', കത്ത്: 'katthu', വീട്: 'veedu', വീട്ടിൽ: 'veettil', കാറ്റ്: 'kaattu', എന്റെ: 'ente', എൻറെ: 'ente', ഞാൻ: 'njaan', കുഞ്ഞ്: 'kunju',
+    മുത്തശ്ശി: 'mutthasshi', രണ്ട്: 'randu', നിങ്ങൾ: 'ningal', പഞ്ചസാര: 'panchasaara', തങ്കം: 'thankam', മഴ: 'mazha', ടീച്ചർ: 'teecchar',
+    സ്റ്റേഷൻ: 'steshan', പാഠം: 'paadam', അതു്: 'athu', ബസ്: 'bas', 'ഞാന്\u200d': 'njaan', കൗതുകം: 'kauthukam',
+  }
+  for (const [w, want] of Object.entries(cases)) eq(romanise(w, 'ml-IN').join(''), want)
+  eq(splitWord('അവർ', 'ml-IN'), ['അ', 'വ', 'ർ'])
+  eq(scriptOf('ഞാൻ ഒരു കഥ വായിച്ചു.', 'hi-IN'), 'ml-IN')
+})
+
+test('spells Gujarati in English letters', () => {
+  const cases = { ઘર: 'ghar', બકરી: 'bakree', ચોપડી: 'chopdee', આંખો: 'aankho', રવિએ: 'raviye', જ્ઞાન: 'gnaan', ઋતુ: 'rutu', મિત્ર: 'mitra', ઔષધ: 'aushadh', ફૂલ: 'fool' }
+  for (const [w, want] of Object.entries(cases)) eq(romanise(w, 'gu-IN').join(''), want)
+  eq(scriptOf('એક હતો ચકો.', 'hi-IN'), 'gu-IN')
+})
+
+test('spells Odia in English letters', () => {
+  const cases = { ଘର: 'ghara', ଓଡ଼ିଆ: 'odiaa', ପଢ଼ିବା: 'padhibaa', ଏବଂ: 'ebang', ଅକ୍ଷର: 'akhyara', ମାଙ୍କଡ଼: 'maankada', ପଞ୍ଚମୀ: 'panchamee', ସ୍ୱର: 'swara', ଗାଁ: 'gaan', ସ୍କୁଲ: 'skul' }
+  for (const [w, want] of Object.entries(cases)) eq(romanise(w.normalize('NFC'), 'or-IN').join(''), want)
+  eq(splitWord('ୱ', 'or-IN'), ['ୱ'])
+  eq(scriptOf('ଗୋଟିଏ ଗାଁ ଥିଲା।', 'hi-IN'), 'or-IN')
+})
+
+test('spells Bengali the way it is said', () => {
+  const cases = {
+    ঘর: 'ghor', বাংলা: 'baanglaa', কলকাতা: 'kolkaataa', গল্প: 'golpo', বন্ধু: 'bondhu', বাড়ি: 'baari', মেয়ে: 'meye', খাওয়া: 'khaaowaa',
+    সত্য: 'shotto', বিশ্ব: 'bissho', স্বর: 'shor', শিক্ষা: 'shikkhaa', জ্ঞান: 'gaen', ব্যাঙ: 'baeng', সন্ধ্যা: 'shondhaa', সকাল: 'shokaal', হঠাৎ: 'hothaat', রাস্তা: 'raastaa',
+    দেখল: 'dekhlo', করব: 'korbo', ছিল: 'chhilo', উঠল: 'uthlo', সকল: 'shokol', পাগল: 'paagol', আষাঢ়: 'aashaarho',
+  }
+  for (const [w, want] of Object.entries(cases)) eq(romanise(w.normalize('NFC'), 'bn-IN').join(''), want)
+  eq(splitWord('হঠাৎ', 'bn-IN'), ['হ', 'ঠা', 'ৎ'])
+  eq(scriptOf('এক ছিল পাখি।', 'hi-IN'), 'bn-IN')
+})
+
+test('the books of a language read in order teach at least nine in ten of its letters', () => {
+  const missed = {
+    'te-IN': 'ఙఝఞఱ', 'kn-IN': 'ಙಝಱ', 'ta-IN': '', 'hi-IN': 'ङऑ', 'mr-IN': 'ङञ', 'pa-IN': 'ਙਞਲ਼',
+    'ml-IN': 'ഝഋഔ', 'gu-IN': 'ઙઍઑ', 'or-IN': 'ଢୱ', 'bn-IN': 'ঈঊ',
+  }
+  eq(Object.keys(missed), ORDER)
+  const books = JSON.parse(readFileSync(new URL('../web/books/index.json', import.meta.url), 'utf8'))
+  for (const [lang, left] of Object.entries(missed)) {
+    const known = new Set()
+    for (const id of books.filter((b) => b.startsWith(lang.slice(0, 2)))) {
+      const { pages } = JSON.parse(readFileSync(new URL(`../web/books/${id}/book.json`, import.meta.url), 'utf8'))
+      for (const p of pages) for (const s of nextSigns(p.text, known, lang)) known.add(s)
+    }
+    const { base, consonants, vowels } = LANGS[lang]
+    // Marathi shares Hindi's table, but the dotted letters (क़, ज़, ड़) aren't in its alphabet.
+    const letters = [...Object.keys(consonants), ...Object.keys(vowels)].filter((c) => lang !== 'mr-IN' || !c.normalize('NFD').includes('़') || c === 'ऱ')
+    // A letter met only as part of a joined one counts, as ઞ in જ્ઞ.
+    const missing = letters.filter((c) => !known.has(c) && !known.has(String.fromCharCode(base + 0x4d) + c))
+    eq(missing.join(''), left)
+    ok(missing.length <= letters.length / 10, lang)
+  }
+})
+
+test('every language has its books, in the agreed order', () => {
   const ids = JSON.parse(readFileSync(new URL('../web/books/index.json', import.meta.url), 'utf8'))
-  eq(ids.map((id) => id.slice(0, 2)), ORDER.flatMap((l) => Array(3).fill(l.slice(0, 2))))
+  eq(ids.map((id) => id.slice(0, 2)), ORDER.flatMap((l, i) => Array(i < 6 ? 4 : 3).fill(l.slice(0, 2))))
   eq([...ORDER].sort(), Object.keys(LANGS).sort())
 })
 
@@ -213,7 +271,7 @@ test('forgotten letters come back on any page that uses them', () => {
 })
 
 test('every sign uses only letters its story taught, in words the story never used', () => {
-  for (const [id, signs] of [['te-sample', 4], ['hi-sample', 4], ['kn-sample', 4], ['mr-sample', 4], ['hi-tokri', 3], ['hi-kuan', 3], ['kn-railu', 3], ['pa-sample', 4], ['ta-sample', 4], ['pa-kaan', 3], ['ta-kakkai', 3], ['ta-konangi', 3], ['mr-suruvat', 3], ['mr-isap', 3], ['pa-billi', 3], ['te-chepalu', 3]]) {
+  for (const [id, signs] of [['te-sample', 4], ['hi-sample', 4], ['kn-sample', 4], ['mr-sample', 4], ['hi-tokri', 3], ['hi-kuan', 3], ['kn-railu', 3], ['pa-sample', 4], ['ta-sample', 4], ['pa-kaan', 3], ['ta-kakkai', 3], ['ta-konangi', 3], ['mr-suruvat', 3], ['mr-isap', 3], ['pa-billi', 3], ['te-chepalu', 3], ['ml-sample', 4], ['ml-mannankatta', 3], ['ml-mothiram', 3], ['gu-sample', 4], ['gu-chako', 3], ['gu-unt', 3], ['or-sample', 4], ['or-mankada', 3], ['or-rebati', 3], ['bn-sample', 4], ['bn-tuntuni', 3], ['bn-tota', 3], ['te-hamsalu', 3], ['kn-rushi', 3], ['ta-avvai', 3], ['hi-dhol', 3], ['mr-chhatri', 3], ['pa-uth', 3]]) {
     const book = JSON.parse(readFileSync(new URL(`../web/books/${id}/book.json`, import.meta.url), 'utf8'))
     const known = new Set()
     for (const p of book.pages) for (const s of nextSigns(p.text, known, book.lang)) known.add(s)
@@ -350,4 +408,28 @@ test('Marathi drops the “a” after an n sound and has a letter for “app”'
   eq(romanise('चांगली', 'mr-IN').join(''), 'chaanglee')
   eq(romanise('ॲप', 'mr-IN').join(''), 'ap')
   eq(romanise('कॅमेरा', 'mr-IN').join(''), 'kameraa')
+})
+
+test('letters that sound the same are never rival answers', () => {
+  const pairs = [['bn-IN', 'সে', 'শ'], ['bn-IN', 'ন', 'ণ'], ['bn-IN', 'জ', 'য'], ['or-IN', 'ଜ', 'ଯ']]
+  for (const [lang, syllable, twin] of pairs) {
+    const met = new Set([...signsOf(syllable, lang), twin])
+    const [item] = makeQuiz(syllable, met, [signsOf(syllable, lang)[0]], lang, () => 0)
+    eq(new Set(item.options.map((o) => o.roman)).size, item.options.length, `${syllable} and ${twin}`)
+  }
+  // ই and ঈ are spelled “i” and “ee”, and said the same.
+  const [ki] = makeQuiz('কি', new Set(['ক', 'ি', 'ী']), ['ি'], 'bn-IN', () => 0)
+  ok(!ki.options.some((o) => o.roman === 'kee'))
+})
+
+test('a letter that never takes a vowel has no other shapes', () => {
+  eq(alphabet(['ർ', 'ാ', 'ം', '്'], 'ml-IN').find((l) => l.sign === 'ർ').forms, [])
+  eq(alphabet(['ৎ', 'া'], 'bn-IN').find((l) => l.sign === 'ৎ').forms, [])
+})
+
+test('loanwords and names in the new languages are spelled as they are said', () => {
+  eq(romanise('র‍্যালি', 'bn-IN').join(''), 'raeli')
+  eq(romanise('কার্য', 'bn-IN').join(''), 'kaarjo')
+  eq(romanise('ગાંધીનગર', 'gu-IN').join(''), 'gaandheenagar')
+  ok(saidIt('കോഫി ഹൗസ്', 'കോഫി ഹൌസ്', 'ml-IN'))
 })

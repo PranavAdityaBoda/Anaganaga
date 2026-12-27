@@ -1,0 +1,489 @@
+{
+ "id": "ml-mannankatta",
+ "title": "മണ്ണാങ്കട്ടയും കരിയിലയും",
+ "lang": "ml-IN",
+ "kind": "builtin",
+ "pages": [
+  {
+   "text": "ഒരിടത്ത് ഒരു മണ്ണാങ്കട്ടയും ഒരു കരിയിലയും ഉണ്ടായിരുന്നു. അവർ നല്ല കൂട്ടുകാരായിരുന്നു.",
+   "translation": "Once there was a clod of earth and a dry leaf. They were good friends.",
+   "meanings": {
+    "ഒരിടത്ത്": "in a certain place",
+    "ഒരു": "a, one",
+    "മണ്ണാങ്കട്ടയും": "a clod of earth, and",
+    "കരിയിലയും": "and a dry leaf",
+    "ഉണ്ടായിരുന്നു": "there were",
+    "അവർ": "they",
+    "നല്ല": "good",
+    "കൂട്ടുകാരായിരുന്നു": "were friends"
+   },
+   "question": {
+    "q": "Who were the two friends?",
+    "options": [
+     "A king and a minister",
+     "A clod of earth and a dry leaf",
+     "A crow and a fox"
+    ],
+    "answer": 1,
+    "evidence": "ഒരിടത്ത് ഒരു മണ്ണാങ്കട്ടയും ഒരു കരിയിലയും ഉണ്ടായിരുന്നു."
+   },
+   "read": {
+    "clip": "a56495c5af52f3a7.mp3",
+    "starts": [
+     0.07,
+     0.72,
+     0.89,
+     1.78,
+     1.99,
+     2.53,
+     3.56,
+     3.84,
+     4.17
+    ]
+   }
+  },
+  {
+   "text": "ഒരു ദിവസം മണ്ണാങ്കട്ട പറഞ്ഞു, “നമുക്ക് കാശിക്ക് പോകാം.”\n“ശരി, പോകാം,” കരിയില പറഞ്ഞു.\nഅവർ യാത്ര തുടങ്ങി.",
+   "translation": "One day the clod said, “Let’s go to Kashi.” “All right, let’s go,” said the leaf. They set out.",
+   "meanings": {
+    "ഒരു": "a, one",
+    "ദിവസം": "day",
+    "മണ്ണാങ്കട്ട": "clod of earth",
+    "പറഞ്ഞു": "said",
+    "നമുക്ക്": "to us; നമുക്ക് പോകാം means “let’s go”",
+    "കാശിക്ക്": "to Kashi, the holy city",
+    "പോകാം": "let’s go",
+    "ശരി": "all right",
+    "കരിയില": "dry leaf",
+    "അവർ": "they",
+    "യാത്ര": "journey",
+    "തുടങ്ങി": "began"
+   },
+   "question": {
+    "q": "Where did the two decide to go?",
+    "options": [
+     "To the market",
+     "To the sea",
+     "To Kashi"
+    ],
+    "answer": 2,
+    "evidence": "നമുക്ക് കാശിക്ക് പോകാം."
+   },
+   "read": {
+    "clip": "678d244b16ac30ea.mp3",
+    "starts": [
+     0.1,
+     0.33,
+     1.03,
+     1.64,
+     2.38,
+     2.75,
+     3.24,
+     4.16,
+     4.77,
+     5.47,
+     5.89,
+     6.82,
+     7.08,
+     7.49
+    ]
+   }
+  },
+  {
+   "text": "കാടും പുഴയും കടന്ന് അവർ നടന്നു. വഴിയിൽ അവർ പാട്ട് പാടി, കഥകൾ പറഞ്ഞു.",
+   "translation": "They walked on, crossing forests and rivers. On the way they sang songs and told stories.",
+   "meanings": {
+    "കാടും": "forest, and",
+    "പുഴയും": "and river",
+    "കടന്ന്": "crossing",
+    "അവർ": "they",
+    "നടന്നു": "walked",
+    "വഴിയിൽ": "on the way",
+    "പാട്ട്": "song",
+    "പാടി": "sang",
+    "കഥകൾ": "stories",
+    "പറഞ്ഞു": "told"
+   },
+   "question": {
+    "q": "What did they do on the way?",
+    "options": [
+     "They sang and told stories",
+     "They slept under a tree",
+     "They quarrelled"
+    ],
+    "answer": 0,
+    "evidence": "വഴിയിൽ അവർ പാട്ട് പാടി, കഥകൾ പറഞ്ഞു."
+   },
+   "read": {
+    "clip": "c0bd920ed672fe0a.mp3",
+    "starts": [
+     0.08,
+     0.56,
+     0.99,
+     1.62,
+     1.86,
+     2.52,
+     3.23,
+     3.52,
+     4.01,
+     4.46,
+     4.84
+    ]
+   }
+  },
+  {
+   "text": "പെട്ടെന്ന് വലിയ കാറ്റ് വീശി.\n“അയ്യോ, ഞാൻ പറന്നുപോകും!” കരിയില പറഞ്ഞു.\n“പേടിക്കേണ്ട, ഞാനുണ്ട്,” മണ്ണാങ്കട്ട പറഞ്ഞു.\nമണ്ണാങ്കട്ട കരിയിലയുടെ മുകളിൽ കയറി ഇരുന്നു. കരിയില പറന്നുപോയില്ല.",
+   "translation": "Suddenly a strong wind blew. “Oh no, I’ll fly away!” said the leaf. “Don’t be afraid, I’m here,” said the clod. The clod climbed on top of the leaf and sat there. The leaf didn’t fly away.",
+   "meanings": {
+    "പെട്ടെന്ന്": "suddenly",
+    "വലിയ": "big",
+    "കാറ്റ്": "wind",
+    "വീശി": "blew",
+    "അയ്യോ": "oh no!",
+    "ഞാൻ": "I",
+    "പറന്നുപോകും": "will fly away",
+    "കരിയില": "dry leaf",
+    "പറഞ്ഞു": "said",
+    "പേടിക്കേണ്ട": "don’t be afraid",
+    "ഞാനുണ്ട്": "I am here",
+    "മണ്ണാങ്കട്ട": "clod of earth",
+    "കരിയിലയുടെ": "of the leaf",
+    "മുകളിൽ": "on top",
+    "കയറി": "climbed",
+    "ഇരുന്നു": "sat",
+    "പറന്നുപോയില്ല": "didn’t fly away"
+   },
+   "question": {
+    "q": "How did the clod save the leaf from the wind?",
+    "options": [
+     "It dug a hole",
+     "It sat on top of the leaf",
+     "It called for help"
+    ],
+    "answer": 1,
+    "evidence": "മണ്ണാങ്കട്ട കരിയിലയുടെ മുകളിൽ കയറി ഇരുന്നു."
+   },
+   "read": {
+    "clip": "ecfee78fb8e848b1.mp3",
+    "starts": [
+     0.09,
+     0.55,
+     0.88,
+     1.18,
+     2.08,
+     3.01,
+     3.31,
+     4.48,
+     4.89,
+     5.84,
+     6.73,
+     7.8,
+     8.45,
+     9.35,
+     10.15,
+     10.8,
+     11.28,
+     11.6,
+     12.56,
+     13.07
+    ]
+   }
+  },
+  {
+   "text": "കാറ്റ് നിന്നു. അവർ വീണ്ടും നടന്നു. അപ്പോൾ ആകാശത്ത് കറുത്ത മേഘങ്ങൾ വന്നു. മഴ പെയ്യാൻ തുടങ്ങി.",
+   "translation": "The wind stopped. They walked on again. Then black clouds came into the sky. It began to rain.",
+   "meanings": {
+    "കാറ്റ്": "wind",
+    "നിന്നു": "stopped",
+    "അവർ": "they",
+    "വീണ്ടും": "again",
+    "നടന്നു": "walked",
+    "അപ്പോൾ": "then",
+    "ആകാശത്ത്": "in the sky",
+    "കറുത്ത": "black",
+    "മേഘങ്ങൾ": "clouds",
+    "വന്നു": "came",
+    "മഴ": "rain",
+    "പെയ്യാൻ": "to fall (rain)",
+    "തുടങ്ങി": "began"
+   },
+   "question": {
+    "q": "What came after the wind stopped?",
+    "options": [
+     "Rain",
+     "Snow",
+     "Night"
+    ],
+    "answer": 0,
+    "evidence": "മഴ പെയ്യാൻ തുടങ്ങി."
+   },
+   "read": {
+    "clip": "4253b16c631e3f81.mp3",
+    "starts": [
+     0.07,
+     0.52,
+     1.14,
+     1.42,
+     1.82,
+     2.51,
+     2.9,
+     3.59,
+     3.98,
+     4.52,
+     5.18,
+     5.59,
+     5.96
+    ]
+   }
+  },
+  {
+   "text": "“അയ്യോ, ഞാൻ അലിഞ്ഞുപോകും!” മണ്ണാങ്കട്ട കരഞ്ഞു.\n“പേടിക്കേണ്ട, ഞാനുണ്ട്,” കരിയില പറഞ്ഞു.\nകരിയില ഒരു കുട പോലെ മണ്ണാങ്കട്ടയുടെ മുകളിൽ ഇരുന്നു. മണ്ണാങ്കട്ട നനഞ്ഞില്ല.",
+   "translation": "“Oh no, I’ll melt away!” cried the clod. “Don’t be afraid, I’m here,” said the leaf. The leaf sat on top of the clod like an umbrella. The clod didn’t get wet.",
+   "meanings": {
+    "അയ്യോ": "oh no!",
+    "ഞാൻ": "I",
+    "അലിഞ്ഞുപോകും": "will melt away",
+    "മണ്ണാങ്കട്ട": "clod of earth",
+    "കരഞ്ഞു": "cried",
+    "പേടിക്കേണ്ട": "don’t be afraid",
+    "ഞാനുണ്ട്": "I am here",
+    "കരിയില": "dry leaf",
+    "പറഞ്ഞു": "said",
+    "ഒരു": "a, one",
+    "കുട": "umbrella",
+    "പോലെ": "like",
+    "മണ്ണാങ്കട്ടയുടെ": "of the clod",
+    "മുകളിൽ": "on top",
+    "ഇരുന്നു": "sat",
+    "നനഞ്ഞില്ല": "didn’t get wet"
+   },
+   "question": {
+    "q": "What was the leaf like, on top of the clod?",
+    "options": [
+     "A boat",
+     "A blanket",
+     "An umbrella"
+    ],
+    "answer": 2,
+    "evidence": "കരിയില ഒരു കുട പോലെ മണ്ണാങ്കട്ടയുടെ മുകളിൽ ഇരുന്നു."
+   },
+   "read": {
+    "clip": "becd445742c5b7c7.mp3",
+    "starts": [
+     0.08,
+     0.84,
+     1.12,
+     2.11,
+     2.77,
+     3.77,
+     4.67,
+     5.52,
+     5.94,
+     6.89,
+     7.56,
+     7.82,
+     8.15,
+     8.75,
+     9.59,
+     9.96,
+     10.51,
+     11.2
+    ]
+   }
+  },
+  {
+   "text": "മഴ മാറി. അവർ ചിരിച്ചു. “നമ്മൾ ഒരുമിച്ചുണ്ടെങ്കിൽ ഒന്നും പേടിക്കേണ്ട,” അവർ പറഞ്ഞു. അവർ വീണ്ടും നടന്നു.",
+   "translation": "The rain went away. They laughed. “If we’re together, there’s nothing to be afraid of,” they said. They walked on again.",
+   "meanings": {
+    "മഴ": "rain",
+    "മാറി": "went away",
+    "അവർ": "they",
+    "ചിരിച്ചു": "laughed",
+    "നമ്മൾ": "we",
+    "ഒരുമിച്ചുണ്ടെങ്കിൽ": "if we are together",
+    "ഒന്നും": "anything",
+    "പേടിക്കേണ്ട": "don’t be afraid",
+    "പറഞ്ഞു": "said",
+    "വീണ്ടും": "again",
+    "നടന്നു": "walked"
+   },
+   "question": {
+    "q": "How did they feel after the rain?",
+    "options": [
+     "Angry",
+     "Safe together",
+     "Too tired to walk"
+    ],
+    "answer": 1,
+    "evidence": "നമ്മൾ ഒരുമിച്ചുണ്ടെങ്കിൽ ഒന്നും പേടിക്കേണ്ട,"
+   },
+   "read": {
+    "clip": "af2f7203635bac32.mp3",
+    "starts": [
+     0.07,
+     0.41,
+     1.08,
+     1.35,
+     2.08,
+     2.42,
+     3.39,
+     3.73,
+     4.56,
+     4.83,
+     5.48,
+     5.74,
+     6.14
+    ]
+   }
+  },
+  {
+   "text": "വീണ്ടും മേഘങ്ങൾ വന്നു. കാറ്റും മഴയും ഒരുമിച്ച് വന്നു. അവർ എന്തു ചെയ്യും? കരിയില കാറ്റിൽ പറന്നുപോയി. മണ്ണാങ്കട്ട മഴയിൽ അലിഞ്ഞുപോയി.",
+   "translation": "Clouds came again. Wind and rain came together. What could they do? The leaf flew away in the wind. The clod melted away in the rain.",
+   "meanings": {
+    "വീണ്ടും": "again",
+    "മേഘങ്ങൾ": "clouds",
+    "വന്നു": "came",
+    "കാറ്റും": "wind, and",
+    "മഴയും": "and rain",
+    "ഒരുമിച്ച്": "together",
+    "അവർ": "they",
+    "എന്തു": "what",
+    "ചെയ്യും": "will do",
+    "കരിയില": "dry leaf",
+    "കാറ്റിൽ": "in the wind",
+    "പറന്നുപോയി": "flew away",
+    "മണ്ണാങ്കട്ട": "clod of earth",
+    "മഴയിൽ": "in the rain",
+    "അലിഞ്ഞുപോയി": "melted away"
+   },
+   "question": {
+    "q": "Why couldn’t they save each other this time?",
+    "options": [
+     "They had quarrelled",
+     "They were asleep",
+     "Wind and rain came together"
+    ],
+    "answer": 2,
+    "evidence": "കാറ്റും മഴയും ഒരുമിച്ച് വന്നു."
+   },
+   "read": {
+    "clip": "6585cc198a132b25.mp3",
+    "starts": [
+     0.07,
+     0.54,
+     1.06,
+     1.64,
+     2.15,
+     2.61,
+     3.07,
+     3.6,
+     3.85,
+     4.09,
+     4.78,
+     5.31,
+     5.76,
+     6.67,
+     7.32,
+     7.73
+    ]
+   }
+  }
+ ],
+ "english": "The clod and the leaf",
+ "blurb": "A clod of earth and a dry leaf set out for Kashi and look after each other on the way. A folk tale many Malayalam speakers heard as children.",
+ "scenes": [
+  {
+   "kind": "bus",
+   "ask": "Where is this bus going?",
+   "text": "പാലാ",
+   "meaning": "Pala, a town in Kerala"
+  },
+  {
+   "kind": "stall",
+   "ask": "What does this stall sell?",
+   "text": "പത്തിരി",
+   "meaning": "Pathiri, a thin flatbread made of rice flour"
+  },
+  {
+   "kind": "billboard",
+   "ask": "What is this film called?",
+   "text": "കായൽ",
+   "meaning": "“Backwater”"
+  }
+ ],
+ "level": "Easy",
+ "audio": {
+  "ഒരിടത്ത്": "bed9caa55511128f.mp3",
+  "ഒരു": "388d09f15ad7d197.mp3",
+  "മണ്ണാങ്കട്ടയും": "5346c0da35a72b28.mp3",
+  "കരിയിലയും": "3338c215045c4fd6.mp3",
+  "ഉണ്ടായിരുന്നു": "8040f5cf4fad8152.mp3",
+  "അവർ": "21d9c8e597d1813e.mp3",
+  "നല്ല": "cb86b4b3685640ed.mp3",
+  "കൂട്ടുകാരായിരുന്നു": "0c37a15427f1f8a2.mp3",
+  "ദിവസം": "2a49941a274912b2.mp3",
+  "മണ്ണാങ്കട്ട": "ee4cd2c26c456cd3.mp3",
+  "പറഞ്ഞു": "0e4d14cffe9c7dd0.mp3",
+  "നമുക്ക്": "5bbe370b376b78fa.mp3",
+  "കാശിക്ക്": "e696b978bcfeb74c.mp3",
+  "പോകാം": "48bad8609a93ec5b.mp3",
+  "ശരി": "ae679d5a6b948e30.mp3",
+  "കരിയില": "307bab7f372f3256.mp3",
+  "യാത്ര": "eb8b22b84062ab92.mp3",
+  "തുടങ്ങി": "b2781ddfd5267657.mp3",
+  "കാടും": "331fc4a1dbbe46c2.mp3",
+  "പുഴയും": "77789b2be9353c81.mp3",
+  "കടന്ന്": "74935100ad839e6c.mp3",
+  "നടന്നു": "7106e0ee009d9442.mp3",
+  "വഴിയിൽ": "e814cfb2b6cb2c5c.mp3",
+  "പാട്ട്": "31634f6aeefb72e5.mp3",
+  "പാടി": "cb685239796b9247.mp3",
+  "കഥകൾ": "b74fbf0c8cdf73a8.mp3",
+  "പെട്ടെന്ന്": "2c9581019a08cc19.mp3",
+  "വലിയ": "c92710d35a5b9856.mp3",
+  "കാറ്റ്": "deff7f178f51eadd.mp3",
+  "വീശി": "5370b35ee6dac664.mp3",
+  "അയ്യോ": "1568b9943e204276.mp3",
+  "ഞാൻ": "48a94e1f12198c27.mp3",
+  "പറന്നുപോകും": "b52d51f67ab3772b.mp3",
+  "പേടിക്കേണ്ട": "1ac4b799c77a0bf5.mp3",
+  "ഞാനുണ്ട്": "d2fec43216554d0b.mp3",
+  "കരിയിലയുടെ": "2173b61686abe7c9.mp3",
+  "മുകളിൽ": "cdc0ee1ffa537f05.mp3",
+  "കയറി": "06e336a149bcac79.mp3",
+  "ഇരുന്നു": "9db917c8ac318860.mp3",
+  "പറന്നുപോയില്ല": "28af35c3ba47262f.mp3",
+  "നിന്നു": "09ab4cc78b3ff958.mp3",
+  "വീണ്ടും": "f1b30932b79a2618.mp3",
+  "അപ്പോൾ": "5957ae433b69d598.mp3",
+  "ആകാശത്ത്": "8fcb2b68e2d2b844.mp3",
+  "കറുത്ത": "a759e93f017bbf18.mp3",
+  "മേഘങ്ങൾ": "3cad3c66c0cf7269.mp3",
+  "വന്നു": "99e50d28a03c27e8.mp3",
+  "മഴ": "81cd412c2ed456cb.mp3",
+  "പെയ്യാൻ": "3c2a36d58c861da2.mp3",
+  "അലിഞ്ഞുപോകും": "229174da8567cadb.mp3",
+  "കരഞ്ഞു": "ea0867c0cc8599f0.mp3",
+  "കുട": "aab348cf41dceee4.mp3",
+  "പോലെ": "1ea8e38666cae09b.mp3",
+  "മണ്ണാങ്കട്ടയുടെ": "1331a54e3af8db1a.mp3",
+  "നനഞ്ഞില്ല": "456d4717512a5b64.mp3",
+  "മാറി": "6161b88ae67fdcb4.mp3",
+  "ചിരിച്ചു": "b98365e19a2dee7f.mp3",
+  "നമ്മൾ": "40e4dae1b0556a9e.mp3",
+  "ഒരുമിച്ചുണ്ടെങ്കിൽ": "376b3a32514ab364.mp3",
+  "ഒന്നും": "6994312af3b85728.mp3",
+  "കാറ്റും": "84756868af75b628.mp3",
+  "മഴയും": "6d303f2e5435897b.mp3",
+  "ഒരുമിച്ച്": "5239837b80a7ff62.mp3",
+  "എന്തു": "d1ed95675139e451.mp3",
+  "ചെയ്യും": "6a5ab04c97ca9d1f.mp3",
+  "കാറ്റിൽ": "6cef84973770470a.mp3",
+  "പറന്നുപോയി": "71752be03a97fafc.mp3",
+  "മഴയിൽ": "ec8f4996c2582377.mp3",
+  "അലിഞ്ഞുപോയി": "5e19ba3dcb584a01.mp3",
+  "പാലാ": "7dced1db1b11fef9.mp3",
+  "പത്തിരി": "ac0650815a95ea1e.mp3",
+  "കായൽ": "c2c8486cc187dc19.mp3"
+ }
+}

@@ -1,0 +1,382 @@
+{
+  "blurb": "A village girl begs to be taught to read, and her grandmother asks what use that is. The hopeful opening of Fakir Mohan Senapati’s Rebati, retold. His full story, a famous early Odia short story, ends in sorrow.",
+  "level": "Medium",
+  "scenes": [
+    {
+      "kind": "bus",
+      "ask": "Where is this bus going?",
+      "text": "ବାରିପଦା",
+      "meaning": "Baripada, a town in north Odisha"
+    },
+    {
+      "kind": "stall",
+      "ask": "What does this stall sell?",
+      "text": "ଛେନା",
+      "meaning": "Chhena, fresh soft cheese"
+    },
+    {
+      "kind": "billboard",
+      "ask": "What is this film called?",
+      "text": "ମେଘ",
+      "meaning": "\"Cloud\""
+    }
+  ],
+  "1": {
+    "translation": "This is a story from many years ago. In Cuttack district there was a village called Patpur. Shyamabandhu Mohanty lived there.",
+    "meanings": {
+      "ବହୁତ": "very, many",
+      "ବର୍ଷ": "years",
+      "ତଳର": "of (years) ago",
+      "କଥା": "talk, story, matter",
+      "କଟକ": "Cuttack",
+      "ଜିଲ୍ଲାରେ": "in the district",
+      "ପାଟପୁର": "Patpur, the name of a village",
+      "ନାମରେ": "by the name of",
+      "ଗୋଟିଏ": "one, a",
+      "ଗାଁ": "village",
+      "ଥିଲା": "was, had",
+      "ସେଠାରେ": "there",
+      "ଶ୍ୟାମବନ୍ଧୁ": "Shyamabandhu",
+      "ମହାନ୍ତି": "Mohanty, a surname",
+      "ରହୁଥିଲେ": "lived"
+    },
+    "question": {
+      "q": "What was the village called?",
+      "options": [
+        "Cuttack",
+        "Patpur",
+        "Puri"
+      ],
+      "answer": 1,
+      "evidence": "କଟକ ଜିଲ୍ଲାରେ ପାଟପୁର ନାମରେ ଗୋଟିଏ ଗାଁ ଥିଲା।"
+    }
+  },
+  "2": {
+    "translation": "There were four people in Shyamabandhu's house: he, his wife, his old mother and his ten-year-old daughter Rebati. Rebati called the old woman Jeji. In the house there were two cows and a dhinki for pounding rice.",
+    "meanings": {
+      "ଶ୍ୟାମବନ୍ଧୁଙ୍କ": "Shyamabandhu's",
+      "ଘରେ": "at home, in the house",
+      "ଚାରି": "four",
+      "ଜଣ": "people (counting word)",
+      "ଥିଲେ": "were",
+      "ସେ": "he, she, that",
+      "ତାଙ୍କ": "his",
+      "ସ୍ତ୍ରୀ": "wife",
+      "ବୁଢ଼ୀ": "old, old woman",
+      "ମା": "mother",
+      "ଓ": "and",
+      "ଦଶ": "ten",
+      "ବର୍ଷର": "of (ten) years",
+      "ଝିଅ": "girl, daughter",
+      "ରେବତୀ": "Rebati",
+      "ବୁଢ଼ୀଙ୍କୁ": "the old woman",
+      "ଜେଜୀ": "father's mother, Granny",
+      "ଡାକୁଥିଲା": "called",
+      "ଦୁଇଟି": "two",
+      "ଗାଈ": "cows",
+      "ଗୋଟିଏ": "one, a",
+      "ଢିଙ୍କି": "dhinki, a foot-worked pounder for rice",
+      "ଥିଲା": "was, had"
+    },
+    "question": {
+      "q": "How old was Rebati?",
+      "options": [
+        "Five",
+        "Ten",
+        "Sixteen"
+      ],
+      "answer": 1,
+      "evidence": "ଦଶ ବର୍ଷର ଝିଅ ରେବତୀ।"
+    }
+  },
+  "3": {
+    "translation": "In the evenings Shyamabandhu sat on the veranda and sang bhajans. Rebati sat near him and listened. Just by listening, she learned many bhajans.",
+    "meanings": {
+      "ସଞ୍ଜବେଳେ": "in the evening",
+      "ଶ୍ୟାମବନ୍ଧୁ": "Shyamabandhu",
+      "ପିଣ୍ଡାରେ": "on the veranda",
+      "ବସି": "sitting",
+      "ଭଜନ": "bhajans, devotional songs",
+      "ଗାଉଥିଲେ": "used to sing",
+      "ରେବତୀ": "Rebati",
+      "ପାଖରେ": "near; ମୋ ପାଖରେ ଅଛି means \"I have\"",
+      "ଶୁଣୁଥିଲା": "used to listen",
+      "ସେ": "he, she, that",
+      "ଶୁଣି": "hearing, listening",
+      "ଅନେକ": "many",
+      "ଶିଖିଗଲା": "learned"
+    },
+    "question": {
+      "q": "How did Rebati learn the bhajans?",
+      "options": [
+        "From a book",
+        "By listening",
+        "At school"
+      ],
+      "answer": 1,
+      "evidence": "ସେ ଶୁଣି ଶୁଣି ଅନେକ ଭଜନ ଶିଖିଗଲା।"
+    }
+  },
+  "4": {
+    "translation": "A new school opened in the village. Basudeb was the teacher there. He had no father or mother. Every evening he came to Shyamabandhu's house.",
+    "meanings": {
+      "ଗାଁରେ": "in the village",
+      "ଗୋଟିଏ": "one, a",
+      "ନୂଆ": "new",
+      "ସ୍କୁଲ": "school",
+      "ଖୋଲିଲା": "opened",
+      "ବାସୁଦେବ": "Basudeb",
+      "ସେଠାରେ": "there",
+      "ଶିକ୍ଷକ": "teacher",
+      "ଥିଲେ": "were",
+      "ତାଙ୍କର": "his",
+      "ବାପା": "father",
+      "ମା": "mother",
+      "ନ": "not",
+      "ସେ": "he, she, that",
+      "ପ୍ରତିଦିନ": "every day",
+      "ସଞ୍ଜବେଳେ": "in the evening",
+      "ଶ୍ୟାମବନ୍ଧୁଙ୍କ": "Shyamabandhu's",
+      "ଘରକୁ": "home, to the house",
+      "ଆସୁଥିଲେ": "used to come"
+    },
+    "question": {
+      "q": "Who was Basudeb?",
+      "options": [
+        "A teacher",
+        "A farmer",
+        "Rebati's brother"
+      ],
+      "answer": 0,
+      "evidence": "ବାସୁଦେବ ସେଠାରେ ଶିକ୍ଷକ ଥିଲେ।"
+    }
+  },
+  "5": {
+    "translation": "One day Shyamabandhu heard that there was a school for girls in Cuttack. He asked, \"Will my Rebati be able to study?\" \"Certainly she will,\" said Basudeb.",
+    "meanings": {
+      "ଦିନେ": "one day",
+      "ଶ୍ୟାମବନ୍ଧୁ": "Shyamabandhu",
+      "ଶୁଣିଲେ": "heard",
+      "କଟକରେ": "in Cuttack",
+      "ଝିଅମାନଙ୍କ": "girls'; ଝିଅମାନଙ୍କ ପାଇଁ means \"for girls\"",
+      "ପାଇଁ": "for, in order to",
+      "ସ୍କୁଲ": "school",
+      "ଅଛି": "is, are",
+      "ସେ": "he, she, that",
+      "ପଚାରିଲେ": "asked",
+      "ମୋ": "my",
+      "ରେବତୀ": "Rebati",
+      "ପାଠ": "lessons, study",
+      "ପଢ଼ି": "reading; ପଢ଼ି ପାରେ means \"can read\"",
+      "ପାରିବ": "will be able to",
+      "ନିଶ୍ଚୟ": "certainly",
+      "ବାସୁଦେବ": "Basudeb",
+      "କହିଲେ": "said",
+      "କି": "marks a yes or no question"
+    },
+    "question": {
+      "q": "What did Shyamabandhu hear about?",
+      "options": [
+        "A fair in Cuttack",
+        "A school for girls",
+        "A new road"
+      ],
+      "answer": 1,
+      "evidence": "କଟକରେ ଝିଅମାନଙ୍କ ପାଇଁ ସ୍କୁଲ ଅଛି।"
+    }
+  },
+  "6": {
+    "translation": "Rebati heard this and ran into the house. \"I'm going to study! I'm going to study!\" \"All right, you will,\" said her mother.",
+    "meanings": {
+      "ରେବତୀ": "Rebati",
+      "ଏହା": "this",
+      "ଶୁଣି": "hearing, listening",
+      "ଘର": "house",
+      "ଭିତରକୁ": "into, inside",
+      "ଦୌଡ଼ିଲା": "ran",
+      "ମୁଁ": "I",
+      "ପାଠ": "lessons, study",
+      "ପଢ଼ିବି": "will read, will study",
+      "ହଉ": "all right",
+      "ପଢ଼ିବୁ": "you will read, you will study",
+      "ମା": "mother",
+      "କହିଲେ": "said"
+    },
+    "question": {
+      "q": "What did her mother say?",
+      "options": [
+        "All right",
+        "Never",
+        "Ask your father"
+      ],
+      "answer": 0,
+      "evidence": "ହଉ, ପଢ଼ିବୁ"
+    }
+  },
+  "7": {
+    "translation": "But Jeji got angry. \"Why should a girl study? Learn to cook, learn to make pitha, learn to draw jhoti.\"",
+    "meanings": {
+      "କିନ୍ତୁ": "but",
+      "ଜେଜୀ": "father's mother, Granny",
+      "ରାଗିଗଲେ": "got angry",
+      "ଝିଅ": "girl, daughter",
+      "ପିଲାର": "of a child",
+      "ପାଠ": "lessons, study",
+      "ରାନ୍ଧିବା": "cooking",
+      "ଶିଖ": "learn (telling someone to)",
+      "ପିଠା": "pitha, rice cakes",
+      "କରିବା": "making",
+      "ଝୋଟି": "jhoti, patterns drawn with rice paste",
+      "ଦେବା": "giving; ଝୋଟି ଦେବା means \"drawing jhoti\"",
+      "କାହିଁକି": "why"
+    },
+    "question": {
+      "q": "What did Jeji want Rebati to learn?",
+      "options": [
+        "To sing",
+        "To read",
+        "To cook"
+      ],
+      "answer": 2,
+      "evidence": "ରାନ୍ଧିବା ଶିଖ, ପିଠା କରିବା ଶିଖ, ଝୋଟି ଦେବା ଶିଖ।"
+    }
+  },
+  "8": {
+    "translation": "At night Rebati was eating rice with her father. \"Father, I want to study,\" she pleaded. \"Yes, you will study,\" said her father.",
+    "meanings": {
+      "ରାତିରେ": "at night",
+      "ରେବତୀ": "Rebati",
+      "ବାପାଙ୍କ": "Father's",
+      "ସାଙ୍ଗରେ": "together with",
+      "ଭାତ": "rice",
+      "ଖାଉଥିଲା": "was eating, used to eat",
+      "ବାପା": "father",
+      "ମୁଁ": "I",
+      "ପାଠ": "lessons, study",
+      "ପଢ଼ିବି": "will read, will study",
+      "ସେ": "he, she, that",
+      "ଅଳି": "pleading, coaxing",
+      "କଲା": "did",
+      "ହଁ": "yes",
+      "ତୁ": "you",
+      "ପଢ଼ିବୁ": "you will read, you will study",
+      "କହିଲେ": "said"
+    },
+    "question": {
+      "q": "What did her father answer?",
+      "options": [
+        "Yes, you will study",
+        "Finish your rice",
+        "Listen to Jeji"
+      ],
+      "answer": 0,
+      "evidence": "ହଁ, ତୁ ପଢ଼ିବୁ"
+    }
+  },
+  "9": {
+    "translation": "The next day Basudeb brought a book. In it were pictures of an elephant and a horse. Rebati showed the pictures to her mother. She showed them to Jeji too. Jeji turned her face away.",
+    "meanings": {
+      "ତହିଁ": "that; ତହିଁ ଆରଦିନ means \"the day after that\"",
+      "ଆରଦିନ": "the next day",
+      "ବାସୁଦେବ": "Basudeb",
+      "ଖଣ୍ଡେ": "a, one (for flat things)",
+      "ବହି": "book",
+      "ଆଣିଲେ": "brought",
+      "ସେଥିରେ": "in it",
+      "ହାତୀ": "elephant",
+      "ଓ": "and",
+      "ଘୋଡ଼ାର": "of a horse",
+      "ଛବି": "pictures",
+      "ଥିଲା": "was, had",
+      "ରେବତୀ": "Rebati",
+      "ମାଙ୍କୁ": "to Mother",
+      "ଦେଖାଇଲା": "showed",
+      "ଜେଜୀଙ୍କୁ": "to Granny",
+      "ମଧ୍ୟ": "even, also",
+      "ଜେଜୀ": "father's mother, Granny",
+      "ମୁହଁ": "face",
+      "ବୁଲାଇଲେ": "turned away"
+    },
+    "question": {
+      "q": "What was in the book?",
+      "options": [
+        "Pictures of animals",
+        "Songs",
+        "Recipes"
+      ],
+      "answer": 0,
+      "evidence": "ସେଥିରେ ହାତୀ ଓ ଘୋଡ଼ାର ଛବି ଥିଲା।"
+    }
+  },
+  "10": {
+    "translation": "Shree Panchami came. Early in the morning Rebati bathed and put on new clothes. Basudeb taught her, \"a, aa, i, ee, u, oo, ru, e, ai, o, au.\"",
+    "meanings": {
+      "ଶ୍ରୀପଞ୍ଚମୀ": "Shree Panchami, the day children start learning letters",
+      "ଆସିଲା": "came",
+      "ରେବତୀ": "Rebati",
+      "ସକାଳୁ": "early in the morning",
+      "ଗାଧୋଇ": "having bathed",
+      "ନୂଆ": "new",
+      "ଲୁଗା": "clothes",
+      "ପିନ୍ଧିଲା": "wore",
+      "ବାସୁଦେବ": "Basudeb",
+      "ପଢ଼ାଇଲେ": "taught",
+      "ଅ": "the vowel “a”",
+      "ଆ": "the vowel “aa”",
+      "ଇ": "the vowel “i”",
+      "ଈ": "the vowel “ee”",
+      "ଉ": "the vowel “u”",
+      "ଊ": "the vowel “oo”",
+      "ଋ": "the vowel “ru”",
+      "ଏ": "the vowel “e”",
+      "ଐ": "the vowel “ai”",
+      "ଓ": "the vowel “o”",
+      "ଔ": "the vowel “au”"
+    },
+    "question": {
+      "q": "What did Basudeb teach first?",
+      "options": [
+        "Numbers",
+        "The vowels",
+        "A bhajan"
+      ],
+      "answer": 1,
+      "evidence": "ଅ, ଆ, ଇ, ଈ, ଉ, ଊ, ଋ, ଏ, ଐ, ଓ, ଔ।"
+    }
+  },
+  "11": {
+    "translation": "Every evening the lessons went on. In two years Rebati read a great deal. The girl who had learned bhajans by listening now opened a book and read by herself.",
+    "meanings": {
+      "ପ୍ରତିଦିନ": "every day",
+      "ସଞ୍ଜବେଳେ": "in the evening",
+      "ପାଠ": "lessons, study",
+      "ଚାଲିଲା": "went on",
+      "ଦୁଇ": "two",
+      "ବର୍ଷରେ": "in (two) years",
+      "ରେବତୀ": "Rebati",
+      "ବହୁତ": "very, many",
+      "ପଢ଼ିଗଲା": "read, studied",
+      "ଯେଉଁ": "the one who",
+      "ଝିଅ": "girl, daughter",
+      "ଶୁଣି": "hearing, listening",
+      "ଭଜନ": "bhajans, devotional songs",
+      "ଶିଖିଥିଲା": "had learned",
+      "ସେ": "she",
+      "ଏବେ": "now",
+      "ନିଜେ": "by oneself",
+      "ବହି": "book",
+      "ଖୋଲି": "opening",
+      "ପଢ଼ିଲା": "read"
+    },
+    "question": {
+      "q": "What could Rebati do after two years?",
+      "options": [
+        "Read a book by herself",
+        "Teach at the school",
+        "Cook a feast"
+      ],
+      "answer": 0,
+      "evidence": "ସେ ଏବେ ନିଜେ ବହି ଖୋଲି ପଢ଼ିଲା।"
+    }
+  }
+}

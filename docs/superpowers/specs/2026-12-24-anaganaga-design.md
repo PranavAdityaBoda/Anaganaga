@@ -8,7 +8,7 @@ Hackathon: Sarvam Year-End Hackathon, 25 to 30 Dec 2026. Track: Read More Books.
 
 Many people can speak or understand a language like Telugu or Kannada because they grew up with it or live around it, but cannot quite read it. They meet it every day on bus boards, shop signs and billboards. They already know the words and sounds. The script is what stops them from reading its signs, messages and books.
 
-The first version supports Telugu and Hindi, with Kannada, Tamil, Marathi and Punjabi as betas. Every list of languages, in the app and the docs, runs Telugu, Kannada, Tamil, Hindi, Marathi, Punjabi. Telugu is the most complete and is used in the demo.
+The first version supports Telugu and Hindi, with Kannada, Tamil, Marathi, Punjabi, Malayalam, Gujarati, Odia and Bengali as betas. Every list of languages, in the app and the docs, runs Telugu, Kannada, Tamil, Hindi, Marathi, Punjabi, Malayalam, Gujarati, Odia, Bengali. Telugu is the most complete and is used in the demo.
 
 Anaganaga (అనగనగా, "once upon a time") starts a story in English letters and replaces them with the real script a few letters at a time. The story can be one we provide or a book the reader uploads. The examples below use Telugu.
 
@@ -30,7 +30,7 @@ Promise: "Learn to read the language you already speak."
 ## Non-goals
 
 - Teaching a language to someone who does not understand it
-- Languages other than Telugu, Kannada, Tamil, Hindi, Marathi and Punjabi in the first version
+- Languages other than Telugu, Kannada, Tamil, Hindi, Marathi, Punjabi, Malayalam, Gujarati, Odia and Bengali in the first version
 - Stories generated for the reader's level
 - Recording stories told by family or friends. This was planned and dropped on 25 December in favour of reading aloud
 - Accounts, sharing links or syncing between devices
@@ -94,8 +94,24 @@ Books for the first version:
 | *ईसाप*, Hari Narayan Apte (Marathi, beta) | 10 pages, shortened | Marathi Wikisource |
 | *ਸ਼ਹਿਰ ਗਿਆ ਕਾਂ*, Iqbal Singh Hamjapur, 2013 (Punjabi, beta) | 11 pages, shortened | Punjabi Wikisource, CC BY-SA 4.0 |
 | *ਆਲਸੀ ਮਾਣੋ ਬਿੱਲੀ*, Iqbal Singh Hamjapur, 2013 (Punjabi, beta) | 10 pages, shortened | Punjabi Wikisource, CC BY-SA 4.0 |
+| *മണ്ണാങ്കട്ടയും കരിയിലയും*, the clod and the leaf (Malayalam, beta) | 8 pages | Folk tale, our wording |
+| *മോതിരം*, from *വാസനാവികൃതി* by Vengayil Kunhiraman Nayanar, 1891 (Malayalam, beta) | 11 pages, retold | Malayalam Wikisource |
+| *ચકો અને ચકી*, the two sparrows (Gujarati, beta) | 9 pages | Folk tale, our wording |
+| *ઊંટ અને શિયાળ*, from a poem by Dalpatram (Gujarati, beta) | 11 pages, retold | Gujarati Wikisource |
+| *ମାଙ୍କଡ଼ ଓ କୁମ୍ଭୀର*, the monkey and the crocodile (Odia, beta) | 8 pages | Panchatantra tale, our wording |
+| *ରେବତୀ*, from Fakir Mohan Senapati (Odia, beta) | 11 pages, the opening retold | Odia Wikisource |
+| *টুনটুনি আর রাজা*, from Upendrakishore Ray Chowdhury (Bengali, beta) | 9 pages, retold | Bengali Wikisource |
+| *তোতাকাহিনী*, from Rabindranath Tagore (Bengali, beta) | 12 pages, retold | *লিপিকা*, 1922 |
+| *తాబేలు, రెండు హంసలు*, the tortoise and the swans | 10 pages | Panchatantra tale, our wording |
+| *ಋಷಿ ಮತ್ತು ಇಲಿ*, the sage and the mouse (Kannada, beta) | 10 pages | Hitopadesha tale, our wording |
+| *சுட்ட பழமா, சுடாத பழமா?*, Avvaiyar and the jamun tree (Tamil, beta) | 8 pages | Traditional tale, our wording |
+| *सियार और ढोल*, the jackal and the drum (Hindi) | 8 pages | Panchatantra tale, our wording |
+| *हरवलेली छत्री*, the lost umbrella (Marathi, beta) | 8 pages | Written for the app |
+| *ਊਠ ਤੇ ਗਿੱਦੜ*, the camel and the jackal (Punjabi, beta) | 9 pages | Folk tale, our wording |
 
 The order matters. The sample story shows a new visitor how the letters change. *ఏడు చేపల కథ* is a folk tale many Telugu speakers heard as children, and its words keep coming back, which helps with new letters. On 27 December it replaced selections from *Pedda Bala Siksha*, a 1901 primer, because half of those pages were word lists with no story. Many Telugu speakers know Vemana's verses by ear, so reading them comes as recognition. Sarvajna's vachanas do the same for Kannada. On 26 December the owner asked for modern prose instead of more old verse, so Hindi has two short stories in place of Rahim's couplets, and Kannada has a satire. A shortened story leaves out sentences but does not rewrite them, and the shelf says so. [SOURCES.md](../../../content/SOURCES.md) lists every text.
+
+Late on 27 December the owner asked for every language to teach at least 90% of its letters. Six were below that, from Telugu at 63% to Tamil and Hindi at 88%. Each got a fourth book, a short story chosen because it uses the missing letters in ordinary words. The README has the count for each language.
 
 Vemana's verses are centuries old.
 
@@ -215,7 +231,7 @@ This stays under the 30-second limit of the simple Saaras endpoint, so there are
 
 ### Uploading a book
 
-Built on 26 December: one photo at a time, or up to ten pages of a PDF from a page the reader chooses, steps 2 to 5. A page or a word can be heard. A page is read in parts of about 20 seconds, because Saaras only times the words of clips up to 30 seconds, and the browser saves the result. If Saaras fails, the time is shared out by the length of each word. Text files are not built yet. One address can send 10 photos and 3 PDFs a day. A PDF can be up to 10 MB, and one locked with a password is refused.
+Built on 26 December: one photo at a time, or up to ten pages of a PDF from a page the reader chooses, steps 2 to 5. A page or a word can be heard. A page is read in parts of about 20 seconds, because Saaras only times the words of clips up to 30 seconds, and the browser saves the result. If Saaras fails, the time is shared out by the length of each word. Text files are not built. Pasting text, added on 28 December, covers them: up to 50,000 characters at a time, with no upload and no Document AI. One address can send 10 photos and 3 PDFs a day. A PDF can be up to 10 MB, and one locked with a password is refused.
 
 A photo of a sign was added on 27 December. Document AI reads documents, so on a whole street photo it often described the scene or returned nothing. The reader drags a box around the sign, and the browser puts that part on a white page before sending it. Plain code then drops descriptions of the photo, long numbers and English words. The cut-out photo is kept with the page in the browser. Four sample photos, in Telugu, Tamil, Hindi and Punjabi, are there for someone with no sign nearby. Each opens with the box already drawn and is read by Sarvam like any other photo. They differ from the practice photos, and each shows its photographer and licence.
 
@@ -228,6 +244,15 @@ A photo of a sign was added on 27 December. Document AI reads documents, so on a
 Document AI Parse accepts 20 pages per request and costs Rs 0.50 per page on the pay-as-you-go plan. The app takes up to 10 pages at a time, to protect the credits. The next ten are added as another book.
 
 Uploaded books are private to that browser. There is no sharing, because many uploads will be copyrighted.
+
+### Gooba, the owl
+
+Added on 27 December, after someone new to the app opened a hard book first and needed the app explained. The owl sleeps in the bottom right corner. On a first visit it asks once whether it can help, and it suggests the short first story once to someone who opens a harder book with no letters yet.
+
+- Common questions have answers written in the app. They work without the server.
+- A typed question goes to Sarvam 105B with the open page's text, English and word meanings. The answer is limited to the app, the page and its language. Nothing is saved.
+- While a letter test, a story question, a sign or a retelling is open, the owl gives a general hint and takes no typed questions, so it can't give the answer away.
+- On a phone it hides while a word's meaning or the letters are open.
 
 ### Streak
 
@@ -263,7 +288,7 @@ The same splitting and fading code ran on 671 to 1,259 words of Wikipedia text i
 | Tamil | 68% | 88% | Needs rules, because one letter can have several sounds |
 | Malayalam | 47% | 66% | Needs rules for some joined letters |
 
-Telugu and Hindi were built first, because the project owner can check both. Hindi needs a few extra spelling rules. Kannada needs little extra work but has no checker yet, so it is labelled "beta". Marathi, added on 27 December, uses the Hindi table with ळ, ऱ and its own spelling rules (शब्द is "shabda", ज्ञ is "dnya"), and is a beta for the same reason. Progress is stored by script, so letters learned in Hindi count in Marathi. When an uploaded page is in this script, the language the reader chose decides which one it is. Punjabi and Tamil were added the same day. Punjabi drops the final "a" as Hindi does, and has two marks of its own: tippi adds "n" or "m", and addak doubles the next letter. Tamil writes joined letters side by side, so each one is its own syllable, and க, ச, ட, த, ப and ற change sound with their neighbours. One function (`tamilSound`) decides that, and the letter notes tell the reader. Malayalam and Bengali wait until their spelling is right, since a wrong spelling teaches the wrong sound.
+Telugu and Hindi were built first, because the project owner can check both. Hindi needs a few extra spelling rules. Kannada needs little extra work but has no checker yet, so it is labelled "beta". Marathi, added on 27 December, uses the Hindi table with ळ, ऱ and its own spelling rules (शब्द is "shabda", ज्ञ is "dnya"), and is a beta for the same reason. Progress is stored by script, so letters learned in Hindi count in Marathi. When an uploaded page is in this script, the language the reader chose decides which one it is. Punjabi and Tamil were added the same day. Punjabi drops the final "a" as Hindi does, and has two marks of its own: tippi adds "n" or "m", and addak doubles the next letter. Tamil writes joined letters side by side, so each one is its own syllable, and க, ச, ட, த, ப and ற change sound with their neighbours. One function (`tamilSound`) decides that, and the letter notes tell the reader. Malayalam was added later that day. Six of its letters (ൻ, ർ and others) have no vowel and stand alone, so each is its own syllable and its own lesson. A word that ends in a bare consonant is said with a short “u” (കത്ത് is "katthu"), and ട, റ, ങ and ഞ change sound with their neighbours. The three books, read in order, teach 33 of the 36 consonants. Its voice is a conversational one, because Bulbul has no Malayalam narration voice. Gujarati, Odia and Bengali followed the same night. Gujarati drops the final "a" as Hindi does. Odia keeps it, so ଘର is "ghara". Bengali is spelled the way it is said and not letter by letter: a bare consonant ends in "o", many joined letters double (সত্য is "shotto"), and `bengaliBlend` holds those rules. Whether a Bengali word keeps its last "o" depends on the word, so the common verbs are listed and a rare one can be spelled without it. Read in order, the three books teach 44 of 47 letters in Gujarati, 46 of 48 in Odia and 44 of 46 in Bengali, counting consonants and vowels that stand alone. Sarvam calls Odia `od-IN` everywhere except Dictate, so `server/sarvam.py` translates our `or-IN`.
 
 ## Approaches considered
 

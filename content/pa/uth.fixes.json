@@ -1,0 +1,318 @@
+{
+  "blurb": "A camel carries his friend the jackal across a river to a melon field. Then the jackal starts to sing. An old folk tale, in our own words.",
+  "level": "Easy",
+  "scenes": [
+    {
+      "kind": "bus",
+      "ask": "Where is this bus going?",
+      "text": "ਊਨਾ",
+      "meaning": "Una, a town in Himachal Pradesh, near Punjab"
+    },
+    {
+      "kind": "stall",
+      "ask": "What does this stall sell?",
+      "text": "ਲੱਸੀ",
+      "meaning": "Lassi"
+    },
+    {
+      "kind": "billboard",
+      "ask": "What is this film called?",
+      "text": "ਯਾਦ",
+      "meaning": "\"Memory\""
+    }
+  ],
+  "1": {
+    "translation": "A camel and a jackal were friends. The two friends lived on the bank of a river.",
+    "meanings": {
+      "ਇੱਕ": "one, a",
+      "ਊਠ": "camel",
+      "ਤੇ": "and",
+      "ਗਿੱਦੜ": "jackal",
+      "ਯਾਰ": "friend, pal",
+      "ਸਨ": "were",
+      "ਦੋਵੇਂ": "both",
+      "ਨਦੀ": "river",
+      "ਦੇ": "of",
+      "ਕੰਢੇ": "bank, at the edge",
+      "ਰਹਿੰਦੇ": "living"
+    },
+    "question": {
+      "q": "Where did they live?",
+      "options": [
+        "On a river bank",
+        "In a village",
+        "On a hill"
+      ],
+      "answer": 0,
+      "evidence": "ਦੋਵੇਂ ਯਾਰ ਨਦੀ ਦੇ ਕੰਢੇ ਰਹਿੰਦੇ ਸਨ।"
+    }
+  },
+  "2": {
+    "translation": "\"Friend, across the river there is a field of melons,\" said the jackal. \"But crossing the river is difficult.\" \"It isn't difficult,\" said the camel. \"Sit on my back.\"",
+    "meanings": {
+      "ਯਾਰ": "friend, pal",
+      "ਨਦੀ": "river",
+      "ਦੇ": "of",
+      "ਪਾਰ": "across",
+      "ਖ਼ਰਬੂਜ਼ਿਆਂ": "of melons",
+      "ਦਾ": "of",
+      "ਖੇਤ": "field",
+      "ਹੈ": "is",
+      "ਗਿੱਦੜ": "jackal",
+      "ਨੇ": "(marks who did it)",
+      "ਕਿਹਾ": "said",
+      "ਪਰ": "but",
+      "ਕਰਨੀ": "to do; ਪਾਰ ਕਰਨੀ means “to cross”",
+      "ਔਖੀ": "difficult",
+      "ਨਹੀਂ": "not",
+      "ਊਠ": "camel",
+      "ਮੇਰੀ": "my",
+      "ਪਿੱਠ": "back",
+      "ਉੱਤੇ": "on",
+      "ਬੈਠ": "sit",
+      "ਜਾ": "go; ਬੈਠ ਜਾ means “sit down”"
+    },
+    "question": {
+      "q": "What was across the river?",
+      "options": [
+        "A forest",
+        "A field of melons",
+        "A market"
+      ],
+      "answer": 1,
+      "evidence": "ਨਦੀ ਦੇ ਪਾਰ ਖ਼ਰਬੂਜ਼ਿਆਂ ਦਾ ਖੇਤ ਹੈ"
+    }
+  },
+  "3": {
+    "translation": "They both reached the field. The jackal was soon full. The camel was still hungry.",
+    "meanings": {
+      "ਦੋਵੇਂ": "both",
+      "ਖੇਤ": "field",
+      "ਵਿੱਚ": "in",
+      "ਪਹੁੰਚੇ": "reached",
+      "ਗਿੱਦੜ": "jackal",
+      "ਛੇਤੀ": "quickly",
+      "ਰੱਜ": "eat one’s fill",
+      "ਗਿਆ": "went; also completes an action",
+      "ਊਠ": "camel",
+      "ਅਜੇ": "still, yet",
+      "ਵੀ": "also, even",
+      "ਭੁੱਖਾ": "hungry",
+      "ਸੀ": "was"
+    },
+    "question": {
+      "q": "Who was still hungry?",
+      "options": [
+        "The jackal",
+        "The camel",
+        "Both"
+      ],
+      "answer": 1,
+      "evidence": "ਊਠ ਅਜੇ ਵੀ ਭੁੱਖਾ ਸੀ।"
+    }
+  },
+  "4": {
+    "translation": "After eating his fill, the jackal began to sing, \"Hoo! Hoo! Hoo!\" \"Friend, be quiet!\" said the camel. \"The woman who owns the field will come.\"",
+    "meanings": {
+      "ਰੱਜ": "eat one’s fill",
+      "ਕੇ": "after doing",
+      "ਗਿੱਦੜ": "jackal",
+      "ਗਾਉਣ": "to sing",
+      "ਲੱਗਾ": "began",
+      "ਹੂ": "hoo, the jackal’s howl",
+      "ਯਾਰ": "friend, pal",
+      "ਚੁੱਪ": "quiet",
+      "ਕਰ": "do; ਚੁੱਪ ਕਰ means “be quiet”",
+      "ਊਠ": "camel",
+      "ਨੇ": "(marks who did it)",
+      "ਕਿਹਾ": "said",
+      "ਖੇਤ": "field",
+      "ਵਾਲੀ": "owner of, woman of",
+      "ਔਰਤ": "woman",
+      "ਆ": "come",
+      "ਜਾਵੇਗੀ": "will go; ਆ ਜਾਵੇਗੀ means “will come”"
+    },
+    "question": {
+      "q": "What did the jackal begin to do?",
+      "options": [
+        "Sing",
+        "Sleep",
+        "Dance"
+      ],
+      "answer": 0,
+      "evidence": "ਰੱਜ ਕੇ ਗਿੱਦੜ ਗਾਉਣ ਲੱਗਾ"
+    }
+  },
+  "5": {
+    "translation": "The woman came with a stick. The jackal hid behind a bush. Where could a camel hide? The poor camel was beaten. It was the jackal's fault!",
+    "meanings": {
+      "ਔਰਤ": "woman",
+      "ਡੰਡਾ": "stick",
+      "ਲੈ": "taking; ਲੈ ਕੇ means “carrying”",
+      "ਕੇ": "after doing",
+      "ਆਈ": "came",
+      "ਗਿੱਦੜ": "jackal",
+      "ਝਾੜੀ": "bush",
+      "ਪਿੱਛੇ": "behind",
+      "ਲੁਕ": "hide",
+      "ਗਿਆ": "went; also completes an action",
+      "ਊਠ": "camel",
+      "ਕਿੱਥੇ": "where",
+      "ਲੁਕਦਾ": "could hide",
+      "ਗ਼ਰੀਬ": "poor",
+      "ਨੂੰ": "to",
+      "ਡੰਡੇ": "sticks, beatings",
+      "ਪਏ": "fell on; ਡੰਡੇ ਪਏ means “was beaten”",
+      "ਗ਼ਲਤੀ": "mistake, fault",
+      "ਦੀ": "of",
+      "ਸੀ": "was"
+    },
+    "question": {
+      "q": "Where did the jackal hide?",
+      "options": [
+        "In the river",
+        "Behind a bush",
+        "Behind the camel"
+      ],
+      "answer": 1,
+      "evidence": "ਗਿੱਦੜ ਝਾੜੀ ਪਿੱਛੇ ਲੁਕ ਗਿਆ।"
+    }
+  },
+  "6": {
+    "translation": "\"Why did you sing?\" asked the camel. \"Friend, singing after I eat is my habit,\" said the jackal.",
+    "meanings": {
+      "ਤੂੰ": "you",
+      "ਗਾਇਆ": "sang",
+      "ਕਿਉਂ": "why",
+      "ਊਠ": "camel",
+      "ਨੇ": "(marks who did it)",
+      "ਪੁੱਛਿਆ": "asked",
+      "ਯਾਰ": "friend, pal",
+      "ਖਾ": "eat; ਖਾ ਕੇ means “after eating”",
+      "ਕੇ": "after doing",
+      "ਗਾਉਣਾ": "singing",
+      "ਮੇਰੀ": "my",
+      "ਆਦਤ": "habit",
+      "ਹੈ": "is",
+      "ਗਿੱਦੜ": "jackal",
+      "ਕਿਹਾ": "said"
+    },
+    "question": {
+      "q": "Why did the jackal sing?",
+      "options": [
+        "He was scared",
+        "He was sad",
+        "It was his habit"
+      ],
+      "answer": 2,
+      "evidence": "ਖਾ ਕੇ ਗਾਉਣਾ ਮੇਰੀ ਆਦਤ ਹੈ"
+    }
+  },
+  "7": {
+    "translation": "On the way back the jackal sat on the camel's back again. In the middle of the river the camel said, \"Friend, I want to lie down in the water.\" \"No, friend! I'll drown!\"",
+    "meanings": {
+      "ਮੁੜਦੇ": "returning",
+      "ਵੇਲੇ": "at the time of",
+      "ਗਿੱਦੜ": "jackal",
+      "ਫਿਰ": "again",
+      "ਊਠ": "camel",
+      "ਦੀ": "of",
+      "ਪਿੱਠ": "back",
+      "ਉੱਤੇ": "on",
+      "ਬੈਠਾ": "sat",
+      "ਨਦੀ": "river",
+      "ਦੇ": "of",
+      "ਵਿਚਕਾਰ": "middle",
+      "ਨੇ": "(marks who did it)",
+      "ਕਿਹਾ": "said",
+      "ਯਾਰ": "friend, pal",
+      "ਮੈਂ": "I",
+      "ਪਾਣੀ": "water",
+      "ਵਿੱਚ": "in",
+      "ਲੇਟਣਾ": "lying down, to lie down",
+      "ਹੈ": "is",
+      "ਨਾ": "no",
+      "ਡੁੱਬ": "drown",
+      "ਜਾਵਾਂਗਾ": "I will go; ਡੁੱਬ ਜਾਵਾਂਗਾ means “I’ll drown”"
+    },
+    "question": {
+      "q": "What did the camel want to do?",
+      "options": [
+        "Lie down in the water",
+        "Sing",
+        "Go back"
+      ],
+      "answer": 0,
+      "evidence": "ਮੈਂ ਪਾਣੀ ਵਿੱਚ ਲੇਟਣਾ ਹੈ।"
+    }
+  },
+  "8": {
+    "translation": "\"Lying down after I eat is my habit,\" said the camel, and lay down. The jackal fell into the water. He barely reached the bank.",
+    "meanings": {
+      "ਖਾ": "eat; ਖਾ ਕੇ means “after eating”",
+      "ਕੇ": "after doing",
+      "ਲੇਟਣਾ": "lying down, to lie down",
+      "ਮੇਰੀ": "my",
+      "ਆਦਤ": "habit",
+      "ਹੈ": "is",
+      "ਊਠ": "camel",
+      "ਨੇ": "(marks who did it)",
+      "ਕਿਹਾ": "said",
+      "ਤੇ": "and",
+      "ਲੇਟ": "lie down",
+      "ਗਿਆ": "went; also completes an action",
+      "ਗਿੱਦੜ": "jackal",
+      "ਪਾਣੀ": "water",
+      "ਵਿੱਚ": "in",
+      "ਡਿੱਗ": "fall",
+      "ਪਿਆ": "fell; also completes an action",
+      "ਉਹ": "he, that",
+      "ਮਸਾਂ": "barely",
+      "ਕੰਢੇ": "bank, at the edge",
+      "ਤੱਕ": "up to",
+      "ਪਹੁੰਚਿਆ": "reached"
+    },
+    "question": {
+      "q": "What happened to the jackal?",
+      "options": [
+        "He fell into the water",
+        "He flew away",
+        "He fell asleep"
+      ],
+      "answer": 0,
+      "evidence": "ਗਿੱਦੜ ਪਾਣੀ ਵਿੱਚ ਡਿੱਗ ਪਿਆ।"
+    }
+  },
+  "9": {
+    "translation": "\"Friend, it was my fault,\" said the soaked jackal. \"Admitting a mistake is difficult,\" laughed the camel. \"Come on, friend, let's go home.\"",
+    "meanings": {
+      "ਯਾਰ": "friend, pal",
+      "ਮੇਰੀ": "my",
+      "ਗ਼ਲਤੀ": "mistake, fault",
+      "ਸੀ": "was",
+      "ਭਿੱਜੇ": "wet, soaked",
+      "ਗਿੱਦੜ": "jackal",
+      "ਨੇ": "(marks who did it)",
+      "ਕਿਹਾ": "said",
+      "ਮੰਨਣੀ": "to admit",
+      "ਔਖੀ": "difficult",
+      "ਹੁੰਦੀ": "usually is",
+      "ਹੈ": "is",
+      "ਊਠ": "camel",
+      "ਹੱਸਿਆ": "laughed",
+      "ਚੱਲ": "come on",
+      "ਘਰ": "home",
+      "ਚੱਲੀਏ": "let’s go"
+    },
+    "question": {
+      "q": "What did the jackal say?",
+      "options": [
+        "It was my fault",
+        "Carry me again",
+        "I'm hungry"
+      ],
+      "answer": 0,
+      "evidence": "ਮੇਰੀ ਗ਼ਲਤੀ ਸੀ"
+    }
+  }
+}

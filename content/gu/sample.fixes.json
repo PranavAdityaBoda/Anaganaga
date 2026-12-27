@@ -1,0 +1,227 @@
+{
+  "blurb": "Ravi finds a letter from his grandmother in an old box, and teaches himself to read it.",
+  "level": "Start here",
+  "scenes": [
+    {
+      "kind": "bus",
+      "ask": "Where is this bus going?",
+      "text": "વાપી",
+      "meaning": "Vapi, a town in south Gujarat"
+    },
+    {
+      "kind": "stall",
+      "ask": "What does this stall sell?",
+      "text": "પાપડ",
+      "meaning": "Papad, thin crisp discs"
+    },
+    {
+      "kind": "billboard",
+      "ask": "What is this film called?",
+      "text": "પરી",
+      "meaning": "\"Fairy\""
+    },
+    {
+      "kind": "book",
+      "ask": "What does the book cover say?",
+      "text": "કવિતા",
+      "meaning": "Poetry"
+    }
+  ],
+  "1": {
+    "translation": "Ravi speaks Gujarati well. He talks to his mother in Gujarati too. But he can't read it. One day he found an old box in the house.",
+    "meanings": {
+      "રવિ": "Ravi",
+      "ગુજરાતી": "Gujarati",
+      "સારી": "good; સારી રીતે means \"well\"",
+      "રીતે": "way; સારી રીતે means \"well\"",
+      "બોલે": "speaks",
+      "છે": "is, are; also ends a present-time verb",
+      "મમ્મી": "mother",
+      "સાથે": "with, together",
+      "પણ": "but, also",
+      "તે": "he, she, it, that",
+      "ગુજરાતીમાં": "in Gujarati",
+      "જ": "only (stresses the word before it)",
+      "વાત": "talk, matter",
+      "કરે": "does",
+      "રવિને": "to Ravi",
+      "વાંચતાં": "reading, to read",
+      "આવડતું": "known how to",
+      "નથી": "is not, does not",
+      "એક": "one, a",
+      "દિવસ": "day",
+      "તેને": "to him, to it",
+      "ઘરમાં": "in the house",
+      "જૂની": "old",
+      "પેટી": "box",
+      "મળી": "was found"
+    },
+    "question": {
+      "q": "What did Ravi find in the house?",
+      "options": [
+        "An old box",
+        "A new book",
+        "A photograph"
+      ],
+      "answer": 0,
+      "evidence": "એક દિવસ તેને ઘરમાં એક જૂની પેટી મળી."
+    }
+  },
+  "2": {
+    "translation": "There was a letter in the box. It was a letter his grandmother had written. Ravi opened it. But he couldn't read even one word. He thought of asking his mother. But he didn't ask.",
+    "meanings": {
+      "પેટીમાં": "in the box",
+      "એક": "one, a",
+      "કાગળ": "letter, paper",
+      "હતો": "was",
+      "તે": "he, she, it, that",
+      "દાદીએ": "by Grandmother",
+      "લખેલો": "written",
+      "રવિએ": "Ravi (as the one who did it)",
+      "ખોલ્યો": "opened",
+      "પણ": "but, also",
+      "શબ્દ": "word",
+      "વાંચી": "read; વાંચી શક્યો means \"could read\"",
+      "શક્યો": "could",
+      "નહીં": "not",
+      "તેને": "to him, to it",
+      "થયું": "happened; તેને થયું means \"he thought\"",
+      "કે": "that",
+      "મમ્મીને": "to Mother",
+      "પૂછું": "I might ask",
+      "તેણે": "he, she (as the one who did it)",
+      "પૂછ્યું": "asked"
+    },
+    "question": {
+      "q": "Who wrote the letter?",
+      "options": [
+        "Ravi's mother",
+        "Ravi's grandmother",
+        "Ravi's teacher"
+      ],
+      "answer": 1,
+      "evidence": "તે દાદીએ લખેલો કાગળ હતો."
+    }
+  },
+  "3": {
+    "translation": "\"I'll read it myself,\" thought Ravi. Every day he learned a few letters. First he read the word \"maa\". Then he read his own name. Ravi was very happy.",
+    "meanings": {
+      "હું": "I",
+      "જાતે": "by myself",
+      "વાંચીશ": "will read",
+      "રવિએ": "Ravi (as the one who did it)",
+      "વિચાર્યું": "thought",
+      "તે": "he, she, it, that",
+      "રોજ": "every day",
+      "થોડા": "a few",
+      "અક્ષર": "letters of the alphabet",
+      "શીખવા": "to learn",
+      "લાગ્યો": "began",
+      "પહેલાં": "first",
+      "તેણે": "he, she (as the one who did it)",
+      "મા": "mother",
+      "શબ્દ": "word",
+      "વાંચ્યો": "read",
+      "પછી": "then, after",
+      "પોતાનું": "his own",
+      "નામ": "name",
+      "વાંચ્યું": "read",
+      "રવિ": "Ravi",
+      "ખૂબ": "very",
+      "ખુશ": "happy",
+      "થયો": "became"
+    },
+    "question": {
+      "q": "How often did Ravi learn a few letters?",
+      "options": [
+        "Once a week",
+        "Every day",
+        "Only on Sundays"
+      ],
+      "answer": 1,
+      "evidence": "તે રોજ થોડા અક્ષર શીખવા લાગ્યો."
+    }
+  },
+  "4": {
+    "translation": "A few months later, Ravi opened the letter again. This time he read it slowly. \"Ravi, you will read this letter when you grow up. I have so many stories to tell you.\"",
+    "meanings": {
+      "થોડા": "a few",
+      "મહિના": "months",
+      "પછી": "then, after",
+      "રવિએ": "Ravi (as the one who did it)",
+      "કાગળ": "letter, paper",
+      "ફરી": "again",
+      "ખોલ્યો": "opened",
+      "આ": "this",
+      "વખતે": "time, at the time",
+      "તેણે": "he, she (as the one who did it)",
+      "ધીમે": "slowly",
+      "વાંચ્યું": "read",
+      "રવિ": "Ravi",
+      "તું": "you",
+      "મોટો": "big, grown up",
+      "થઈશ": "will become",
+      "ત્યારે": "then, when",
+      "વાંચીશ": "will read",
+      "તને": "to you",
+      "કહેવા": "to tell",
+      "માટે": "for, in order to",
+      "મારી": "my",
+      "પાસે": "near, with; મારી પાસે છે means \"I have\"",
+      "ઘણી": "many",
+      "વાર્તાઓ": "stories",
+      "છે": "is, are; also ends a present-time verb"
+    },
+    "question": {
+      "q": "What did Grandmother want to tell Ravi?",
+      "options": [
+        "Many stories",
+        "A secret recipe",
+        "The way to her house"
+      ],
+      "answer": 0,
+      "evidence": "તને કહેવા માટે મારી પાસે ઘણી વાર્તાઓ છે."
+    }
+  },
+  "5": {
+    "translation": "\"My book is in this box. I kept it for you. Read one page every day.\" In those letters Ravi heard his grandmother's voice. At the bottom of the box was a book. Ravi opened the first page.",
+    "meanings": {
+      "આ": "this",
+      "પેટીમાં": "in the box",
+      "મારી": "my",
+      "ચોપડી": "book",
+      "છે": "is, are; also ends a present-time verb",
+      "મેં": "I (as the one who did it)",
+      "તેને": "to him, to it",
+      "તારા": "your",
+      "માટે": "for, in order to",
+      "સાચવી": "kept safe",
+      "રોજ": "every day",
+      "એક": "one, a",
+      "પાનું": "page",
+      "વાંચજે": "do read",
+      "એ": "that, those",
+      "અક્ષરોમાં": "in the letters",
+      "રવિને": "to Ravi",
+      "દાદીનો": "Grandmother's",
+      "અવાજ": "voice",
+      "સંભળાયો": "was heard",
+      "સૌથી": "most of all; makes \"-est\"",
+      "નીચે": "below",
+      "હતી": "was",
+      "રવિએ": "Ravi (as the one who did it)",
+      "પહેલું": "first",
+      "ખોલ્યું": "opened"
+    },
+    "question": {
+      "q": "What was at the bottom of the box?",
+      "options": [
+        "Money",
+        "A book",
+        "Another letter"
+      ],
+      "answer": 1,
+      "evidence": "પેટીમાં સૌથી નીચે એક ચોપડી હતી."
+    }
+  }
+}

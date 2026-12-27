@@ -1,0 +1,246 @@
+{
+  "blurb": "A clod of earth and a dry leaf set out for Kashi and look after each other on the way. A folk tale many Malayalam speakers heard as children.",
+  "level": "Easy",
+  "scenes": [
+    {
+      "kind": "bus",
+      "ask": "Where is this bus going?",
+      "text": "പാലാ",
+      "meaning": "Pala, a town in Kerala"
+    },
+    {
+      "kind": "stall",
+      "ask": "What does this stall sell?",
+      "text": "പത്തിരി",
+      "meaning": "Pathiri, a thin flatbread made of rice flour"
+    },
+    {
+      "kind": "billboard",
+      "ask": "What is this film called?",
+      "text": "കായൽ",
+      "meaning": "\"Backwater\""
+    }
+  ],
+  "1": {
+    "translation": "Once there was a clod of earth and a dry leaf. They were good friends.",
+    "meanings": {
+      "ഒരിടത്ത്": "in a certain place",
+      "ഒരു": "a, one",
+      "മണ്ണാങ്കട്ടയും": "a clod of earth, and",
+      "കരിയിലയും": "and a dry leaf",
+      "ഉണ്ടായിരുന്നു": "there were",
+      "അവർ": "they",
+      "നല്ല": "good",
+      "കൂട്ടുകാരായിരുന്നു": "were friends"
+    },
+    "question": {
+      "q": "Who were the two friends?",
+      "options": [
+        "A king and a minister",
+        "A clod of earth and a dry leaf",
+        "A crow and a fox"
+      ],
+      "answer": 1,
+      "evidence": "ഒരിടത്ത് ഒരു മണ്ണാങ്കട്ടയും ഒരു കരിയിലയും ഉണ്ടായിരുന്നു."
+    }
+  },
+  "2": {
+    "translation": "One day the clod said, \"Let's go to Kashi.\" \"All right, let's go,\" said the leaf. They set out.",
+    "meanings": {
+      "ഒരു": "a, one",
+      "ദിവസം": "day",
+      "മണ്ണാങ്കട്ട": "clod of earth",
+      "പറഞ്ഞു": "said",
+      "നമുക്ക്": "to us; നമുക്ക് പോകാം means \"let's go\"",
+      "കാശിക്ക്": "to Kashi, the holy city",
+      "പോകാം": "let's go",
+      "ശരി": "all right",
+      "കരിയില": "dry leaf",
+      "അവർ": "they",
+      "യാത്ര": "journey",
+      "തുടങ്ങി": "began"
+    },
+    "question": {
+      "q": "Where did the two decide to go?",
+      "options": [
+        "To the market",
+        "To the sea",
+        "To Kashi"
+      ],
+      "answer": 2,
+      "evidence": "നമുക്ക് കാശിക്ക് പോകാം."
+    }
+  },
+  "3": {
+    "translation": "They walked on, crossing forests and rivers. On the way they sang songs and told stories.",
+    "meanings": {
+      "കാടും": "forest, and",
+      "പുഴയും": "and river",
+      "കടന്ന്": "crossing",
+      "അവർ": "they",
+      "നടന്നു": "walked",
+      "വഴിയിൽ": "on the way",
+      "പാട്ട്": "song",
+      "പാടി": "sang",
+      "കഥകൾ": "stories",
+      "പറഞ്ഞു": "told"
+    },
+    "question": {
+      "q": "What did they do on the way?",
+      "options": [
+        "They sang and told stories",
+        "They slept under a tree",
+        "They quarrelled"
+      ],
+      "answer": 0,
+      "evidence": "വഴിയിൽ അവർ പാട്ട് പാടി, കഥകൾ പറഞ്ഞു."
+    }
+  },
+  "4": {
+    "translation": "Suddenly a strong wind blew. \"Oh no, I'll fly away!\" said the leaf. \"Don't be afraid, I'm here,\" said the clod. The clod climbed on top of the leaf and sat there. The leaf didn't fly away.",
+    "meanings": {
+      "പെട്ടെന്ന്": "suddenly",
+      "വലിയ": "big",
+      "കാറ്റ്": "wind",
+      "വീശി": "blew",
+      "അയ്യോ": "oh no!",
+      "ഞാൻ": "I",
+      "പറന്നുപോകും": "will fly away",
+      "കരിയില": "dry leaf",
+      "പറഞ്ഞു": "said",
+      "പേടിക്കേണ്ട": "don't be afraid",
+      "ഞാനുണ്ട്": "I am here",
+      "മണ്ണാങ്കട്ട": "clod of earth",
+      "കരിയിലയുടെ": "of the leaf",
+      "മുകളിൽ": "on top",
+      "കയറി": "climbed",
+      "ഇരുന്നു": "sat",
+      "പറന്നുപോയില്ല": "didn't fly away"
+    },
+    "question": {
+      "q": "How did the clod save the leaf from the wind?",
+      "options": [
+        "It dug a hole",
+        "It sat on top of the leaf",
+        "It called for help"
+      ],
+      "answer": 1,
+      "evidence": "മണ്ണാങ്കട്ട കരിയിലയുടെ മുകളിൽ കയറി ഇരുന്നു."
+    }
+  },
+  "5": {
+    "translation": "The wind stopped. They walked on again. Then black clouds came into the sky. It began to rain.",
+    "meanings": {
+      "കാറ്റ്": "wind",
+      "നിന്നു": "stopped",
+      "അവർ": "they",
+      "വീണ്ടും": "again",
+      "നടന്നു": "walked",
+      "അപ്പോൾ": "then",
+      "ആകാശത്ത്": "in the sky",
+      "കറുത്ത": "black",
+      "മേഘങ്ങൾ": "clouds",
+      "വന്നു": "came",
+      "മഴ": "rain",
+      "പെയ്യാൻ": "to fall (rain)",
+      "തുടങ്ങി": "began"
+    },
+    "question": {
+      "q": "What came after the wind stopped?",
+      "options": [
+        "Rain",
+        "Snow",
+        "Night"
+      ],
+      "answer": 0,
+      "evidence": "മഴ പെയ്യാൻ തുടങ്ങി."
+    }
+  },
+  "6": {
+    "translation": "\"Oh no, I'll melt away!\" cried the clod. \"Don't be afraid, I'm here,\" said the leaf. The leaf sat on top of the clod like an umbrella. The clod didn't get wet.",
+    "meanings": {
+      "അയ്യോ": "oh no!",
+      "ഞാൻ": "I",
+      "അലിഞ്ഞുപോകും": "will melt away",
+      "മണ്ണാങ്കട്ട": "clod of earth",
+      "കരഞ്ഞു": "cried",
+      "പേടിക്കേണ്ട": "don't be afraid",
+      "ഞാനുണ്ട്": "I am here",
+      "കരിയില": "dry leaf",
+      "പറഞ്ഞു": "said",
+      "ഒരു": "a, one",
+      "കുട": "umbrella",
+      "പോലെ": "like",
+      "മണ്ണാങ്കട്ടയുടെ": "of the clod",
+      "മുകളിൽ": "on top",
+      "ഇരുന്നു": "sat",
+      "നനഞ്ഞില്ല": "didn't get wet"
+    },
+    "question": {
+      "q": "What was the leaf like, on top of the clod?",
+      "options": [
+        "A boat",
+        "A blanket",
+        "An umbrella"
+      ],
+      "answer": 2,
+      "evidence": "കരിയില ഒരു കുട പോലെ മണ്ണാങ്കട്ടയുടെ മുകളിൽ ഇരുന്നു."
+    }
+  },
+  "7": {
+    "translation": "The rain went away. They laughed. \"If we're together, there's nothing to be afraid of,\" they said. They walked on again.",
+    "meanings": {
+      "മഴ": "rain",
+      "മാറി": "went away",
+      "അവർ": "they",
+      "ചിരിച്ചു": "laughed",
+      "നമ്മൾ": "we",
+      "ഒരുമിച്ചുണ്ടെങ്കിൽ": "if we are together",
+      "ഒന്നും": "anything",
+      "പേടിക്കേണ്ട": "don't be afraid",
+      "പറഞ്ഞു": "said",
+      "വീണ്ടും": "again",
+      "നടന്നു": "walked"
+    },
+    "question": {
+      "q": "How did they feel after the rain?",
+      "options": [
+        "Angry",
+        "Safe together",
+        "Too tired to walk"
+      ],
+      "answer": 1,
+      "evidence": "നമ്മൾ ഒരുമിച്ചുണ്ടെങ്കിൽ ഒന്നും പേടിക്കേണ്ട,"
+    }
+  },
+  "8": {
+    "translation": "Clouds came again. Wind and rain came together. What could they do? The leaf flew away in the wind. The clod melted away in the rain.",
+    "meanings": {
+      "വീണ്ടും": "again",
+      "മേഘങ്ങൾ": "clouds",
+      "വന്നു": "came",
+      "കാറ്റും": "wind, and",
+      "മഴയും": "and rain",
+      "ഒരുമിച്ച്": "together",
+      "അവർ": "they",
+      "എന്തു": "what",
+      "ചെയ്യും": "will do",
+      "കരിയില": "dry leaf",
+      "കാറ്റിൽ": "in the wind",
+      "പറന്നുപോയി": "flew away",
+      "മണ്ണാങ്കട്ട": "clod of earth",
+      "മഴയിൽ": "in the rain",
+      "അലിഞ്ഞുപോയി": "melted away"
+    },
+    "question": {
+      "q": "Why couldn't they save each other this time?",
+      "options": [
+        "They had quarrelled",
+        "They were asleep",
+        "Wind and rain came together"
+      ],
+      "answer": 2,
+      "evidence": "കാറ്റും മഴയും ഒരുമിച്ച് വന്നു."
+    }
+  }
+}

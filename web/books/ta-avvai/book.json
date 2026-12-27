@@ -1,0 +1,555 @@
+{
+ "id": "ta-avvai",
+ "title": "சுட்ட பழமா, சுடாத பழமா?",
+ "lang": "ta-IN",
+ "kind": "builtin",
+ "pages": [
+  {
+   "text": "ஔவையார் ஒரு பெரிய புலவர். ஔவையார் ஊர் ஊராக நடந்து போவார். “ஔவையாருக்கு எவ்வளவு ஞானம்!” என்று எல்லாரும் சொல்வார்கள்.",
+   "translation": "Avvaiyar was a great poet. She used to walk from town to town. “How much wisdom Avvaiyar has!” everyone would say.",
+   "meanings": {
+    "ஔவையார்": "Avvaiyar, a famous Tamil poet",
+    "ஒரு": "a, one",
+    "பெரிய": "big, great",
+    "புலவர்": "poet",
+    "ஊர்": "town, village",
+    "ஊராக": "town after town (with ஊர்)",
+    "நடந்து": "walking",
+    "போவார்": "used to go",
+    "ஔவையாருக்கு": "to Avvaiyar; “Avvaiyar has”",
+    "எவ்வளவு": "how much",
+    "ஞானம்": "wisdom",
+    "என்று": "(ends what was said or thought)",
+    "எல்லாரும்": "everyone",
+    "சொல்வார்கள்": "they say, used to say"
+   },
+   "question": {
+    "q": "How did Avvaiyar go from town to town?",
+    "options": [
+     "By cart",
+     "On foot",
+     "By boat"
+    ],
+    "answer": 1,
+    "evidence": "ஔவையார் ஊர் ஊராக நடந்து போவார்."
+   },
+   "read": {
+    "clip": "ae21bf3eb687ee9e.mp3",
+    "starts": [
+     0.0,
+     0.83,
+     1.09,
+     1.5,
+     2.17,
+     2.93,
+     3.3,
+     3.87,
+     4.28,
+     4.9,
+     5.82,
+     6.41,
+     6.86,
+     7.2,
+     7.71
+    ]
+   }
+  },
+  {
+   "text": "ஒரு நாள் வெயில் அதிகம். ஐந்து மணி நேரம் நடந்து ஔவையார் களைத்துப் போனார். வழியில் ஒரு நாவல் மரம் இருந்தது. ஐந்து பழங்கள் கண்ணில் பட்டன.",
+   "translation": "One day the sun was very hot. After walking for five hours, Avvaiyar grew tired. On the way there was a jamun tree. Five fruits caught her eye.",
+   "meanings": {
+    "ஒரு": "a, one",
+    "நாள்": "day",
+    "வெயில்": "hot sun",
+    "அதிகம்": "a lot, much",
+    "ஐந்து": "five",
+    "மணி": "hour",
+    "நேரம்": "time",
+    "நடந்து": "walking",
+    "ஔவையார்": "Avvaiyar, a famous Tamil poet",
+    "களைத்துப்": "tired out; களைத்துப் போனார் means “grew tired”",
+    "போனார்": "went",
+    "வழியில்": "on the way",
+    "நாவல்": "jamun, a purple fruit",
+    "மரம்": "tree",
+    "இருந்தது": "was there",
+    "பழங்கள்": "fruits",
+    "கண்ணில்": "in the eye; கண்ணில் பட்டன means “caught the eye”",
+    "பட்டன": "touched, fell on"
+   },
+   "question": {
+    "q": "How long had she walked?",
+    "options": [
+     "One hour",
+     "Five hours",
+     "Two days"
+    ],
+    "answer": 1,
+    "evidence": "ஐந்து மணி நேரம் நடந்து"
+   },
+   "read": {
+    "clip": "b23f017f50723954.mp3",
+    "starts": [
+     0.08,
+     0.28,
+     0.81,
+     1.35,
+     2.02,
+     2.38,
+     2.61,
+     2.98,
+     3.53,
+     4.18,
+     4.77,
+     5.4,
+     6.02,
+     6.22,
+     6.65,
+     6.92,
+     7.64,
+     8.07,
+     8.58,
+     9.0
+    ]
+   }
+  },
+  {
+   "text": "மரத்தின் மேல் ஒரு சிறுவன் இருந்தான். “பாட்டி, பழம் வேண்டுமா?” என்று கேட்டான். “ஆமாம், ஐந்து பழம் போடு” என்றார் ஔவையார்.",
+   "translation": "There was a boy up in the tree. “Grandmother, do you want fruit?” he asked. “Yes, drop me five,” said Avvaiyar.",
+   "meanings": {
+    "மரத்தின்": "of the tree",
+    "மேல்": "on, on top",
+    "ஒரு": "a, one",
+    "சிறுவன்": "boy",
+    "இருந்தான்": "was there (a boy)",
+    "பாட்டி": "grandmother",
+    "பழம்": "fruit",
+    "வேண்டுமா": "do you want?",
+    "என்று": "(ends what was said or thought)",
+    "கேட்டான்": "he asked",
+    "ஆமாம்": "yes",
+    "ஐந்து": "five",
+    "போடு": "drop, put",
+    "என்றார்": "she said (with respect)",
+    "ஔவையார்": "Avvaiyar, a famous Tamil poet"
+   },
+   "question": {
+    "q": "Who was in the tree?",
+    "options": [
+     "A boy",
+     "A monkey",
+     "A bird"
+    ],
+    "answer": 0,
+    "evidence": "மரத்தின் மேல் ஒரு சிறுவன் இருந்தான்."
+   },
+   "read": {
+    "clip": "bc09661034a23c50.mp3",
+    "starts": [
+     0.07,
+     0.65,
+     1.0,
+     1.21,
+     1.65,
+     2.27,
+     2.72,
+     3.03,
+     3.84,
+     4.14,
+     4.85,
+     5.52,
+     5.92,
+     6.25,
+     6.56,
+     7.1
+    ]
+   }
+  },
+  {
+   "text": "“சுட்ட பழம் வேண்டுமா, சுடாத பழம் வேண்டுமா?” என்று கேட்டான் சிறுவன். ஔவையாருக்குப் புரியவில்லை. பழத்தை யாராவது சுடுவார்களா? “சுடாத பழம் போடு” என்றார்.",
+   "translation": "“Do you want heated fruit or unheated fruit?” asked the boy. Avvaiyar did not understand. Would anyone roast a fruit? “Drop me unheated fruit,” she said.",
+   "meanings": {
+    "சுட்ட": "heated, roasted",
+    "பழம்": "fruit",
+    "வேண்டுமா": "do you want?",
+    "சுடாத": "not heated",
+    "என்று": "(ends what was said or thought)",
+    "கேட்டான்": "he asked",
+    "சிறுவன்": "boy",
+    "ஔவையாருக்குப்": "to Avvaiyar",
+    "புரியவில்லை": "did not understand",
+    "பழத்தை": "the fruit",
+    "யாராவது": "anyone",
+    "சுடுவார்களா": "would they roast?",
+    "போடு": "drop, put",
+    "என்றார்": "she said (with respect)"
+   },
+   "question": {
+    "q": "Which fruit did she ask for?",
+    "options": [
+     "Heated",
+     "Unheated",
+     "Both"
+    ],
+    "answer": 1,
+    "evidence": "சுடாத பழம் போடு"
+   },
+   "read": {
+    "clip": "2dab167a01756705.mp3",
+    "starts": [
+     0.07,
+     0.51,
+     0.83,
+     1.6,
+     2.1,
+     2.4,
+     3.16,
+     3.45,
+     3.96,
+     4.63,
+     5.53,
+     6.34,
+     6.79,
+     7.32,
+     8.3,
+     8.83,
+     9.16,
+     9.53
+    ]
+   }
+  },
+  {
+   "text": "சிறுவன் கிளையை ஆட்டினான். பழங்கள் மண்ணில் விழுந்தன. ஒரு ஈ பறந்து வந்தது. ஔவையார் ஈயை விரட்டினார். ஒரு பழத்தை எடுத்து, அதில் இருந்த மண்ணை ஊதினார்.",
+   "translation": "The boy shook the branch. The fruits fell on the ground. A fly came flying. Avvaiyar chased the fly away. She picked up a fruit and blew off the sand on it.",
+   "meanings": {
+    "சிறுவன்": "boy",
+    "கிளையை": "the branch",
+    "ஆட்டினான்": "he shook",
+    "பழங்கள்": "fruits",
+    "மண்ணில்": "on the ground, in the sand",
+    "விழுந்தன": "they fell",
+    "ஒரு": "a, one",
+    "ஈ": "fly (the insect)",
+    "பறந்து": "flying",
+    "வந்தது": "came",
+    "ஔவையார்": "Avvaiyar, a famous Tamil poet",
+    "ஈயை": "the fly",
+    "விரட்டினார்": "chased away",
+    "பழத்தை": "the fruit",
+    "எடுத்து": "picking up",
+    "அதில்": "on it, in it",
+    "இருந்த": "that was there",
+    "மண்ணை": "the sand",
+    "ஊதினார்": "blew"
+   },
+   "question": {
+    "q": "Why did she blow on the fruit?",
+    "options": [
+     "To cool it",
+     "To clean off the sand",
+     "To wake the boy"
+    ],
+    "answer": 1,
+    "evidence": "அதில் இருந்த மண்ணை ஊதினார்"
+   },
+   "read": {
+    "clip": "d26df0e66e7fddbb.mp3",
+    "starts": [
+     0.08,
+     0.58,
+     1.06,
+     1.83,
+     2.32,
+     2.77,
+     3.52,
+     3.77,
+     4.09,
+     4.47,
+     5.07,
+     5.76,
+     6.23,
+     7.08,
+     7.34,
+     7.81,
+     8.52,
+     8.78,
+     9.12,
+     9.57
+    ]
+   }
+  },
+  {
+   "text": "சிறுவன் சிரித்தான். “பாட்டி, பழம் சுடுகிறதா? நன்றாக ஊதுங்கள்!” என்றான். சூடாக இருப்பதைத்தானே நாம் ஊதுவோம்!",
+   "translation": "The boy laughed. “Grandmother, is the fruit hot? Blow on it well!” he said. We only blow on things that are hot, don’t we!",
+   "meanings": {
+    "சிறுவன்": "boy",
+    "சிரித்தான்": "he laughed",
+    "பாட்டி": "grandmother",
+    "பழம்": "fruit",
+    "சுடுகிறதா": "is it hot?",
+    "நன்றாக": "well",
+    "ஊதுங்கள்": "please blow",
+    "என்றான்": "he said",
+    "சூடாக": "hot",
+    "இருப்பதைத்தானே": "only what is (hot)",
+    "நாம்": "we",
+    "ஊதுவோம்": "we blow on"
+   },
+   "question": {
+    "q": "What did the boy ask her?",
+    "options": [
+     "Is the fruit hot?",
+     "Is the fruit sweet?",
+     "Are you tired?"
+    ],
+    "answer": 0,
+    "evidence": "பாட்டி, பழம் சுடுகிறதா?"
+   },
+   "read": {
+    "clip": "cbb117c6eb710eaf.mp3",
+    "starts": [
+     0.07,
+     0.54,
+     1.39,
+     2.03,
+     2.32,
+     3.17,
+     3.73,
+     4.49,
+     5.07,
+     5.67,
+     6.55,
+     6.86
+    ]
+   }
+  },
+  {
+   "text": "ஔவையார் வியந்தார். “எனக்கு ஞானம் அதிகம் என்று நினைத்தேன். இன்று ஒரு சிறுவன் எனக்குப் பாடம் சொன்னான்” என்றார். அந்தச் சிறுவன் முருகன் என்று சொல்வார்கள்.",
+   "translation": "Avvaiyar was amazed. “I thought I had a lot of wisdom. Today a boy taught me a lesson,” she said. People say that the boy was Murugan.",
+   "meanings": {
+    "ஔவையார்": "Avvaiyar, a famous Tamil poet",
+    "வியந்தார்": "was amazed",
+    "எனக்கு": "to me; “I have”",
+    "ஞானம்": "wisdom",
+    "அதிகம்": "a lot, much",
+    "என்று": "(ends what was said or thought)",
+    "நினைத்தேன்": "I thought",
+    "இன்று": "today",
+    "ஒரு": "a, one",
+    "சிறுவன்": "boy",
+    "எனக்குப்": "to me",
+    "பாடம்": "lesson",
+    "சொன்னான்": "he told, taught",
+    "என்றார்": "she said (with respect)",
+    "அந்தச்": "that",
+    "முருகன்": "Murugan, a Tamil god",
+    "சொல்வார்கள்": "they say, used to say"
+   },
+   "question": {
+    "q": "Who taught Avvaiyar a lesson?",
+    "options": [
+     "A king",
+     "A teacher",
+     "A boy"
+    ],
+    "answer": 2,
+    "evidence": "இன்று ஒரு சிறுவன் எனக்குப் பாடம் சொன்னான்"
+   },
+   "read": {
+    "clip": "c37d660abe87de30.mp3",
+    "starts": [
+     0.0,
+     0.72,
+     1.51,
+     1.92,
+     2.48,
+     2.93,
+     3.19,
+     3.92,
+     4.27,
+     4.48,
+     4.98,
+     5.45,
+     5.82,
+     6.57,
+     7.25,
+     7.56,
+     8.04,
+     8.54,
+     8.81
+    ]
+   }
+  },
+  {
+   "text": "“கற்றது கைமண் அளவு, கல்லாதது உலகளவு” என்று ஒரு பழமொழி உண்டு. நாம் கற்றது கொஞ்சம். இன்னும் கற்க நிறைய இருக்கிறது.",
+   "translation": "There is a proverb: “What we have learned is a handful of sand. What we have not learned is as big as the world.” What we have learned is a little. There is still a lot to learn.",
+   "meanings": {
+    "கற்றது": "what has been learned",
+    "அளவு": "amount",
+    "கல்லாதது": "what has not been learned",
+    "உலகளவு": "as big as the world",
+    "என்று": "(ends what was said or thought)",
+    "ஒரு": "a, one",
+    "பழமொழி": "proverb",
+    "உண்டு": "there is",
+    "நாம்": "we",
+    "கொஞ்சம்": "a little",
+    "இன்னும்": "still, more",
+    "கற்க": "to learn",
+    "நிறைய": "a lot",
+    "இருக்கிறது": "is there",
+    "கைமண்": "a handful of sand"
+   },
+   "question": {
+    "q": "What is as big as the world?",
+    "options": [
+     "What we have learned",
+     "What we haven’t learned",
+     "A handful of sand"
+    ],
+    "answer": 1,
+    "evidence": "கல்லாதது உலகளவு"
+   },
+   "read": {
+    "clip": "a69205081061ff1d.mp3",
+    "starts": [
+     0.1,
+     0.73,
+     1.19,
+     1.71,
+     2.49,
+     3.28,
+     3.64,
+     3.88,
+     4.37,
+     4.97,
+     5.29,
+     5.78,
+     6.44,
+     6.85,
+     7.2,
+     7.56
+    ]
+   }
+  }
+ ],
+ "english": "Avvaiyar and the jamun tree",
+ "blurb": "A boy in a jamun tree asks the poet Avvaiyar if she wants hot fruit or cold. A tale many Tamil speakers heard as children, in our own words.",
+ "scenes": [
+  {
+   "kind": "bus",
+   "ask": "Where is this bus going?",
+   "text": "கும்பகோணம்",
+   "meaning": "Kumbakonam, a temple town"
+  },
+  {
+   "kind": "stall",
+   "ask": "What does this stall sell?",
+   "text": "சுண்டல்",
+   "meaning": "Sundal, spiced chickpeas"
+  },
+  {
+   "kind": "billboard",
+   "ask": "What is this film called?",
+   "text": "ஞாயிறு",
+   "meaning": "“Sunday”"
+  }
+ ],
+ "level": "Easy",
+ "audio": {
+  "ஔவையார்": "7d25f1fad585ef0f.mp3",
+  "ஒரு": "424cd4b5d97ecf15.mp3",
+  "பெரிய": "6c5ea721176d87f0.mp3",
+  "புலவர்": "713a923b2bb8dda8.mp3",
+  "ஊர்": "c28b6ae2a8e0aac4.mp3",
+  "ஊராக": "f30c59d5ea1afae8.mp3",
+  "நடந்து": "b4ff72e1aa787688.mp3",
+  "போவார்": "9741e11466071665.mp3",
+  "ஔவையாருக்கு": "6a0d9522f4454b1a.mp3",
+  "எவ்வளவு": "c0f9e35ca55d6955.mp3",
+  "ஞானம்": "188a72316409b73d.mp3",
+  "என்று": "9d52f8bf0588bcda.mp3",
+  "எல்லாரும்": "5ebd606111381dbb.mp3",
+  "சொல்வார்கள்": "1edadce730cfba79.mp3",
+  "நாள்": "3f926de932ff7e7d.mp3",
+  "வெயில்": "10084b4767002f26.mp3",
+  "அதிகம்": "0b543fed90484bd4.mp3",
+  "ஐந்து": "c441d41509adaa77.mp3",
+  "மணி": "7183cace785a04d5.mp3",
+  "நேரம்": "b31182d575bf0efb.mp3",
+  "களைத்துப்": "5b183f816a6d5f5c.mp3",
+  "போனார்": "6d1f6b9782b6f20c.mp3",
+  "வழியில்": "826ace1314831588.mp3",
+  "நாவல்": "766abcb60bb408c7.mp3",
+  "மரம்": "2cc722d5e3e9d603.mp3",
+  "இருந்தது": "291f5659050b0dd6.mp3",
+  "பழங்கள்": "22ba3508b66bc383.mp3",
+  "கண்ணில்": "8c580332312211f5.mp3",
+  "பட்டன": "f805690af46c4105.mp3",
+  "மரத்தின்": "4cca22cdc277f0e0.mp3",
+  "மேல்": "c65366d89041f8fd.mp3",
+  "சிறுவன்": "44d3713fb1bd0ee6.mp3",
+  "இருந்தான்": "d7afe7daa280c863.mp3",
+  "பாட்டி": "1cab2aa1ea4ff9cb.mp3",
+  "பழம்": "8e1a6e133d47568a.mp3",
+  "வேண்டுமா": "11efeb9e389189bf.mp3",
+  "கேட்டான்": "0f18fdea822c2437.mp3",
+  "ஆமாம்": "0c484f9c7ca5e15d.mp3",
+  "போடு": "ce1ca881494794b8.mp3",
+  "என்றார்": "7e3d5f24afd317f6.mp3",
+  "சுட்ட": "5439e5bfb9f756f9.mp3",
+  "சுடாத": "0670fcb7be633778.mp3",
+  "ஔவையாருக்குப்": "98e5fcb123308498.mp3",
+  "புரியவில்லை": "2044bfd06e9f30cd.mp3",
+  "பழத்தை": "8b7fdbdb09ab4798.mp3",
+  "யாராவது": "522a0a2b6dac3c91.mp3",
+  "சுடுவார்களா": "9865eab824a68b45.mp3",
+  "கிளையை": "9567aa0b94041d8d.mp3",
+  "ஆட்டினான்": "a874afb557a91bfe.mp3",
+  "மண்ணில்": "d712643001e0357a.mp3",
+  "விழுந்தன": "6bc053df985b759e.mp3",
+  "ஈ": "0ec86c03ba0f0dd2.mp3",
+  "பறந்து": "6b17de72ae1302ef.mp3",
+  "வந்தது": "2ae9f03c00779944.mp3",
+  "ஈயை": "b497b218d953dff1.mp3",
+  "விரட்டினார்": "426b37e7f5172908.mp3",
+  "எடுத்து": "f1d606543e55be32.mp3",
+  "அதில்": "0fa83f0b0a2780f7.mp3",
+  "இருந்த": "2b64a96b56d7f04f.mp3",
+  "மண்ணை": "05e7e7639bfc8592.mp3",
+  "ஊதினார்": "4ec9a3e560e53c8d.mp3",
+  "சிரித்தான்": "0f6f6fa55a54a7d0.mp3",
+  "சுடுகிறதா": "a3925dbb91f20416.mp3",
+  "நன்றாக": "ce2f0ef1c204a8e1.mp3",
+  "ஊதுங்கள்": "ad1580586c1ef22a.mp3",
+  "என்றான்": "4f23eb75c309726c.mp3",
+  "சூடாக": "d9de5c41ba6bdced.mp3",
+  "இருப்பதைத்தானே": "fd484475bf94963d.mp3",
+  "நாம்": "359db921fb23d753.mp3",
+  "ஊதுவோம்": "4cbaed585338f6dc.mp3",
+  "வியந்தார்": "e43605006dbbc108.mp3",
+  "எனக்கு": "8cb07d09a5f4f18a.mp3",
+  "நினைத்தேன்": "650e1ab6b26e5e60.mp3",
+  "இன்று": "dee5942b861f9501.mp3",
+  "எனக்குப்": "328f8e8879df7bd7.mp3",
+  "பாடம்": "b50fd1a2dfbd205c.mp3",
+  "சொன்னான்": "77e8a061737dd7e4.mp3",
+  "அந்தச்": "fda67825d3dddc19.mp3",
+  "முருகன்": "ce57dbb0d288accc.mp3",
+  "கற்றது": "bb8c59eb5000031e.mp3",
+  "கைமண்": "a389e2d5caa2843f.mp3",
+  "அளவு": "d8ae078ab9f2a9e4.mp3",
+  "கல்லாதது": "3a81ded4fcd0417c.mp3",
+  "உலகளவு": "6cea5be3da44f4d7.mp3",
+  "பழமொழி": "1c4110227e60ebf2.mp3",
+  "உண்டு": "78f878b6d48fd802.mp3",
+  "கொஞ்சம்": "8591abf74adbc3ba.mp3",
+  "இன்னும்": "5daa842895bd9313.mp3",
+  "கற்க": "30a29eb9237da483.mp3",
+  "நிறைய": "244267ea71f9cc86.mp3",
+  "இருக்கிறது": "d084296e22301c03.mp3",
+  "கும்பகோணம்": "ee638f84acf6e13a.mp3",
+  "சுண்டல்": "fd765a4c7b5a0306.mp3",
+  "ஞாயிறு": "bf2869b33c7ae8ff.mp3"
+ }
+}

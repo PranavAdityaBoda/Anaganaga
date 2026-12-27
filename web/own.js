@@ -1,4 +1,4 @@
-// Pages of a reader's own, from a photo or a PDF: read by Sarvam, and kept only in this browser.
+// Pages of a reader's own, from a photo, a PDF or pasted text, kept only in this browser.
 import { el, picker } from './dom.js'
 import { describes, paginate, scriptOf, signText, tokens, unwrap } from './engine.js'
 import { LANGS, ORDER } from './languages.js'
@@ -10,6 +10,8 @@ import { mixed } from './story.js'
 const LONG_SIDE = 3000 // pixels, enough to read small print
 const PATIENCE = 180000
 const PDF_MB = 10
+const PASTE_MOST = 50000 // characters, about 150 pages here
+const PAGE_MOST = 1500 // characters the server takes for one page
 // In these four, 20 of 25 real signs came back fully right. In Kannada it was 2 of 5, in Marathi 3 of 5.
 const SIGNS = ['te-IN', 'ta-IN', 'hi-IN', 'pa-IN']
 
@@ -27,7 +29,7 @@ export async function forget(book) {
   for (const key of keys) busy.get(key)?.then(() => drop([key]), () => {})
 }
 
-async function ask(path, options, patience = 90000) {
+export async function ask(path, options, patience = 90000) {
   let reply
   try {
     reply = await fetch(`${API}/api/${path}`, { ...options, signal: AbortSignal.timeout(patience) })
@@ -103,7 +105,7 @@ export function addPage(root, state, { add, go }) {
   const canvas = el('canvas', { role: 'img', 'aria-label': 'The photo' })
   const frame = el('div', { class: 'frame', hidden: true })
   const cutter = el('div', { class: 'cutter' }, canvas, frame)
-  // Two inputs, because a phone offers its camera only when photos are all that's asked for.
+  // Separate inputs, because a phone offers its camera only when photos are all that's asked for.
   const input = (accept, open) => {
     const node = el('input', { type: 'file', accept, hidden: true, onchange: () => {
       const [chosen] = node.files
@@ -118,9 +120,10 @@ export function addPage(root, state, { add, go }) {
   const status = el('div', { role: 'status' })
   const work = el('div', { class: 'own' })
   const say = (...message) => status.replaceChildren(...message.map((m) => el('p', {}, m)))
-  const choices = (again) => [button(again ? 'Choose another photo' : 'Choose a photo', () => photos.click(), again ? 'quiet' : 'action'),
-    button(again ? 'Choose another PDF' : 'Choose a PDF', () => pdfs.click(), again ? 'quiet' : 'action'),
-    button(again ? 'Choose another sign' : 'Choose a photo of a sign', () => signs.click(), again ? 'quiet' : 'action')]
+  const choices = (again, another = 'another') => [button(again ? `Choose ${another} photo` : 'Choose a photo', () => photos.click(), again ? 'quiet' : 'action'),
+    button(again ? `Choose ${another} PDF` : 'Choose a PDF', () => pdfs.click(), again ? 'quiet' : 'action'),
+    button(again ? `Choose ${another} sign` : 'Choose a photo of a sign', () => signs.click(), again ? 'quiet' : 'action'),
+    button('Paste text', paste, again ? 'quiet' : 'action')]
 
   // Drawing the photo again turns it upright, makes it smaller and leaves out where it was taken.
   function draw() {
@@ -173,7 +176,7 @@ export function addPage(root, state, { add, go }) {
     pen.drawImage(canvas, x * canvas.width, y * canvas.height, w * canvas.width, h * canvas.height, margin, margin, width, height)
     return sheet
   }
-  const noSigns = () => !SIGNS.includes(lang) && `We read signs in Telugu, Tamil, Hindi and Punjabi for now. In our tests, too many ${LANGS[lang].name} signs came back wrong.`
+  const noSigns = () => !SIGNS.includes(lang) && `We read signs in Telugu, Tamil, Hindi and Punjabi for now. ${['ml-IN', 'gu-IN', 'or-IN', 'bn-IN'].includes(lang) ? `We haven’t tested ${LANGS[lang].name} signs yet.` : `In our tests, too many ${LANGS[lang].name} signs came back wrong.`}`
 
   // For someone with no sign nearby. It is read by Sarvam like any other photo.
   async function trySample(to) {
@@ -230,6 +233,25 @@ export function addPage(root, state, { add, go }) {
         ...choices(true)))
   }
 
+  // Text needs no reading by Sarvam, so it goes straight to the shelf.
+  function paste() {
+    const box = el('textarea', { id: 'own-text', rows: 10, spellcheck: 'false' })
+    const name = el('input', { id: 'own-name', type: 'text', maxlength: 60, value: 'My page' })
+    langs.node.hidden = false
+    say()
+    work.replaceChildren(el('label', { for: 'own-text' }, 'Paste your text here'), box,
+      el('label', { for: 'own-name' }, 'What should we call it?'), name,
+      el('div', { class: 'actions' }, button('Start reading', () => {
+        if (!box.value.trim()) return say('Paste some text first.')
+        if (box.value.length > PASTE_MOST) return say(`That’s too long. Paste up to ${PASTE_MOST.toLocaleString('en-IN')} characters at a time.`)
+        const found = scriptOf(box.value, lang)
+        if (!found) return say('We couldn’t find any text in our ten languages there. Paste it in its own script, not in English letters.')
+        langs.press((lang = found))
+        return shelve(box.value, name.value, { from: 'pasted text' })
+      }), ...choices(true, 'a').slice(0, -1)))
+    box.focus()
+  }
+
   async function read(send, about) {
     const buttons = [...work.querySelectorAll('button'), ...langs.node.querySelectorAll('button')]
     buttons.forEach((b) => (b.disabled = true))
@@ -273,22 +295,28 @@ export function addPage(root, state, { add, go }) {
     work.replaceChildren(...[note, about.photo ? el('img', { src: about.photo, alt: 'The photo of the sign' }) : null, about.sample ? credit(SAMPLES[about.sample]) : null, sounds].filter(Boolean),
       el('label', { for: 'own-text' }, about.photo ? 'The sign' : part ? 'The pages' : 'The page'), box,
       el('label', { for: 'own-name' }, 'What should we call it?'), name,
-      el('div', { class: 'actions' }, button('Start reading', async () => {
-        const words = tokens(box.value, lang).filter((t) => t.isWord)
-        if (!words.length) return say(`There’s no ${LANGS[lang].name} here to read.`)
-        const book = {
-          id: `own-${Date.now()}`, own: true, lang,
-          title: words.slice(0, 3).map((t) => t.text).join(' '),
-          english: name.value.trim() || 'My page',
-          blurb: `From your ${about.from}. It’s saved only in this browser.`,
-          pages: paginate(box.value, lang).map((t, i) => (about.photo && !i ? { text: t, photo: about.photo, sample: about.sample } : { text: t })),
-        }
-        await keep(book)
-        add(book)
-        go(book.id, 0)
-      }), ...choices(true)))
+      el('div', { class: 'actions' }, button('Start reading', () => shelve(box.value, name.value, about)), ...choices(true)))
     note.focus({ preventScroll: true })
     note.scrollIntoView({ block: 'start' }) // the page may be scrolled down to the button
+  }
+
+  async function shelve(text, name, about) {
+    const words = tokens(text, lang).filter((t) => t.isWord)
+    if (!words.length) return say(`There’s no ${LANGS[lang].name} here to read.`)
+    const pages = paginate(text, lang)
+    // Pages are split by words in the script, so a lot of English makes one too long for the server.
+    if (pages.some((p) => p.length > PAGE_MOST)) return say(`There’s too much here that isn’t ${LANGS[lang].name}. Take those parts out, then try again.`)
+    work.querySelectorAll('button').forEach((b) => (b.disabled = true)) // a second press would add it twice
+    const book = {
+      id: `own-${Date.now()}`, own: true, lang,
+      title: words.slice(0, 3).map((t) => t.text).join(' '),
+      english: name.trim() || 'My page',
+      blurb: `From your ${about.from}. It’s saved only in this browser.`,
+      pages: pages.map((t, i) => (about.photo && !i ? { text: t, photo: about.photo, sample: about.sample } : { text: t })),
+    }
+    await keep(book)
+    add(book)
+    go(book.id, 0)
   }
 
   work.append(el('div', { class: 'actions' }, ...choices()),
@@ -298,7 +326,7 @@ export function addPage(root, state, { add, go }) {
   root.replaceChildren(el('div', { class: 'guide' }, el('section', { class: 'band' },
     el('div', { class: 'intro' },
       el('h1', {}, 'Read a page or a sign of your own'),
-      el('p', {}, 'Add a page or a street sign. It opens like the stories here, in the letters you know.'),
-      el('p', { class: 'note' }, 'Sarvam reads it and keeps it for 45 days by default, so don’t send anything private. We don’t keep it. ', el('a', { href: '#/privacy' }, 'What happens to your files'))),
+      el('p', {}, 'Add a page or a street sign, or paste some text. It opens like the stories here, in the letters you know.'),
+      el('p', { class: 'note' }, 'Sarvam keeps photos and PDFs for 45 days by default. It also gets the text of each page you open, so don’t add anything private. We don’t save your files or pages. ', el('a', { href: '#/privacy' }, 'What happens to your files'))),
     el('div', {}, langs.node, photos, pdfs, signs, work, status))))
 }

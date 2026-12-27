@@ -7,7 +7,7 @@ const consonants = (chars, spellings) =>
 const hint = (chars, note) => Object.fromEntries([...chars].map((c) => [c, note]))
 
 // The order languages are listed in, everywhere.
-export const ORDER = ['te-IN', 'kn-IN', 'ta-IN', 'hi-IN', 'mr-IN', 'pa-IN']
+export const ORDER = ['te-IN', 'kn-IN', 'ta-IN', 'hi-IN', 'mr-IN', 'pa-IN', 'ml-IN', 'gu-IN', 'or-IN', 'bn-IN']
 
 export const LANGS = {
   'te-IN': {
@@ -246,5 +246,224 @@ LANGS['ta-IN'] = {
     ங: 'nasal, almost always before க', ஞ: 'nasal, mostly before ச',
     ...hint('ஜஷஸஹ', 'for words from other languages'),
     ...hint('எஒெொ', 'short'), ...hint('ஏஓேோ', 'long'),
+  },
+}
+
+// A few Malayalam letters change their sound with their neighbours: ട is “t” in ടീച്ചർ and “d” in വീട്.
+function malayalamSound(letter, before, next, _, syllable) {
+  const usual = LANGS['ml-IN'].consonants[letter]
+  if (letter === 'ട' || letter === 'ഠ') return (/്[ക-ഹ]/.test(syllable) ? syllable.startsWith('ണ്ട') : before) ? 'd' : usual
+  if (letter === 'റ') return /^(സ്)?റ്റ|^ന്റ/.test(syllable) || before?.startsWith('ൻ') ? 't' : usual
+  if (letter === 'ങ') return /^ങ്[ക-ഘ]/.test(syllable) ? 'n' : usual
+  if (letter === 'ഞ') return /^ഞ്[ച-ഝ]/.test(syllable) ? 'n' : usual
+  return usual
+}
+
+LANGS['ml-IN'] = {
+  name: 'Malayalam',
+  native: 'മലയാളം',
+  title: 'മലയാളം അക്ഷരങ്ങൾ',
+  base: 0x0d00,
+  beta: true,
+  sound: malayalamSound,
+  extra: '\u0d57', // the “au” sign in use today
+  extraVowel: 'ൺ-ൿ', // the chillu letters stand alone, like vowels do
+  chillu: { ൺ: 'n', ൻ: 'n', ർ: 'r', ൽ: 'l', ൾ: 'l', ൿ: 'k' },
+  endsInU: true, // കത്ത് is said “katthu”
+  consonants: consonants(
+    'കഖഗഘങചഛജഝഞടഠഡഢണതഥദധനപഫബഭമയരറലളഴവശഷസഹ',
+    'k kh g gh ng ch chh j jh nj t th d dh n th th d dh n p f b bh m y r r l l zh v sh sh s h',
+  ),
+  vowels: { അ: 'a', ആ: 'aa', ഇ: 'i', ഈ: 'ee', ഉ: 'u', ഊ: 'oo', ഋ: 'ru', എ: 'e', ഏ: 'e', ഐ: 'ai', ഒ: 'o', ഓ: 'o', ഔ: 'au' },
+  vowelSigns: { 'ാ': 'aa', 'ി': 'i', 'ീ': 'ee', 'ു': 'u', 'ൂ': 'oo', 'ൃ': 'ru', 'െ': 'e', 'േ': 'e', 'ൈ': 'ai', 'ൊ': 'o', 'ോ': 'o', 'ൌ': 'au', 'ൗ': 'au' },
+  // Borrowed words that end without the short “u”.
+  words: { ബസ്: ['ba', 's'], പോലീസ്: ['po', 'lee', 's'], ഹൗസ്: ['hau', 's'], പേജ്: ['pe', 'j'], എക്സ്പ്രസ്: ['e', 'ks', 'pra', 's'] },
+  joins: 'ക്ക ങ്ക ങ്ങ ച്ച ഞ്ച ഞ്ഞ ട്ട ണ്ട ണ്ണ ത്ത ന്ത ന്ദ ന്ന പ്പ മ്പ മ്മ യ്യ ല്ല ള്ള വ്വ റ്റ ന്റ',
+  changed: { 'ക്ഷ': 'ക and ഷ', 'പ്ര': '“r” second: a hook in front', 'ക്യ': '“y” second: a tail at the end', 'ക്വ': '“v” second: a small mark at the end' },
+  notes: {
+    ...hint('തഥദധ', 'dental: tongue on the teeth'),
+    ...hint('ഡഢ', 'retroflex: tongue curled back'),
+    ...hint('ടഠ', 'retroflex: tongue curled back, “d” inside a word'),
+    ...hint('ണൺ', 'retroflex nasal: tongue curled back'),
+    ...hint('ളൾ', 'tongue curled back'),
+    ...hint('ലൽ', 'like the English “l”'),
+    ഴ: 'tongue curled back without touching, as in മഴ',
+    ര: 'a light “r”', റ: 'a rolled “r”, “tt” when doubled',
+    ശ: 'front of the mouth', ഷ: 'retroflex: tongue curled back',
+    ങ: 'nasal, like “ng” in “song”', ഞ: 'nasal, like “ny” in “canyon”',
+    ...hint('എഒെൊ', 'short'), ...hint('ഏഓേോ', 'long'),
+    'ൌ': 'the older shape', ൿ: 'rare',
+  },
+}
+
+LANGS['gu-IN'] = {
+  name: 'Gujarati',
+  native: 'ગુજરાતી',
+  title: 'ગુજરાતી અક્ષરો',
+  base: 0x0a80,
+  beta: true,
+  silentA: true, // ઘર is said “ghar”
+  dropsAfterN: true,
+  dot: true,
+  joined: true,
+  consonants: consonants(
+    'કખગઘઙચછજઝઞટઠડઢણતથદધનપફબભમયરલળવશષસહ',
+    'k kh g gh ng ch chh j jh ny t th d dh n t th d dh n p f b bh m y r l l v sh sh s h',
+  ),
+  vowels: { અ: 'a', આ: 'aa', ઇ: 'i', ઈ: 'ee', ઉ: 'u', ઊ: 'oo', ઋ: 'ru', ઍ: 'e', એ: 'e', ઐ: 'ai', ઑ: 'o', ઓ: 'o', ઔ: 'au' },
+  vowelSigns: { 'ા': 'aa', 'િ': 'i', 'ી': 'ee', 'ુ': 'u', 'ૂ': 'oo', 'ૃ': 'ru', 'ૅ': 'e', 'ે': 'e', 'ૈ': 'ai', 'ૉ': 'o', 'ો': 'o', 'ૌ': 'au' },
+  glide: /[િીઇઈ]એ$/, // રવિએ is said “raviye”
+  words: { એક્સપ્રેસ: ['e', 'ks', 'pre', 's'], ગાંધીનગર: ['gaan', 'dhee', 'na', 'ga', 'r'] },
+  joins: 'ક્ક ખ્ય ગ્ય ચ્ચ ચ્છ જ્ય ટ્ટ ડ્ય ણ્ય ત્ત ત્ય ધ્ય ન્ન ન્ય પ્પ બ્દ મ્મ લ્લ લ્ય વ્ય શ્ક સ્ત સ્થ સ્ય',
+  changed: {
+    'ક્ષ': 'ક and ષ', 'ત્ર': 'ત and ર', 'જ્ઞ': 'જ and ઞ, said “gna”', 'શ્ર': 'શ and ર', 'દ્ધ': 'દ and ધ', 'દ્ય': 'દ and ય', 'હ્ય': 'હ and ય',
+    'ર્ક': '“r” first: a hook on top', 'ક્ર': '“r” second: a slanted line below',
+  },
+  notes: {
+    ...hint('તથદધ', 'dental: tongue on the teeth'),
+    ...hint('ટઠડઢ', 'retroflex: tongue curled back'),
+    ...hint('ણ', 'retroflex nasal: tongue curled back'),
+    ...hint('ળ', 'tongue curled back'), ...hint('લ', 'like the English “l”'),
+    ...hint('શ', 'front of the mouth'), ...hint('ષ', 'retroflex: tongue curled back'),
+    ...hint('ઙઞ', 'nasal; almost never on its own'),
+    ...hint('ઍૅ', 'as in “app”, for English words'), ...hint('ઑૉ', 'as in “doctor”, for English words'),
+  },
+}
+
+// In Odia the “a” of a consonant is always said: ଘର is “ghara”. କ୍ଷ is said “khya”.
+function odiaSound(letter, before, next, _, syllable) {
+  if (letter === 'ଷ' && syllable.startsWith('କ୍ଷ')) return 'hy'
+  if (/^(ଙ୍[କ-ଘ]|ଞ୍[ଚ-ଝ])/.test(syllable) && letter === syllable[0]) return 'n'
+  return LANGS['or-IN'].consonants[letter]
+}
+
+LANGS['or-IN'] = {
+  name: 'Odia',
+  native: 'ଓଡ଼ିଆ',
+  title: 'ଓଡ଼ିଆ ଅକ୍ଷର',
+  base: 0x0b00,
+  beta: true,
+  sound: odiaSound,
+  ng: true, // ଏବଂ is said “ebang”
+  nasal: true,
+  gya: 'gy',
+  words: { ସ୍କୁଲ: ['sku', 'l'] },
+  same: ['ଯଜ', 'ଶଷସ'],
+  extraConsonant: 'ୱ', // stands apart from the other letters in Unicode
+  consonants: {
+    ...consonants(
+      'କଖଗଘଙଚଛଜଝଞଟଠଡଢଣତଥଦଧନପଫବଭମଯୟରଲଳଶଷସହୱ',
+      'k kh g gh ng ch chh j jh ny t th d dh n t th d dh n p ph b bh m j y r l l sh sh s h w',
+    ),
+    // A dot below makes another letter: ଡ଼ ଢ଼
+    'ଡ\u0b3c': 'd', 'ଢ\u0b3c': 'dh',
+  },
+  vowels: { ଅ: 'a', ଆ: 'aa', ଇ: 'i', ଈ: 'ee', ଉ: 'u', ଊ: 'oo', ଋ: 'ru', ଏ: 'e', ଐ: 'ai', ଓ: 'o', ଔ: 'au' },
+  vowelSigns: { 'ା': 'aa', 'ି': 'i', 'ୀ': 'ee', 'ୁ': 'u', 'ୂ': 'oo', 'ୃ': 'ru', 'େ': 'e', 'ୈ': 'ai', 'ୋ': 'o', 'ୌ': 'au' },
+  joins: 'କ୍କ ଖ୍ୟ ଙ୍କ ଙ୍ଗ ଚ୍ଚ ଞ୍ଚ ଞ୍ଜ ଣ୍ଟ ଣ୍ଡ ତ୍ୟ ଦ୍ଧ ନ୍ତ ନ୍ଦ ନ୍ଧ ନ୍ନ ପ୍ର ବ୍ଦ ମ୍ବ ମ୍ଭ ଲ୍ଲ ଶ୍ୱ ଷ୍ଟ ଷ୍ଠ ସ୍ତ ସ୍ୱ',
+  changed: { 'କ୍ଷ': 'କ and ଷ, said “khya”', 'ଜ୍ଞ': 'ଜ and ଞ, said “gya”', 'ତ୍ର': 'ତ and ର', 'ର୍କ': '“r” first: a hook on top', 'କ୍ୟ': '“y” second: a tail at the end' },
+  endings: { 'ଂ': 'adds “ng”', 'ଁ': 'said through the nose', 'ଃ': 'a light “h”' },
+  notes: {
+    ...hint('ତଥଦଧ', 'dental: tongue on the teeth'),
+    ...hint('ଟଠଡଢ', 'retroflex: tongue curled back'),
+    ...hint('ଣ', 'retroflex nasal: tongue curled back'),
+    ...hint('ଳ', 'tongue curled back'), ...hint('ଲ', 'like the English “l”'),
+    ...hint('ଶଷ', 'often said like “s”'),
+    ...hint('ଙଞ', 'nasal; rare on its own'),
+    ଯ: 'starts a word', ଜ: 'the usual “j”', ୟ: 'inside a word', ୱ: 'mostly under another letter',
+    'ଡ\u0b3c': 'a quick flap of the tongue, as in ଓଡ଼ିଆ', 'ଢ\u0b3c': 'a quick flap with a breath, as in ପଢ଼ିବା',
+  },
+}
+
+// Joined Bengali letters are often not said the way they are written: a য or ব at the end of a join
+// doubles the letter before it, and is silent at the start of a word. সত্য is “shotto”, স্বর is “shor”.
+const twice = (sound) => (sound === 'sh' ? 'ssh' : sound[0] + sound)
+function bengaliBlend(letters, vowel, first, syllable) {
+  // র‍্যালি, “rally”: an invisible joiner keeps the র whole, so it isn't the “rj” of কার্য.
+  if (syllable.startsWith('র\u200d')) return `r${vowel === 'aa' || vowel === 'o' ? 'ae' : vowel}`
+  const { consonants } = LANGS['bn-IN']
+  const text = letters.join('')
+  if (text.startsWith('ক্ষ'.replace('্', ''))) return (first ? 'kh' : 'kkh') + vowel
+  if (text === 'জঞ') return first ? `g${vowel === 'aa' ? 'ae' : vowel}` : `gg${vowel}`
+  if (text === 'হয') return `jjh${vowel}`
+  if (text === 'হন' || text === 'হণ' || text === 'হম' || text === 'হল') return `${consonants[letters[1]]}h${vowel}`
+  let list = [...letters]
+  const end = list.at(-1)
+  const above = list.at(-2)
+  let double = false
+  const quiet = above !== 'র' && (end === 'য'
+    || (end === 'ব' && 'শসতথদধজটকষ'.includes(above)) || (end === 'ম' && 'শষসতদক'.includes(above)))
+  if (quiet) {
+    list = list.slice(0, -1)
+    double = !first && list.length === 1
+    if (first && end === 'য' && (vowel === 'aa' || vowel === 'o')) vowel = 'ae'
+  }
+  const sounds = list.map((c, i) => {
+    if (c === 'ঞ' && 'চছজঝ'.includes(list[i + 1])) return 'n'
+    if (c === 'স' && list.length > 1) return 's'
+    if (c === 'শ' && 'রল'.includes(list[i + 1])) return 's'
+    return consonants[c]
+  })
+  const start = double ? twice(sounds[0]) : sounds.join('').replace(/^chchh?/, (s) => s.slice(0, 1) + s.slice(2))
+  return start + vowel
+}
+
+// After ও the letter য় is said “w”: যাওয়া is “jaaowaa”.
+const bengaliSound = (letter, before) =>
+  letter === 'য\u09bc' && before?.endsWith('ও') ? 'w' : LANGS['bn-IN'].consonants[letter]
+
+LANGS['bn-IN'] = {
+  name: 'Bengali',
+  native: 'বাংলা',
+  title: 'বাংলা অক্ষর',
+  base: 0x0980,
+  beta: true,
+  inherent: 'o', // ঘর is said “ghor”
+  silentA: true,
+  keepsA: true, // গল্প is said “golpo”
+  dropsAfterN: true,
+  // Words that keep their last “o”: past, future and “used to” verbs, a few common words, and words in -হ and -িয়.
+  // ponytail: the common verbs only. Another one loses its last “o” in English letters.
+  open: new RegExp(`(?:^(?:${[
+    '.*ছিল', '(?:গে|এ|দি|নি|হ|পে|খে|র|রই|গাই|চাই)ল', '(?:যে|খে|পে|দি|নি|হ|গাই|চাই)ত', '(?:যা|খা|পা|দে|নে|হ|হবে|রইব)ব',
+    '[অ-হ].*[ক-হ\u09bc]ল(?<!সকল|কমল|সরল|তরল|নকল|দখল|ফসল|আসল|জঙ্গল|মঙ্গল|পাগল|শিকল|দুর্বল|বাদল|কাজল|আঁচল)', 'উঠল', 'আনল', 'বানাল', 'পাঠাল',
+    '(?:কর|বল|দেখ|থাক|পড\u09bc|চল|আন|রাখ|শুন|লিখ|শিখ|উড\u09bc|ভাব|খুঁজ)[তবছ]', 'লাফাত',
+    'ক?ত', 'যত', 'তত', 'এত', 'মত', 'শত', 'গত', 'বড\u09bc', 'ছোট', 'ভাল', 'কাল', 'যেন', 'কেন', 'তব', 'মৃত', 'নত', 'মৌন',
+  ].join('|')})$)|[হঢ]\u09bc?$|[িীৃ]য\u09bc$`),
+  sound: bengaliSound,
+  blend: bengaliBlend,
+  same: ['নণ', 'জয', 'শষস', 'ইঈ', 'িী', 'উঊ', 'ুূ'],
+  ng: true,
+  extraVowel: 'ৎ', // “t” with no vowel stands alone, like vowels do
+  chillu: { ৎ: 't' },
+  consonants: {
+    ...consonants(
+      'কখগঘঙচছজঝঞটঠডঢণতথদধনপফবভমযরলশষসহ',
+      'k kh g gh ng ch chh j jh n t th d dh n t th d dh n p f b bh m j r l sh sh sh h',
+    ),
+    // A dot below makes another letter: ড় ঢ় য়
+    'ড\u09bc': 'r', 'ঢ\u09bc': 'rh', 'য\u09bc': 'y',
+  },
+  vowels: { অ: 'o', আ: 'aa', ই: 'i', ঈ: 'ee', উ: 'u', ঊ: 'oo', ঋ: 'ri', এ: 'e', ঐ: 'oi', ও: 'o', ঔ: 'ou' },
+  vowelSigns: { 'া': 'aa', 'ি': 'i', 'ী': 'ee', 'ু': 'u', 'ূ': 'oo', 'ৃ': 'ri', 'ে': 'e', 'ৈ': 'oi', 'ো': 'o', 'ৌ': 'ou' },
+  words: { এক্সপ্রেস: ['e', 'ks', 'pre', 's'], চকচকে: ['cho', 'k', 'cho', 'ke'], এখনই: ['e', 'kho', 'n', 'i'], তখনই: ['to', 'kho', 'n', 'i'] },
+  joins: 'ক্ক ঙ্ক ঙ্গ চ্চ চ্ছ ঞ্চ ঞ্জ জ্জ ট্ট ণ্ট ণ্ড ত্ত দ্দ দ্ধ ন্ত ন্দ ন্ধ ন্ন প্ত প্প ব্দ ব্ব ম্ব ম্ভ ম্ম ল্প ল্ল শ্চ ষ্ট ষ্ঠ স্ত স্থ',
+  changed: {
+    'ক্ষ': 'ক and ষ, said “kh”', 'জ্ঞ': 'জ and ঞ, said “g”', 'ত্র': 'ত and র', 'ক্র': 'ক and র', 'ক্ত': 'ক and ত', 'হ্ম': 'হ and ম', 'ষ্ণ': 'ষ and ণ',
+    'র্ক': '“r” first: a hook on top', 'প্র': '“r” second: a wave below', 'ত্য': '“y” second: doubles the letter before it',
+  },
+  endings: { 'ং': 'adds “ng”', 'ঁ': 'said through the nose', 'ঃ': 'a light “h”' },
+  notes: {
+    ...hint('তথদধ', 'dental: tongue on the teeth'),
+    ...hint('টঠডঢ', 'retroflex: tongue curled back'),
+    ...hint('ন', 'the usual “n”'), ...hint('ণ', 'said the same as ন today'),
+    ...hint('শষ', 'said the same: “sh”'), ...hint('স', '“sh” too, but “s” in স্ত and স্থ'),
+    ...hint('জ', 'the usual “j”'), ...hint('য', 'said the same as জ'),
+    ঙ: 'nasal, like “ng” in “song”', ঞ: 'nasal; almost never on its own',
+    ...hint('অ', 'as in “hot”'), ...hint('ওো', 'as in “go”'),
+    ...hint('ইি', 'the usual “i”'), ...hint('ঈী', 'said the same as ই today'),
+    ...hint('উু', 'the usual “u”'), ...hint('ঊূ', 'said the same as উ today'),
+    এ: 'but “ae” in some words, as in এক', র: 'a light “r”',
+    'ড\u09bc': 'a quick flap of the tongue, as in বাড়ি', 'ঢ\u09bc': 'a quick flap with a breath; rare', 'য\u09bc': '“w” after ও', ৎ: '“t” with no vowel after it',
   },
 }

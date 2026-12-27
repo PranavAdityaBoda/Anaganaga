@@ -97,6 +97,10 @@ Token Factory, Voice Agents, Content Studio and Cowork have no job here. A produ
 
 **Added on 27 Dec: Punjabi and Tamil (beta),** and **Marathi (beta),** three books each, with signs, guides and uploads. *अळणी भाजी* was left out because its US copyright may last to 2031; two stories by Hari Narayan Apte (d. 1919) took its place.
 
+**Added later on 27 Dec: Malayalam, Gujarati, Odia and Bengali (beta),** three books each, with signs and guides. Reading photos of signs stays off in all four until it has been tested.
+
+**Added that night: a fourth book in Telugu, Kannada, Tamil, Hindi, Marathi and Punjabi,** so every language teaches at least 90% of its letters. A test checks the count.
+
 ### Task 27: Read a real sign
 
 - [x] Test first: read 5 or more real boards per language with Document AI. Build this only if at least 4 in 5 come back right. Done with photos from Wikimedia Commons, sent the way the app sends them: Telugu 5 of 8, Tamil 4 of 5, Hindi 6 of 7, Punjabi 5 of 5, so 20 of 25 together. Telugu alone is under the bar: each of its three misses was a letter or two, which the reader can fix, so it stays on. Kannada (2 of 5) and Marathi (3 of 5) are off.

@@ -20,6 +20,10 @@ BLOCKS = {
     "hi-IN": 0x900,
     "mr-IN": 0x900,
     "pa-IN": 0xA00,
+    "ml-IN": 0xD00,
+    "gu-IN": 0xA80,
+    "or-IN": 0xB00,
+    "bn-IN": 0x980,
 }
 PART = 220  # characters, about 20 seconds. Saaras times the words of clips up to 30 seconds.
 BYTES_PER_SECOND = 16_000  # Bulbul's MP3s are always 128 kbit/s

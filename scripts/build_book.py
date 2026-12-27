@@ -16,19 +16,12 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from server import sarvam
-from server.prepare import WORD, clean, prompt_for
+from server.prepare import NAMES, WORD, clean, prompt_for
 from server.voice import word_starts
 
 CACHE = Path(".cache")
 BOOKS = Path("web/books")
-LANGS = {
-    "te": ("te-IN", "Telugu"),
-    "kn": ("kn-IN", "Kannada"),
-    "ta": ("ta-IN", "Tamil"),
-    "hi": ("hi-IN", "Hindi"),
-    "mr": ("mr-IN", "Marathi"),
-    "pa": ("pa-IN", "Punjabi"),
-}
+LANGS = {code[:2]: code for code in NAMES}  # content/te holds the te-IN books
 
 
 def read_pages(source: str) -> list[str]:
@@ -60,7 +53,7 @@ def prepare(page: str, name: str) -> dict:
 
 
 def build(source: str, book_id: str, lang: str, fixes: dict) -> dict:
-    name = next(n for code, n in LANGS.values() if code == lang)
+    name = NAMES[lang]
     texts = read_pages(source)
 
     def reply(number: int, page: str) -> dict:
@@ -113,7 +106,7 @@ def listen(clip: Path, lang: str) -> list[dict]:
 
 
 def main(folder: str, name: str, english: str) -> None:
-    lang, _ = LANGS[folder]
+    lang = LANGS[folder]
     book_id = f"{folder}-{name}"
     source = Path(f"content/{folder}/{name}.txt").read_text()
     fixes_file = Path(f"content/{folder}/{name}.fixes.json")

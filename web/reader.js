@@ -13,19 +13,20 @@ const today = () => new Date().toLocaleDateString('en-CA') // YYYY-MM-DD, local 
 // A vowel sign or a lower letter means nothing alone, so it is shown in a syllable.
 // `sounds` says how syllables are spelled on the page, so a card and its page agree.
 export function describe(sign, example, lang, sounds) {
-  const { base, consonants, vowels, vowelSigns, joined, dot, arkavattu, endings, notes = {} } = LANGS[lang]
-  if (sign in consonants) return [sign, `${consonants[sign]}a`, notes[sign] ?? '']
+  const { base, consonants, vowels, vowelSigns, joined, dot, arkavattu, endings, chillu, inherent = 'a', notes = {} } = LANGS[lang]
+  if (sign in consonants) return [sign, `${consonants[sign]}${inherent}`, notes[sign] ?? '']
   if (sign in vowels) return [sign, vowels[sign], notes[sign] ?? '']
+  if (chillu && sign in chillu) return [sign, chillu[sign], 'has no vowel after it']
   const sound = sounds?.get(example)?.right ?? romanise(example, lang)[0]
   const before = without(example, sign, lang)
   if (endings && sign in endings) return [example, sound, `${before} with a mark that ${endings[sign]}`]
   if (sign in vowelSigns) return [example, sound, `${before} ending in “${vowelSigns[sign]}”`]
-  if (sign.length > 1 && joined) return [example, sound, `joined to “${consonants[sign.slice(1)]}”, with no “a” between them`]
+  if (sign.length > 1 && (joined || chillu)) return [example, sound, `joined to “${consonants[sign.slice(1)]}”, with no “${inherent}” between them`]
   if (sign.length > 1 && arkavattu && example.startsWith(arkavattu)) return [example, sound, '“r” is said first but written last']
   if (sign.length > 1) return [example, sound, `${before} with a small “${consonants[sign.at(-1)]}” underneath`]
   if (sign.charCodeAt(0) - base === 1) return [example, sound, `${before} said through the nose`]
   if (sign.charCodeAt(0) - base === 2) return [example, sound, `${before} with a ${dot ? 'dot' : 'circle'}, which adds “n” or “m”`]
-  return [example, sound, `${before} without the “a”`]
+  return [example, sound, `${before} without the “${inherent}”`]
 }
 
 // A letter with its sound beneath it.
@@ -265,7 +266,7 @@ export function openBook(root, book, index, state, { save, go, test }) {
       index ? el('a', { class: 'quiet', href: `#/${book.id}/${index}` }, 'Previous page') : null, footnote)),
     el('div', { class: 'side' }, margin, opener, mine, bar))
   // With large text or a narrow phone the buttons take two lines, and the meaning sits above them.
-  new ResizeObserver(() => sheet.style.setProperty('--bar', `${bar.offsetHeight}px`)).observe(bar)
+  new ResizeObserver(() => document.body.style.setProperty('--bar', `${bar.offsetHeight}px`)).observe(bar)
   // Scroll the white box to the first of these, unless one is already in view. On a phone
   // the box is as long as its text, so nothing moves.
   function bring(nodes) {
@@ -713,6 +714,7 @@ export function openBook(root, book, index, state, { save, go, test }) {
         check.hidden = true
         const clip = await take.clip
         take = null
+        if (!speak.isConnected) return // skipped, or on another page
         check.hidden = false
         speak.classList.remove('on')
         speak.textContent = 'Checking'
@@ -775,6 +777,7 @@ export function openBook(root, book, index, state, { save, go, test }) {
     const buttons = options.map((text, i) => button(text, () => pick(i), ''))
     function pick(i) {
       verdict.classList.add(i === answer ? 'good' : 'bad')
+      if (i === answer) document.dispatchEvent(new Event('right')) // the owl hops
       verdict.append(el('span', {}, ...answered(i).filter(Boolean)))
       buttons.forEach((b) => (b.disabled = true))
       buttons[answer].classList.add('right')

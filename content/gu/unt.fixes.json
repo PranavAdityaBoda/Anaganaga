@@ -1,0 +1,414 @@
+{
+  "blurb": "The camel tells every animal what is crooked about them, until the jackal answers. Retold from a poem by Dalpatram, with an ending of our own.",
+  "level": "Medium",
+  "scenes": [
+    {
+      "kind": "bus",
+      "ask": "Where is this bus going?",
+      "text": "ગોંડલ",
+      "meaning": "Gondal, a town in Saurashtra"
+    },
+    {
+      "kind": "stall",
+      "ask": "What does this stall sell?",
+      "text": "દહીં",
+      "meaning": "Curd"
+    },
+    {
+      "kind": "billboard",
+      "ask": "What is this film called?",
+      "text": "મેળો",
+      "meaning": "\"The fair\""
+    }
+  ],
+  "1": {
+    "translation": "There was a big forest. Many animals and birds lived in it. It was spring. New flowers had come out on the trees.",
+    "meanings": {
+      "એક": "one, a",
+      "મોટું": "big",
+      "જંગલ": "forest",
+      "હતું": "was",
+      "તેમાં": "in it",
+      "ઘણાં": "many",
+      "પશુઓ": "animals",
+      "અને": "and",
+      "પક્ષીઓ": "birds",
+      "રહેતાં": "living",
+      "હતાં": "were",
+      "વસંત": "spring",
+      "ઋતુ": "season",
+      "હતી": "was",
+      "વૃક્ષો": "trees",
+      "પર": "on",
+      "નવાં": "new",
+      "ફૂલ": "flowers",
+      "ઊગ્યાં": "had grown"
+    },
+    "question": {
+      "q": "What season was it?",
+      "options": [
+        "Winter",
+        "Spring",
+        "The rains"
+      ],
+      "answer": 1,
+      "evidence": "વસંત ઋતુ હતી."
+    }
+  },
+  "2": {
+    "translation": "One evening all the animals held a meeting. The lion sat in the middle. An elephant named Airavat came. The tiger, the buffalo, the dog, the parrot and the heron came too.",
+    "meanings": {
+      "એક": "one, a",
+      "સાંજે": "in the evening",
+      "બધાં": "all",
+      "પ્રાણીઓની": "of the animals",
+      "સભા": "meeting",
+      "ભરાઈ": "was held",
+      "સિંહ": "lion",
+      "વચ્ચે": "in the middle, between",
+      "બેઠો": "sat",
+      "ઐરાવત": "Airavat, a name for an elephant",
+      "નામનો": "named",
+      "હાથી": "elephant",
+      "આવ્યો": "came",
+      "વાઘ": "tiger",
+      "ભેંસ": "buffalo",
+      "કૂતરો": "dog",
+      "પોપટ": "parrot",
+      "અને": "and",
+      "બગલો": "heron",
+      "પણ": "but, also",
+      "આવ્યાં": "came"
+    },
+    "question": {
+      "q": "Who sat in the middle?",
+      "options": [
+        "The elephant",
+        "The lion",
+        "The tiger"
+      ],
+      "answer": 1,
+      "evidence": "સિંહ વચ્ચે બેઠો."
+    }
+  },
+  "3": {
+    "translation": "The camel came last of all. It walked slowly on its long legs. It looked all around and made a face. \"I have something to say,\" said the camel.",
+    "meanings": {
+      "ઊંટ": "camel",
+      "સૌથી": "most of all; makes \"-est\"",
+      "છેલ્લે": "last",
+      "આવ્યું": "came",
+      "તે": "he, she, it, that",
+      "લાંબા": "long",
+      "પગે": "on legs",
+      "ધીમે": "slowly",
+      "ચાલતું": "walking",
+      "હતું": "was",
+      "તેણે": "he, she (as the one who did it)",
+      "ચારે": "all four",
+      "બાજુ": "sides; ચારે બાજુ means \"all around\"",
+      "જોયું": "saw, looked",
+      "અને": "and",
+      "મોં": "mouth, face",
+      "બગાડ્યું": "spoiled; મોં બગાડ્યું means \"made a face\"",
+      "મારે": "I have to, I want to",
+      "કંઈક": "something",
+      "કહેવું": "to say",
+      "છે": "is, are; also ends a present-time verb",
+      "બોલ્યું": "said"
+    },
+    "question": {
+      "q": "Who came last?",
+      "options": [
+        "The camel",
+        "The heron",
+        "The jackal"
+      ],
+      "answer": 0,
+      "evidence": "ઊંટ સૌથી છેલ્લે આવ્યું."
+    }
+  },
+  "4": {
+    "translation": "\"Everyone at this meeting has something crooked,\" said the camel. \"Brother Heron, your neck is crooked. Brother Parrot, your beak is crooked.\" The heron lowered its neck. The parrot fell silent.",
+    "meanings": {
+      "આ": "this",
+      "સભામાં": "in the meeting",
+      "બધાંનાં": "everyone's",
+      "અંગ": "body part, parts",
+      "વાંકાં": "crooked",
+      "છે": "is, are; also ends a present-time verb",
+      "ઊંટે": "the camel (as the one who did it)",
+      "કહ્યું": "said",
+      "બગલાભાઈ": "Brother Heron",
+      "તમારી": "your",
+      "ડોક": "neck",
+      "વાંકી": "crooked",
+      "પોપટભાઈ": "Brother Parrot",
+      "ચાંચ": "beak",
+      "બગલાએ": "the heron (as the one who did it)",
+      "નીચી": "low",
+      "કરી": "did, made",
+      "પોપટ": "parrot",
+      "ચૂપ": "silent",
+      "થઈ": "becoming; થઈ ગયો means \"became\"",
+      "ગયો": "went"
+    },
+    "question": {
+      "q": "What did the camel say about the parrot?",
+      "options": [
+        "Its beak is crooked",
+        "Its wings are small",
+        "Its voice is loud"
+      ],
+      "answer": 0,
+      "evidence": "પોપટભાઈ, તમારી ચાંચ વાંકી છે."
+    }
+  },
+  "5": {
+    "translation": "\"The dog's tail is crooked. However much you straighten it, it stays crooked.\" The dog hid its tail between its legs.",
+    "meanings": {
+      "કૂતરાની": "the dog's",
+      "પૂંછડી": "tail",
+      "વાંકી": "crooked",
+      "છે": "is, are; also ends a present-time verb",
+      "ગમે": "likes; ગમે તેટલી means \"however much\"",
+      "તેટલી": "that much",
+      "સીધી": "straight",
+      "કરો": "do, make",
+      "પણ": "but, also",
+      "તે": "he, she, it, that",
+      "જ": "only (stresses the word before it)",
+      "રહે": "stays",
+      "કૂતરાએ": "the dog (as the one who did it)",
+      "પગ": "legs",
+      "વચ્ચે": "in the middle, between",
+      "છુપાવી": "hid",
+      "દીધી": "gave; completes the verb before it"
+    },
+    "question": {
+      "q": "What did the dog do?",
+      "options": [
+        "It barked",
+        "It ran away",
+        "It hid its tail"
+      ],
+      "answer": 2,
+      "evidence": "કૂતરાએ પૂંછડી પગ વચ્ચે છુપાવી દીધી."
+    }
+  },
+  "6": {
+    "translation": "\"The elephant's trunk is crooked. The tiger's claws are crooked. The buffalo's horns are crooked too,\" the camel went on. All the animals became sad.",
+    "meanings": {
+      "હાથીની": "the elephant's",
+      "સૂંઢ": "trunk",
+      "વાંકી": "crooked",
+      "છે": "is, are; also ends a present-time verb",
+      "વાઘના": "the tiger's",
+      "નખ": "claws",
+      "વાંકા": "crooked",
+      "ભેંસનાં": "the buffalo's",
+      "શિંગડાં": "horns",
+      "પણ": "but, also",
+      "વાંકાં": "crooked",
+      "ઊંટ": "camel",
+      "બોલતું": "speaking",
+      "જ": "only (stresses the word before it)",
+      "રહ્યું": "kept on",
+      "બધાં": "all",
+      "પ્રાણીઓ": "animals",
+      "ઉદાસ": "sad",
+      "થઈ": "becoming; થઈ ગયો means \"became\"",
+      "ગયાં": "went"
+    },
+    "question": {
+      "q": "How did the animals feel?",
+      "options": [
+        "Sad",
+        "Happy",
+        "Sleepy"
+      ],
+      "answer": 0,
+      "evidence": "બધાં પ્રાણીઓ ઉદાસ થઈ ગયાં."
+    }
+  },
+  "7": {
+    "translation": "A jackal was sitting in a corner. It was listening quietly to everything. It stood up and smiled. \"Brother Camel, what you say is true,\" said the jackal.",
+    "meanings": {
+      "શિયાળ": "jackal",
+      "એક": "one, a",
+      "ખૂણામાં": "in a corner",
+      "બેઠું": "sitting",
+      "હતું": "was",
+      "તે": "he, she, it, that",
+      "બધું": "everything",
+      "શાંતિથી": "quietly",
+      "સાંભળતું": "listening",
+      "ઊભું": "standing; ઊભું થયું means \"stood up\"",
+      "થયું": "happened; તેને થયું means \"he thought\"",
+      "અને": "and",
+      "હસ્યું": "smiled, laughed",
+      "ઊંટભાઈ": "Brother Camel",
+      "તમારી": "your",
+      "વાત": "talk, matter",
+      "સાચી": "true",
+      "છે": "is, are; also ends a present-time verb",
+      "શિયાળે": "the jackal (as the one who did it)",
+      "કહ્યું": "said"
+    },
+    "question": {
+      "q": "Where was the jackal sitting?",
+      "options": [
+        "Next to the lion",
+        "In a corner",
+        "Under a tree"
+      ],
+      "answer": 1,
+      "evidence": "શિયાળ એક ખૂણામાં બેઠું હતું."
+    }
+  },
+  "8": {
+    "translation": "\"But have you ever seen yourself in the water of the lake? The others have one crooked part each. You have eighteen!\"",
+    "meanings": {
+      "પણ": "but, also",
+      "તમે": "you",
+      "કદી": "ever",
+      "તળાવના": "of the lake",
+      "પાણીમાં": "into the water",
+      "પોતાને": "yourself",
+      "જોયા": "seen",
+      "છે": "is, are; also ends a present-time verb",
+      "બીજાંનું": "of others",
+      "તો": "then, so",
+      "એક": "one, a",
+      "અંગ": "body part, parts",
+      "વાંકું": "crooked",
+      "તમારાં": "your",
+      "અઢાર": "eighteen",
+      "વાંકાં": "crooked"
+    },
+    "question": {
+      "q": "How many crooked parts does the camel have?",
+      "options": [
+        "One",
+        "Eight",
+        "Eighteen"
+      ],
+      "answer": 2,
+      "evidence": "તમારાં તો અઢાર અંગ વાંકાં છે!"
+    }
+  },
+  "9": {
+    "translation": "The whole meeting burst out laughing. The lion laughed too. The camel looked at its own neck, its back and its legs. It felt ashamed.",
+    "meanings": {
+      "આખી": "whole",
+      "સભા": "meeting",
+      "ખડખડાટ": "loudly (of laughter)",
+      "હસી": "laughing; હસી પડી means \"burst out laughing\"",
+      "પડી": "fell",
+      "સિંહ": "lion",
+      "પણ": "but, also",
+      "હસ્યો": "laughed",
+      "ઊંટે": "the camel (as the one who did it)",
+      "પોતાની": "his own",
+      "ડોક": "neck",
+      "જોઈ": "looked at",
+      "પીઠ": "back",
+      "અને": "and",
+      "પગ": "legs",
+      "જોયા": "seen",
+      "તેને": "to him, to it",
+      "શરમ": "shame",
+      "આવી": "came"
+    },
+    "question": {
+      "q": "How did the camel feel?",
+      "options": [
+        "Proud",
+        "Ashamed",
+        "Hungry"
+      ],
+      "answer": 1,
+      "evidence": "તેને શરમ આવી."
+    }
+  },
+  "10": {
+    "translation": "\"Forgive me,\" said the camel. \"I counted other people's faults, but I didn't see my own.\" The elephant raised its trunk. \"Come on, let's all play together now,\" it said.",
+    "meanings": {
+      "મને": "to me",
+      "માફ": "forgiven; માફ કરો means \"forgive me\"",
+      "કરો": "do, make",
+      "ઊંટે": "the camel (as the one who did it)",
+      "કહ્યું": "said",
+      "મેં": "I (as the one who did it)",
+      "બીજાંના": "others'",
+      "દોષ": "faults",
+      "ગણ્યા": "counted",
+      "પણ": "but, also",
+      "મારા": "my",
+      "ન": "not",
+      "જોયા": "seen",
+      "હાથીએ": "the elephant (as the one who did it)",
+      "સૂંઢ": "trunk",
+      "ઊંચી": "high",
+      "કરી": "did, made",
+      "ચાલો": "come on, let's",
+      "હવે": "now",
+      "બધાં": "all",
+      "સાથે": "with, together",
+      "રમીએ": "let's play",
+      "તેણે": "he, she (as the one who did it)"
+    },
+    "question": {
+      "q": "What did the elephant want to do?",
+      "options": [
+        "Go home",
+        "Play together",
+        "Hold another meeting"
+      ],
+      "answer": 1,
+      "evidence": "ચાલો, હવે બધાં સાથે રમીએ"
+    }
+  },
+  "11": {
+    "translation": "The lion said, \"Laughing together is the best medicine. It doesn't cost any money either.\" That day the camel gained true wisdom. Now it doesn't wish to look for other people's mistakes.",
+    "meanings": {
+      "સિંહે": "the lion (as the one who did it)",
+      "કહ્યું": "said",
+      "સાથે": "with, together",
+      "હસવું": "to laugh, laughing",
+      "એ": "that, those",
+      "સૌથી": "most of all; makes \"-est\"",
+      "સારું": "good",
+      "ઔષધ": "medicine",
+      "છે": "is, are; also ends a present-time verb",
+      "તેના": "its, for it",
+      "પૈસા": "money",
+      "પણ": "but, also",
+      "લાગતા": "cost",
+      "નથી": "is not, does not",
+      "તે": "he, she, it, that",
+      "દિવસે": "on the day",
+      "ઊંટને": "to the camel",
+      "સાચું": "true",
+      "જ્ઞાન": "wisdom",
+      "મળ્યું": "was gained",
+      "હવે": "now",
+      "તેને": "to him, to it",
+      "બીજાંની": "of others",
+      "ભૂલ": "mistake",
+      "શોધવાની": "of looking for",
+      "ઇચ્છા": "wish",
+      "થતી": "happening"
+    },
+    "question": {
+      "q": "What is the best medicine, according to the lion?",
+      "options": [
+        "Laughing together",
+        "Sleeping early",
+        "Honey"
+      ],
+      "answer": 0,
+      "evidence": "સાથે હસવું એ સૌથી સારું ઔષધ છે."
+    }
+  }
+}

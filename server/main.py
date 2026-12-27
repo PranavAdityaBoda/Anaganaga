@@ -26,6 +26,7 @@ from pydantic import BaseModel, Field, ValidationError
 from sarvamai.core.api_error import ApiError
 
 from server import counts, pdf, sarvam
+from server.owl import answer
 from server.prepare import WORD, prepare
 from server.voice import read_out, words_of
 
@@ -76,6 +77,7 @@ LIMITS = {
     "pages": (15, 60, 500),
     "readings": (4, 15, 100),  # about Rs 1 each
     "words": (30, 300, 2000),  # about Rs 0.02 each
+    "questions": (6, 30, 400),  # to the owl, about Rs 0.02 each
     "checks": (90, 2000, 0),  # is it read yet? Free and asked every two seconds, so no shared limit
 }
 NOUNS = {
@@ -86,6 +88,7 @@ NOUNS = {
     "pages": "page meanings",
     "readings": "page readings",
     "words": "word sounds",
+    "questions": "questions",
     "checks": "checks on a page",
 }
 FALLBACK = {
@@ -96,6 +99,7 @@ FALLBACK = {
     "pages": "You can still read the page.",
     "readings": "You can still tap a word to hear it.",
     "words": "You can still read the page.",
+    "questions": "You can still use the ready answers.",
     "checks": "The books on the shelves still work.",
 }
 recent: dict[tuple[str, str], deque] = defaultdict(deque)
@@ -388,6 +392,28 @@ def say_word(word: Word, request: Request):
         return Response(word_sound(word.text, word.lang), media_type="audio/mpeg")
     except SARVAM_DOWN as error:
         raise unavailable("saying a word", error) from None
+
+
+class Question(BaseModel):
+    question: str = Field(min_length=1, max_length=200)
+    # The page on screen. Empty on the home page.
+    title: str = Field("", max_length=200)
+    text: str = Field("", max_length=1500)
+    translation: str = Field("", max_length=3000)
+    meanings: dict[str, str] = Field({}, max_length=300)
+
+
+@app.post("/api/ask")
+def ask_owl(asked: Question, request: Request):
+    """Gooba's answer to a typed question. Neither is saved."""
+    slow_down(visitor(request), "questions")
+    page = asked.model_dump(exclude={"question"}) if asked.text else {}
+    if not asked.question.strip() or len(str(page)) > 12_000:
+        raise HTTPException(422, "Type a short question.")
+    try:
+        return {"answer": counted("questions", answer, asked.question, page)}
+    except SARVAM_DOWN as error:
+        raise unavailable("a question", error) from None
 
 
 HEADERS = {

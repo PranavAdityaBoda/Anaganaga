@@ -1,0 +1,280 @@
+{
+  "blurb": "Ira leaves her new red umbrella in an auto, and then the rain comes. A short modern story written for this app.",
+  "level": "Easy",
+  "scenes": [
+    {
+      "kind": "bus",
+      "ask": "Where is this bus going?",
+      "text": "औंध",
+      "meaning": "Aundh, a part of Pune"
+    },
+    {
+      "kind": "stall",
+      "ask": "What does this stall sell?",
+      "text": "इडली",
+      "meaning": "Idli"
+    },
+    {
+      "kind": "billboard",
+      "ask": "What is this film called?",
+      "text": "छंद",
+      "meaning": "\"Hobby\""
+    }
+  ],
+  "1": {
+    "translation": "The rainy season was not Ira's favourite. In this season she always lost her umbrella. Today Mother gave her a new red umbrella. \"Don't lose this umbrella!\" said Mother.",
+    "meanings": {
+      "पावसाळा": "rainy season",
+      "हा": "this",
+      "इराचा": "Ira’s",
+      "आवडता": "favourite",
+      "ऋतू": "season",
+      "नव्हता": "was not",
+      "या": "this",
+      "ऋतूत": "in the season",
+      "ती": "she, it",
+      "नेहमी": "always",
+      "छत्री": "umbrella",
+      "हरवायची": "used to lose",
+      "आज": "today",
+      "आईने": "Mother (as the one who did it)",
+      "तिला": "to her",
+      "नवी": "new",
+      "लाल": "red",
+      "दिली": "gave",
+      "ही": "this",
+      "हरवू": "lose; हरवू नकोस means “don’t lose”",
+      "नकोस": "don’t",
+      "आई": "mother",
+      "म्हणाली": "she said"
+    },
+    "question": {
+      "q": "What did Mother give Ira?",
+      "options": [
+        "A red umbrella",
+        "A raincoat",
+        "A phone"
+      ],
+      "answer": 0,
+      "evidence": "आज आईने तिला नवी लाल छत्री दिली."
+    }
+  },
+  "2": {
+    "translation": "Ira sat in an auto. \"To the office, please,\" she said. The auto driver said, \"May I stop for two minutes on the way? I need to buy medicine. My mother is ill.\"",
+    "meanings": {
+      "इरा": "Ira, a girl’s name",
+      "ऑटोत": "in the auto",
+      "बसली": "she sat",
+      "ऑफिसला": "to the office",
+      "चला": "let’s go",
+      "ती": "she, it",
+      "म्हणाली": "she said",
+      "ऑटोवाले": "auto driver",
+      "काका": "uncle, a polite way to address an older man",
+      "म्हणाले": "he said (with respect)",
+      "वाटेत": "on the way",
+      "दोन": "two",
+      "मिनिटे": "minutes",
+      "थांबू": "stop, wait; थांबू का means “may I stop?”",
+      "का": "(makes a question)",
+      "मला": "to me",
+      "औषध": "medicine",
+      "घ्यायचे": "to be bought, taken",
+      "आहे": "is",
+      "माझी": "my",
+      "आई": "mother",
+      "आजारी": "ill"
+    },
+    "question": {
+      "q": "Why did the driver want to stop?",
+      "options": [
+        "To drink tea",
+        "To buy medicine",
+        "To fix the auto"
+      ],
+      "answer": 1,
+      "evidence": "मला औषध घ्यायचे आहे."
+    }
+  },
+  "3": {
+    "translation": "\"Yes, stop. Buy the medicine first,\" said Ira. The driver bought the medicine. Then the auto set off for the office.",
+    "meanings": {
+      "हो": "yes",
+      "थांबा": "please stop",
+      "आधी": "first",
+      "औषध": "medicine",
+      "घ्या": "please take, buy",
+      "इरा": "Ira, a girl’s name",
+      "म्हणाली": "she said",
+      "काकांनी": "Uncle (as the one who did it)",
+      "घेतले": "bought, took",
+      "मग": "then",
+      "ऑटो": "auto rickshaw",
+      "ऑफिसकडे": "towards the office",
+      "निघाली": "set off"
+    },
+    "question": {
+      "q": "What did Ira say?",
+      "options": [
+        "Buy the medicine first",
+        "Go faster",
+        "I'm late"
+      ],
+      "answer": 0,
+      "evidence": "आधी औषध घ्या"
+    }
+  },
+  "4": {
+    "translation": "They reached the office. Ira got down in a hurry. The red umbrella stayed in the auto!",
+    "meanings": {
+      "ऑफिस": "office",
+      "आले": "came",
+      "इरा": "Ira, a girl’s name",
+      "घाईत": "in a hurry",
+      "उतरली": "got down",
+      "लाल": "red",
+      "छत्री": "umbrella",
+      "ऑटोतच": "in the auto itself",
+      "राहिली": "stayed, was left"
+    },
+    "question": {
+      "q": "Where was the umbrella left?",
+      "options": [
+        "At home",
+        "In the auto",
+        "In the shop"
+      ],
+      "answer": 1,
+      "evidence": "लाल छत्री ऑटोतच राहिली!"
+    }
+  },
+  "5": {
+    "translation": "In the evening it rained hard. \"Oh no! My umbrella!\" Ira remembered. She stood in the doorway of the office building. Everyone in the building had an umbrella.",
+    "meanings": {
+      "संध्याकाळी": "in the evening",
+      "खूप": "a lot of",
+      "पाऊस": "rain",
+      "आला": "came",
+      "अरे": "oh no",
+      "माझी": "my",
+      "छत्री": "umbrella",
+      "इराला": "to Ira",
+      "आठवले": "was remembered",
+      "ती": "she, it",
+      "ऑफिसच्या": "of the office",
+      "इमारतीच्या": "of the building",
+      "दारात": "in the doorway",
+      "उभी": "standing",
+      "राहिली": "stayed, was left",
+      "इमारतीत": "in the building",
+      "सगळ्यांकडे": "with everyone",
+      "होती": "was"
+    },
+    "question": {
+      "q": "Where did Ira stand?",
+      "options": [
+        "In the doorway",
+        "On the road",
+        "In the auto"
+      ],
+      "answer": 0,
+      "evidence": "इमारतीच्या दारात उभी राहिली"
+    }
+  },
+  "6": {
+    "translation": "Ira opened the app on her phone. The driver's number was in the app. She called from the app. But no one picked up.",
+    "meanings": {
+      "इराने": "Ira (as the one who did it)",
+      "फोनवर": "on the phone",
+      "ॲप": "app",
+      "उघडले": "opened",
+      "ॲपमध्ये": "in the app",
+      "काकांचा": "Uncle’s",
+      "नंबर": "number",
+      "होता": "was",
+      "तिने": "she (as the one who did it)",
+      "ॲपवरून": "from the app",
+      "फोन": "phone call",
+      "केला": "made, did",
+      "पण": "but",
+      "कोणी": "anyone",
+      "उचलला": "picked up",
+      "नाही": "not"
+    },
+    "question": {
+      "q": "Where did she find the number?",
+      "options": [
+        "On a card",
+        "In the app",
+        "From a friend"
+      ],
+      "answer": 1,
+      "evidence": "ॲपमध्ये काकांचा नंबर होता."
+    }
+  },
+  "7": {
+    "translation": "Just then an auto stopped in front of the building. \"Do you recognise me?\" asked the driver. \"I do!\" Ira smiled. The red umbrella was in the driver's hand.",
+    "meanings": {
+      "तेवढ्यात": "just then",
+      "इमारतीसमोर": "in front of the building",
+      "एक": "one, a",
+      "ऑटो": "auto rickshaw",
+      "थांबली": "stopped",
+      "ओळखले": "recognised",
+      "का": "(makes a question)",
+      "मला": "to me",
+      "काकांनी": "Uncle (as the one who did it)",
+      "विचारले": "asked",
+      "इरा": "Ira, a girl’s name",
+      "हसली": "she smiled",
+      "काकांच्या": "Uncle’s",
+      "हातात": "in the hand",
+      "लाल": "red",
+      "छत्री": "umbrella",
+      "होती": "was"
+    },
+    "question": {
+      "q": "What was in the driver's hand?",
+      "options": [
+        "Medicine",
+        "A phone",
+        "The red umbrella"
+      ],
+      "answer": 2,
+      "evidence": "काकांच्या हातात लाल छत्री होती."
+    }
+  },
+  "8": {
+    "translation": "\"You waited for the medicine,\" said the driver. \"So why wouldn't I come for the umbrella?\" Now the rainy season is Ira's favourite season.",
+    "meanings": {
+      "तुम्ही": "you (polite)",
+      "औषधासाठी": "for the medicine",
+      "थांबलात": "you waited",
+      "काका": "uncle, a polite way to address an older man",
+      "म्हणाले": "he said (with respect)",
+      "मग": "then",
+      "मी": "I",
+      "छत्रीसाठी": "for the umbrella",
+      "का": "why",
+      "नाही": "not",
+      "येणार": "will come",
+      "आता": "now",
+      "पावसाळा": "rainy season",
+      "हा": "this",
+      "इराचा": "Ira’s",
+      "आवडता": "favourite",
+      "ऋतू": "season",
+      "आहे": "is"
+    },
+    "question": {
+      "q": "Why did the driver come back?",
+      "options": [
+        "To return the umbrella",
+        "To ask for money",
+        "To buy medicine"
+      ],
+      "answer": 0,
+      "evidence": "मग मी छत्रीसाठी का नाही येणार?"
+    }
+  }
+}

@@ -219,6 +219,39 @@ def test_what_was_read_is_shown_from_the_top(page):
     assert page.errors == []
 
 
+def test_pasted_text_becomes_pages_without_an_upload(page):
+    sent = []
+    page.on("request", lambda r: sent.append(r.url) if "/api/p" in r.url else None)
+    page.route("**/api/pages", lambda r: r.fulfill(status=503, json={"detail": "Off"}))
+    page.goto("/#/add")
+    page.get_by_role("button", name="Paste text").click()
+    box, start = (
+        page.get_by_label("Paste your text here"),
+        page.get_by_role("button", name="Start reading"),
+    )
+    start.click()
+    page.get_by_text("Paste some text first").wait_for()
+    box.fill("amma katha cheppindi")
+    start.click()
+    page.get_by_text("We couldn’t find any text in our ten languages").wait_for()
+    box.fill("அம்மா " + "in English " * 200)
+    start.click()
+    page.get_by_text("too much here that isn’t Tamil").wait_for()
+    box.fill("அ" * 50001)
+    start.click()
+    page.get_by_text("up to 50,000 characters").wait_for()
+    # Telugu was picked, and the text decides the language.
+    box.fill("அம்மா கதை சொன்னாள். " * 30)
+    page.get_by_label("What should we call it?").fill("Amma’s story")
+    start.click()
+    page.locator(".story .word").first.wait_for()
+    book = page.evaluate(
+        "import('./store.js').then((s) => s.get('own')).then((o) => Object.values(o)[0])"
+    )
+    assert (book["lang"], book["english"], len(book["pages"])) == ("ta-IN", "Amma’s story", 2)
+    assert not [u for u in sent if "/api/photos" in u or "/api/pdfs" in u]
+
+
 @pytest.mark.parametrize("size", [100, 125, 150, 200])
 def test_large_text_never_runs_off_the_side(page, size):
     page.set_viewport_size({"width": 360, "height": 720})
@@ -324,3 +357,122 @@ def test_practice_ends_with_a_real_sign(page):
     page.get_by_role("button", name="Finish").click()
     page.get_by_text("That’s all the signs").wait_for()
     assert page.errors == []
+
+
+def test_the_owl_greets_once_answers_and_only_hints_in_a_test(page):
+    asked = []
+
+    def reply(route):
+        asked.append(route.request.post_data_json)
+        route.fulfill(json={"answer": "It means king."})
+
+    page.route("**/api/ask", reply)
+    page.goto("/#/te-chepalu/1")
+    page.get_by_text("New to Telugu letters?").wait_for()
+    page.get_by_role("button", name="I’ll stay here").click()
+    owl = page.get_by_role("button", name="Gooba, the helper owl")
+    owl.click()
+    page.get_by_label("Ask your own question").fill("what does raaju mean")
+    page.keyboard.press("Enter")
+    page.get_by_text("It means king.").wait_for()
+    assert asked[0]["meanings"]["రాజు (raaju)"] == "king"
+    page.keyboard.press("Escape")
+    assert owl.get_attribute("aria-expanded") == "false"
+    page.get_by_role("button", name="Show my first letters").click()
+    page.get_by_role("button", name="Test me on these").click()
+    page.locator(".margin .ask").wait_for()
+    owl.click()
+    page.get_by_text("Say each answer out loud").wait_for()
+    assert page.get_by_label("Ask your own question").count() == 0
+    page.reload()
+    page.locator(".story").wait_for()
+    page.wait_for_timeout(3000)
+    assert page.locator(".bubble").is_hidden()
+    assert page.errors == []
+
+
+def test_pressing_start_twice_adds_one_book(page):
+    page.route("**/api/pages", lambda r: r.fulfill(status=503, json={"detail": "Off"}))
+    page.goto("/#/add")
+    page.get_by_role("button", name="Paste text").click()
+    page.get_by_label("Paste your text here").fill("అమ్మ కథ చెప్పింది.")
+    page.get_by_role("button", name="Start reading").evaluate("b => { b.click(); b.click() }")
+    page.locator(".story .word").first.wait_for()
+    page.goto("/#stories")
+    playwright.expect(page.get_by_role("button", name="Remove", exact=True)).to_have_count(1)
+
+
+def test_the_letter_test_uses_a_book_that_has_the_letters(page):
+    page.route("**/api/pages", lambda r: r.fulfill(status=503, json={"detail": "Off"}))
+    page.goto("/#/te-sample/1")
+    page.get_by_role("button", name="Show my first letters").click()
+    playwright.expect(page.get_by_role("button", name="Test me on these")).to_be_enabled()
+    page.goto("/#/add")
+    page.get_by_role("button", name="Paste text").click()
+    page.get_by_label("Paste your text here").fill("ఝషం")  # none of the letters met so far
+    page.get_by_role("button", name="Start reading").click()
+    page.locator(".story .word").first.wait_for()
+    page.goto("/#test")
+    page.get_by_role("link", name="Test my letters").click()
+    page.get_by_text("How does this sound?").wait_for()
+
+
+def test_a_recording_of_a_skipped_sign_is_not_sent(page):
+    sent = []
+    page.route("**/api/hear?*", lambda r: (sent.append(1), r.fulfill(json={"text": "x"})))
+    page.goto("/#/te-sample/signs")
+    page.get_by_role("button", name="Say it").click()
+    page.get_by_role("button", name="Stop", exact=True).wait_for()
+    page.goto("/#/te-sample/1")
+    page.wait_for_timeout(6000)  # a recording stops by itself after five seconds
+    assert not sent
+
+
+def test_the_owl_waits_for_a_slow_answer(page):
+    page.clock.install()
+    late = []
+    page.route("**/api/ask", late.append)
+    page.goto("/")
+    page.get_by_role("button", name="Gooba, the helper owl").click()
+    page.get_by_label("Ask your own question").fill("what is this")
+    page.get_by_role("button", name="Ask", exact=True).click()
+    page.clock.run_for(50_000)  # the free server takes about this long to wake up
+    late[0].fulfill(json={"answer": "A reading app."})
+    playwright.expect(page.get_by_text("A reading app.")).to_be_visible()
+
+
+def test_the_owl_takes_no_question_once_a_test_is_open(page):
+    asked = []
+    page.route("**/api/ask", lambda r: (asked.append(1), r.fulfill(json={"answer": "x"})))
+    page.goto("/#/te-sample/1")
+    page.get_by_role("button", name="Show my first letters").click()
+    playwright.expect(page.get_by_role("button", name="Test me on these")).to_be_enabled()
+    page.get_by_role("button", name="Gooba, the helper owl").click()
+    page.get_by_label("Ask your own question").fill("what does this say")
+    page.get_by_role("button", name="Test me on these").evaluate("b => b.click()")
+    page.get_by_text("How does this sound?").wait_for()
+    page.get_by_role("button", name="Ask", exact=True).click()
+    page.get_by_text("Say each answer out loud").wait_for()
+    assert not asked
+
+
+def test_pasted_lines_stay_apart(page):
+    page.route("**/api/pages", lambda r: r.fulfill(status=503, json={"detail": "Off"}))
+    page.goto("/#/add")
+    page.get_by_role("button", name="Paste text").click()
+    line = "అమ్మ నాకు చాలా మంచి కథ చెప్పింది అని రవి అన్నాడు"
+    page.get_by_label("Paste your text here").fill(f"{line}\n{line}\n{line}")
+    page.get_by_role("button", name="Start reading").click()
+    page.locator(".story .word").first.wait_for()
+    assert page.locator(".story br:not(.turn)").count() == 2
+
+
+def test_the_owl_stays_open_while_the_books_load(page):
+    held = []
+    page.route("**/books/index.json", held.append)
+    page.goto("/", wait_until="commit")
+    page.get_by_role("button", name="Gooba, the helper owl").click()
+    page.get_by_label("Ask your own question").fill("what is this")
+    held[0].continue_()
+    page.locator(".farewell .ending").wait_for()  # added once the books are in
+    playwright.expect(page.get_by_label("Ask your own question")).to_be_visible()

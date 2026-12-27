@@ -1,0 +1,459 @@
+{
+  "blurb": "A king decides that a singing bird must be educated. Everyone looks after the cage and nobody looks at the bird. Retold from Rabindranath Tagore’s Tota Kahini. It has a sad ending.",
+  "level": "Medium",
+  "scenes": [
+    {
+      "kind": "bus",
+      "ask": "Where is this bus going?",
+      "text": "বোলপুর",
+      "meaning": "Bolpur, the town beside Santiniketan"
+    },
+    {
+      "kind": "stall",
+      "ask": "What does this stall sell?",
+      "text": "দই",
+      "meaning": "Doi, curd"
+    },
+    {
+      "kind": "billboard",
+      "ask": "What is this film called?",
+      "text": "নদী",
+      "meaning": "\"River\""
+    }
+  ],
+  "1": {
+    "translation": "There was once a bird. It sang, jumped and flew. But it was ignorant and didn't read books.",
+    "meanings": {
+      "এক": "one, a",
+      "ছিল": "was",
+      "পাখি": "bird",
+      "সে": "it",
+      "গান": "song",
+      "গাইত": "used to sing",
+      "লাফাত": "used to jump",
+      "উড়ত": "used to fly",
+      "কিন্তু": "but",
+      "মূর্খ": "ignorant, a fool",
+      "পুঁথি": "old handwritten books",
+      "পড়ত": "used to read",
+      "না": "not, no"
+    },
+    "question": {
+      "q": "What did the bird not do?",
+      "options": [
+        "Sing",
+        "Fly",
+        "Read books"
+      ],
+      "answer": 2,
+      "evidence": "কিন্তু সে ছিল মূর্খ, পুঁথি পড়ত না।"
+    }
+  },
+  "2": {
+    "translation": "The king said, \"A bird like this is no use. It eats up the fruit of the forest, and yet it knows nothing.\" He called the minister and said, \"Educate the bird.\"",
+    "meanings": {
+      "রাজা": "king",
+      "বললেন": "said",
+      "এমন": "such",
+      "পাখি": "bird",
+      "কোনো": "any",
+      "কাজের": "of use",
+      "নয়": "is not",
+      "বনের": "of the forest",
+      "ফল": "fruit",
+      "খেয়ে": "eating",
+      "শেষ": "finished",
+      "করে": "does; শেষ করে means \"finishes\"",
+      "অথচ": "and yet",
+      "কিছুই": "anything at all",
+      "জানে": "knows",
+      "না": "not, no",
+      "তিনি": "he (respectful)",
+      "মন্ত্রীকে": "the minister",
+      "ডেকে": "calling",
+      "পাখিটাকে": "the bird",
+      "শিক্ষা": "education",
+      "দাও": "give"
+    },
+    "question": {
+      "q": "What did the king order?",
+      "options": [
+        "Free the bird",
+        "Educate the bird",
+        "Sell the bird"
+      ],
+      "answer": 1,
+      "evidence": "পাখিটাকে শিক্ষা দাও।"
+    }
+  },
+  "3": {
+    "translation": "The king's nephews were given the job. The scholars came and thought hard. They said, \"A small nest doesn't hold much learning. First we need a good cage.\"",
+    "meanings": {
+      "রাজার": "the king's",
+      "ভাগনেদের": "of the nephews",
+      "উপর": "on, upon",
+      "ভার": "burden, duty",
+      "পড়ল": "fell",
+      "পণ্ডিতেরা": "the scholars",
+      "এসে": "coming",
+      "অনেক": "many, a lot",
+      "ভাবলেন": "thought",
+      "তাঁরা": "they (respectful)",
+      "বললেন": "said",
+      "ছোট": "small",
+      "বাসায়": "in a nest",
+      "বেশি": "much",
+      "বিদ্যা": "learning",
+      "ধরে": "holds, fits",
+      "না": "not, no",
+      "আগে": "first, before",
+      "একটা": "one, a",
+      "ভালো": "good, well",
+      "খাঁচা": "cage",
+      "চাই": "want, is wanted"
+    },
+    "question": {
+      "q": "What did the scholars ask for first?",
+      "options": [
+        "A good cage",
+        "A teacher",
+        "More birds"
+      ],
+      "answer": 0,
+      "evidence": "আগে একটা ভালো খাঁচা চাই।"
+    }
+  },
+  "4": {
+    "translation": "The goldsmith made a golden cage. People came from near and far to see it. Some said, \"What an education!\" Some said, \"What luck the bird has!\"",
+    "meanings": {
+      "স্যাকরা": "goldsmith",
+      "সোনার": "golden",
+      "খাঁচা": "cage",
+      "বানাল": "made",
+      "দেখতে": "to see",
+      "দেশ": "country",
+      "বিদেশের": "of foreign lands",
+      "লোক": "people",
+      "এল": "came",
+      "কেউ": "someone, some",
+      "বলল": "said",
+      "কী": "what a",
+      "শিক্ষা": "education",
+      "পাখির": "the bird's",
+      "কপাল": "forehead, luck"
+    },
+    "question": {
+      "q": "What was the cage made of?",
+      "options": [
+        "Wood",
+        "Iron",
+        "Gold"
+      ],
+      "answer": 2,
+      "evidence": "স্যাকরা সোনার খাঁচা বানাল।"
+    }
+  },
+  "5": {
+    "translation": "The scholar said, \"A few books won't do.\" Then fifty writers copied the books. Then they copied the copies. A mountain of books piled up.",
+    "meanings": {
+      "পণ্ডিত": "scholar",
+      "বললেন": "said",
+      "অল্প": "a little, few",
+      "পুঁথিতে": "with books",
+      "হবে": "will do, will be",
+      "না": "not, no",
+      "তখন": "then",
+      "পঞ্চাশজন": "fifty (people)",
+      "লেখক": "writers",
+      "পুঁথির": "of the books",
+      "নকল": "copy, copies",
+      "করল": "did",
+      "তারপর": "then, after that",
+      "নকলের": "of the copies",
+      "পাহাড়": "mountain",
+      "জমে": "piling",
+      "উঠল": "rose"
+    },
+    "question": {
+      "q": "How many writers copied the books?",
+      "options": [
+        "Five",
+        "Fifteen",
+        "Fifty"
+      ],
+      "answer": 2,
+      "evidence": "তখন পঞ্চাশজন লেখক পুঁথির নকল করল।"
+    }
+  },
+  "6": {
+    "translation": "A fault-finder said, \"The cage is improving, but no one asks about the bird.\" The king called his nephew. \"What is this I hear?\" The nephew said, \"Your Majesty, fault-finders don't get enough to eat, so they say bad things.\"",
+    "meanings": {
+      "এক": "one, a",
+      "নিন্দুক": "a fault-finder",
+      "বলল": "said",
+      "খাঁচার": "of the cage",
+      "উন্নতি": "improvement",
+      "হচ্ছে": "is happening",
+      "কিন্তু": "but",
+      "পাখির": "the bird's",
+      "খবর": "news",
+      "কেউ": "anyone",
+      "রাখে": "keeps",
+      "না": "not, no",
+      "রাজা": "king",
+      "ভাগনেকে": "the nephew",
+      "ডাকলেন": "called",
+      "এ": "this",
+      "কী": "what",
+      "কথা": "talk, words",
+      "শুনি": "I hear",
+      "ভাগনে": "nephew",
+      "মহারাজ": "Your Majesty",
+      "নিন্দুকেরা": "fault-finders",
+      "খেতে": "to eat",
+      "পায়": "get",
+      "তাই": "so",
+      "মন্দ": "bad",
+      "বলে": "says, speaks"
+    },
+    "question": {
+      "q": "What did the fault-finder say was improving?",
+      "options": [
+        "The cage",
+        "The bird",
+        "The king"
+      ],
+      "answer": 0,
+      "evidence": "খাঁচার উন্নতি হচ্ছে, কিন্তু পাখির খবর কেউ রাখে না।"
+    }
+  },
+  "7": {
+    "translation": "On a rainy day in the month of Asharh the king himself came to see the education. Drums, gongs and flutes sounded. The scholars began to chant mantras. The king was pleased to hear so much noise.",
+    "meanings": {
+      "আষাঢ়": "Asharh, the first month of the rains",
+      "মাসে": "in the month",
+      "এক": "one, a",
+      "বৃষ্টির": "of rain",
+      "দিনে": "on a day",
+      "রাজা": "king",
+      "নিজে": "himself",
+      "শিক্ষা": "education",
+      "দেখতে": "to see",
+      "এলেন": "came",
+      "ঢাক": "dhak, a big drum",
+      "ঢোল": "dhol, a two-sided drum",
+      "কাঁসি": "gong",
+      "আর": "and, more, any more",
+      "বাঁশি": "flute",
+      "বেজে": "sounding",
+      "উঠল": "rose",
+      "পণ্ডিতেরা": "the scholars",
+      "মন্ত্র": "mantras",
+      "পড়তে": "to recite, to read",
+      "লাগলেন": "began",
+      "এত": "so much",
+      "শব্দ": "noise",
+      "শুনে": "hearing",
+      "খুশি": "happy",
+      "হলেন": "became"
+    },
+    "question": {
+      "q": "What pleased the king?",
+      "options": [
+        "The noise",
+        "The bird's song",
+        "The rain"
+      ],
+      "answer": 0,
+      "evidence": "এত শব্দ শুনে রাজা খুশি হলেন।"
+    }
+  },
+  "8": {
+    "translation": "On the way back the fault-finder said, \"Your Majesty, have you seen the bird?\" The king was startled. \"Oh dear! I forgot about it!\" He went back. There was no grain in the cage, and no water. There were only pages of books. The bird's song had stopped.",
+    "meanings": {
+      "ফেরার": "of returning",
+      "পথে": "on the way",
+      "নিন্দুক": "a fault-finder",
+      "বলল": "said",
+      "মহারাজ": "Your Majesty",
+      "পাখিটাকে": "the bird",
+      "দেখেছেন": "have seen",
+      "কি": "(marks a question)",
+      "রাজা": "king",
+      "চমকে": "startled",
+      "উঠলেন": "rose; চমকে উঠলেন means \"was startled\"",
+      "ঐ": "that",
+      "যাঃ": "oh no; ঐ যাঃ means \"oh dear!\"",
+      "মনে": "in mind",
+      "তো": "(stresses the word before it)",
+      "ছিল": "was; মনে ছিল না means \"I forgot\"",
+      "না": "not, no",
+      "তিনি": "he (respectful)",
+      "ফিরে": "back, returning",
+      "গেলেন": "went",
+      "খাঁচায়": "in the cage",
+      "দানা": "grain",
+      "নেই": "there isn't",
+      "জল": "water",
+      "আছে": "is, are",
+      "শুধু": "only",
+      "পুঁথির": "of the books",
+      "পাতা": "pages",
+      "পাখির": "the bird's",
+      "গান": "song",
+      "বন্ধ": "stopped, closed"
+    },
+    "question": {
+      "q": "What was in the cage?",
+      "options": [
+        "Grain",
+        "Water",
+        "Only pages"
+      ],
+      "answer": 2,
+      "evidence": "আছে শুধু পুঁথির পাতা।"
+    }
+  },
+  "9": {
+    "translation": "Day by day the bird grew weak. No one gave it medicine. Still, it flapped its wings when it saw the morning light. The police chief got angry. The blacksmith came and put a chain on the bird's feet.",
+    "meanings": {
+      "পাখিটা": "the bird",
+      "দিনে": "day; দিনে দিনে means \"day by day\"",
+      "দুর্বল": "weak",
+      "হল": "became",
+      "কেউ": "anyone",
+      "তাকে": "to it",
+      "ঔষধ": "medicine",
+      "দিল": "gave, put",
+      "না": "not, no",
+      "তবু": "still, even so",
+      "সকালের": "of the morning",
+      "আলো": "light",
+      "দেখে": "seeing",
+      "সে": "he, she, it",
+      "ডানা": "wings",
+      "ঝাপটায়": "flaps",
+      "কোতোয়াল": "police chief",
+      "রেগে": "getting angry",
+      "গেল": "went",
+      "কামার": "blacksmith",
+      "এসে": "coming",
+      "পাখির": "the bird's",
+      "পায়ে": "on the feet",
+      "শিকল": "chain"
+    },
+    "question": {
+      "q": "What did the blacksmith do?",
+      "options": [
+        "He opened the cage",
+        "He chained the bird's feet",
+        "He fed the bird"
+      ],
+      "answer": 1,
+      "evidence": "কামার এসে পাখির পায়ে শিকল দিল।"
+    }
+  },
+  "10": {
+    "translation": "One day the bird died. No one even noticed. The fault-finder told everyone, \"The bird is dead.\" The nephew said, \"Your Majesty, the bird's education is complete.\"",
+    "meanings": {
+      "একদিন": "one day",
+      "পাখিটা": "the bird",
+      "মরল": "died",
+      "কেউ": "anyone",
+      "টেরও": "even a hint; টেরও পেল না means \"didn't even notice\"",
+      "পেল": "got; টেরও পেল না means \"didn't even notice\"",
+      "না": "not, no",
+      "নিন্দুক": "a fault-finder",
+      "সবাইকে": "to everyone",
+      "বলল": "said",
+      "পাখি": "bird",
+      "মরেছে": "has died",
+      "ভাগনে": "nephew",
+      "মহারাজ": "Your Majesty",
+      "পাখিটার": "the bird's",
+      "শিক্ষা": "education",
+      "পুরো": "complete",
+      "হয়েছে": "has become"
+    },
+    "question": {
+      "q": "What did the nephew say?",
+      "options": [
+        "The bird has flown away",
+        "The bird's education is complete",
+        "We need a new cage"
+      ],
+      "answer": 1,
+      "evidence": "মহারাজ, পাখিটার শিক্ষা পুরো হয়েছে।"
+    }
+  },
+  "11": {
+    "translation": "The king asked, \"Does it still jump?\" \"No.\" \"Does it still sing?\" \"No.\" \"Bring the bird here once, let me see it.\"",
+    "meanings": {
+      "রাজা": "king",
+      "জিজ্ঞেস": "asking",
+      "করলেন": "did",
+      "ও": "it, that one",
+      "কি": "(marks a question)",
+      "আর": "still, any more",
+      "লাফায়": "jumps",
+      "না": "not, no",
+      "গান": "song",
+      "গায়": "sings",
+      "পাখিটাকে": "the bird",
+      "একবার": "once",
+      "আনো": "bring",
+      "তো": "(stresses the word before it)",
+      "দেখি": "let me see"
+    },
+    "question": {
+      "q": "Did the bird still sing?",
+      "options": [
+        "Yes",
+        "No",
+        "Only at night"
+      ],
+      "answer": 1,
+      "evidence": "আর কি গান গায়?"
+    }
+  },
+  "12": {
+    "translation": "The bird came. The king pressed it. It didn't make a sound. Only the dry pages in its stomach rustled. Outside, the spring breeze was blowing.",
+    "meanings": {
+      "পাখি": "bird",
+      "এল": "came",
+      "রাজা": "king",
+      "পাখিটাকে": "the bird",
+      "টিপলেন": "pressed",
+      "সে": "he, she, it",
+      "হাঁ": "open mouth, or a word like “yes”; here the bird made no sound",
+      "করল": "did",
+      "না": "not, no",
+      "হুঁ": "“hm”; here the bird made no sound",
+      "শুধু": "only",
+      "তার": "its",
+      "পেটে": "in the stomach",
+      "পুঁথির": "of the books",
+      "শুকনো": "dry",
+      "পাতা": "pages",
+      "খসখস": "rustling",
+      "করতে": "to do",
+      "লাগল": "began",
+      "বাইরে": "outside",
+      "তখন": "then",
+      "বসন্ত": "spring",
+      "ঋতুর": "of the season",
+      "হাওয়া": "breeze",
+      "বইছিল": "was blowing"
+    },
+    "question": {
+      "q": "What rustled in the bird's stomach?",
+      "options": [
+        "Grain",
+        "Dry pages",
+        "Leaves from the forest"
+      ],
+      "answer": 1,
+      "evidence": "শুধু তার পেটে পুঁথির শুকনো পাতা খসখস করতে লাগল।"
+    }
+  }
+}

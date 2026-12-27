@@ -1,0 +1,204 @@
+{
+  "blurb": "Ravi finds a letter from his grandmother in an old box, and teaches himself to read it.",
+  "level": "Start here",
+  "scenes": [
+    {
+      "kind": "bus",
+      "ask": "Where is this bus going?",
+      "text": "നാറാത്ത്",
+      "meaning": "Narath, a town in Kannur district"
+    },
+    {
+      "kind": "stall",
+      "ask": "What does this stall sell?",
+      "text": "മത്തി",
+      "meaning": "Mathi, sardines"
+    },
+    {
+      "kind": "billboard",
+      "ask": "What is this film called?",
+      "text": "മായ",
+      "meaning": "\"Illusion\""
+    },
+    {
+      "kind": "book",
+      "ask": "What does the book cover say?",
+      "text": "കവിത",
+      "meaning": "Poetry"
+    }
+  ],
+  "1": {
+    "translation": "Ravi knows Malayalam well. He and his mother speak in Malayalam. But Ravi doesn't know how to read it. One day he saw an old box in the house.",
+    "meanings": {
+      "രവിക്ക്": "to Ravi",
+      "മലയാളം": "Malayalam",
+      "നന്നായി": "well",
+      "അറിയാം": "knows",
+      "രവിയും": "Ravi, and",
+      "അമ്മയും": "and his mother",
+      "മലയാളത്തിലാണ്": "in Malayalam",
+      "സംസാരിക്കുന്നത്": "speak",
+      "പക്ഷേ": "but",
+      "വായിക്കാൻ": "to read",
+      "അറിയില്ല": "doesn't know how",
+      "ഒരു": "a, one",
+      "ദിവസം": "day",
+      "വീട്ടിൽ": "in the house",
+      "പഴയ": "old",
+      "പെട്ടി": "box",
+      "കണ്ടു": "saw"
+    },
+    "question": {
+      "q": "What did Ravi find in the house?",
+      "options": [
+        "An old box",
+        "A new book",
+        "A photograph"
+      ],
+      "answer": 0,
+      "evidence": "ഒരു ദിവസം വീട്ടിൽ ഒരു പഴയ പെട്ടി കണ്ടു."
+    }
+  },
+  "2": {
+    "translation": "There was a letter in the box. It was a letter his grandmother had written. Ravi opened it. But he couldn't read even one word. He thought of asking his mother. But he didn't ask.",
+    "meanings": {
+      "പെട്ടിയിൽ": "in the box",
+      "ഒരു": "a, one",
+      "കത്ത്": "letter you send",
+      "ഉണ്ടായിരുന്നു": "was, was there",
+      "അത്": "it, that",
+      "മുത്തശ്ശി": "grandmother",
+      "എഴുതിയ": "written by",
+      "കത്താണ്": "is a letter",
+      "രവി": "Ravi",
+      "തുറന്നു": "opened",
+      "പക്ഷേ": "but",
+      "വാക്കുപോലും": "even a word",
+      "വായിക്കാൻ": "to read",
+      "കഴിഞ്ഞില്ല": "was not able to",
+      "അമ്മയോട്": "to his mother",
+      "ചോദിക്കാമെന്ന്": "that he could ask",
+      "കരുതി": "thought",
+      "ചോദിച്ചില്ല": "didn't ask"
+    },
+    "question": {
+      "q": "Who wrote the letter?",
+      "options": [
+        "Ravi's mother",
+        "Ravi's grandmother",
+        "Ravi's teacher"
+      ],
+      "answer": 1,
+      "evidence": "അത് മുത്തശ്ശി എഴുതിയ കത്താണ്."
+    }
+  },
+  "3": {
+    "translation": "\"I'll read it myself,\" thought Ravi. Every day he learned a few letters. First he read the word \"amma\". Then he read his own name. Ravi was very happy.",
+    "meanings": {
+      "ഞാൻ": "I",
+      "തന്നെ": "myself (stresses the word before it)",
+      "വായിക്കും": "will read",
+      "രവി": "Ravi",
+      "വിചാരിച്ചു": "thought",
+      "ദിവസവും": "every day",
+      "കുറച്ച്": "a few",
+      "അക്ഷരങ്ങൾ": "letters of the alphabet",
+      "പഠിച്ചു": "learned",
+      "ആദ്യം": "first",
+      "അമ്മ": "mother",
+      "എന്ന": "called, that says",
+      "വാക്ക്": "word",
+      "വായിച്ചു": "read",
+      "പിന്നെ": "then",
+      "സ്വന്തം": "his own",
+      "പേര്": "name",
+      "രവിക്ക്": "to Ravi",
+      "വളരെ": "very",
+      "സന്തോഷമായി": "became happy"
+    },
+    "question": {
+      "q": "How often did Ravi learn a few letters?",
+      "options": [
+        "Once a week",
+        "Every day",
+        "Only on Sundays"
+      ],
+      "answer": 1,
+      "evidence": "ദിവസവും കുറച്ച് അക്ഷരങ്ങൾ പഠിച്ചു."
+    }
+  },
+  "4": {
+    "translation": "A few months later, Ravi opened the letter again. This time he read it slowly. \"Ravi, you will read this letter when you grow up. I have so many stories to tell you.\"",
+    "meanings": {
+      "കുറച്ച്": "a few",
+      "മാസങ്ങൾ": "months",
+      "കഴിഞ്ഞ്": "after",
+      "രവി": "Ravi",
+      "കത്ത്": "letter you send",
+      "വീണ്ടും": "again",
+      "തുറന്നു": "opened",
+      "ഇത്തവണ": "this time",
+      "പതുക്കെ": "slowly",
+      "വായിച്ചു": "read",
+      "രവീ": "Ravi! (calling him)",
+      "നീ": "you",
+      "വലുതാകുമ്പോൾ": "when you grow up",
+      "ഈ": "this",
+      "വായിക്കും": "will read",
+      "നിന്നോട്": "to you",
+      "പറയാൻ": "to tell",
+      "ഒരുപാട്": "many",
+      "കഥകൾ": "stories",
+      "ഉണ്ട്": "there is, there are"
+    },
+    "question": {
+      "q": "What did Grandmother want to tell Ravi?",
+      "options": [
+        "Many stories",
+        "A secret recipe",
+        "The way to her house"
+      ],
+      "answer": 0,
+      "evidence": "നിന്നോട് പറയാൻ ഒരുപാട് കഥകൾ ഉണ്ട്."
+    }
+  },
+  "5": {
+    "translation": "\"My storybook is in this box. I kept it safe for you. Read one page every day.\" In those letters he heard his grandmother's voice. At the bottom of the box was a book. Ravi opened the first page.",
+    "meanings": {
+      "ഈ": "this",
+      "പെട്ടിയിൽ": "in the box",
+      "എന്റെ": "my",
+      "കഥാപുസ്തകം": "storybook",
+      "ഉണ്ട്": "there is, there are",
+      "അത്": "it, that",
+      "നിനക്കുവേണ്ടി": "for you",
+      "സൂക്ഷിച്ചതാണ്": "has been kept safe",
+      "ദിവസവും": "every day",
+      "ഒരു": "a, one",
+      "പേജ്": "page",
+      "വായിക്കൂ": "read (asking someone to)",
+      "ആ": "those, that",
+      "അക്ഷരങ്ങളിൽ": "in the letters",
+      "മുത്തശ്ശിയുടെ": "grandmother's",
+      "ശബ്ദം": "voice",
+      "കേട്ടു": "was heard",
+      "അടിയിൽ": "at the bottom",
+      "പുസ്തകം": "book",
+      "ഉണ്ടായിരുന്നു": "was, was there",
+      "രവി": "Ravi",
+      "ആദ്യത്തെ": "first",
+      "തുറന്നു": "opened",
+      "ഏറ്റവും": "most; ഏറ്റവും അടിയിൽ means “at the very bottom”"
+    },
+    "question": {
+      "q": "What was at the bottom of the box?",
+      "options": [
+        "Money",
+        "A book",
+        "Another letter"
+      ],
+      "answer": 1,
+      "evidence": "പെട്ടിയിൽ ഏറ്റവും അടിയിൽ ഒരു പുസ്തകം ഉണ്ടായിരുന്നു."
+    }
+  }
+}

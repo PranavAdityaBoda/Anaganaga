@@ -24,7 +24,16 @@ VOICES = {
     "hi-IN": "roopa_hi_narration",
     "mr-IN": "mrunal_mr_narration",
     "pa-IN": "harpreet_pa_narration",
+    "ml-IN": "anagha_ml_companion",  # Malayalam has no narration voice
+    "gu-IN": "pooja_gu_conversational",  # nor has Gujarati
+    "or-IN": "debasish_or_narration",
+    "bn-IN": "roopa_bn_conversational",  # nor has Bengali
 }
+
+
+def code(lang: str) -> str:
+    """Sarvam calls Odia "od-IN", except in Dictate, which uses "or-IN" as we do."""
+    return "od-IN" if lang == "or-IN" else lang
 
 
 class SarvamError(Exception):
@@ -41,7 +50,7 @@ def transcribe(audio: bytes, filename: str, lang: str) -> list[dict]:
         file=(filename, audio),
         model="saaras:v4",
         mode="transcribe",
-        language_code=lang,
+        language_code=code(lang),
         timestamp_granularity="word",
     )
     return [w.model_dump() for w in r.words or []]
@@ -50,7 +59,7 @@ def transcribe(audio: bytes, filename: str, lang: str) -> list[dict]:
 def hear(audio: bytes, filename: str, lang: str) -> str:
     """What was said, as text. Empty when nobody spoke."""
     r = client().speech_to_text.transcribe(
-        file=(filename, audio), model="saaras:v4", mode="transcribe", language_code=lang
+        file=(filename, audio), model="saaras:v4", mode="transcribe", language_code=code(lang)
     )
     return r.transcript or ""
 
@@ -69,7 +78,7 @@ def retell(audio: bytes, filename: str, lang: str) -> str:
 def speak(text: str, lang: str) -> bytes:
     r = client().text_to_speech.convert(
         text=text,
-        language_code=lang,
+        language_code=code(lang),
         model=VOICE_MODEL,
         speaker=VOICES[lang],
         output_audio_codec="mp3",
@@ -98,6 +107,20 @@ def ask_json(prompt: str, tries: int = 2) -> dict:
     raise SarvamError("Sarvam 105B did not return usable JSON")
 
 
+def chat(system: str, question: str) -> str:
+    """A short reply from Sarvam's conversation model, on Token Factory."""
+    r = client().chat.completions_v2(
+        model="sarvam-105b-conversations",
+        messages=[{"role": "system", "content": system}, {"role": "user", "content": question}],
+        temperature=0.2,
+        max_tokens=300,
+    )
+    text = r.choices[0].message.content or ""
+    if not text.strip():
+        raise SarvamError("Sarvam sent an empty answer")
+    return text
+
+
 def sure(text: str, claims: dict[str, str]) -> dict[str, float]:
     """How likely Sarvam Prism thinks each claim about the text is, from 0 to 1."""
     r = client().decisions.create(
@@ -110,7 +133,7 @@ def sure(text: str, claims: dict[str, str]) -> dict[str, float]:
 
 def start_parse(data: bytes, filename: str, content_type: str, lang: str) -> str:
     job = client().doc_ai.parse(
-        file=[(filename, data, content_type)], language=lang, output_format="md"
+        file=[(filename, data, content_type)], language=code(lang), output_format="md"
     )
     return job.job_id
 
@@ -137,7 +160,7 @@ def zip_text(data: bytes) -> str:
     # Sarvam describes each picture in its own words ("In this picture..."). That is not the book.
     # ponytail: matches the openings seen so far; the reader can still delete others by hand.
     text = re.sub(
-        r"^\*(ఈ చిత్ర|इस चित्र|या चित्रा|ਇਸ ਤਸਵੀਰ|இந்தப் படம்|இந்த படம்|ಈ ಚಿತ್ರ)[^*]*\*$",
+        r"^\*(ఈ చిత్ర|इस चित्र|या चित्रा|ਇਸ ਤਸਵੀਰ|இந்தப் படம்|இந்த படம்|ಈ ಚಿತ್ರ|ഈ ചിത്ര|આ ચિત્ર|ଏହି ଚିତ୍ର|এই ছবি|এই চিত্র)[^*]*\*$",
         "",
         text,
         flags=re.MULTILINE,

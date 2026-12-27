@@ -1,0 +1,331 @@
+{
+  "blurb": "A tailorbird finds one of the king’s coins and sings about it until the king loses his temper. Retold from Upendrakishore Ray Chowdhury’s Tuntunir Boi, a book many Bengali children grow up with.",
+  "level": "Easy",
+  "scenes": [
+    {
+      "kind": "bus",
+      "ask": "Where is this bus going?",
+      "text": "হাওড়া",
+      "meaning": "Howrah, the city across the river from Kolkata"
+    },
+    {
+      "kind": "stall",
+      "ask": "What does this stall sell?",
+      "text": "মুড়ি",
+      "meaning": "Muri, puffed rice"
+    },
+    {
+      "kind": "billboard",
+      "ask": "What is this film called?",
+      "text": "জীবন",
+      "meaning": "\"Life\""
+    }
+  ],
+  "1": {
+    "translation": "Tuntuni the tailorbird had a nest in a corner of the king's garden. One day the king's men put a lot of coins out in the sun to dry. In the evening they picked them up. But one coin was left behind.",
+    "meanings": {
+      "রাজার": "the king's",
+      "বাগানের": "of the garden",
+      "কোণে": "in a corner",
+      "একটা": "one, a",
+      "টুনটুনির": "Tuntuni's, the tailorbird's",
+      "বাসা": "nest",
+      "ছিল": "was",
+      "একদিন": "one day",
+      "লোকেরা": "people, men",
+      "অনেক": "many, a lot",
+      "টাকা": "coins, money",
+      "রোদে": "in the sun",
+      "শুকোতে": "to dry",
+      "দিল": "gave, put",
+      "সন্ধ্যায়": "in the evening",
+      "তারা": "they",
+      "তুলে": "picking up",
+      "নিল": "took",
+      "কিন্তু": "but",
+      "পড়ে": "lying; পড়ে রইল means \"was left behind\"",
+      "রইল": "stayed"
+    },
+    "question": {
+      "q": "How many coins were left behind?",
+      "options": [
+        "None",
+        "One",
+        "Seven"
+      ],
+      "answer": 1,
+      "evidence": "কিন্তু একটা টাকা পড়ে রইল।"
+    }
+  },
+  "2": {
+    "translation": "Tuntuni saw the shiny coin. She took it to her nest in her beak. Then she began to sing, \"The treasure in the king's house is in Tuni's house too!\"",
+    "meanings": {
+      "টুনটুনি": "Tuntuni, the tailorbird",
+      "চকচকে": "shiny",
+      "টাকাটা": "the coin",
+      "দেখল": "saw",
+      "সে": "he, she, it",
+      "ঠোঁটে": "in the beak",
+      "করে": "doing; ঠোঁটে করে means \"in her beak\"",
+      "বাসায়": "to the nest",
+      "নিয়ে": "taking",
+      "গেল": "went",
+      "তারপর": "then, after that",
+      "গান": "song",
+      "ধরল": "caught; গান ধরল means \"began to sing\"",
+      "রাজার": "the king's",
+      "ঘরে": "in the house, at home",
+      "যে": "which, that",
+      "ধন": "wealth, treasure",
+      "আছে": "is, are",
+      "টুনির": "Tuni's (short for Tuntuni)",
+      "ঘরেও": "in the house too"
+    },
+    "question": {
+      "q": "Where did Tuntuni take the coin?",
+      "options": [
+        "To the king",
+        "To her nest",
+        "To the market"
+      ],
+      "answer": 1,
+      "evidence": "সে ঠোঁটে করে টাকাটা বাসায় নিয়ে গেল।"
+    }
+  },
+  "3": {
+    "translation": "The king heard the song as he sat in court. \"What is that bird saying?\" he asked. Everyone laughed and said, \"Your Majesty, she has found one of your coins.\"",
+    "meanings": {
+      "রাজা": "king",
+      "সভায়": "in the court",
+      "বসে": "sitting",
+      "গান": "song",
+      "শুনলেন": "heard",
+      "পাখিটা": "the bird",
+      "কী": "what",
+      "বলছে": "is saying",
+      "তিনি": "he (respectful)",
+      "জিজ্ঞেস": "asking",
+      "করলেন": "did",
+      "সবাই": "everyone",
+      "হেসে": "laughing",
+      "বলল": "said",
+      "মহারাজ": "Your Majesty",
+      "ও": "she, he, that one",
+      "আপনার": "your",
+      "একটা": "one, a",
+      "টাকা": "coins, money",
+      "পেয়েছে": "has found"
+    },
+    "question": {
+      "q": "Where was the king?",
+      "options": [
+        "In court",
+        "In the garden",
+        "Asleep"
+      ],
+      "answer": 0,
+      "evidence": "রাজা সভায় বসে গান শুনলেন।"
+    }
+  },
+  "4": {
+    "translation": "The king got angry and said, \"Bring that coin here right now!\" The coin was taken away. Tuntuni sang, \"The king has so much treasure, and still he wants Tuni's!\"",
+    "meanings": {
+      "রাজা": "king",
+      "রেগে": "getting angry",
+      "বললেন": "said",
+      "এখনই": "right now",
+      "টাকাটা": "the coin",
+      "নিয়ে": "taking",
+      "এসো": "come; নিয়ে এসো means \"bring\"",
+      "টাকা": "coins, money",
+      "চলে": "going; চলে গেল means \"was gone\"",
+      "গেল": "went",
+      "টুনটুনি": "Tuntuni, the tailorbird",
+      "গাইল": "sang",
+      "রাজার": "the king's",
+      "এত": "so much",
+      "ধন": "wealth, treasure",
+      "তবু": "still, even so",
+      "টুনির": "Tuni's (short for Tuntuni)",
+      "চাই": "want, is wanted"
+    },
+    "question": {
+      "q": "What did the king want?",
+      "options": [
+        "The bird",
+        "The coin",
+        "A new song"
+      ],
+      "answer": 1,
+      "evidence": "এখনই টাকাটা নিয়ে এসো!"
+    }
+  },
+  "5": {
+    "translation": "The king laughed and said, \"Give the coin back.\" With the coin back, Tuntuni sang again, \"The king got very scared and gave Tuni's coin back!\"",
+    "meanings": {
+      "রাজা": "king",
+      "হেসে": "laughing",
+      "বললেন": "said",
+      "টাকাটা": "the coin",
+      "ফিরিয়ে": "returning; ফিরিয়ে দাও means \"give back\"",
+      "দাও": "give",
+      "টাকা": "coins, money",
+      "পেয়ে": "having got",
+      "টুনটুনি": "Tuntuni, the tailorbird",
+      "আবার": "again",
+      "গাইল": "sang",
+      "ভারি": "very",
+      "ভয়": "fear",
+      "পেল": "got; ভয় পেল means \"got scared\"",
+      "টুনির": "Tuni's (short for Tuntuni)",
+      "দিল": "gave, put"
+    },
+    "question": {
+      "q": "What did Tuntuni say the king was?",
+      "options": [
+        "Scared",
+        "Kind",
+        "Tired"
+      ],
+      "answer": 0,
+      "evidence": "রাজা ভারি ভয় পেল, টুনির টাকা ফিরিয়ে দিল!"
+    }
+  },
+  "6": {
+    "translation": "Now the king got terribly angry. \"Catch that bird! I will fry her and eat her.\" His men threw a net and caught Tuntuni. The king sent her to his seven queens.",
+    "meanings": {
+      "এবার": "now, this time",
+      "রাজা": "king",
+      "ভীষণ": "terribly",
+      "রেগে": "getting angry",
+      "গেলেন": "went; রেগে গেলেন means \"got angry\"",
+      "পাখিটাকে": "the bird",
+      "ধরো": "catch",
+      "আমি": "I",
+      "ওকে": "her, him",
+      "ভেজে": "frying",
+      "খাব": "will eat",
+      "লোকেরা": "people, men",
+      "জাল": "net",
+      "ফেলে": "throwing",
+      "টুনটুনিকে": "Tuntuni",
+      "ধরল": "caught",
+      "তাকে": "her, him",
+      "সাত": "seven",
+      "রানির": "of the queen, queens",
+      "কাছে": "to, near",
+      "পাঠালেন": "sent"
+    },
+    "question": {
+      "q": "How many queens did the king have?",
+      "options": [
+        "Two",
+        "Five",
+        "Seven"
+      ],
+      "answer": 2,
+      "evidence": "রাজা তাকে সাত রানির কাছে পাঠালেন।"
+    }
+  },
+  "7": {
+    "translation": "\"What a beautiful tiny bird!\" said the queens. One queen passed the bird to another. Suddenly Tuntuni flew off with a whoosh!",
+    "meanings": {
+      "কী": "what, how",
+      "সুন্দর": "beautiful",
+      "ছোট্ট": "tiny",
+      "পাখি": "bird",
+      "রানিরা": "the queens",
+      "বললেন": "said",
+      "এক": "one, a",
+      "রানি": "queen",
+      "আরেক": "another",
+      "রানির": "of the queen, queens",
+      "হাতে": "into the hand",
+      "পাখিটা": "the bird",
+      "দিলেন": "gave",
+      "হঠাৎ": "suddenly",
+      "টুনটুনি": "Tuntuni, the tailorbird",
+      "ফুড়ুৎ": "whoosh (sound of a small bird flying off)",
+      "করে": "doing, by; একটা করে means \"one at a time\"",
+      "উড়ে": "flying",
+      "গেল": "went"
+    },
+    "question": {
+      "q": "What did Tuntuni do?",
+      "options": [
+        "She flew away",
+        "She sang",
+        "She fell asleep"
+      ],
+      "answer": 0,
+      "evidence": "হঠাৎ টুনটুনি ফুড়ুৎ করে উড়ে গেল!"
+    }
+  },
+  "8": {
+    "translation": "\"Disaster! What will the king eat?\" The queens were scared. A frog was jumping in the courtyard. The queens fried the frog and put it on the king's plate.",
+    "meanings": {
+      "সর্বনাশ": "disaster!",
+      "রাজা": "king",
+      "কী": "what",
+      "খাবেন": "will eat",
+      "রানিরা": "the queens",
+      "ভয়": "fear",
+      "পেলেন": "got; ভয় পেলেন means \"got scared\"",
+      "উঠোনে": "in the courtyard",
+      "একটা": "one, a",
+      "ব্যাঙ": "frog",
+      "লাফাচ্ছিল": "was jumping",
+      "ব্যাঙটা": "the frog",
+      "ভেজে": "frying",
+      "রাজার": "the king's",
+      "থালায়": "on the plate",
+      "দিলেন": "gave"
+    },
+    "question": {
+      "q": "What did the queens fry?",
+      "options": [
+        "Tuntuni",
+        "A fish",
+        "A frog"
+      ],
+      "answer": 2,
+      "evidence": "রানিরা ব্যাঙটা ভেজে রাজার থালায় দিলেন।"
+    }
+  },
+  "9": {
+    "translation": "The king ate until he was full. \"Now no one will sing any more,\" he thought. Just then Tuntuni sang by the window, \"What fun, what fun! The king ate fried frog!\"",
+    "meanings": {
+      "রাজা": "king",
+      "পেট": "stomach",
+      "ভরে": "filling; পেট ভরে means \"until full\"",
+      "খেলেন": "ate",
+      "এবার": "this time",
+      "আর": "and, more, any more",
+      "কেউ": "anyone",
+      "গান": "song",
+      "গাইবে": "will sing",
+      "না": "not, no",
+      "তিনি": "he (respectful)",
+      "ভাবলেন": "thought",
+      "তখনই": "just then",
+      "জানলার": "of the window",
+      "ধারে": "beside",
+      "টুনটুনি": "Tuntuni, the tailorbird",
+      "গাইল": "sang",
+      "বড়": "big, very; বড় মজা means \"what fun\"",
+      "মজা": "fun",
+      "ব্যাঙ": "frog",
+      "ভাজা": "fried"
+    },
+    "question": {
+      "q": "Where did Tuntuni sing?",
+      "options": [
+        "By the window",
+        "On the king's plate",
+        "In the net"
+      ],
+      "answer": 0,
+      "evidence": "তখনই জানলার ধারে টুনটুনি গাইল"
+    }
+  }
+}

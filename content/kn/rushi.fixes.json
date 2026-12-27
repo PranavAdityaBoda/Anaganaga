@@ -1,0 +1,311 @@
+{
+  "blurb": "A sage turns a frightened mouse into a cat, a dog and then a tiger. A tale from the Hitopadesha, in our own words.",
+  "level": "Easy",
+  "scenes": [
+    {
+      "kind": "bus",
+      "ask": "Where is this bus going?",
+      "text": "ಬೇಲೂರು",
+      "meaning": "Belur, a temple town in Hassan district"
+    },
+    {
+      "kind": "stall",
+      "ask": "What does this stall sell?",
+      "text": "ಕಾಫಿ",
+      "meaning": "Coffee"
+    },
+    {
+      "kind": "billboard",
+      "ask": "What is this film called?",
+      "text": "ಛಲ",
+      "meaning": "\"Determination\""
+    }
+  ],
+  "1": {
+    "translation": "This is an old story. In a forest there lived a sage. Every day the sage taught children a lesson. When the lesson was over he told them a story.",
+    "meanings": {
+      "ಇದು": "this",
+      "ಒಂದು": "one, a",
+      "ಹಳೆಯ": "old",
+      "ಕಥೆ": "story",
+      "ಕಾಡಿನಲ್ಲಿ": "in the forest",
+      "ಒಬ್ಬ": "one (person)",
+      "ಋಷಿ": "sage",
+      "ಇದ್ದನು": "there was (a man)",
+      "ದಿನವೂ": "every day",
+      "ಮಕ್ಕಳಿಗೆ": "to children",
+      "ಪಾಠ": "lesson",
+      "ಹೇಳುತ್ತಿದ್ದನು": "he used to tell, teach",
+      "ಮುಗಿದ": "finished",
+      "ಮೇಲೆ": "after (here); also “above”"
+    },
+    "question": {
+      "q": "What came after the lesson?",
+      "options": [
+        "A story",
+        "Lunch",
+        "A song"
+      ],
+      "answer": 0,
+      "evidence": "ಪಾಠ ಮುಗಿದ ಮೇಲೆ ಕಥೆ ಹೇಳುತ್ತಿದ್ದನು."
+    }
+  },
+  "2": {
+    "translation": "One day a baby mouse fell from a crow's mouth. The sage put medicine on it for five days. The medicine worked. After five days the mouse ran about.",
+    "meanings": {
+      "ಒಂದು": "one, a",
+      "ದಿನ": "day",
+      "ಕಾಗೆಯ": "crow’s",
+      "ಬಾಯಿಂದ": "from the mouth",
+      "ಇಲಿ": "mouse",
+      "ಮರಿ": "baby animal",
+      "ಕೆಳಗೆ": "down",
+      "ಬಿತ್ತು": "fell",
+      "ಋಷಿ": "sage",
+      "ಅದಕ್ಕೆ": "to it",
+      "ಐದು": "five",
+      "ಔಷಧ": "medicine",
+      "ಹಚ್ಚಿದನು": "he put on, applied",
+      "ಕೆಲಸ": "work; ಕೆಲಸ ಮಾಡಿತು means “worked”",
+      "ಮಾಡಿತು": "it did",
+      "ದಿನದ": "of (five) days",
+      "ಮೇಲೆ": "after (here); also “above”",
+      "ಓಡಾಡಿತು": "ran about"
+    },
+    "question": {
+      "q": "Where did the baby mouse fall from?",
+      "options": [
+        "A tree",
+        "A crow's mouth",
+        "A roof"
+      ],
+      "answer": 1,
+      "evidence": "ಕಾಗೆಯ ಬಾಯಿಂದ ಒಂದು ಇಲಿ ಮರಿ ಕೆಳಗೆ ಬಿತ್ತು"
+    }
+  },
+  "3": {
+    "translation": "Every day the sage gave the mouse a fruit. The mouse ate the fruit and lived happily.",
+    "meanings": {
+      "ಋಷಿ": "sage",
+      "ಇಲಿಗೆ": "to the mouse",
+      "ದಿನವೂ": "every day",
+      "ಒಂದು": "one, a",
+      "ಫಲ": "fruit",
+      "ಕೊಡುತ್ತಿದ್ದನು": "he used to give",
+      "ಇಲಿ": "mouse",
+      "ತಿಂದು": "eating",
+      "ಸುಖವಾಗಿ": "happily, in comfort",
+      "ಇತ್ತು": "was"
+    },
+    "question": {
+      "q": "What did the sage give the mouse?",
+      "options": [
+        "Milk",
+        "Rice",
+        "A fruit"
+      ],
+      "answer": 2,
+      "evidence": "ಋಷಿ ಇಲಿಗೆ ದಿನವೂ ಒಂದು ಫಲ ಕೊಡುತ್ತಿದ್ದನು."
+    }
+  },
+  "4": {
+    "translation": "One day a cat came. The mouse's face fell. \"Make me a cat too!\" it said. The sage made the mouse a cat.",
+    "meanings": {
+      "ಒಂದು": "one, a",
+      "ದಿನ": "day",
+      "ಬೆಕ್ಕು": "cat",
+      "ಬಂತು": "came",
+      "ಇಲಿಯ": "mouse’s",
+      "ಮುಖ": "face",
+      "ಬಾಡಿತು": "fell, wilted",
+      "ನನ್ನನ್ನೂ": "me too",
+      "ಮಾಡಿ": "please make",
+      "ಎಂದಿತು": "it said",
+      "ಋಷಿ": "sage",
+      "ಇಲಿಯನ್ನು": "the mouse",
+      "ಮಾಡಿದನು": "he made",
+      "ಬೆಕ್ಕನ್ನಾಗಿ": "into a cat"
+    },
+    "question": {
+      "q": "What did the mouse ask to be?",
+      "options": [
+        "A crow",
+        "A cat",
+        "A child"
+      ],
+      "answer": 1,
+      "evidence": "ನನ್ನನ್ನೂ ಬೆಕ್ಕನ್ನಾಗಿ ಮಾಡಿ!"
+    }
+  },
+  "5": {
+    "translation": "Then a dog came. The cat's face fell. The sage made it a dog. Then a tiger came. The dog's face fell. The sage made it a tiger!",
+    "meanings": {
+      "ಆಮೇಲೆ": "then",
+      "ಒಂದು": "one, a",
+      "ನಾಯಿ": "dog",
+      "ಬಂತು": "came",
+      "ಬೆಕ್ಕಿನ": "cat’s",
+      "ಮುಖ": "face",
+      "ಬಾಡಿತು": "fell, wilted",
+      "ಋಷಿ": "sage",
+      "ಅದನ್ನು": "it",
+      "ಮಾಡಿದನು": "he made",
+      "ಹುಲಿ": "tiger",
+      "ನಾಯಿಯ": "dog’s",
+      "ನಾಯಿಯನ್ನಾಗಿ": "into a dog",
+      "ಹುಲಿಯನ್ನಾಗಿ": "into a tiger"
+    },
+    "question": {
+      "q": "What did the dog become?",
+      "options": [
+        "A tiger",
+        "A mouse",
+        "A cat"
+      ],
+      "answer": 0,
+      "evidence": "ಋಷಿ ಅದನ್ನು ಹುಲಿಯನ್ನಾಗಿ ಮಾಡಿದನು!"
+    }
+  },
+  "6": {
+    "translation": "Now everyone was afraid of the tiger. It thundered like a cloud. If the tiger came, the village would beat a drum: \"Dham! Dham! Dham!\"",
+    "meanings": {
+      "ಈಗ": "now",
+      "ಎಲ್ಲರೂ": "everyone",
+      "ಹುಲಿಗೆ": "to the tiger; “of the tiger” with fear",
+      "ಹೆದರಿದರು": "they were afraid",
+      "ಅದು": "it",
+      "ಮೇಘದ": "of a cloud",
+      "ಹಾಗೆ": "like",
+      "ಗುಡುಗುತ್ತಿತ್ತು": "used to thunder",
+      "ಹುಲಿ": "tiger",
+      "ಬಂದರೆ": "if it came",
+      "ಊರಿನಲ್ಲಿ": "in the village",
+      "ಢಂ": "dham, the beat of the drum",
+      "ಎಂದು": "(ends the words or sound quoted)",
+      "ಡೋಲು": "drum",
+      "ಬಾರಿಸುತ್ತಿದ್ದರು": "they used to beat"
+    },
+    "question": {
+      "q": "What did the village do when the tiger came?",
+      "options": [
+        "Beat a drum",
+        "Rang a bell",
+        "Sang"
+      ],
+      "answer": 0,
+      "evidence": "ಎಂದು ಡೋಲು ಬಾರಿಸುತ್ತಿದ್ದರು"
+    }
+  },
+  "7": {
+    "translation": "But the children laughed. \"Chhe! This is not a tiger. This is the sage's mouse!\" The tiger got angry. \"Chhe! As long as the sage is here, everyone will tell this story.\"",
+    "meanings": {
+      "ಆದರೆ": "but",
+      "ಮಕ್ಕಳು": "children",
+      "ನಕ್ಕರು": "they laughed",
+      "ಛೇ": "chhe, a sound of scorn",
+      "ಇದು": "this",
+      "ಹುಲಿ": "tiger",
+      "ಅಲ್ಲ": "is not",
+      "ಋಷಿಯ": "sage’s",
+      "ಇಲಿ": "mouse",
+      "ಹುಲಿಗೆ": "to the tiger; “of the tiger” with fear",
+      "ಕೋಪ": "anger",
+      "ಬಂತು": "came",
+      "ಋಷಿ": "sage",
+      "ಇರುವ": "being there",
+      "ತನಕ": "until, as long as",
+      "ಎಲ್ಲರೂ": "everyone",
+      "ಈ": "this",
+      "ಕಥೆ": "story",
+      "ಹೇಳುತ್ತಾರೆ": "they tell, will tell"
+    },
+    "question": {
+      "q": "What did the children call the tiger?",
+      "options": [
+        "The king",
+        "The sage's mouse",
+        "A cat"
+      ],
+      "answer": 1,
+      "evidence": "ಇದು ಋಷಿಯ ಇಲಿ!"
+    }
+  },
+  "8": {
+    "translation": "\"I will eat the sage,\" thought the tiger. Thundering like a cloud, it came near. The sage was not afraid.",
+    "meanings": {
+      "ನಾನು": "I",
+      "ಋಷಿಯನ್ನು": "the sage",
+      "ತಿನ್ನುತ್ತೇನೆ": "will eat",
+      "ಎಂದುಕೊಂಡಿತು": "it thought",
+      "ಹುಲಿ": "tiger",
+      "ಮೇಘದ": "of a cloud",
+      "ಹಾಗೆ": "like",
+      "ಗುಡುಗಿ": "thundering",
+      "ಹತ್ತಿರ": "near",
+      "ಬಂತು": "came",
+      "ಋಷಿ": "sage",
+      "ಹೆದರಲಿಲ್ಲ": "was not afraid"
+    },
+    "question": {
+      "q": "Whom did the tiger want to eat?",
+      "options": [
+        "The children",
+        "The crow",
+        "The sage"
+      ],
+      "answer": 2,
+      "evidence": "ನಾನು ಋಷಿಯನ್ನು ತಿನ್ನುತ್ತೇನೆ"
+    }
+  },
+  "9": {
+    "translation": "\"Chhe! Become a mouse again!\" said the sage. The tiger became a mouse again.",
+    "meanings": {
+      "ಛೇ": "chhe, a sound of scorn",
+      "ಮತ್ತೆ": "again",
+      "ಇಲಿಯಾಗು": "become a mouse",
+      "ಎಂದನು": "he said",
+      "ಋಷಿ": "sage",
+      "ಹುಲಿ": "tiger",
+      "ಇಲಿಯಾಯಿತು": "became a mouse"
+    },
+    "question": {
+      "q": "What did the tiger turn into?",
+      "options": [
+        "A mouse",
+        "A dog",
+        "A stone"
+      ],
+      "answer": 0,
+      "evidence": "ಹುಲಿ ಮತ್ತೆ ಇಲಿಯಾಯಿತು."
+    }
+  },
+  "10": {
+    "translation": "The mouse felt ashamed. The sage laughed and gave it a fruit. \"One can be happy even as a mouse. This is today's lesson,\" he said.",
+    "meanings": {
+      "ಇಲಿ": "mouse",
+      "ನಾಚಿತು": "felt ashamed",
+      "ಋಷಿ": "sage",
+      "ನಕ್ಕು": "laughing",
+      "ಒಂದು": "one, a",
+      "ಫಲ": "fruit",
+      "ಕೊಟ್ಟನು": "he gave",
+      "ಇಲಿಯಾಗಿಯೂ": "even as a mouse",
+      "ಸುಖವಾಗಿ": "happily, in comfort",
+      "ಇರಬಹುದು": "one can be",
+      "ಇದೇ": "this itself",
+      "ಇಂದಿನ": "today’s",
+      "ಪಾಠ": "lesson",
+      "ಎಂದನು": "he said"
+    },
+    "question": {
+      "q": "What was the day's lesson?",
+      "options": [
+        "Tigers are strong",
+        "A mouse can be happy too",
+        "Never eat fruit"
+      ],
+      "answer": 1,
+      "evidence": "ಇಲಿಯಾಗಿಯೂ ಸುಖವಾಗಿ ಇರಬಹುದು."
+    }
+  }
+}

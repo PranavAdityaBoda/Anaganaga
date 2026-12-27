@@ -1,0 +1,320 @@
+{
+  "blurb": "Two sparrows cook one pot of khichdi. While Chaki fetches water, Chako eats it all. A folk tale many Gujarati speakers heard as children.",
+  "level": "Easy",
+  "scenes": [
+    {
+      "kind": "bus",
+      "ask": "Where is this bus going?",
+      "text": "ભુજ",
+      "meaning": "Bhuj, a town in Kutch"
+    },
+    {
+      "kind": "stall",
+      "ask": "What does this stall sell?",
+      "text": "ખીચું",
+      "meaning": "Khichu, a soft dough of steamed rice flour"
+    },
+    {
+      "kind": "billboard",
+      "ask": "What is this film called?",
+      "text": "પતંગ",
+      "meaning": "\"Kite\""
+    }
+  ],
+  "1": {
+    "translation": "Once there was Chako the cock sparrow and Chaki the hen sparrow. They both lived in a nest in a tree.",
+    "meanings": {
+      "એક": "one, a",
+      "હતો": "was",
+      "ચકો": "Chako, the cock sparrow",
+      "અને": "and",
+      "હતી": "was",
+      "ચકી": "Chaki, the hen sparrow",
+      "બંને": "both",
+      "ઝાડ": "tree",
+      "પર": "on",
+      "માળામાં": "in a nest",
+      "રહેતાં": "living",
+      "હતાં": "were"
+    },
+    "question": {
+      "q": "Where did the two sparrows live?",
+      "options": [
+        "In a nest in a tree",
+        "In the king's palace",
+        "By the river"
+      ],
+      "answer": 0,
+      "evidence": "બંને એક ઝાડ પર માળામાં રહેતાં હતાં."
+    }
+  },
+  "2": {
+    "translation": "One day Chaki brought a grain of rice. Chako brought a grain of mung bean. Chaki began to make khichdi.",
+    "meanings": {
+      "એક": "one, a",
+      "દિવસ": "day",
+      "ચકી": "Chaki, the hen sparrow",
+      "ચોખાનો": "of rice",
+      "દાણો": "a grain",
+      "લાવી": "brought",
+      "ચકો": "Chako, the cock sparrow",
+      "મગનો": "of mung bean",
+      "લાવ્યો": "brought",
+      "ચકીએ": "Chaki (as the one who did it)",
+      "ખીચડી": "khichdi, rice cooked with lentils",
+      "બનાવવા": "to make",
+      "માંડી": "began"
+    },
+    "question": {
+      "q": "What did Chaki bring?",
+      "options": [
+        "A mung bean",
+        "A grain of rice",
+        "A piece of bread"
+      ],
+      "answer": 1,
+      "evidence": "એક દિવસ ચકી ચોખાનો દાણો લાવી."
+    }
+  },
+  "3": {
+    "translation": "Chaki said, \"I'm going to the well to fetch water. See that the khichdi doesn't burn.\" \"All right,\" said Chako.",
+    "meanings": {
+      "ચકી": "Chaki, the hen sparrow",
+      "કહે": "says",
+      "હું": "I",
+      "કૂવે": "to the well",
+      "પાણી": "water",
+      "ભરવા": "to fill, to fetch",
+      "જાઉં": "go",
+      "છું": "am",
+      "ખીચડી": "khichdi, rice cooked with lentils",
+      "દાઝે": "burns",
+      "નહીં": "not",
+      "તે": "he, she, it, that",
+      "જોજે": "see to it, make sure",
+      "ઠીક": "fine, all right",
+      "છે": "is, are; also ends a present-time verb",
+      "ચકો": "Chako, the cock sparrow",
+      "બોલ્યો": "said"
+    },
+    "question": {
+      "q": "Where was Chaki going?",
+      "options": [
+        "To the market",
+        "To the well",
+        "To the king"
+      ],
+      "answer": 1,
+      "evidence": "હું કૂવે પાણી ભરવા જાઉં છું."
+    }
+  },
+  "4": {
+    "translation": "The khichdi smelled good. Chako was very hungry. He opened the lid and tasted a little. Then he ate up all of it!",
+    "meanings": {
+      "ખીચડીની": "of the khichdi",
+      "સુગંધ": "nice smell",
+      "આવી": "came",
+      "ચકાને": "to Chako",
+      "ખૂબ": "very",
+      "ભૂખ": "hunger",
+      "લાગી": "was felt, began",
+      "તેણે": "he, she (as the one who did it)",
+      "ઢાંકણું": "lid",
+      "ખોલ્યું": "opened",
+      "અને": "and",
+      "થોડી": "a little",
+      "ખીચડી": "khichdi, rice cooked with lentils",
+      "ચાખી": "tasted",
+      "પછી": "then, after",
+      "તે": "he, she, it, that",
+      "બધી": "all of it",
+      "ખાઈ": "eating; ખાઈ ગયો means \"ate up\"",
+      "ગયો": "went"
+    },
+    "question": {
+      "q": "What did Chako do with the khichdi?",
+      "options": [
+        "He burned it",
+        "He gave it away",
+        "He ate all of it"
+      ],
+      "answer": 2,
+      "evidence": "પછી તે બધી ખીચડી ખાઈ ગયો!"
+    }
+  },
+  "5": {
+    "translation": "Chako tied a bandage over his eyes and went to sleep. Chaki came home with the water. \"My eyes hurt,\" said Chako.",
+    "meanings": {
+      "ચકો": "Chako, the cock sparrow",
+      "આંખે": "over the eyes",
+      "પાટો": "bandage",
+      "બાંધીને": "having tied",
+      "સૂઈ": "sleeping; સૂઈ ગયો means \"went to sleep\"",
+      "ગયો": "went",
+      "ચકી": "Chaki, the hen sparrow",
+      "પાણી": "water",
+      "ભરીને": "having filled",
+      "ઘરે": "home",
+      "આવી": "came",
+      "મારી": "my",
+      "આંખો": "eyes",
+      "દુખે": "hurt",
+      "છે": "is, are; also ends a present-time verb",
+      "બોલ્યો": "said"
+    },
+    "question": {
+      "q": "What did Chako say was wrong?",
+      "options": [
+        "His eyes hurt",
+        "His stomach hurt",
+        "His wing was broken"
+      ],
+      "answer": 0,
+      "evidence": "મારી આંખો દુખે છે"
+    }
+  },
+  "6": {
+    "translation": "Chaki looked, and the pot was empty. \"Who ate the khichdi?\" she asked. \"How should I know? The king's dog must have eaten it,\" said Chako.",
+    "meanings": {
+      "ચકીએ": "Chaki (as the one who did it)",
+      "જોયું": "saw, looked",
+      "તો": "then, so",
+      "તપેલી": "cooking pot",
+      "ખાલી": "empty",
+      "હતી": "was",
+      "ખીચડી": "khichdi, rice cooked with lentils",
+      "કોણ": "who",
+      "ખાઈ": "eating; ખાઈ ગયો means \"ate up\"",
+      "ગયું": "went",
+      "તેણે": "he, she (as the one who did it)",
+      "પૂછ્યું": "asked",
+      "મને": "to me",
+      "શી": "what",
+      "ખબર": "news; મને શી ખબર means \"how should I know?\"",
+      "રાજાનો": "the king's",
+      "કૂતરો": "dog",
+      "ગયો": "went",
+      "હશે": "must have, might be",
+      "ચકો": "Chako, the cock sparrow",
+      "બોલ્યો": "said"
+    },
+    "question": {
+      "q": "Whom did Chako blame?",
+      "options": [
+        "The crow",
+        "The king's dog",
+        "The shepherd"
+      ],
+      "answer": 1,
+      "evidence": "રાજાનો કૂતરો ખાઈ ગયો હશે"
+    }
+  },
+  "7": {
+    "translation": "They both went to the king. The dog said, \"I didn't eat the khichdi.\" The king said, \"Tie a swing of thin cotton thread over the well. Whoever is lying will fall into the water.\"",
+    "meanings": {
+      "બંને": "both",
+      "રાજા": "king",
+      "પાસે": "near, with; મારી પાસે છે means \"I have\"",
+      "ગયાં": "went",
+      "કૂતરો": "dog",
+      "કહે": "says",
+      "મેં": "I (as the one who did it)",
+      "ખીચડી": "khichdi, rice cooked with lentils",
+      "ખાધી": "ate",
+      "નથી": "is not, does not",
+      "રાજાએ": "the king (as the one who did it)",
+      "કહ્યું": "said",
+      "કૂવા": "well",
+      "પર": "on",
+      "કાચા": "raw, thin",
+      "સૂતરનો": "of cotton thread",
+      "હીંચકો": "swing",
+      "બાંધો": "tie (asking someone to)",
+      "જે": "whoever",
+      "જૂઠું": "lie",
+      "બોલે": "speaks",
+      "છે": "is, are; also ends a present-time verb",
+      "તે": "he, she, it, that",
+      "પાણીમાં": "into the water",
+      "પડશે": "will fall"
+    },
+    "question": {
+      "q": "What would happen to the liar?",
+      "options": [
+        "He would go to jail",
+        "He would fall into the water",
+        "He would have to cook"
+      ],
+      "answer": 1,
+      "evidence": "જે જૂઠું બોલે છે તે પાણીમાં પડશે."
+    }
+  },
+  "8": {
+    "translation": "Chaki sat on the swing. It didn't break. The dog sat on it. It didn't break. Chako sat on it and fell into the well with a splash!",
+    "meanings": {
+      "ચકી": "Chaki, the hen sparrow",
+      "હીંચકે": "on the swing",
+      "બેઠી": "sat",
+      "હીંચકો": "swing",
+      "તૂટ્યો": "broke",
+      "નહીં": "not",
+      "કૂતરો": "dog",
+      "બેઠો": "sat",
+      "ચકો": "Chako, the cock sparrow",
+      "અને": "and",
+      "ધબ": "splash, thud",
+      "દઈને": "giving; ધબ દઈને means \"with a splash\"",
+      "કૂવામાં": "into the well",
+      "પડ્યો": "fell"
+    },
+    "question": {
+      "q": "For whom did the swing break?",
+      "options": [
+        "Chaki",
+        "The dog",
+        "Chako"
+      ],
+      "answer": 2,
+      "evidence": "ચકો બેઠો અને ધબ દઈને કૂવામાં પડ્યો!"
+    }
+  },
+  "9": {
+    "translation": "Chaki began to cry. A shepherd pulled Chako out. \"I'll never lie again,\" said Chako. The next day Chako made khichdi and fed Chaki first.",
+    "meanings": {
+      "ચકી": "Chaki, the hen sparrow",
+      "રડવા": "to cry",
+      "લાગી": "was felt, began",
+      "એક": "one, a",
+      "ભરવાડે": "a shepherd (as the one who did it)",
+      "ચકાને": "to Chako",
+      "બહાર": "out",
+      "કાઢ્યો": "pulled, took",
+      "હવે": "now",
+      "હું": "I",
+      "કદી": "ever",
+      "જૂઠું": "lie",
+      "નહીં": "not",
+      "બોલું": "say",
+      "ચકાએ": "Chako (as the one who did it)",
+      "કહ્યું": "said",
+      "બીજે": "next, second",
+      "દિવસે": "on the day",
+      "ખીચડી": "khichdi, rice cooked with lentils",
+      "બનાવી": "made",
+      "અને": "and",
+      "ચકીને": "to Chaki",
+      "પહેલાં": "first",
+      "ખવડાવી": "fed"
+    },
+    "question": {
+      "q": "What did Chako do the next day?",
+      "options": [
+        "He flew away",
+        "He cooked for Chaki",
+        "He went back to the king"
+      ],
+      "answer": 1,
+      "evidence": "બીજે દિવસે ચકાએ ખીચડી બનાવી અને ચકીને પહેલાં ખવડાવી."
+    }
+  }
+}

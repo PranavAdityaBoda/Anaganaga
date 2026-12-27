@@ -1,0 +1,341 @@
+{
+  "blurb": "Two swans offer to fly a talkative tortoise to a new pond, if it can keep its mouth shut. A tale from the Panchatantra, in our own words, with a kinder ending.",
+  "level": "Easy",
+  "scenes": [
+    {
+      "kind": "bus",
+      "ask": "Where is this bus going?",
+      "text": "ఐరాల",
+      "meaning": "Irala, a village in Chittoor district"
+    },
+    {
+      "kind": "stall",
+      "ask": "What does this stall sell?",
+      "text": "వడ",
+      "meaning": "Vada"
+    },
+    {
+      "kind": "billboard",
+      "ask": "What is this film called?",
+      "text": "ఓడ",
+      "meaning": "\"Ship\""
+    }
+  ],
+  "1": {
+    "translation": "This is the story of a tortoise. A tortoise lived in a pond. Two swans used to come to that pond. The tortoise and the swans were good friends.",
+    "meanings": {
+      "ఇది": "this",
+      "ఓ": "one, a",
+      "తాబేలు": "tortoise",
+      "కథ": "story",
+      "చెరువులో": "in the pond",
+      "ఉండేది": "used to live",
+      "ఆ": "that, those",
+      "చెరువుకు": "to the pond",
+      "రెండు": "two",
+      "హంసలు": "swans",
+      "వచ్చేవి": "used to come",
+      "మంచి": "good",
+      "స్నేహితులు": "friends"
+    },
+    "question": {
+      "q": "Who came to the pond?",
+      "options": [
+        "Two swans",
+        "Two fish",
+        "A hunter"
+      ],
+      "answer": 0,
+      "evidence": "ఆ చెరువుకు రెండు హంసలు వచ్చేవి."
+    }
+  },
+  "2": {
+    "translation": "The tortoise loved telling stories. \"I can't stay even a moment without talking,\" it would say. The swans listened to those stories and laughed.",
+    "meanings": {
+      "తాబేలుకు": "to the tortoise",
+      "కథలు": "stories",
+      "చెప్పడం": "telling",
+      "చాలా": "very",
+      "ఇష్టం": "liking; తాబేలుకు ఇష్టం means “the tortoise likes it”",
+      "నేను": "I",
+      "ఓ": "one, a",
+      "క్షణం": "moment",
+      "కూడా": "also, even",
+      "మాట్లాడకుండా": "without talking",
+      "ఉండలేను": "can’t stay",
+      "అనేది": "used to say",
+      "ఆ": "that, those",
+      "విని": "hearing",
+      "హంసలు": "swans",
+      "నవ్వేవి": "used to laugh"
+    },
+    "question": {
+      "q": "What did the tortoise love doing?",
+      "options": [
+        "Sleeping",
+        "Telling stories",
+        "Swimming"
+      ],
+      "answer": 1,
+      "evidence": "తాబేలుకు కథలు చెప్పడం చాలా ఇష్టం."
+    }
+  },
+  "3": {
+    "translation": "One year there were no rains. There wasn't even a cloud in the sky. In the village they beat a big drum for rain. \"Dham! Dham! Dham!\" The whole village waited. Not a single cloud came.",
+    "meanings": {
+      "ఓ": "one, a",
+      "ఏడాది": "year",
+      "వానలు": "rains",
+      "ఆకాశంలో": "in the sky",
+      "మేఘం": "cloud",
+      "కూడా": "also, even",
+      "లేదు": "was not there",
+      "ఊరిలో": "in the village",
+      "వాన": "rain",
+      "కోసం": "for",
+      "ఢంకా": "a big drum",
+      "మోగించారు": "they sounded",
+      "ఢం": "dham, the beat of the drum",
+      "ఊరంతా": "the whole village",
+      "ఎదురు": "towards; ఎదురు చూసింది means “waited”",
+      "చూసింది": "looked",
+      "ఒక్క": "single",
+      "రాలేదు": "did not come",
+      "పడలేదు": "did not fall"
+    },
+    "question": {
+      "q": "Why did they beat the drum?",
+      "options": [
+        "For a wedding",
+        "For rain",
+        "To scare birds"
+      ],
+      "answer": 1,
+      "evidence": "ఊరిలో వాన కోసం ఢంకా మోగించారు."
+    }
+  },
+  "4": {
+    "translation": "The water in the pond went down. \"In five days this water will be gone,\" said the swans. \"Beyond five villages there is a big pond. We are going there.\"",
+    "meanings": {
+      "చెరువులో": "in the pond",
+      "నీళ్ళు": "water",
+      "తగ్గిపోయాయి": "went down",
+      "ఐదు": "five",
+      "రోజుల్లో": "in (five) days",
+      "ఈ": "this",
+      "ఉండవు": "will not be there",
+      "అన్నాయి": "they said",
+      "హంసలు": "swans",
+      "ఊళ్ళ": "of villages",
+      "అవతల": "beyond",
+      "ఓ": "one, a",
+      "పెద్ద": "big",
+      "చెరువు": "pond",
+      "ఉంది": "is there",
+      "మేము": "we",
+      "అక్కడికి": "to there",
+      "వెళ్తాం": "will go"
+    },
+    "question": {
+      "q": "Where were the swans going?",
+      "options": [
+        "To a big pond",
+        "To the sea",
+        "To the village"
+      ],
+      "answer": 0,
+      "evidence": "ఓ పెద్ద చెరువు ఉంది"
+    }
+  },
+  "5": {
+    "translation": "\"Take me too!\" said the tortoise. The swans brought a stick. \"Hold this stick in your mouth. If you open your mouth, you will lose your life!\" \"Yes, yes! I know,\" said the tortoise.",
+    "meanings": {
+      "నన్నూ": "me too",
+      "తీసుకెళ్ళండి": "please take along",
+      "అంది": "said",
+      "తాబేలు": "tortoise",
+      "హంసలు": "swans",
+      "ఓ": "one, a",
+      "కర్ర": "stick",
+      "తెచ్చాయి": "they brought",
+      "ఈ": "this",
+      "కర్రను": "the stick",
+      "నోటితో": "with the mouth",
+      "పట్టుకో": "hold",
+      "నోరు": "mouth",
+      "తెరిస్తే": "if you open",
+      "నీ": "your",
+      "ప్రాణం": "life",
+      "పోతుంది": "will go",
+      "ఔను": "yes",
+      "నాకు": "to me",
+      "తెలుసు": "known; నాకు తెలుసు means “I know”"
+    },
+    "question": {
+      "q": "How was the tortoise to hold the stick?",
+      "options": [
+        "With its feet",
+        "With its mouth",
+        "On its back"
+      ],
+      "answer": 1,
+      "evidence": "ఈ కర్రను నోటితో పట్టుకో"
+    }
+  },
+  "6": {
+    "translation": "The swans held the stick on both sides and flew up. The tortoise held the stick in its mouth. Down below, a sage was teaching children a lesson. The children stopped the lesson and looked up. The sage looked too.",
+    "meanings": {
+      "హంసలు": "swans",
+      "కర్రను": "the stick",
+      "రెండు": "two",
+      "వైపులా": "on (both) sides",
+      "పట్టుకుని": "holding",
+      "ఎగిరాయి": "they flew",
+      "తాబేలు": "tortoise",
+      "నోటితో": "with the mouth",
+      "పట్టుకుంది": "held",
+      "కింద": "below, down",
+      "ఓ": "one, a",
+      "ఋషి": "sage",
+      "పిల్లలకు": "to children",
+      "పాఠం": "lesson",
+      "చెబుతున్నాడు": "is telling, teaching",
+      "పిల్లలు": "children",
+      "ఆపి": "stopping",
+      "పైకి": "up",
+      "చూశారు": "they looked",
+      "కూడా": "also, even",
+      "చూశాడు": "he looked"
+    },
+    "question": {
+      "q": "What was the sage doing?",
+      "options": [
+        "Cooking",
+        "Teaching children",
+        "Sleeping"
+      ],
+      "answer": 1,
+      "evidence": "కింద ఓ ఋషి పిల్లలకు పాఠం చెబుతున్నాడు."
+    }
+  },
+  "7": {
+    "translation": "The children laughed. \"Chha! What is this, a tortoise flying?\" they said. \"Chha! Chha!\" The tortoise got angry.",
+    "meanings": {
+      "పిల్లలు": "children",
+      "నవ్వారు": "they laughed",
+      "ఛ": "chha, a sound of scorn",
+      "తాబేలు": "tortoise",
+      "ఎగరడం": "flying",
+      "ఏమిటి": "what",
+      "అన్నారు": "they said",
+      "తాబేలుకు": "to the tortoise",
+      "కోపం": "anger",
+      "వచ్చింది": "came"
+    },
+    "question": {
+      "q": "How did the tortoise feel?",
+      "options": [
+        "Angry",
+        "Sleepy",
+        "Happy"
+      ],
+      "answer": 0,
+      "evidence": "తాబేలుకు కోపం వచ్చింది."
+    }
+  },
+  "8": {
+    "translation": "\"What do you know?\" the tortoise was about to say. It opened its mouth. The stick slipped away. The tortoise fell down!",
+    "meanings": {
+      "మీకేం": "what (do) you",
+      "తెలుసు": "known; నాకు తెలుసు means “I know”",
+      "అనబోయింది": "was about to say",
+      "తాబేలు": "tortoise",
+      "నోరు": "mouth",
+      "తెరిచింది": "opened",
+      "కర్ర": "stick",
+      "జారిపోయింది": "slipped away",
+      "కింద": "below, down",
+      "పడింది": "fell"
+    },
+    "question": {
+      "q": "What happened when it opened its mouth?",
+      "options": [
+        "It sang",
+        "The swans laughed",
+        "It fell"
+      ],
+      "answer": 2,
+      "evidence": "తాబేలు కింద పడింది!"
+    }
+  },
+  "9": {
+    "translation": "The tortoise fell on grass. It did not lose its life. The sage put medicine on the wound. He gave it a fruit to eat. The medicine and the fruit both worked. The tortoise got up.",
+    "meanings": {
+      "తాబేలు": "tortoise",
+      "గడ్డి": "grass",
+      "మీద": "on",
+      "పడింది": "fell",
+      "ప్రాణం": "life",
+      "పోలేదు": "did not go",
+      "ఋషి": "sage",
+      "దెబ్బకు": "for the wound",
+      "ఔషధం": "medicine",
+      "తినడానికి": "to eat",
+      "ఓ": "one, a",
+      "ఫలం": "fruit",
+      "ఇచ్చాడు": "gave",
+      "రెండూ": "both",
+      "పని": "work; పని చేశాయి means “worked”",
+      "చేశాయి": "they did",
+      "లేచింది": "got up",
+      "పూశాడు": "put on, applied"
+    },
+    "question": {
+      "q": "What did the sage give it to eat?",
+      "options": [
+        "A fruit",
+        "Rice",
+        "Grass"
+      ],
+      "answer": 0,
+      "evidence": "తినడానికి ఓ ఫలం ఇచ్చాడు."
+    }
+  },
+  "10": {
+    "translation": "Right beside the sage's house there is a pond. The tortoise stayed on there. Now it tells the children stories. \"One must also learn when not to talk. That is my lesson,\" it says.",
+    "meanings": {
+      "ఋషి": "sage",
+      "ఇంటి": "of the house",
+      "పక్కనే": "right beside",
+      "ఓ": "one, a",
+      "చెరువు": "pond",
+      "ఉంది": "is there",
+      "తాబేలు": "tortoise",
+      "అక్కడే": "right there",
+      "ఉండిపోయింది": "stayed on",
+      "ఇప్పుడు": "now",
+      "అది": "it",
+      "పిల్లలకు": "to children",
+      "కథలు": "stories",
+      "చెబుతుంది": "tells",
+      "ఎప్పుడు": "when",
+      "మాట్లాడకూడదో": "one should not talk",
+      "కూడా": "also, even",
+      "నేర్చుకోవాలి": "must learn",
+      "అదే": "that very thing",
+      "నా": "my",
+      "పాఠం": "lesson",
+      "అంటుంది": "says"
+    },
+    "question": {
+      "q": "What does the tortoise do now?",
+      "options": [
+        "It tells children stories",
+        "It flies",
+        "It beats a drum"
+      ],
+      "answer": 0,
+      "evidence": "ఇప్పుడు అది పిల్లలకు కథలు చెబుతుంది."
+    }
+  }
+}

@@ -1,4 +1,5 @@
 import { el } from './dom.js'
+import { gooba } from './gooba.js'
 import { guide } from './guide.js'
 import { updateHeader } from './header.js'
 import { home } from './home.js'
@@ -28,6 +29,7 @@ const go = (id, page) => (location.hash = `#/${id}/${page + 1}`)
 const saves = await canSave()
 const title = document.title
 let books = []
+const owl = gooba(state, save)
 
 // Pointing at the name plays it through the scripts again.
 const brand = document.querySelector('.site .brand')
@@ -54,37 +56,24 @@ function route() {
   if (book && !book.pages[index]) return location.replace(`#/${id}/${book.pages[place?.page] ? place.page + 1 : 1}`)
 
   document.body.classList.toggle('reading', !!book)
+  owl(book, book && !test ? book.pages[index] : null)
   if (book) {
     scrollTo(0, 0)
     document.title = `${test ? 'Practice' : `${book.english}, page ${index + 1}`} | Anaganaga`
     openBook(root, book, index, state, { save, go, test })
     return root.focus({ preventScroll: true })
   }
-  if (id === 'guide' && LANGS[page]?.notes) {
+  const [heading, draw] = {
+    __proto__: null, // so an odd address such as #/constructor finds nothing
+    guide: LANGS[page]?.notes && [`${LANGS[page].name} letters`, () => guide(root, page, state, books)],
+    add: ['Read a page or a sign of your own', () => addPage(root, state, { add: (book) => books.push(book), go })],
+    name: ['About', () => namePage(root, '#stories')],
+    privacy: ['Privacy and terms', () => privacyPage(root)],
+  }[id] || []
+  if (heading) {
     scrollTo(0, 0)
-    document.title = `${LANGS[page].name} letters | Anaganaga`
-    guide(root, page, state, books)
-    updateHeader()
-    return root.focus({ preventScroll: true })
-  }
-  if (id === 'add') {
-    scrollTo(0, 0)
-    document.title = 'Read a page or a sign of your own | Anaganaga'
-    addPage(root, state, { add: (book) => books.push(book), go })
-    updateHeader()
-    return root.focus({ preventScroll: true })
-  }
-  if (id === 'name') {
-    scrollTo(0, 0)
-    document.title = 'About | Anaganaga'
-    namePage(root, '#stories')
-    updateHeader()
-    return root.focus({ preventScroll: true })
-  }
-  if (id === 'privacy') {
-    scrollTo(0, 0)
-    document.title = 'Privacy and terms | Anaganaga'
-    privacyPage(root)
+    document.title = `${heading} | Anaganaga`
+    draw()
     updateHeader()
     return root.focus({ preventScroll: true })
   }

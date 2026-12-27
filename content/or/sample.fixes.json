@@ -1,0 +1,218 @@
+{
+  "blurb": "Ravi finds a letter from his grandmother in an old box, and teaches himself to read it.",
+  "level": "Start here",
+  "scenes": [
+    {
+      "kind": "bus",
+      "ask": "Where is this bus going?",
+      "text": "ପିପିଲି",
+      "meaning": "Pipili, a town known for its appliqué work"
+    },
+    {
+      "kind": "stall",
+      "ask": "What does this stall sell?",
+      "text": "ପିଠା",
+      "meaning": "Pitha, rice cakes"
+    },
+    {
+      "kind": "billboard",
+      "ask": "What is this film called?",
+      "text": "ଘର",
+      "meaning": "\"Home\""
+    },
+    {
+      "kind": "book",
+      "ask": "What does the book cover say?",
+      "text": "କବିତା",
+      "meaning": "Poetry"
+    }
+  ],
+  "1": {
+    "translation": "Ravi speaks Odia well. He talks to his mother in Odia too. But he can't read it. One day he found an old box in the house.",
+    "meanings": {
+      "ରବି": "Ravi",
+      "ଭଲ": "good, well",
+      "ଓଡ଼ିଆ": "Odia",
+      "କହେ": "speaks, says",
+      "ସେ": "he, she, that",
+      "ମାଙ୍କ": "Mother's; ମାଙ୍କ ସହିତ means \"with Mother\"",
+      "ସହିତ": "with",
+      "ଓଡ଼ିଆରେ": "in Odia",
+      "କଥା": "talk, story, matter",
+      "ହୁଏ": "happens; କଥା ହୁଏ means \"talks\"",
+      "କିନ୍ତୁ": "but",
+      "ପଢ଼ି": "reading; ପଢ଼ି ପାରେ means \"can read\"",
+      "ପାରେ": "can",
+      "ନାହିଁ": "not",
+      "ଦିନେ": "one day",
+      "ଘରେ": "at home, in the house",
+      "ଗୋଟିଏ": "one, a",
+      "ପୁରୁଣା": "old",
+      "ବାକ୍ସ": "box",
+      "ପାଇଲା": "found, got"
+    },
+    "question": {
+      "q": "What did Ravi find in the house?",
+      "options": [
+        "An old box",
+        "A new book",
+        "A photograph"
+      ],
+      "answer": 0,
+      "evidence": "ଦିନେ ସେ ଘରେ ଗୋଟିଏ ପୁରୁଣା ବାକ୍ସ ପାଇଲା।"
+    }
+  },
+  "2": {
+    "translation": "There was a letter in the box. It was a letter his grandmother had written. Ravi opened it. But he couldn't read even one word. He thought of asking his mother. But he didn't ask.",
+    "meanings": {
+      "ବାକ୍ସରେ": "in the box",
+      "ଖଣ୍ଡେ": "a, one (for flat things)",
+      "ଚିଠି": "letter you send",
+      "ଥିଲା": "was, had",
+      "ସେହି": "that same",
+      "ଆଈ": "mother's mother",
+      "ଲେଖିଥିଲେ": "had written",
+      "ରବି": "Ravi",
+      "ଖୋଲିଲା": "opened",
+      "କିନ୍ତୁ": "but",
+      "ସେ": "he, she, that",
+      "ଗୋଟିଏ": "one, a",
+      "ଶବ୍ଦ": "word",
+      "ମଧ୍ୟ": "even, also",
+      "ପଢ଼ି": "reading; ପଢ଼ି ପାରେ means \"can read\"",
+      "ପାରିଲା": "could",
+      "ନାହିଁ": "not",
+      "ଭାବିଲା": "thought",
+      "ମାଙ୍କୁ": "to Mother",
+      "ପଚାରିବି": "I will ask",
+      "ପଚାରିଲା": "asked"
+    },
+    "question": {
+      "q": "Who wrote the letter?",
+      "options": [
+        "Ravi's mother",
+        "Ravi's grandmother",
+        "Ravi's teacher"
+      ],
+      "answer": 1,
+      "evidence": "ସେହି ଚିଠି ଆଈ ଲେଖିଥିଲେ।"
+    }
+  },
+  "3": {
+    "translation": "\"I'll read it myself,\" thought Ravi. Every day he learned a few letters. First he read the word \"maa\". Then he read his own name. Ravi was very happy.",
+    "meanings": {
+      "ମୁଁ": "I",
+      "ନିଜେ": "by oneself",
+      "ପଢ଼ିବି": "will read, will study",
+      "ରବି": "Ravi",
+      "ଭାବିଲା": "thought",
+      "ସେ": "he, she, that",
+      "ପ୍ରତିଦିନ": "every day",
+      "କିଛି": "some, a few",
+      "ଅକ୍ଷର": "letters of the alphabet",
+      "ଶିଖିଲା": "learned",
+      "ପ୍ରଥମେ": "first",
+      "ମା": "mother",
+      "ଶବ୍ଦ": "word",
+      "ପଢ଼ିଲା": "read",
+      "ତାପରେ": "after that",
+      "ନିଜ": "his own",
+      "ନାଁ": "name",
+      "ବହୁତ": "very, many",
+      "ଖୁସି": "happy",
+      "ହେଲା": "became"
+    },
+    "question": {
+      "q": "How often did Ravi learn a few letters?",
+      "options": [
+        "Once a week",
+        "Every day",
+        "Only on Sundays"
+      ],
+      "answer": 1,
+      "evidence": "ସେ ପ୍ରତିଦିନ କିଛି ଅକ୍ଷର ଶିଖିଲା।"
+    }
+  },
+  "4": {
+    "translation": "A few months later, Ravi opened the letter again. This time he read it slowly. \"Ravi, you will read this letter when you grow up. I have so many stories to tell you.\"",
+    "meanings": {
+      "କିଛି": "some, a few",
+      "ମାସ": "months",
+      "ପରେ": "after",
+      "ରବି": "Ravi",
+      "ଚିଠି": "letter you send",
+      "ପୁଣି": "again",
+      "ଖୋଲିଲା": "opened",
+      "ଏଥର": "this time",
+      "ସେ": "he, she, that",
+      "ଧୀରେ": "slowly",
+      "ପଢ଼ିଲା": "read",
+      "ତୁ": "you",
+      "ବଡ଼": "big",
+      "ହେଲେ": "became, when (you) become",
+      "ଏହି": "this",
+      "ପଢ଼ିବୁ": "you will read, you will study",
+      "ତୋତେ": "to you",
+      "କହିବା": "to tell",
+      "ପାଇଁ": "for, in order to",
+      "ମୋ": "my",
+      "ପାଖରେ": "near; ମୋ ପାଖରେ ଅଛି means \"I have\"",
+      "ବହୁତ": "very, many",
+      "ଗପ": "stories",
+      "ଅଛି": "is, are"
+    },
+    "question": {
+      "q": "What did Grandmother want to tell Ravi?",
+      "options": [
+        "Many stories",
+        "A secret recipe",
+        "The way to her house"
+      ],
+      "answer": 0,
+      "evidence": "ତୋତେ କହିବା ପାଇଁ ମୋ ପାଖରେ ବହୁତ ଗପ ଅଛି।"
+    }
+  },
+  "5": {
+    "translation": "\"My storybook is in this box. I kept it for you. Read one page every day.\" In those letters Ravi heard his grandmother's voice. At the bottom of the box was a book. Ravi opened the first page.",
+    "meanings": {
+      "ଏହି": "this",
+      "ବାକ୍ସରେ": "in the box",
+      "ମୋର": "my",
+      "ଗପ": "stories",
+      "ବହି": "book",
+      "ଅଛି": "is, are",
+      "ମୁଁ": "I",
+      "ତାକୁ": "it, to him, to her",
+      "ତୋ": "your; ତୋ ପାଇଁ means \"for you\"",
+      "ପାଇଁ": "for, in order to",
+      "ରଖିଛି": "have kept",
+      "ପ୍ରତିଦିନ": "every day",
+      "ଗୋଟିଏ": "one, a",
+      "ପୃଷ୍ଠା": "page",
+      "ପଢ଼ିବୁ": "you will read, you will study",
+      "ସେହି": "that same",
+      "ଅକ୍ଷରରେ": "in the letters",
+      "ରବି": "Ravi",
+      "ଆଈଙ୍କ": "Grandmother's",
+      "ସ୍ୱର": "voice",
+      "ଶୁଣିଲା": "heard",
+      "ବାକ୍ସ": "box",
+      "ତଳେ": "below, at the bottom",
+      "ଖଣ୍ଡେ": "a, one (for flat things)",
+      "ଥିଲା": "was, had",
+      "ପ୍ରଥମ": "first",
+      "ଖୋଲିଲା": "opened",
+      "ଭିତରେ": "inside"
+    },
+    "question": {
+      "q": "What was at the bottom of the box?",
+      "options": [
+        "Money",
+        "A book",
+        "Another letter"
+      ],
+      "answer": 1,
+      "evidence": "ବାକ୍ସ ଭିତରେ ତଳେ ଖଣ୍ଡେ ବହି ଥିଲା।"
+    }
+  }
+}

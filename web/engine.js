@@ -9,13 +9,13 @@ function script(lang) {
   const at = (n) => String.fromCharCode(LANGS[lang].base + n)
   const range = (a, b) => `${at(a)}-${at(b)}`
   const nukta = `${at(0x3c)}?`
-  const { separate, extra = '', extraVowel = '' } = LANGS[lang]
-  const cons = `[${range(0x15, 0x39)}${range(0x58, 0x5f)}]${nukta}`
+  const { separate, extra = '', extraVowel = '', extraConsonant = '' } = LANGS[lang]
+  const cons = `[${range(0x15, 0x39)}${range(0x58, 0x5f)}${extraConsonant}]${nukta}`
   const virama = at(0x4d)
   const vowel = `[${range(0x05, 0x14)}${range(0x60, 0x61)}${extraVowel}]`
   const marks = `[${range(0x01, 0x03)}${range(0x3e, 0x4d)}${range(0x55, 0x56)}${range(0x62, 0x63)}${extra}\u200C\u200D]`
-  const under = separate ? '' : `(?:${virama}\u200D?${cons})*` // Tamil writes joined letters side by side
-  const letters = `${range(0x01, 0x39)}${at(0x3c)}${range(0x3e, 0x4d)}${range(0x55, 0x63)}${extra}${extraVowel}\u200C\u200D`
+  const under = separate ? '' : `(?:\u200D?${virama}\u200D?${cons})*` // Tamil writes joined letters side by side
+  const letters = `${range(0x01, 0x39)}${at(0x3c)}${range(0x3e, 0x4d)}${range(0x55, 0x63)}${extra}${extraVowel}${extraConsonant}\u200C\u200D`
   return (cache[lang] = {
     virama,
     anusvara: at(0x02),
@@ -46,30 +46,41 @@ const letterSound = (syllable, lang) => LANGS[lang].consonants[signsOf(syllable,
 
 function spell(syllable, next, lang, before) {
   if (syllable === 'में' && !next) return 'mein' // also at the end of उसमें and जिसमें
-  const { consonants, vowels, vowelSigns, base, silentA, sound } = LANGS[lang]
+  const { consonants, vowels, vowelSigns, base, silentA, sound, chillu = {}, endsInU, inherent = 'a', ng, nasal = silentA, blend, glide } = LANGS[lang]
   const { virama, anusvara } = script(lang)
   const stem = []
+  const letters = []
   let vowel = null
   let tail = ''
   for (const sign of signsOf(syllable, lang)) {
     const letter = sign.length > 1 && sign[0] === virama ? sign.slice(1) : sign
     if (letter in consonants) {
       stem.push(sound ? sound(letter, before, next, syllable.includes(virama), syllable) : consonants[letter])
-      vowel = 'a'
-    } else if (sign in vowels) vowel = vowels[sign]
+      letters.push(letter)
+      vowel = inherent
+    } else if (sign in chillu) {
+      stem.push(chillu[sign])
+      vowel = ''
+    } else if (sign in vowels) vowel = (glide?.test(before + sign) ? 'y' : '') + vowels[sign]
     else if (sign in vowelSigns) vowel = vowelSigns[sign]
-    else if (sign === virama) vowel = ''
+    else if (sign === virama) vowel = endsInU && !syllable.includes('\u200d') && (vowel === 'u' || !next) ? 'u' : ''
     else if (sign === '\u0a71') tail += letterSound(next ?? '', lang)[0] ?? '' // addak doubles the next letter
     else if (sign === anusvara || sign === '\u0a70') {
+      if (ng) {
+        tail += 'ng'
+        continue
+      }
       const place = next ? next.charCodeAt(0) - base : -1
       const lips = place >= 0x2a && place <= 0x2e // p, b and m sounds
       tail += (silentA && !lips) || (place >= 0x15 && place <= 0x28) ? 'n' : 'm' // n before k, ch, t and d sounds
     } else if (sign === String.fromCharCode(base + 3)) tail += 'h'
     else if (sign !== String.fromCharCode(base + 1)) return null // not in our table
-    else if (silentA) tail += 'n'
+    else if (nasal) tail += 'n'
   }
+  if (blend && letters.length > 1) return blend(letters, vowel, !before, syllable) + tail
   let start = stem.join('')
   start = start.replace(/^chchh?/, 'cch').replace(/^jny/, LANGS[lang].gya ?? 'gn')
+    .replace(/^ngng/, 'ng').replace(/^njnj/, 'nj').replace(/^thth/, 'tth').replace(/^shsh/, 'ssh').replace(/^stt/, 'st') // Malayalam
   return start + (vowel ?? '') + tail
 }
 
@@ -92,18 +103,19 @@ export function romanise(word, lang) {
   return spelt
 }
 
-// Hindi, Marathi and Punjabi leave out the "a" of a consonant at the end of a word, and of one between
+// Hindi, Marathi, Punjabi, Gujarati and Bengali leave out the "a" of a consonant at the end of a word, and of one between
 // two spoken vowels. Working from the right gives बचपन "bachpan". Returns syllable numbers.
 function silent(parts, lang) {
-  const { consonants, keepsA, dropsAfterN } = LANGS[lang]
+  const { consonants, keepsA, dropsAfterN, open } = LANGS[lang]
   const signs = parts.map((p) => signsOf(p, lang))
   const last = parts.length - 1
+  const stays = open?.test(parts.join('')) // Bengali দেখল is said “dekhlo”
   const cluster = (i) => signs[i].filter((s) => s !== '\u0a4d\u0a39' && (s.at(-1) in consonants || s in consonants)).length > 1
   const plain = (i) => signs[i].every((s) => s in consonants || s.slice(1) in consonants)
   const dropped = new Set()
   for (let i = last; i > 0; i--) {
     if (!plain(i)) continue
-    const ends = i === last && !(cluster(i) && (keepsA || 'यरलव'.includes(signs[i].at(-1).at(-1))))
+    const ends = i === last && !stays && !(cluster(i) && (keepsA || 'यरलवયરલવ'.includes(signs[i].at(-1).at(-1))))
     const between = i < last && !cluster(i) && !dropped.has(i + 1) && signs[i + 1][0] in consonants && !cluster(i + 1)
       && (dropsAfterN || !/[ंः]$/.test(parts[i - 1]))
     if (ends || between) dropped.add(i)
@@ -128,13 +140,12 @@ const wordsIn = (text, lang) =>
     .map((t) => splitWord(t.text, lang))
 
 export function nextSigns(text, shown, lang, n = 4) {
-  const words = wordsIn(text, lang)
+  // Every syllable as its signs, split once here because the loops below read them many times.
+  const words = wordsIn(text, lang).map((parts) => parts.map((p) => signsOf(p, lang)))
   const syllables = words.flat()
   const known = new Set(shown)
   const picked = []
-  const missing = (parts) => [
-    ...new Set(parts.flatMap((p) => signsOf(p, lang)).filter((s) => !known.has(s))),
-  ]
+  const missing = (parts) => [...new Set(parts.flat().filter((s) => !known.has(s)))]
   while (picked.length < n) {
     let best = null
     // Words come first, so a word wins a tie with a syllable.
@@ -143,7 +154,7 @@ export function nextSigns(text, shown, lang, n = 4) {
       if (!group.length || picked.length + group.length > n) continue
       const after = new Set([...known, ...group])
       const gained = (list) =>
-        list.filter((x) => x.every((s) => readable(s, after, lang)) && missing(x).length).length
+        list.filter((x) => x.flat().every((s) => after.has(s)) && missing(x).length).length
       const score = (gained(syllables.map((s) => [s])) + 3 * gained(words)) / group.length
       if (!best || score > best.score) best = { group, score }
     }
@@ -182,7 +193,7 @@ export function scriptOf(text, chosen) {
 // “says”. So do
 // train numbers, phone numbers and words in English letters, which nobody needs help with.
 // ponytail: matches the openings seen in 35 test photos; the reader can delete others by hand.
-const DESCRIBES = /^((this|the|an?) (image|photo|picture|sign|close-up)\b|ఈ చిత్ర|చిత్రంలో|இந்தப்? பட|படத்தில்|इस चित्र|यह चित्र|इस तस्वीर|यह तस्वीर|ਇਹ ਤਸਵੀਰ|ਇਸ ਤਸਵੀਰ)/i
+const DESCRIBES = /^((this|the|an?) (image|photo|picture|sign|close-up)\b|ఈ చిత్ర|చిత్రంలో|இந்தப்? பட|படத்தில்|इस चित्र|यह चित्र|इस तस्वीर|यह तस्वीर|આ ચિત્ર|ଏହି ଚିତ୍ର|এই ছবি|এই চিত্র|ਇਹ ਤਸਵੀਰ|ਇਸ ਤਸਵੀਰ)/i
 export const describes = (line) => DESCRIBES.test(line) || /\b(says?|reads?)\b[:,]?\s*["“'‘]/i.test(line) || (line.match(/\b[a-z]{2,}/g) ?? []).length > 6
 export function signText(text, lang) {
   const lines = text.split('\n').map((l) => l.trim()).filter((l) => !describes(l))
@@ -235,7 +246,7 @@ export const formsOf = (sign, syllables, lang) =>
 // The same syllable before a vowel or a lower letter was added.
 export const without = (syllable, sign, lang) => signsOf(syllable, lang).filter((s) => s !== sign).join('')
 
-const isLetter = (sign, lang) => sign in LANGS[lang].consonants || sign in LANGS[lang].vowels
+const isLetter = (sign, lang) => [LANGS[lang].consonants, LANGS[lang].vowels, LANGS[lang].chillu ?? {}].some((table) => sign in table)
 
 // One card per new letter with up to three of its other shapes, newest first.
 // A new vowel sign or lower letter gets its own card only if no other card shows it.
@@ -251,28 +262,28 @@ export function letterCards(fresh, syllables, lang) {
 
 // The letters among `signs` in alphabetical order, each with the shapes the other signs give it.
 export function alphabet(signs, lang) {
-  const { consonants, vowels, vowelSigns } = LANGS[lang]
+  const { consonants, vowels, vowelSigns, chillu = {} } = LANGS[lang]
   const { virama, anusvara } = script(lang)
   const met = new Set(signs)
   const host = Object.keys(consonants).find((c) => met.has(c))
-  return [...Object.keys(vowels), ...Object.keys(consonants)].flatMap((letter) => {
+  return [...Object.keys(vowels), ...Object.keys(consonants), ...Object.keys(chillu)].flatMap((letter) => {
     const under = virama + letter
     // Met only underneath another letter, so it is shown that way.
     if (!met.has(letter)) return host && met.has(under) ? [{ sign: under, glyph: host + under, forms: [] }] : []
-    const endings = letter in vowels ? [anusvara] : [...Object.keys(vowelSigns), under, anusvara, virama]
+    const endings = letter in chillu ? [] : letter in vowels ? [anusvara] : [...Object.keys(vowelSigns), under, anusvara, virama]
     return [{ sign: letter, glyph: letter, forms: endings.filter((e) => met.has(e)).map((e) => letter + e) }]
   })
 }
 
 // Whether a word on a sign was said. Other words around it are fine.
 // Saaras is not exact, so three things are forgiven: the length of the last vowel (వడ heard as వడా),
-// ణ for న and ళ for ల, and one vowel length in a word of four syllables or more (కాకినాడ heard as కకినాడ).
+// ణ for న and ళ for ల (and the two ways to write “au” in Malayalam), and one vowel length in a word of four syllables or more (కాకినాడ heard as కకినాడ).
 // Shorter words need the right length, because వన and వాన are different words.
 export function saidIt(text, said, lang) {
   const { base, silentA } = LANGS[lang]
   const at = (n) => String.fromCharCode(base + n)
   const short = { [at(0x40)]: at(0x3f), [at(0x42)]: at(0x41), ...(silentA ? {} : { [at(0x3e)]: '' }) }
-  const alike = { [at(0x23)]: at(0x28), [at(0x33)]: at(0x32), [at(0x31)]: at(0x30) }
+  const alike = { [at(0x23)]: at(0x28), [at(0x33)]: at(0x32), [at(0x31)]: at(0x30), [at(0x4c)]: at(0x57) }
   const plain = (word) => [...word.slice(0, -1) + (short[word.at(-1)] ?? word.at(-1))].map((c) => alike[c] ?? c).join('')
   const lengths = { [at(0x3e)]: '', [at(0x40)]: at(0x3f), [at(0x42)]: at(0x41), [at(0x47)]: at(0x46), [at(0x4b)]: at(0x4a) }
   const level = (syllable) => [...syllable].map((c) => lengths[c] ?? c).join('')
@@ -298,7 +309,7 @@ export function soundsIn(text, lang) {
       const next = parts[i + 1]
       const before = parts[i - 1]
       const usual = spell(s, next, lang, before)
-      if (sounds.has(s) || (own && parts.length > 1 && own[i] !== usual && `${own[i]}a` !== usual)) return
+      if (sounds.has(s) || (own && parts.length > 1 && own[i] !== usual && `${own[i]}${LANGS[lang].inherent ?? 'a'}` !== usual)) return
       sounds.set(s, { next, before, right: own && parts.length === 1 ? own[0] : usual })
     })
   }
@@ -316,23 +327,24 @@ function shuffle(list, random) {
 
 // Spellings that differ from `syllable` by one sign, each with the sign misread.
 // ట and త are both “ta” in English letters, so when the reader has met both, `hints` say how they differ.
+// Letters listed together in `same` sound alike when spoken, so one is never offered against the other.
 function lookalikes(syllable, next, before, target, shown, lang) {
-  const { consonants, vowels, vowelSigns, notes } = LANGS[lang]
+  const { consonants, vowels, vowelSigns, notes, chillu = {}, same = [] } = LANGS[lang]
   const { virama } = script(lang)
   const signs = signsOf(syllable, lang)
   const out = []
   const order = [target, ...signs.filter((s) => s !== target)]
   const right = spell(syllable, next, lang, before)
-  const hint = (sign) => notes['\u093c\u0a3c'.includes(sign.at(-1)) ? sign : sign.at(-1)]?.split(',')[0].split(': ').at(-1)
+  const hint = (sign) => notes['\u093c\u0a3c\u09bc\u0abc\u0b3c'.includes(sign.at(-1)) ? sign : sign.at(-1)]?.split(',')[0].split(': ').at(-1)
   for (const known of [true, false]) {
     for (const sign of order) {
       const under = sign.length > 1 && sign[0] === virama
-      const kind = under || sign in consonants ? consonants : sign in vowels ? vowels : vowelSigns
+      const kind = under || sign in consonants ? consonants : sign in vowels ? vowels : sign in chillu ? chillu : vowelSigns
       if (!under && !(sign in kind)) continue
       const swaps = Object.keys(kind).map((k) => (under ? virama + k : k))
       if (kind === vowelSigns) swaps.unshift('')
       for (const swap of swaps) {
-        if (swap === sign || (swap !== '' && shown.has(swap) !== known)) continue
+        if (swap === sign || same.some((s) => s.includes(sign.at(-1)) && s.includes(swap.at(-1))) || (swap !== '' && shown.has(swap) !== known)) continue
         const roman = spell(signs.map((s) => (s === sign ? swap : s)).join(''), next, lang, before)
         const hints = swap && [hint(sign), hint(swap)]
         if (roman !== right) out.push({ roman, sign })
