@@ -185,3 +185,7 @@ The tests do not call Sarvam or use credits. To check your key, run `uv run --en
 - Malayalam, Bengali and other Indian scripts
 - Pasting text
 - More meaning and listening support for people who understand only a little of the language
+
+## Licence
+
+The code is under the [MIT licence](LICENSE). It doesn't cover the stories, their audio and the photos of signs, whose terms are listed in [`content/SOURCES.md`](content/SOURCES.md), or the fonts, whose licences are in `web/fonts/`.

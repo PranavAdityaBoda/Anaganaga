@@ -125,7 +125,7 @@ const LINES = {
   'te-IN': { text: 'చిరిగిన చొక్కా అయినా తొడుక్కో, కానీ ఒక మంచి పుస్తకం కొనుక్కో.', meaning: 'Wear a torn shirt if you must, but buy a good book.' },
   'kn-IN': { text: 'ದೇಶ ಸುತ್ತು, ಕೋಶ ಓದು.', meaning: 'Travel the country, read books.' },
   'ta-IN': { text: 'ஓதுவது ஒழியேல்.', meaning: 'Never stop reading. From Avvaiyar’s Aathichoodi.' },
-  'hi-IN': { text: 'पढ़ोगे लिखोगे तो बनोगे नवाब।', meaning: 'Read and write, and you’ll be a nawab.' },
+  'hi-IN': { text: 'पढ़ोगे लिखोगे बनोगे नवाब।', meaning: 'Read and write, and you’ll be a nawab.' },
   'mr-IN': { text: 'वाचाल तर वाचाल.', meaning: 'If you read, you’ll be saved. वाचाल means both.' },
   'pa-IN': { text: 'ਕਿਤਾਬਾਂ ਸਾਡੀਆਂ ਸਭ ਤੋਂ ਚੰਗੀਆਂ ਦੋਸਤ ਹਨ।', meaning: 'Books are our best friends.' },
 }

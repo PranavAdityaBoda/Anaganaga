@@ -28,10 +28,24 @@
     }
   ],
   "1": {
-    "translation": "Ravi knows Telugu well. He and his mother always speak in Telugu. But he can't read it. One day, he saw an old box in the house.",
+    "translation": "Ravi knows Telugu well. He and his mother always speak in Telugu. But Ravi can't read it. One day, he saw an old box in the house.",
     "meanings": {
-      "రాదు": "doesn't know how",
+      "రవికి": "to Ravi",
+      "తెలుగు": "Telugu",
+      "బాగా": "well",
+      "వచ్చు": "knows",
+      "అమ్మ": "mother",
+      "రవి": "Ravi",
+      "తెలుగులోనే": "only in Telugu",
+      "మాట్లాడుకుంటారు": "speak",
+      "కానీ": "but",
+      "చదవడం": "reading",
+      "రాదు": "doesn’t know how",
       "ఒక": "a, one",
+      "రోజు": "day",
+      "ఇంట్లో": "in the house",
+      "పాత": "old",
+      "పెట్టె": "box",
       "కనిపించింది": "was seen"
     },
     "question": {
