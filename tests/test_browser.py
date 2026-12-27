@@ -142,22 +142,41 @@ def test_a_story_told_back_is_kept_and_shown_another_day(page):
     page.route("**/api/retell?*", lambda r: r.fulfill(json={"text": "రవికి ఒక పెట్టె దొరికింది."}))
     page.goto("/#/te-sample/5")
     page.get_by_role("button", name="Finish the book").click()
-    for _ in range(2):
-        page.locator(".options button").first.click()
-        page.get_by_role("button", name="Continue").click()
-    page.get_by_text("Tell the story back").wait_for()
+    page.get_by_role("button", name="Tell the story back").click()
     page.get_by_role("button", name="Start recording").click()
     page.get_by_text("seconds left").wait_for()
     page.wait_for_timeout(1500)  # the microphone beeps once a second
     page.get_by_role("button", name="Stop").click()
     page.get_by_text("Your story, in your words").wait_for()
-    page.get_by_role("button", name="Keep it").click()
-    page.get_by_text("Your story, in your words").wait_for(state="detached")
+    page.get_by_text("See what happened in the story").click()
+    playwright.expect(page.get_by_text("Page 1. Ravi knows Telugu well.")).to_be_visible()
+    page.get_by_role("button", name="Keep it", exact=True).click()
+    page.get_by_text("You finished the book").wait_for()
+    assert page.get_by_role("button", name="Tell the story back").count() == 0
     page.clock.set_system_time("2026-12-28T10:00:00")
     page.goto("/#/te-sample/1")
     page.get_by_text("How you told this story").wait_for()
     page.get_by_role("button", name="Continue").click()
     page.locator(".story .word").first.wait_for()
+    assert page.errors == []
+
+
+def test_the_end_of_a_book_offers_more_and_a_new_story(page):
+    page.goto("/#/te-sample/5")
+    page.get_by_role("button", name="Finish the book").click()
+    page.get_by_text("You finished the book").wait_for()
+    page.get_by_role("button", name="Answer 2 questions").click()
+    page.get_by_role("button", name="Skip the rest").click()
+    page.get_by_role("button", name="Answer 2 questions").click()  # skipped, so still offered
+    for _ in range(2):
+        page.locator(".options button").first.click()
+        page.get_by_role("button", name="Continue").click()
+    page.get_by_text("You finished the book").wait_for()
+    assert page.get_by_role("button", name="Answer").count() == 0
+    page.get_by_role("link", name="Choose a new story").click()
+    page.locator("#stories").wait_for()
+    page.wait_for_timeout(600)
+    assert -5 <= page.locator("#stories").bounding_box()["y"] < 200
     assert page.errors == []
 
 

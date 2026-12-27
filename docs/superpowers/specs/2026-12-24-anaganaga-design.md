@@ -103,10 +103,10 @@ Vemana's verses are centuries old.
 
 ### Remembering the story
 
-1. When a reader finishes a book, they answer two questions about it, or four when it has more than 8 pages. Pages not yet answered correctly come first, and the last page is included. When they return to a book on a later visit, they first see one question about the last page they read, with three answers.
+1. When a reader finishes a book, they see one line from it before and after, then choose what to do next: answer questions, tell the story back, read signs or pick a new story. Nothing starts by itself, and each part returns to this page. There are two questions, or four when the book has more than 8 pages. Pages not yet answered correctly come first, and the last page is included. When they return to a book on a later visit, they first see one question about the last page they read, with three answers.
 2. A right answer opens the next page. A wrong answer shows the sentence that holds the answer, then opens the next page. It never blocks reading.
 3. The shelf shows how many recall questions were answered correctly.
-4. After the questions, the reader can tell the story back in their own language, in up to 30 seconds. Sarvam Dictate removes the pauses and repeats. The app shows their words with the letters they know in the script, so they read something new that they already understand. It says the text came from their voice and may have mistakes. They can record again, keep it or skip it. A kept retelling is shown on the next visit. It is saved in the browser and does not change which letters count as learned.
+4. The reader can tell the story back in their own language, in up to 30 seconds. Sarvam Dictate removes the pauses and repeats. The app shows their words with the letters they know in the script, so they read something new that they already understand. It says the text came from their voice and may have mistakes. They can open the story in English, page by page, to compare. The app doesn't score the retelling, because a misheard word could make a right story look wrong. They can record again, keep it or skip it. A kept retelling is shown on the next visit. It is saved in the browser and does not change which letters count as learned.
 
 Questions for built-in books are written in advance with Sarvam 105B and checked by a Telugu reader. Questions for uploaded books are prepared when the page is opened, and shown only if Sarvam Prism agrees with the answer.
 

@@ -43,6 +43,7 @@ export function openBook(root, book, index, state, { save, go, test }) {
   const known = shownSigns(state.stats, lang)
   const first = index === 0 && !known.size
   const place = state.books[book.id] ?? { page: 0, opened: {} }
+  const tried = new Set() // what the reader has done since finishing the book
   state.lang = lang
   if (!test) { // a test can be taken without starting the book
     state.books[book.id] = place
@@ -510,10 +511,15 @@ export function openBook(root, book, index, state, { save, go, test }) {
     quieten()
     myLetters()
     stage()
+    ending()
+  }
+
+  function questions() {
     const asked = closingPages(book, state.recall)
     const step = (n) => {
-      if (n === asked.length) return tellBack()
+      if (n === asked.length) return ending(questions)
       remember(asked[n], `${n + 1} of ${asked.length}`, () => step(n + 1))
+      act(button('Skip the rest', () => ending(), 'quiet'))
     }
     step(0)
   }
@@ -538,7 +544,6 @@ export function openBook(root, book, index, state, { save, go, test }) {
   // The story in the reader's own words, spoken and then written with the letters they know.
   // It isn't scored, and it never changes which letters they know.
   function tellBack() {
-    if (!canRecord()) return scenes()
     wake()
     let take = null
     const status = el('div', { class: 'verdict', role: 'status' })
@@ -593,7 +598,7 @@ export function openBook(root, book, index, state, { save, go, test }) {
       el('p', { class: 'note' }, `Say what happened, in ${LANGS[lang].name} and in your own words. You have 30 seconds. Then you’ll read it in the letters you know.`),
       el('p', { class: 'note' }, 'Your recording goes to Sarvam to be turned into text. We don’t keep it.'),
       clock, status)
-    act(start, button('Skip', scenes, 'quiet'))
+    act(start, button('Skip', () => ending(), 'quiet'))
     arrive(title)
   }
 
@@ -601,13 +606,15 @@ export function openBook(root, book, index, state, { save, go, test }) {
     return el('figure', {}, el('p', {}, ...mixed(text, lang, shownSigns(state.stats, lang)).nodes))
   }
   function written(text) {
+    const told = book.pages.map((p, n) => p.translation && el('p', {}, `Page ${n + 1}. ${p.translation}`)).filter(Boolean)
     const title = panel('Your story, in your words', inYourLetters(text),
-      el('p', { class: 'note' }, 'This was written down from your voice, so it may have mistakes. If you keep it, it’s saved in this browser, and you’ll see it the next day you open this book.'))
+      el('p', { class: 'note' }, 'This was written down from your voice, so it may have mistakes. If you keep it, it’s saved in this browser, and you’ll see it the next day you open this book.'),
+      told.length ? el('details', {}, el('summary', {}, 'See what happened in the story'), ...told) : null)
     act(button('Keep it', () => {
       place.retold = { text, day: today() }
       save()
-      scenes()
-    }), button('Record again', tellBack, 'quiet'), button('Skip', scenes, 'quiet'))
+      ending(tellBack)
+    }), button('Record again', tellBack, 'quiet'), button('Don’t keep it', () => ending(tellBack), 'quiet'))
     arrive(title)
   }
 
@@ -640,13 +647,17 @@ export function openBook(root, book, index, state, { save, go, test }) {
   // Signs in words that were never in the book, in letters the reader has met.
   // There are no choices to pick from, so the only way to know is to read it.
   // Opened from the home page, all of them show, and letters not met yet come with their sounds.
+  function readySigns() {
+    const known = shownSigns(state.stats, lang)
+    const all = book.scenes?.length ? [...book.scenes, REAL[lang]] : []
+    return all.filter((s) => test || readableShare(s.text, known, lang) === 1)
+  }
   function scenes() {
     stage()
     const known = shownSigns(state.stats, lang)
-    const all = book.scenes?.length ? [...book.scenes, REAL[lang]] : []
-    const ready = all.filter((s) => test || readableShare(s.text, known, lang) === 1)
+    const ready = readySigns()
     const finish = () => {
-      if (!test) return ending()
+      if (!test) return ending(scenes)
       const title = panel('That’s all the signs', el('p', { class: 'verdict' }, 'Next time you’re out, try a real one.'))
       act(el('a', { class: 'action', href: '#test' }, 'Back to the home page'))
       arrive(title)
@@ -729,13 +740,22 @@ export function openBook(root, book, index, state, { save, go, test }) {
         help,
         mic && !n ? el('p', { class: 'note' }, 'When you press “Say it”, your recording goes to Sarvam to be turned into text. We don’t keep it.') : null,
         verdict)
-      act(speak, check)
+      act(speak, check, test ? null : button('Skip the rest', () => ending(), 'quiet'))
       arrive(title)
     }
     step(0)
   }
 
-  function ending() {
+  // The book is finished here. The rest is the reader's choice, and each part comes back to this page.
+  function ending(done) {
+    if (done) tried.add(done)
+    const asked = closingPages(book, state.recall).length
+    const signs = readySigns().length
+    const more = [
+      asked && [questions, asked === 1 ? 'Answer a question' : `Answer ${asked} questions`],
+      canRecord() && [tellBack, 'Tell the story back'],
+      signs && [scenes, signs === 1 ? 'Read a sign' : `Read ${signs} signs`],
+    ].filter((m) => m && !tried.has(m[0]))
     const now = shownSigns(state.stats, lang)
     const share = Math.round(100 * readableShare(book.pages.map((p) => p.text).join(' '), now, lang))
     const best = bestLine(book.pages.map((p) => p.text), now, lang)
@@ -743,8 +763,10 @@ export function openBook(root, book, index, state, { save, go, test }) {
     const title = panel('You finished the book',
       line('A line from the book when you started', new Set()),
       line('The same line now', now),
-      el('p', { class: 'verdict' }, `${share}% of this book is now in ${LANGS[lang].name} script for you.`))
-    act(el('a', { class: 'action', href: '#/' }, 'See all books'), el('a', { class: 'quiet', href: `#/${book.id}/1` }, 'Read it again'))
+      el('p', { class: 'verdict' }, `${share}% of this book is now in ${LANGS[lang].name} script for you.`),
+      more.length ? el('p', { class: 'question' }, tried.size ? 'Want to do more?' : 'Want to do more with this story?') : null,
+      more.length ? el('div', { class: 'options long' }, ...more.map(([start, label]) => button(label, start, ''))) : null)
+    act(el('a', { class: 'action', href: '#stories' }, 'Choose a new story'), el('a', { class: 'quiet', href: `#/${book.id}/1` }, 'Read it again'))
     arrive(title)
   }
 

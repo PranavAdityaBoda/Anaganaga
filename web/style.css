@@ -328,6 +328,7 @@ summary::-webkit-details-marker { display: none; }
 .stage .scene { width: clamp(15rem, (100dvh - 29rem) * 1.5, 28rem); max-width: 100%; }
 .stage .margin h2 { font-size: clamp(1.75rem, 5vw, 2.5rem); }
 .stage .question { font-size: 1.5rem; }
+.stage details p { margin-top: .75rem; max-width: var(--measure); }
 .scene { position: relative; margin: 1rem 0; overflow: hidden; border-radius: var(--r-l); background: var(--apricot); container-type: inline-size; animation: rise .5s var(--ease); }
 .scene img { display: block; width: 100%; height: auto; }
 .scene p { position: absolute; display: grid; place-content: center; padding-top: .25em; font: 700 13cqw/1 var(--display); text-align: center; white-space: nowrap; }
