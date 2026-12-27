@@ -9,7 +9,7 @@
       "येत": "comes; here, \"is able to\"", "नाही": "not", "एके": "one, a", "दिवशी": "on a day; एके दिवशी means \"one day\"", "घरात": "in the house",
       "एक": "a, one", "जुनी": "old", "पेटी": "box", "सापडली": "was found"
     },
-    "question": { "q": "What did Ravi find in the house?", "options": ["An old box", "A new book", "A photograph"], "answer": 0, "evidence": "एके दिवशी त्याला घरात एक जुनी पेटी सापडली." }
+    "question": { "q": "With whom does Ravi speak only Marathi?", "options": ["His mother", "His teacher", "His friends"], "answer": 0, "evidence": "आईशी तो मराठीतच बोलतो." }
   },
   "2": {
     "translation": "At the top of the box was a letter. His grandmother had written it. Ravi opened it. But he couldn't read even one word. He thought of asking his mother. But he didn't ask.",
@@ -19,7 +19,7 @@
       "त्याला": "to him", "एकही": "even one", "शब्द": "word", "वाचता": "to read; वाचता आला नाही means \"couldn't read\"", "आला": "came; here, \"was able to\"",
       "नाही": "not", "आईला": "his mother", "विचारावे": "should ask", "असे": "so, like this", "वाटले": "felt, thought", "त्याने": "he (who did it)", "विचारले": "asked"
     },
-    "question": { "q": "Who wrote the letter?", "options": ["Ravi's mother", "Ravi's grandmother", "Ravi's teacher"], "answer": 1, "evidence": "ते आजीने लिहिलेले पत्र होते." }
+    "question": { "q": "How much of the letter could Ravi read?", "options": ["Only his name", "All of it", "Not even one word"], "answer": 2, "evidence": "पण त्याला एकही शब्द वाचता आला नाही." }
   },
   "3": {
     "translation": "\"I'll read it myself,\" Ravi decided. Every day he learned a few letters. First he read the word \"aai\", which means mother. Then he read his own name. Ravi was very happy.",
@@ -29,7 +29,7 @@
       "आई": "mother", "हा": "this", "शब्द": "word", "वाचला": "read", "मग": "then", "स्वतःचे": "his own", "नाव": "name", "वाचले": "read", "रवीला": "to Ravi",
       "खूप": "very, a lot", "आनंद": "joy; आनंद झाला means \"was happy\"", "झाला": "happened, became"
     },
-    "question": { "q": "Which word did Ravi read first?", "options": ["Ravi", "Marathi", "Aai"], "answer": 2, "evidence": "आधी त्याने \"आई\" हा शब्द वाचला." }
+    "question": { "q": "How did Ravi feel after reading his own name?", "options": ["Tired", "Very happy", "Afraid"], "answer": 1, "evidence": "रवीला खूप आनंद झाला." }
   },
   "4": {
     "translation": "Some months later Ravi opened the letter again. This time he read it slowly. \"Ravi, when you grow up you will read this letter. I have many stories to tell you.\"",

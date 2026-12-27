@@ -82,6 +82,9 @@ test('spells Tamil, where a letter’s sound depends on its neighbours', () => {
     தமிழ்: 'thamizh', அம்மா: 'ammaa', பாட்டி: 'paatti', கடிதம்: 'kadidham', பேசுவான்: 'pesuvaan', நன்றாக: 'nandraaga', என்று: 'endru',
     ஒரு: 'oru', வந்தது: 'vandhadhu', புத்தகம்: 'putthagam', பக்கம்: 'pakkam', எங்கே: 'enge', காற்று: 'kaatru', பஞ்சு: 'panju',
     மகிழ்ச்சி: 'magizhcchi', சொல்ல: 'solla', அன்பு: 'anbu', தம்பி: 'thambi', கேட்கலாம்: 'ketkalaam', கற்பனை: 'karpanai', மீண்டும்: 'meendum',
+    // borrowed words that start with a soft sound, beside native ones that look alike
+    பஸ்ஸில்: 'bassil', டாக்டர்: 'daaktar', பூமியில்: 'boomiyil', கிராமத்தில்: 'giraamatthil', தேசங்கள்: 'dhesangal', தோசை: 'dhosai',
+    தேவை: 'thevai', தின்ன: 'thinna', பயணம்: 'payanam', கேட்டான்: 'kettaan', பாட்டு: 'paattu', காஞ்சிபுரம்: 'kaanjipuram', அன்புரை: 'anburai', வேதபுரத்தில்: 'vedhapuratthil',
   }
   for (const [w, want] of Object.entries(cases)) eq(romanise(w, 'ta-IN').join(''), want)
   eq(splitWord('பக்கம்', 'ta-IN'), ['ப', 'க்', 'க', 'ம்']) // Tamil writes its letters side by side
@@ -92,6 +95,7 @@ test('a Tamil quiz never offers the letter’s other sound as a wrong answer', (
   const [item] = makeQuiz('தகவல்', new Set(['க', 'வ', 'த', 'ம', 'ட']), ['க'], 'ta-IN', () => 0)
   eq(item.options[item.answer].roman, 'ga')
   ok(!item.options.some((o) => o.roman === 'ka'))
+  eq(soundsIn('பஸ் படம்', 'ta-IN').get('ப').right, 'pa') // “bas” must not teach ப as “ba”
 })
 
 test('spells Kannada in English letters', () => {

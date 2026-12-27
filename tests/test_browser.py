@@ -127,6 +127,31 @@ def test_a_meaning_covers_neither_its_word_nor_the_buttons(page, width):
             words.nth(n).evaluate("w => w.click()")
 
 
+@pytest.mark.parametrize("size", [(360, 640), (375, 600), (390, 664)])
+def test_a_meaning_stays_on_a_short_screen(page, size):
+    page.set_viewport_size({"width": size[0], "height": size[1]})
+    page.goto("/#/ta-kakkai/1")
+    words = page.locator(".story .word")
+    words.first.wait_for()
+    for n in range(words.count()):
+        words.nth(n).click()
+        box = page.locator(".footnote").bounding_box()
+        assert box["y"] >= 0 and box["y"] + box["height"] <= size[1], n
+        words.nth(n).evaluate("w => w.click()")
+
+
+def test_the_home_page_comes_back_by_itself(page):
+    page.clock.install()
+    page.route("**/te-sample/book.json", lambda route: route.abort())
+    page.goto("/")
+    page.locator(".failed").first.wait_for()
+    page.clock.run_for(11_000)  # one book is still missing, so nothing reloads
+    playwright.expect(page.locator(".failed").first).to_be_visible()
+    page.unroute("**/te-sample/book.json")
+    page.clock.run_for(11_000)
+    page.locator("#stories").wait_for()
+
+
 def test_the_start_links_show_before_the_books_load(page):
     page.route("**/book.json", lambda route: None)  # held back
     page.goto("/")

@@ -54,7 +54,7 @@ function spell(syllable, next, lang, before) {
   for (const sign of signsOf(syllable, lang)) {
     const letter = sign.length > 1 && sign[0] === virama ? sign.slice(1) : sign
     if (letter in consonants) {
-      stem.push(sound ? sound(letter, before, next, syllable.includes(virama)) : consonants[letter])
+      stem.push(sound ? sound(letter, before, next, syllable.includes(virama), syllable) : consonants[letter])
       vowel = 'a'
     } else if (sign in vowels) vowel = vowels[sign]
     else if (sign in vowelSigns) vowel = vowelSigns[sign]
@@ -73,13 +73,22 @@ function spell(syllable, next, lang, before) {
   return start + (vowel ?? '') + tail
 }
 
+// Words the rules get wrong: the ones listed one by one, and Tamil words that start with a soft sound.
+function ownSpelling(word, parts, lang) {
+  const { words, soft } = LANGS[lang]
+  if (words && Object.hasOwn(words, word)) return words[word]
+  if (!soft?.stems.test(word)) return null
+  const spelt = parts.map((p, i) => spell(p, parts[i + 1], lang, parts[i - 1]))
+  return [spelt[0].replace(/^(k|t|th|p)(?=[aeiou])/, (c) => soft.starts[c]), ...spelt.slice(1)]
+}
+
 // One spelling per syllable. null means the table has no spelling for it.
 export function romanise(word, lang) {
   const parts = splitWord(word, lang)
-  const { silentA, words } = LANGS[lang]
-  if (words && Object.hasOwn(words, word)) return words[word]
+  const own = ownSpelling(word, parts, lang)
+  if (own) return own
   const spelt = parts.map((p, i) => spell(p, parts[i + 1], lang, parts[i - 1]))
-  if (silentA) for (const i of silent(parts, lang)) spelt[i] = spelt[i].slice(0, -1)
+  if (LANGS[lang].silentA) for (const i of silent(parts, lang)) spelt[i] = spelt[i].slice(0, -1)
   return spelt
 }
 
@@ -282,10 +291,9 @@ export function saidIt(text, said, lang) {
 // How each syllable of a text sounds in the first word that has it: ఉం is “un” in ఉంది.
 // A word that says a letter in its own way is left out, so वह “voh” does not teach व as “vo”.
 export function soundsIn(text, lang) {
-  const { words = {} } = LANGS[lang]
   const sounds = new Map()
   for (const parts of wordsIn(text, lang)) {
-    const own = Object.hasOwn(words, parts.join('')) ? words[parts.join('')] : null
+    const own = ownSpelling(parts.join(''), parts, lang)
     parts.forEach((s, i) => {
       const next = parts[i + 1]
       const before = parts[i - 1]

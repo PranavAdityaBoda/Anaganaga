@@ -193,7 +193,7 @@ LANGS['kn-IN'] = {
 // A Tamil letter covers several sounds. These six are hard at the start of a word and when doubled,
 // and soft between vowels or after a nasal letter: தம்பி is “thambi”, அது is “adhu”.
 const HARD = 'கசடதபறஸஷ'
-function tamilSound(letter, before, next, dead) {
+function tamilSound(letter, before, next, dead, syllable) {
   const usual = LANGS['ta-IN'].consonants[letter]
   const after = before?.endsWith('்') ? before[0] : ''
   if (dead) {
@@ -203,6 +203,7 @@ function tamilSound(letter, before, next, dead) {
   if (letter === 'ற') return after === 'ன' ? 'dr' : 'r'
   if (after && HARD.includes(after)) return letter === 'ச' ? 'ch' : usual
   if (!before) return usual
+  if (!after && syllable === 'பு' && next?.[0] === 'ர') return usual // -puram, as in காஞ்சிபுரம்
   return { க: 'g', ச: after === 'ஞ' ? 'j' : 's', ட: 'd', த: 'dh', ப: 'b' }[letter] ?? usual
 }
 
@@ -217,12 +218,22 @@ LANGS['ta-IN'] = {
   consonants: consonants('கஙசஞடணதநபமயரலவழளறனஜஷஸஹ', 'k ng s ny t n th n p m y r l v zh l r n j sh s h'),
   vowels: { அ: 'a', ஆ: 'aa', இ: 'i', ஈ: 'ee', உ: 'u', ஊ: 'oo', எ: 'e', ஏ: 'e', ஐ: 'ai', ஒ: 'o', ஓ: 'o', ஔ: 'au' },
   vowelSigns: { 'ா': 'aa', 'ி': 'i', 'ீ': 'ee', 'ு': 'u', 'ூ': 'oo', 'ெ': 'e', 'ே': 'e', 'ை': 'ai', 'ொ': 'o', 'ோ': 'o', 'ௌ': 'au' },
+  // Borrowed words that start with “b”, “d” or “g”, which Tamil writes with the same letters as “p”, “t” and “k”.
+  // ponytail: the common ones only. A stem counts when no vowel sign follows, so தேவை (need) isn't தேவன் (god).
+  soft: {
+    starts: { k: 'g', t: 'd', th: 'dh', p: 'b' },
+    stems: new RegExp(`^(?:${[
+      'பஸ் பல்ப் பிஸ்கட் பிரியாணி பீரோ பெல்ட் பேங்க் பேட்டரி பூமி பாஷை பாரத பாரதி பக்த பக்தி புத்தர் புத்தி பிரம்ம பாக்கிய',
+      'பயம் பயந் பயப் பயத் பயங் பலம் பலத் பலமா பாகம் பாகத் பாகங்',
+      'டாக்டர் டீசல் டிசம்பர் டெல்லி டிரைவர் டிரஸ் டான்ஸ் டஜன் டப்பா',
+      'கிராம காந்தி கங்கை கணபதி கணேச கணேஷ் கோபம் கோபத் கோபால கோபுர கோவிந்த கோதுமை கிரக கீத கீதை',
+      'தேச தேசிய தேவ தேவி தெய்வ தர்ம தின தீப தூரம் தூரத் துரை துரோக தோசை திசை தியான தயவு தசரா தானம் தானத் தண்டனை',
+    ].join(' ').replaceAll(' ', '|')})(?![\u0bbe-\u0bcd])`),
+  },
   words: {
     இட்லி: ['i', 'd', 'li'], சென்னை: ['che', 'n', 'nai'], மத்தியஸ்தம்: ['ma', 'dh', 'dhi', 'ya', 's', 'tha', 'm'],
-    தர்மம்: ['dha', 'r', 'ma', 'm'], பயம்: ['ba', 'ya', 'm'], துரை: ['dhu', 'rai'], மகாராஜா: ['ma', 'haa', 'raa', 'jaa'], கம்பெனியிலே: ['ka', 'm', 'pe', 'ni', 'yi', 'le'],
-    தோசை: ['dho', 'sai'], தினமும்: ['dhi', 'na', 'mu', 'm'], குடுகுடு: ['ku', 'du', 'ku', 'du'],
-    வேதபுரத்தில்: ['ve', 'dha', 'pu', 'ra', 't', 'thi', 'l'], தேசங்கள்: ['dhe', 'sa', 'n', 'ga', 'l'], பாஷை: ['baa', 'shai'],
-    பாஷையைப்: ['baa', 'shai', 'yai', 'p'], பாஷையைக்: ['baa', 'shai', 'yai', 'k'], பாஷைகளைப்: ['baa', 'shai', 'ga', 'lai', 'p'],
+    மகாராஜா: ['ma', 'haa', 'raa', 'jaa'], கம்பெனியிலே: ['ka', 'm', 'pe', 'ni', 'yi', 'le'],
+    குடுகுடு: ['ku', 'du', 'ku', 'du'],
   },
   joins: 'க்க ங்க ச்ச ஞ்ச ட்ட ண்ட த்த ந்த ப்ப ம்ப ற்ற ன்ற',
   endings: {},

@@ -93,14 +93,14 @@
     "ಕೇಳಲಿಲ್ಲ": "didn’t ask"
    },
    "question": {
-    "q": "Who wrote the letter?",
+    "q": "How much of the letter could Ravi read?",
     "options": [
-     "Ravi’s mother",
-     "Ravi’s grandmother",
-     "Ravi’s teacher"
+     "All of it",
+     "Not even one word",
+     "Only his name"
     ],
     "answer": 1,
-    "evidence": "ಅದು ಅಜ್ಜಿ ಬರೆದ ಪತ್ರ."
+    "evidence": "ಆದರೆ ಅವನಿಗೆ ಒಂದು ಪದವನ್ನೂ ಓದಲು ಆಗಲಿಲ್ಲ."
    },
    "read": {
     "clip": "97084eefb3fb51e0.mp3",
@@ -157,14 +157,14 @@
     "ಕಲಿಯುತ್ತಿದ್ದನು": "used to learn, would learn"
    },
    "question": {
-    "q": "Which word did Ravi read first?",
+    "q": "What did Ravi read after the word “amma”?",
     "options": [
-     "Ravi",
-     "Kannada",
-     "Amma"
+     "His own name",
+     "A film poster",
+     "A shop sign"
     ],
-    "answer": 2,
-    "evidence": "ಮೊದಲು “ಅಮ್ಮ” ಎಂಬ ಪದವನ್ನು ಓದಿದನು."
+    "answer": 0,
+    "evidence": "ಆಮೇಲೆ ತನ್ನ ಹೆಸರನ್ನು ಓದಿದನು."
    },
    "read": {
     "clip": "e7b31cf09e38ca4c.mp3",
@@ -220,14 +220,14 @@
     "ಇವೆ": "there are"
    },
    "question": {
-    "q": "What does Grandmother say she has for Ravi?",
+    "q": "When did Ravi open the letter again?",
     "options": [
-     "Many stories to tell",
-     "A new pair of shoes",
-     "A train ticket"
+     "The next morning",
+     "That same night",
+     "A few months later"
     ],
-    "answer": 0,
-    "evidence": "ನಿನಗೆ ಹೇಳಬೇಕಾದ ಕಥೆಗಳು ತುಂಬಾ ಇವೆ."
+    "answer": 2,
+    "evidence": "ಕೆಲವು ತಿಂಗಳುಗಳ ನಂತರ ರವಿ ಪತ್ರವನ್ನು ಮತ್ತೆ ತೆರೆದನು."
    },
    "read": {
     "clip": "3852ac954ac37b1c.mp3",

@@ -1,6 +1,7 @@
 import asyncio
 import base64
 import io
+import threading
 from datetime import date
 
 import httpx
@@ -499,6 +500,26 @@ def test_a_call_that_fails_does_not_use_up_the_day(reader, monkeypatch):
     assert photo().status_code == 503
     reader["job"] = "job-12345678"
     assert [photo().status_code for _ in range(2)] == [200, 429]
+
+
+@pytest.mark.parametrize("odd", [AttributeError(), IndexError(), TypeError()])
+def test_an_odd_reply_gets_a_plain_answer_and_is_not_counted(reader, monkeypatch, odd):
+    monkeypatch.setitem(main.LIMITS, "photos", (9, 9, 1))
+    reader["job"] = odd
+    assert photo().status_code == 503
+    reader["job"] = "job-12345678"
+    assert photo().status_code == 200
+
+
+def test_a_busy_server_says_so_and_still_sends_books(reader, monkeypatch):
+    monkeypatch.setattr(main, "sarvam_calls", threading.BoundedSemaphore(1))
+    monkeypatch.setitem(main.LIMITS, "photos", (9, 9, 1))
+    with main.one_call():  # another reader is waiting for Sarvam
+        r = photo()
+        assert r.status_code == 503 and "busy" in r.json()["detail"]
+        assert client.get("/api/photos/job-12345678").status_code == 503
+        assert client.get("/books/te-sample/book.json").status_code == 200
+    assert photo().status_code == 200  # the refused one was not counted
 
 
 def test_addresses_are_forgotten_after_a_day(monkeypatch):

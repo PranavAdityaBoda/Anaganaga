@@ -27,14 +27,14 @@
     "கிடைத்தது": "was found"
    },
    "question": {
-    "q": "What did Ravi find in the house?",
+    "q": "What can’t Ravi do?",
     "options": [
-     "An old box",
-     "A new book",
-     "A toy car"
+     "Speak Tamil",
+     "Talk to his mother",
+     "Read Tamil"
     ],
-    "answer": 0,
-    "evidence": "ஒரு நாள் அவனுக்கு வீட்டில் ஒரு பழைய பெட்டி கிடைத்தது."
+    "answer": 2,
+    "evidence": "ஆனால் அவனுக்குத் தமிழ் படிக்கத் தெரியாது."
    },
    "read": {
     "clip": "66155413378570c4.mp3",
@@ -89,14 +89,14 @@
     "கேட்கவில்லை": "didn’t ask"
    },
    "question": {
-    "q": "Who wrote the letter?",
+    "q": "Whom did Ravi think of asking?",
     "options": [
-     "Ravi’s mother",
-     "Ravi’s grandmother",
-     "Ravi’s teacher"
+     "His mother",
+     "His teacher",
+     "A friend"
     ],
-    "answer": 1,
-    "evidence": "அது பாட்டி எழுதிய கடிதம்."
+    "answer": 0,
+    "evidence": "அம்மாவிடம் கேட்கலாம் என்று நினைத்தான்."
    },
    "read": {
     "clip": "b13aa33e3424eaa8.mp3",
@@ -289,14 +289,14 @@
     "திறந்தான்": "opened"
    },
    "question": {
-    "q": "What was at the bottom of the box?",
+    "q": "How much does Grandmother ask him to read every day?",
     "options": [
-     "Some coins",
-     "A photograph",
-     "A book"
+     "One word",
+     "One page",
+     "The whole book"
     ],
-    "answer": 2,
-    "evidence": "பெட்டிக்குள் அடியில் ஒரு புத்தகம் இருந்தது."
+    "answer": 1,
+    "evidence": "தினமும் ஒரு பக்கம் படி."
    },
    "read": {
     "clip": "af05376476aa154f.mp3",

@@ -113,14 +113,14 @@
       "ख़ुश": "happy"
     },
     "question": {
-      "q": "Which word did Ravi read first?",
+      "q": "How often did Ravi learn a few letters?",
       "options": [
-        "Ravi",
-        "Hindi",
-        "Maa"
+        "Once a week",
+        "Every day",
+        "Only on Sundays"
       ],
-      "answer": 2,
-      "evidence": "पहले उसने \"माँ\" शब्द पढ़ा।"
+      "answer": 1,
+      "evidence": "वह रोज़ कुछ अक्षर सीखने लगा।"
     }
   },
   "4": {
@@ -159,14 +159,14 @@
       "सारी": "(goes with बहुत) so many"
     },
     "question": {
-      "q": "What does Grandmother say she has for Ravi?",
+      "q": "How did Ravi read the letter this time?",
       "options": [
-        "Many stories to tell",
-        "A new pair of shoes",
-        "A train ticket"
+        "Slowly",
+        "With his mother’s help",
+        "In a hurry"
       ],
       "answer": 0,
-      "evidence": "तुझे सुनाने के लिए मेरे पास बहुत सारी कहानियाँ हैं।"
+      "evidence": "इस बार उसने धीरे-धीरे पढ़ा।"
     }
   },
   "5": {
@@ -203,14 +203,14 @@
       "सबसे": "most"
     },
     "question": {
-      "q": "What was at the bottom of the box?",
+      "q": "Whose voice did Ravi hear in the letters?",
       "options": [
-        "Some coins",
-        "A book",
-        "A photograph"
+        "His mother’s",
+        "His teacher’s",
+        "His grandmother’s"
       ],
-      "answer": 1,
-      "evidence": "बक्से में सबसे नीचे एक किताब थी।"
+      "answer": 2,
+      "evidence": "उन अक्षरों में उसे नानी की आवाज़ सुनाई दी।"
     }
   },
   "scenes": [

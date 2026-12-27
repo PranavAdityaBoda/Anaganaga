@@ -3,6 +3,7 @@ import base64
 import logging
 import os
 import re
+import threading
 import time
 from collections import defaultdict, deque
 from contextlib import asynccontextmanager, contextmanager
@@ -21,7 +22,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ValidationError
 from sarvamai.core.api_error import ApiError
 
 from server import counts, pdf, sarvam
@@ -170,15 +171,34 @@ def take(kind: str) -> None:
         raise HTTPException(429, f"Today’s free {NOUNS[kind]} are used up. {FALLBACK[kind]}")
 
 
+# The server has 40 threads, and sending a book needs one too. This leaves some free when Sarvam hangs.
+sarvam_calls = threading.BoundedSemaphore(20)
+
+
+@contextmanager
+def one_call():
+    if not sarvam_calls.acquire(blocking=False):
+        raise HTTPException(503, "We’re busy right now. Try again in a minute.")
+    try:
+        yield
+    finally:
+        sarvam_calls.release()
+
+
 @contextmanager
 def share(kind: str):
     """Count one request, unless Sarvam refuses it or can't be reached."""
-    take(kind)
     try:
-        yield
+        with one_call():
+            take(kind)
+            yield
     except (ApiError, httpx.HTTPError, KeyError):
         counts.give_back(kind, datetime.now(IST).date())
         raise
+    except (AttributeError, IndexError, TypeError, ValidationError) as error:  # an odd reply
+        log.exception("Sarvam sent an unexpected reply")
+        counts.give_back(kind, datetime.now(IST).date())
+        raise sarvam.SarvamError("Sarvam sent an unexpected reply") from error
 
 
 def counted(kind: str, call, *args):
@@ -223,7 +243,7 @@ async def written_down(request: Request, lang: str, kind: str, most: int, too_lo
         if error.status_code in (400, 422):
             raise HTTPException(422, f"We couldn’t use that recording. {too_long}") from None
         raise HTTPException(503, down) from None
-    except (httpx.HTTPError, KeyError) as error:  # KeyError: the server has no API key
+    except SARVAM_DOWN as error:
         log.warning("Could not reach Sarvam: %s", type(error).__name__)
         raise HTTPException(503, down) from None
     if not text.strip():
@@ -304,7 +324,8 @@ def photo_text(request: Request, job: Annotated[str, PathParam(pattern=r"^[\w-]{
     """The text of a photo or a PDF, once it has been read. A job's name can't be guessed."""
     slow_down(visitor(request), "checks")
     try:
-        status, text = sarvam.parse_result(job)
+        with one_call():
+            status, text = sarvam.parse_result(job)
     except SARVAM_DOWN as error:
         if isinstance(error, ApiError) and error.status_code in (400, 403, 404, 422):
             raise HTTPException(404, "We can’t find that page. Send it again.") from None

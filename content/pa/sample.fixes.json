@@ -74,14 +74,14 @@
       "ਪੁੱਛਿਆ": "asked"
     },
     "question": {
-      "q": "Who wrote the letter?",
+      "q": "Where in the box was the letter?",
       "options": [
-        "Ravi's grandmother",
-        "Ravi's mother",
-        "Ravi's teacher"
+        "Under a book",
+        "At the top",
+        "Inside a bag"
       ],
-      "answer": 0,
-      "evidence": "ਉਹ ਨਾਨੀ ਦੀ ਲਿਖੀ ਹੋਈ ਚਿੱਠੀ ਸੀ।"
+      "answer": 1,
+      "evidence": "ਡੱਬੇ ਵਿੱਚ ਸਭ ਤੋਂ ਉੱਪਰ ਇੱਕ ਚਿੱਠੀ ਸੀ।"
     }
   },
   "3": {
@@ -112,14 +112,14 @@
       "ਹੋਇਆ": "became"
     },
     "question": {
-      "q": "Which word did Ravi read first?",
+      "q": "What did Ravi read after the word for “mother”?",
       "options": [
-        "Ravi",
-        "Punjabi",
-        "Mother"
+        "A newspaper",
+        "His school’s name",
+        "His own name"
       ],
       "answer": 2,
-      "evidence": "ਪਹਿਲਾਂ ਉਸਨੇ \"ਮਾਂ\" ਸ਼ਬਦ ਪੜ੍ਹਿਆ।"
+      "evidence": "ਫਿਰ ਉਸਨੇ ਆਪਣਾ ਨਾਂ ਪੜ੍ਹਿਆ।"
     }
   },
   "4": {
@@ -203,14 +203,14 @@
       "ਖੋਲ੍ਹਿਆ": "opened"
     },
     "question": {
-      "q": "What was at the bottom of the box?",
+      "q": "What did Ravi open at the end?",
       "options": [
-        "Some coins",
-        "A book",
-        "A photograph"
+        "The first page of the book",
+        "Another letter",
+        "A new box"
       ],
-      "answer": 1,
-      "evidence": "ਡੱਬੇ ਵਿੱਚ ਸਭ ਤੋਂ ਹੇਠਾਂ ਇੱਕ ਕਿਤਾਬ ਸੀ।"
+      "answer": 0,
+      "evidence": "ਰਵੀ ਨੇ ਪਹਿਲਾ ਪੰਨਾ ਖੋਲ੍ਹਿਆ।"
     }
   },
   "scenes": [

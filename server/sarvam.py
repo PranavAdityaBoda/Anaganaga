@@ -11,6 +11,10 @@ from functools import lru_cache
 
 import httpx
 from sarvamai import SarvamAI
+from sarvamai.core import http_client
+
+# When Sarvam says "too many requests", its library waits up to a minute, twice. A reader won't.
+http_client.MAX_RETRY_DELAY_SECONDS = 2
 
 VOICE_MODEL = "bulbul:v4-flash"
 VOICES = {

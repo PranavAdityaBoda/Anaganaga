@@ -6,7 +6,7 @@
  "pages": [
   {
    "text": "అనగనగా ఒక రాజు. ఆ రాజుకు ఏడుగురు కొడుకులు. వాళ్లు వేటకు వెళ్లి ఏడు చేపలు తెచ్చారు.",
-   "translation": "Once upon a time there was a king. The king had seven sons. They went hunting and brought back seven fish.",
+   "translation": "Once upon a time there was a king. The king had seven sons. They went hunting and brought back seven fishes.",
    "meanings": {
     "అనగనగా": "once upon a time",
     "ఒక": "a, one",
@@ -53,7 +53,7 @@
   },
   {
    "text": "చేపలను ఎండబెట్టారు. ఒక చేప ఎండలేదు.\n“చేపా, చేపా, ఎందుకు ఎండలేదు?”\n“గడ్డిమేటు అడ్డం వచ్చింది.”",
-   "translation": "They put the fish out to dry. One fish didn’t dry. “Fish, fish, why didn’t you dry?” “The haystack got in the way.”",
+   "translation": "They put the fishes out to dry. One fish didn’t dry. “Fish, fish, why didn’t you dry?” “The haystack got in the way.”",
    "meanings": {
     "చేపలను": "the fish (as in drying them)",
     "ఎండబెట్టారు": "put out to dry in the sun",

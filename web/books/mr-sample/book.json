@@ -29,14 +29,14 @@
     "सापडली": "was found"
    },
    "question": {
-    "q": "What did Ravi find in the house?",
+    "q": "With whom does Ravi speak only Marathi?",
     "options": [
-     "An old box",
-     "A new book",
-     "A photograph"
+     "His mother",
+     "His teacher",
+     "His friends"
     ],
     "answer": 0,
-    "evidence": "एके दिवशी त्याला घरात एक जुनी पेटी सापडली."
+    "evidence": "आईशी तो मराठीतच बोलतो."
    },
    "read": {
     "clip": "1587188fd6c88a50.mp3",
@@ -96,14 +96,14 @@
     "विचारले": "asked"
    },
    "question": {
-    "q": "Who wrote the letter?",
+    "q": "How much of the letter could Ravi read?",
     "options": [
-     "Ravi’s mother",
-     "Ravi’s grandmother",
-     "Ravi’s teacher"
+     "Only his name",
+     "All of it",
+     "Not even one word"
     ],
-    "answer": 1,
-    "evidence": "ते आजीने लिहिलेले पत्र होते."
+    "answer": 2,
+    "evidence": "पण त्याला एकही शब्द वाचता आला नाही."
    },
    "read": {
     "clip": "c6f7ee96c2e4980b.mp3",
@@ -172,14 +172,14 @@
     "झाला": "happened, became"
    },
    "question": {
-    "q": "Which word did Ravi read first?",
+    "q": "How did Ravi feel after reading his own name?",
     "options": [
-     "Ravi",
-     "Marathi",
-     "Aai"
+     "Tired",
+     "Very happy",
+     "Afraid"
     ],
-    "answer": 2,
-    "evidence": "आधी त्याने “आई” हा शब्द वाचला."
+    "answer": 1,
+    "evidence": "रवीला खूप आनंद झाला."
    },
    "read": {
     "clip": "510c3ec95ba8316a.mp3",

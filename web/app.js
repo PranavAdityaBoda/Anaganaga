@@ -108,14 +108,15 @@ function turn() {
   document.startViewTransition(route).ready.catch(() => {})
 }
 
+const shelves = async () => Promise.all((await load('books/index.json')).map((id) => load(`books/${id}/book.json`)))
 try {
-  const ids = await load('books/index.json')
-  books = await Promise.all(ids.map((id) => load(`books/${id}/book.json`)))
+  books = await shelves()
   books.push(...await ownBooks()) // after ours, so the first book of a language is always a story
 } catch {
   root.replaceChildren(el('div', { class: 'failed' },
     el('p', {}, 'The books didn’t load. Check your connection, then try again.'),
     el('button', { class: 'action', type: 'button', onclick: () => location.reload() }, 'Load the books again')))
+  setInterval(() => shelves().then(() => location.reload(), () => {}), 10_000)
 }
 if (books.length) {
   addEventListener('hashchange', turn)

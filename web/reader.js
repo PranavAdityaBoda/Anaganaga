@@ -179,7 +179,7 @@ export function openBook(root, book, index, state, { save, go, test }) {
     const spot = footnote.getBoundingClientRect()
     const boxes = [english, word].map((node) => node.getBoundingClientRect())
     const free = beside ? undefined : [spot.top, ...boxes.map((b) => b.top - spot.height - 8)]
-      .find((top) => top >= root.querySelector('.folio').offsetHeight && boxes.every((b) => b.bottom <= top || b.top >= top + spot.height))
+      .find((top) => top >= root.querySelector('.folio').offsetHeight && top <= spot.top && boxes.every((b) => b.bottom <= top || b.top >= top + spot.height))
     if (free !== undefined) footnote.style.translate = `0 ${free - spot.top}px`
     const under = boxes[1].bottom - spot.top
     if (free === undefined && under > 0) (beside ? paper : window).scrollBy({ top: under + 8, behavior: still() ? 'auto' : 'smooth' })
