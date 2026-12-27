@@ -259,6 +259,7 @@ def photo_text(request: Request, job: Annotated[str, PathParam(pattern=r"^[\w-]{
 class Page(BaseModel):
     text: str = Field(max_length=1500)
     lang: str
+    sign: bool = False
 
 
 @app.post("/api/pages")
@@ -269,7 +270,7 @@ def prepare_page(page: Page, request: Request):
         raise HTTPException(422, "There’s nothing on this page we can look up.")
     take("pages")
     try:
-        return prepare(page.text, page.lang)
+        return prepare(page.text, page.lang, page.sign)
     except SARVAM_DOWN as error:
         raise unavailable("a page", error) from None
 

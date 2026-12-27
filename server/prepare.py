@@ -36,9 +36,21 @@ Page:
 {page}"""
 
 
-def prompt_for(page: str, name: str) -> str:
+# Told that a sign is a story, 105B describes the sign in place of translating it.
+FOR_A_SIGN = {
+    "one page of a {name} story": "the words on a {name} street sign",
+    "natural English translation of the page": "what the sign says, translated into English",
+    "what happens on this page": "what this sign says",
+    "The page is story text.": "The page is the text of a sign.",
+}
+
+
+def prompt_for(page: str, name: str, sign: bool = False) -> str:
     words = ", ".join(dict.fromkeys(WORD.findall(page)))
-    return PROMPT.format(name=name, words=words, page=page)
+    prompt = PROMPT
+    for story, board in FOR_A_SIGN.items() if sign else ():
+        prompt = prompt.replace(story, board)
+    return prompt.format(name=name, words=words, page=page)
 
 
 def clean(reply: dict, page: str) -> dict:
@@ -87,12 +99,12 @@ def says_something(value) -> bool:
     return isinstance(value, str) and any(c.isalnum() for c in value)
 
 
-def prepare(text: str, lang: str) -> dict:
+def prepare(text: str, lang: str, sign: bool = False) -> dict:
     """Prepare a page nobody will proofread. If Prism is down, the reader is told it wasn't checked."""
     name = NAMES[lang]
     # 105B sometimes leaves the meanings out, so ask up to three times.
     for _ in range(3):
-        page = clean(sarvam.ask_json(prompt_for(text, name)), text)
+        page = clean(sarvam.ask_json(prompt_for(text, name, sign)), text)
         page["meanings"] = {w: m for w, m in page["meanings"].items() if says_something(m)}
         if page["meanings"]:
             break

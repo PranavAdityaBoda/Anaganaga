@@ -167,6 +167,19 @@ export function scriptOf(text, chosen) {
   return best === 'hi-IN' && /ळ|आहे/.test(text) ? 'mr-IN' : best
 }
 
+// The words on a sign. Sarvam sometimes describes the photo as well, in English or in the
+// language of the sign. Those lines aren't on the board, so they go. So do
+// train numbers, phone numbers and words in English letters, which nobody needs help with.
+// ponytail: matches the openings seen in 35 test photos; the reader can delete others by hand.
+const DESCRIBES = /^(ఈ చిత్ర|చిత్రంలో|இந்தப்? பட|படத்தில்|इस चित्र|यह चित्र|इस तस्वीर|यह तस्वीर|ਇਹ ਤਸਵੀਰ|ਇਸ ਤਸਵੀਰ)/
+export function signText(text, lang) {
+  const letters = (line) => tokens(line, lang).reduce((n, t) => n + (t.isWord ? t.text.length : 0), 0)
+  const lines = text.split('\n').map((l) => l.trim())
+    .filter((l) => letters(l) > (l.match(/[a-z]/gi) ?? []).length && !DESCRIBES.test(l))
+  const plain = lines.map((l) => l.replace(/\S*[a-z]\S*|\S*\d{4}\S*/gi, '').replace(/ {2,}/g, ' ').trim())
+  return [...new Set(plain)].join('\n')
+}
+
 // A printed page breaks its lines wherever they fill up. Join those again, keep the short lines
 // of a verse or a list, and leave out a line that is only a page number.
 // A sentence that ends in the middle of a line means prose in a narrow column. There, a short line

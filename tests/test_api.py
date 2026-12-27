@@ -10,7 +10,7 @@ from sarvamai.core.api_error import ApiError
 from server import counts, main, sarvam
 from server import pdf as pdfs
 from server.main import app
-from server.prepare import clean
+from server.prepare import FOR_A_SIGN, PROMPT, clean, prompt_for
 
 client = TestClient(app)
 
@@ -442,3 +442,9 @@ def test_a_pdf_that_needs_too_much_memory_is_given_up(reader, monkeypatch):
         pdfs.subprocess, "run", lambda args, **kw: run([args[0], "-c", greedy, args[-1]], **kw)
     )
     assert pdf(a_pdf(1)).json()["detail"] == pdfs.DAMAGED
+
+
+def test_a_sign_is_not_called_a_story():
+    assert all(words in PROMPT for words in FOR_A_SIGN)
+    assert "story" not in prompt_for("అమ్మ", "Telugu", sign=True)
+    assert prompt_for("అమ్మ", "Telugu") == PROMPT.format(name="Telugu", words="అమ్మ", page="అమ్మ")

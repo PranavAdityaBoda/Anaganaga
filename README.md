@@ -48,6 +48,7 @@ Built for the Read More Books track of the [Sarvam Year-End Hackathon](https://w
 - **Check your progress** by matching letters to their sounds. Letters you miss twice go back to English and are taught again on the next page that uses them, even one you have already read.
 - **Remember what you read.** Finishing a book asks two questions about it, or four for a longer book. Reading it again asks about other pages. Coming back on another day starts with one question about the last page you finished.
 - **Read real signs.** Bus boards, shop boards, billboards and book covers follow the short stories and the modern ones. The words aren't in the story, but the story teaches all their letters. You can also try them before the story, with help on the letters you haven't met. Say the sign into your microphone and the app tells you whether it heard the right word.
+- **Read a sign you saw.** Take a photo of a real sign in Telugu, Tamil, Hindi or Punjabi and drag a box around it. It opens as one short page with your photo above the words.
 - **Read pages of your own.** Take a photo of a page in any of the six languages, or choose a PDF and the page to start from. The app reads the photo, or up to ten pages of the PDF, you fix anything that looks wrong, and it opens in English letters like the other stories. Every word gets a meaning, except the ones the app isn't sure about. You can listen to the whole page or tap a word to hear it. The page is saved only in your browser.
 - **A shelf for each language, and a streak.** Each book says how hard it is. See how much of each book you can already read, continue where you stopped, and count the days you read in a row.
 - **Look up a letter** in a guide that shows every letter with each vowel.
@@ -55,7 +56,6 @@ Built for the Read More Books track of the [Sarvam Year-End Hackathon](https://w
 ## Coming next
 
 - A check of the Kannada, Tamil, Marathi and Punjabi books by people who read them.
-- Reading a photo of a real sign (Document AI).
 - Telling the story back in your own words, then reading them in the letters you know (Dictate).
 
 ## Quick start
@@ -79,7 +79,7 @@ Every push to `main` runs the letter tests and publishes `web/` on GitHub Pages.
 | Saaras v4 | Times each word of the page audio, so words light up as they are read. Also writes down what you say when you read a sign, and plain code compares it with the sign |
 | Bulbul v4 Flash | Reads words and whole pages out loud, in the built-in books and in your own pages |
 | Sarvam 105B | Provides word meanings and recall questions, for the built-in books and for your own pages |
-| Document AI | Reads photos and PDFs of pages into text |
+| Document AI | Reads photos of pages and signs, and PDFs, into text |
 | Sarvam Prism | Checks each meaning and question made for your own page. Anything it scores under 0.6 is left out |
 
 Dictate has been tested and will be listed here when the feature that uses it is live.
@@ -167,6 +167,7 @@ The tests do not call Sarvam or use credits. To check your key, run `uv run --en
 - It helps people who already understand the language when spoken. It does not teach a language from the beginning.
 - Your own pages are saved only in your browser and cannot be shared. Nobody proofreads them.
 - A photo or PDF passes through our server to Sarvam, and we don't store it. Sarvam's Document AI [keeps files, and the text it reads from them, for 45 days by default](https://docs.sarvam.ai/doc-ai/resources/data-retention), so don't send private documents.
+- A sign can be misread. In our test, 20 of 25 signs in Telugu, Tamil, Hindi and Punjabi came back fully right, each cut out closely. Kannada (2 of 5) and Marathi (3 of 5) did worse, so signs in those two are turned off. The app shows how the words sound before you start, and you can fix the text.
 - Speech recognition can mishear, especially with strong dialects, so a sign that isn't recognised doesn't mean you read it wrongly.
 - Progress is saved in one browser and does not move between devices. Clearing browser data deletes it. The site also has a copy on GitHub Pages, which keeps separate progress, so share the address at the top of this page.
 

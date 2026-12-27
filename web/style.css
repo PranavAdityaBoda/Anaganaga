@@ -455,7 +455,7 @@ figure p { font: 400 1.375rem/1.7 var(--reading); }
   .stage .sheet { display: none; }
   .after { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; max-width: none; padding: .5rem 2.5rem 0; }
   .after .note, .english[open] { flex-basis: 100%; }
-  .after .note { font-size: .9375rem; }
+  .after .note { margin-bottom: .75rem; font-size: .9375rem; }
 }
 /* Four letters, the button and Your letters all fit on a laptop. */
 @media (min-width: 64rem) and (max-height: 46rem) {
@@ -468,7 +468,12 @@ figure p { font: 400 1.375rem/1.7 var(--reading); }
 
 /* A page of the reader's own */
 .own { display: grid; justify-items: start; gap: .75rem; margin-block: 1.5rem; }
-.own canvas { max-width: 100%; max-height: 60vh; border-radius: var(--r-m); }
+.own canvas, .own img { display: block; max-width: 100%; max-height: 60vh; border-radius: var(--r-m); }
+.cutter { position: relative; }
+.cutter.sign { cursor: crosshair; touch-action: none; user-select: none; }
+.frame { position: absolute; border: 3px solid var(--rani); border-radius: 4px; box-shadow: 0 0 0 1px var(--paper); pointer-events: none; }
+.own .story { font-size: 1.5rem; line-height: 1.6; }
+.snap { display: block; max-width: 100%; max-height: 14rem; margin-bottom: 1rem; border-radius: var(--r-s); }
 .own label { font-weight: 600; }
 .own textarea, .own input { width: 100%; padding: .75rem 1rem; border: 1.5px solid var(--apricot-deep); border-radius: var(--r-s); background: var(--paper); color: inherit; font: inherit; }
 .own textarea { font-family: var(--reading); line-height: 1.8; resize: vertical; }

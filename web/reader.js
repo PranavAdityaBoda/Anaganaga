@@ -250,7 +250,7 @@ export function openBook(root, book, index, state, { save, go, test }) {
   // On a computer the text is in a white box that scrolls by itself, with the English below it.
   const paper = el('article', {}, prompt,
       el('button', { class: 'skip', type: 'button', onclick: () => margin.querySelector('h2, button').focus() }, 'Skip to the letters'),
-      listen, story, el('p', { class: 'note tip' }, hint))
+      page.photo ? el('img', { class: 'snap', src: page.photo, alt: 'Your photo of the sign' }) : '', listen, story, el('p', { class: 'note tip' }, hint))
   const sheet = el('div', { class: 'page' },
     el('div', { class: 'sheet' }, paper, el('div', { class: 'after' }, looking, english,
       index ? el('a', { class: 'quiet', href: `#/${book.id}/${index}` }, 'Previous page') : null, footnote)),

@@ -142,3 +142,42 @@ def test_the_opening_words_show_before_the_books_load(page):
     page.goto("/#/te-sample/1")
     page.reload()
     playwright.expect(page.locator("h1")).to_be_hidden()
+
+
+def test_a_sign_opens_with_its_photo_above_the_words(page):
+    sent = []
+    reply = {"done": True, "text": "తిరుపతి\n\nThis image shows a board.", "partial": False}
+    page.route(
+        "**/api/photos?*",
+        lambda r: (
+            sent.append(r.request.post_data_buffer),
+            r.fulfill(json={"job": "job-12345678"}),
+        ),
+    )
+    page.route("**/api/photos/*", lambda r: r.fulfill(json=reply))
+    page.route("**/api/pages", lambda r: r.fulfill(json=PAGE))
+    page.goto("/#/add")
+    page.locator("input[type=file]").nth(2).set_input_files("web/icon-180.png")
+    photo = page.locator(".cutter canvas")
+    photo.scroll_into_view_if_needed()
+    box = photo.bounding_box()
+    page.mouse.move(box["x"] + 20, box["y"] + 20)
+    page.mouse.down()
+    page.mouse.move(box["x"] + 120, box["y"] + 70)
+    page.mouse.up()
+    playwright.expect(page.locator(".frame")).to_be_visible()
+    page.get_by_role("button", name="Kannada").click()
+    page.get_by_role("button", name="Read this sign").click()
+    page.get_by_text("Kannada signs came back wrong").wait_for()
+    assert sent == []
+    page.get_by_role("button", name="Telugu").click()
+    page.get_by_role("button", name="Read this sign").click()
+    playwright.expect(page.get_by_label("The sign", exact=True)).to_have_value("తిరుపతి")
+    page.get_by_role("button", name="Start reading").click()
+    page.locator(".story .word").wait_for()
+    # The box was twice as wide as it was tall, and so is the photo above the story.
+    size = page.locator(".snap").evaluate(
+        "i => i.decode().then(() => i.naturalWidth / i.naturalHeight)"
+    )
+    assert 1.8 < size < 2.2
+    assert len(sent) == 1 and page.errors == []

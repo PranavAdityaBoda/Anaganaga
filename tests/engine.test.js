@@ -2,7 +2,7 @@ import { deepStrictEqual as eq, ok } from 'node:assert'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import {
-  alphabet, fadeWord, formsOf, lesson, letterCards, makeQuiz, nextSigns, paginate, readableShare, romanise, saidIt, scriptOf, signsOf, soundsIn, splitWord,
+  alphabet, fadeWord, formsOf, lesson, letterCards, makeQuiz, nextSigns, paginate, readableShare, romanise, saidIt, scriptOf, signText, signsOf, soundsIn, splitWord,
   tokens, unwrap, without,
 } from '../web/engine.js'
 import { LANGS, ORDER } from '../web/languages.js'
@@ -300,4 +300,11 @@ test('index.html loads every script at once', () => {
   const page = readFileSync(new URL('../web/index.html', import.meta.url), 'utf8')
   const scripts = readdirSync(new URL('../web/', import.meta.url)).filter((f) => f.endsWith('.js') && f !== 'start.js')
   eq([...page.matchAll(/modulepreload" href="([^"]+)"/g)].map((m) => m[1]).sort(), scripts.sort())
+})
+
+test('a sign keeps its own words and drops what Sarvam says about the photo', () => {
+  eq(signText('This image shows a board that reads "हॉलीडे स्पेशल" in Hindi.\n\nजबलपुर 11450 कटड़ा\n\n12193', 'hi-IN'), 'जबलपुर कटड़ा')
+  eq(signText('తిరుపతి 12733 CDO/TPTY హౌరా\nధర 25', 'te-IN'), 'తిరుపతి హౌరా\nధర 25')
+  eq(signText('ਇਹ ਤਸਵੀਰ ਇੱਕ ਬੋਰਡ ਦੀ ਹੈ।\nਚੀਮਾ\nਚੀਮਾ', 'pa-IN'), 'ਚੀਮਾ')
+  eq(signText('41-48', 'te-IN'), '')
 })

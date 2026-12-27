@@ -282,8 +282,8 @@ function ownRack(books, state, remove) {
   return el('section', { class: 'rack' },
     el('header', {}, el('h3', {}, 'Your own pages')),
     books.length ? el('ol', { class: 'shelf' }, ...books.map((b) => entry(b, state.books[b.id], shownSigns(state.stats, b.lang), remove))) : null,
-    el('p', {}, 'Take a photo of a page you’ve always wanted to read, or add a PDF. It opens like the stories above.'),
-    el('a', { class: 'action', href: '#/add' }, books.length ? 'Add another page' : 'Add a page'))
+    el('p', {}, 'Take a photo of a page you’ve always wanted to read, or of a sign you pass every day, or add a PDF. It opens like the stories above.'),
+    el('a', { class: 'action', href: '#/add' }, books.length ? 'Add another page or sign' : 'Add a page or a sign'))
 }
 
 // Two tests to come back to: the letters met so far, and signs with words from outside the story.

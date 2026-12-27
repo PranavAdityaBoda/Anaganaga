@@ -1,13 +1,16 @@
 // Pages of a reader's own, from a photo or a PDF: read by Sarvam, and kept only in this browser.
 import { el, picker } from './dom.js'
-import { paginate, scriptOf, tokens, unwrap } from './engine.js'
+import { paginate, scriptOf, signText, tokens, unwrap } from './engine.js'
 import { LANGS, ORDER } from './languages.js'
 import { API, wake } from './speak.js'
 import { drop, get, put } from './store.js'
+import { mixed } from './story.js'
 
 const LONG_SIDE = 3000 // pixels, enough to read small print
 const PATIENCE = 180000
 const PDF_MB = 20
+// In these four, 20 of 25 real signs came back fully right. In Kannada it was 2 of 5, in Marathi 3 of 5.
+const SIGNS = ['te-IN', 'ta-IN', 'hi-IN', 'pa-IN']
 
 const busy = new Map() // requests on their way, so that none is sent twice
 const shelf = async () => (await get('own')) ?? {}
@@ -64,7 +67,7 @@ export function prepare(book, index) {
   const key = `${book.id}:${index}`
   if (!busy.has(key)) {
     busy.set(key, ask('pages', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: page.text, lang: book.lang }),
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: page.text, lang: book.lang, sign: Boolean(page.photo) }),
     }).then(async ({ translation, meanings, question, checked }) => {
       Object.assign(page, { translation, meanings, question, checked })
       if (book.id in await shelf()) await keep(book) // unless it was removed meanwhile
@@ -88,12 +91,16 @@ export function addPage(root, state, { add, go }) {
   let lang = state.lang ?? 'te-IN'
   let picture = null
   let turns = 0
+  let sign = false // a photo of a sign, not of a page
+  let cut = null // the part of the photo with the sign: left, top, width and height, from 0 to 1
   wake()
 
   const button = (text, onclick, kind = 'action') => el('button', { class: kind, type: 'button', onclick }, text)
   const langs = picker(ORDER, (to) => langs.press((lang = to)))
   langs.press(lang)
   const canvas = el('canvas', { role: 'img', 'aria-label': 'Your photo' })
+  const frame = el('div', { class: 'frame', hidden: true })
+  const cutter = el('div', { class: 'cutter' }, canvas, frame)
   // Two inputs, because a phone offers its camera only when photos are all that's asked for.
   const input = (accept, open) => {
     const node = el('input', { type: 'file', accept, hidden: true, onchange: () => {
@@ -103,13 +110,15 @@ export function addPage(root, state, { add, go }) {
     } })
     return node
   }
-  const photos = input('image/*', load)
+  const photos = input('image/*', (chosen) => load(chosen, false))
+  const signs = input('image/*', (chosen) => load(chosen, true))
   const pdfs = input('application/pdf,.pdf', openPdf)
   const status = el('div', { role: 'status' })
   const work = el('div', { class: 'own' })
   const say = (...message) => status.replaceChildren(...message.map((m) => el('p', {}, m)))
   const choices = (again) => [button(again ? 'Choose another photo' : 'Choose a photo', () => photos.click(), again ? 'quiet' : 'action'),
-    button(again ? 'Choose another PDF' : 'Choose a PDF', () => pdfs.click(), again ? 'quiet' : 'action')]
+    button(again ? 'Choose another PDF' : 'Choose a PDF', () => pdfs.click(), again ? 'quiet' : 'action'),
+    button(again ? 'Choose another sign' : 'Choose a photo of a sign', () => signs.click(), again ? 'quiet' : 'action')]
 
   // Drawing the photo again turns it upright, makes it smaller and leaves out where it was taken.
   function draw() {
@@ -120,22 +129,69 @@ export function addPage(root, state, { add, go }) {
     pen.translate(canvas.width / 2, canvas.height / 2)
     pen.rotate((turns * Math.PI) / 2)
     pen.drawImage(picture, -w / 2, -h / 2, w, h)
+    mark(null)
   }
 
-  async function load(chosen) {
+  function mark(to) {
+    cut = to
+    frame.hidden = !cut
+    if (cut) ['left', 'top', 'width', 'height'].forEach((side, i) => (frame.style[side] = `${cut[i] * 100}%`))
+  }
+
+  // Dragging on the photo draws a box around the sign. A tap takes the box away.
+  function dragged(down) {
+    if (!sign) return
+    down.preventDefault()
+    cutter.setPointerCapture(down.pointerId)
+    const at = (e) => {
+      const r = canvas.getBoundingClientRect()
+      return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height].map((n) => Math.min(1, Math.max(0, n)))
+    }
+    const [x, y] = at(down)
+    const move = (e) => {
+      const [a, b] = at(e)
+      const box = [Math.min(x, a), Math.min(y, b), Math.abs(a - x), Math.abs(b - y)]
+      mark(box[2] > 0.03 && box[3] > 0.03 ? box : null)
+    }
+    mark(null)
+    cutter.addEventListener('pointermove', move)
+    cutter.addEventListener('lostpointercapture', () => cutter.removeEventListener('pointermove', move), { once: true })
+  }
+  cutter.addEventListener('pointerdown', dragged)
+
+  // The sign on its own, `width` pixels wide. Sarvam reads documents, and with white around it,
+  // like a printed page, more of the test signs came back right.
+  function signOnly(width, margin) {
+    const [x, y, w, h] = cut ?? [0, 0, 1, 1]
+    const height = Math.round((width * h * canvas.height) / (w * canvas.width))
+    const sheet = el('canvas', { width: width + 2 * margin, height: margin ? Math.max(2200, height + 2 * margin) : height })
+    const pen = sheet.getContext('2d')
+    pen.fillStyle = '#fff'
+    pen.fillRect(0, 0, sheet.width, sheet.height)
+    pen.drawImage(canvas, x * canvas.width, y * canvas.height, w * canvas.width, h * canvas.height, margin, margin, width, height)
+    return sheet
+  }
+  const noSigns = () => !SIGNS.includes(lang) && `We read signs in Telugu, Tamil, Hindi and Punjabi for now. In our tests, too many ${LANGS[lang].name} signs came back wrong.`
+
+  async function load(chosen, ofSign) {
     try {
       picture = await createImageBitmap(chosen)
     } catch {
       return say('This browser can’t open that photo. Try a JPEG or a PNG.')
     }
     turns = 0
+    sign = ofSign
+    cutter.classList.toggle('sign', sign)
     draw()
     say()
-    work.replaceChildren(canvas, el('div', { class: 'actions' },
-      button('Read this page', () => read(async () => {
-        const photo = await new Promise((done) => canvas.toBlob(done, 'image/jpeg', 0.85))
-        return readFile(`photos?lang=${lang}`, 'image/jpeg', photo)
-      }, { from: 'photo', name: 'My page' })),
+    work.replaceChildren(sign ? el('p', {}, 'Drag a box around the sign, as close as you can. It reads best with nothing else in the box.') : '', cutter, el('div', { class: 'actions' },
+      button(sign ? 'Read this sign' : 'Read this page', () => {
+        if (sign && noSigns()) return say(noSigns())
+        read(async () => {
+          const photo = await new Promise((done) => (sign ? signOnly(1400, 150) : canvas).toBlob(done, 'image/jpeg', 0.85))
+          return readFile(`photos?lang=${lang}`, 'image/jpeg', photo)
+        }, sign ? { from: 'photo of a sign', name: 'A sign I saw', photo: signOnly(900, 0).toDataURL('image/jpeg', 0.8) } : { from: 'photo', name: 'My page' })
+      }),
       button('Turn the photo', () => {
         turns++
         draw()
@@ -160,13 +216,19 @@ export function addPage(root, state, { add, go }) {
   async function read(send, about) {
     const buttons = [...work.querySelectorAll('button'), ...langs.node.querySelectorAll('button')]
     buttons.forEach((b) => (b.disabled = true))
-    say(about.from === 'PDF' ? 'Reading your pages. This can take a few minutes.' : 'Reading your page. This can take a minute.')
+    say(about.from === 'PDF' ? 'Reading your pages. This can take a few minutes.' : `Reading your ${about.photo ? 'sign' : 'page'}. This can take a minute.`)
     try {
       const result = await send()
       if (!work.isConnected) return
       const found = scriptOf(result.text, lang)
+      if (about.photo) {
+        const words = found && signText(result.text, found)
+        if (!words) throw new Error(`We couldn’t find any ${LANGS[lang].name} there. Draw the box closer around the sign, or try a sharper photo.`)
+        result.text = words
+      }
       if (!found) throw new Error(`We couldn’t find any ${LANGS[lang].name} there. Try ${about.from === 'PDF' ? 'other pages' : 'a sharper photo'}.`)
       if (found !== lang) langs.press((lang = found))
+      if (about.photo && noSigns()) throw new Error(noSigns())
       check(result, about)
     } catch (error) {
       say(error.message)
@@ -178,14 +240,19 @@ export function addPage(root, state, { add, go }) {
   // Nobody else will proofread it, so the reader can fix the text before it goes on the shelf.
   function check({ text, partial, first, last, of }, about) {
     const short = lang.slice(0, 2)
-    const box = el('textarea', { id: 'own-text', lang: short, rows: 12, spellcheck: 'false' }, unwrap(text))
+    const box = el('textarea', { id: 'own-text', lang: short, rows: about.photo ? 4 : 12, spellcheck: 'false' }, about.photo ? text : unwrap(text))
     const name = el('input', { id: 'own-name', type: 'text', maxlength: 60, value: about.name })
     langs.node.hidden = true
     say()
     const part = of > 1 ? ` from page${last > first ? 's' : ''} ${first}${last > first ? ` to ${last}` : ''} of ${of}` : ''
-    const note = el('p', { tabindex: '-1' }, `Here’s what we read${part}. ${partial ? 'Some pages couldn’t be read, so they’re missing. ' : ''}Fix anything that looks wrong, and take out what isn’t part of the story.`)
-    work.replaceChildren(note,
-      el('label', { for: 'own-text' }, part ? 'The pages' : 'The page'), box,
+    const note = el('p', { tabindex: '-1' }, `Here’s what we read${part}. ${partial ? 'Some pages couldn’t be read, so they’re missing. ' : ''}${about.photo ? 'If a word sounds wrong, the photo may have been misread. Take out any line you don’t need.' : 'Fix anything that looks wrong, and take out what isn’t part of the story.'}`)
+    // Someone who can't read the script can still tell from the sound that a word is wrong.
+    const sounds = about.photo ? el('p', { class: 'story' }) : null
+    const spell = () => sounds?.replaceChildren(...mixed(box.value, lang, new Set()).nodes)
+    box.addEventListener('input', spell)
+    spell()
+    work.replaceChildren(...[note, about.photo ? el('img', { src: about.photo, alt: 'Your photo of the sign' }) : null, sounds].filter(Boolean),
+      el('label', { for: 'own-text' }, about.photo ? 'The sign' : part ? 'The pages' : 'The page'), box,
       el('label', { for: 'own-name' }, 'What should we call it?'), name,
       el('div', { class: 'actions' }, button('Start reading', async () => {
         const words = tokens(box.value, lang).filter((t) => t.isWord)
@@ -195,7 +262,7 @@ export function addPage(root, state, { add, go }) {
           title: words.slice(0, 3).map((t) => t.text).join(' '),
           english: name.value.trim() || 'My page',
           blurb: `From your ${about.from}. It’s saved only in this browser.`,
-          pages: paginate(box.value, lang).map((t) => ({ text: t })),
+          pages: paginate(box.value, lang).map((t, i) => (about.photo && !i ? { text: t, photo: about.photo } : { text: t })),
         }
         await keep(book)
         add(book)
@@ -208,8 +275,8 @@ export function addPage(root, state, { add, go }) {
   work.append(el('div', { class: 'actions' }, ...choices()))
   root.replaceChildren(el('div', { class: 'guide' }, el('section', { class: 'band' },
     el('div', { class: 'intro' },
-      el('h1', {}, 'Read a page of your own'),
-      el('p', {}, 'Take a photo of a page from any book, magazine or letter, or add a PDF. It opens like the stories here: English letters first, then the ones you know in the real script.'),
+      el('h1', {}, 'Read a page or a sign of your own'),
+      el('p', {}, 'Take a photo of a page from any book, magazine or letter, or of a sign on the street, or add a PDF. It opens like the stories here: English letters first, then the ones you know in the real script.'),
       el('p', { class: 'note' }, 'Your photo or PDF goes to Sarvam to be read, and so does the text, for its meanings and its sound. We don’t keep any of it, but Sarvam keeps photos and PDFs, and the text in them, for 45 days by default, so don’t send anything private. What you read is saved only in this browser.')),
-    el('div', {}, langs.node, photos, pdfs, work, status))))
+    el('div', {}, langs.node, photos, pdfs, signs, work, status))))
 }

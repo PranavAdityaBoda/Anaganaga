@@ -216,6 +216,8 @@ This stays under the 30-second limit of the simple Saaras endpoint, so there are
 
 Built on 26 December: one photo at a time, or up to ten pages of a PDF from a page the reader chooses, steps 2 to 5. A page or a word can be heard. A page is read in parts of about 20 seconds, because Saaras only times the words of clips up to 30 seconds, and the browser saves the result. If Saaras fails, the time is shared out by the length of each word. Text files are not built yet. One address can send 10 photos and 3 PDFs a day. A PDF can be up to 20 MB, and one locked with a password is refused.
 
+A photo of a sign was added on 27 December. Document AI reads documents, so on a whole street photo it often described the scene or returned nothing. The reader drags a box around the sign, and the browser puts that part on a white page before sending it. Plain code then drops descriptions of the photo, long numbers and English words. The cut-out photo is kept with the page in the browser.
+
 1. The reader picks a language and uploads a PDF, a page photo or a text file.
 2. Sarvam Document AI turns PDFs and photos into text. Text files skip this step.
 3. The reader sees the text, can correct it, and saves it to the shelf. It is split into pages of about 60 words like any other book.

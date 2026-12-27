@@ -67,7 +67,7 @@ function route() {
   }
   if (id === 'add') {
     scrollTo(0, 0)
-    document.title = 'Read a page of your own | Anaganaga'
+    document.title = 'Read a page or a sign of your own | Anaganaga'
     addPage(root, state, { add: (book) => books.push(book), go })
     updateHeader()
     return root.focus({ preventScroll: true })
