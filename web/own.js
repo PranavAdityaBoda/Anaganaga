@@ -70,7 +70,8 @@ export function prepare(book, index) {
     busy.set(key, ask('pages', {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: page.text, lang: book.lang, sign: Boolean(page.photo) }),
     }).then(async ({ translation, meanings, question, checked }) => {
-      Object.assign(page, { translation, meanings, question, checked })
+      const ours = SAMPLES[page.sample]
+      Object.assign(page, { translation: ours?.translation ?? translation, meanings: { ...meanings, ...ours?.meanings }, question, checked })
       if (book.id in await shelf()) await keep(book) // unless it was removed meanwhile
     }).finally(() => busy.delete(key)))
   }

@@ -81,3 +81,8 @@ def test_a_fully_corrected_page_does_not_ask_the_model(monkeypatch):
     fix = {"translation": "Mother.", "meanings": {"అమ్మ": "mother"}, "question": None}
     book = build_book.build("కథ\n\n[1]\nఅమ్మ", "te-x", "te-IN", {"1": fix})
     assert book["pages"][0] == {"text": "అమ్మ", **fix}
+
+
+def test_a_meaning_is_kept_when_the_model_drops_an_invisible_joiner():
+    page = build_book.clean({"meanings": {"ఎక్స్ప్రెస్": "express train"}}, "గౌతమి ఎక్స్\u200cప్రెస్")
+    assert page["meanings"] == {"ఎక్స్\u200cప్రెస్": "express train"}

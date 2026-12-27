@@ -54,7 +54,8 @@ def prompt_for(page: str, name: str, sign: bool = False) -> str:
 
 
 def clean(reply: dict, page: str) -> dict:
-    words = set(WORD.findall(page))
+    # The model can leave out invisible joiners, so words are matched without them.
+    words = {w: re.sub(r"[\u200c\u200d]", "", w) for w in WORD.findall(page)}
     question, meanings = reply.get("question"), reply.get("meanings")
     question = question if isinstance(question, dict) else {}
     meanings = meanings if isinstance(meanings, dict) else {}
@@ -66,7 +67,12 @@ def clean(reply: dict, page: str) -> dict:
     return {
         "text": page,
         "translation": reply.get("translation"),
-        "meanings": {w: m for w, m in meanings.items() if w in words},
+        "meanings": {
+            w: m
+            for said, m in meanings.items()
+            for w, bare in words.items()
+            if bare == re.sub(r"[\u200c\u200d]", "", said)
+        },
         "question": question if ok else None,
     }
 

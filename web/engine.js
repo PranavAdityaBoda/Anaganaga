@@ -169,15 +169,17 @@ export function scriptOf(text, chosen) {
 
 // The words on a sign. Sarvam sometimes describes the photo as well, in English or in the
 // language of the sign. Those lines aren't on the board, so they go: they start in a known way, or
-// have more than six English words in small letters, which a sign rarely has. So do
+// have more than six English words in small letters, which a sign rarely has, or quote what it
+// “says”. So do
 // train numbers, phone numbers and words in English letters, which nobody needs help with.
 // ponytail: matches the openings seen in 35 test photos; the reader can delete others by hand.
 const DESCRIBES = /^((this|the|an?) (image|photo|picture|sign|close-up)\b|ఈ చిత్ర|చిత్రంలో|இந்தப்? பட|படத்தில்|इस चित्र|यह चित्र|इस तस्वीर|यह तस्वीर|ਇਹ ਤਸਵੀਰ|ਇਸ ਤਸਵੀਰ)/i
-export const describes = (line) => DESCRIBES.test(line) || (line.match(/\b[a-z]{2,}/g) ?? []).length > 6
+export const describes = (line) => DESCRIBES.test(line) || /\b(says?|reads?)\b[:,]?\s*["“'‘]/i.test(line) || (line.match(/\b[a-z]{2,}/g) ?? []).length > 6
 export function signText(text, lang) {
   const lines = text.split('\n').map((l) => l.trim()).filter((l) => !describes(l))
   const plain = lines.map((l) => l.replace(/\S*[a-z]\S*|\S*\d{4}\S*/gi, '').replace(/ {2,}/g, ' ').trim())
   return [...new Set(plain)].filter((l) => tokens(l, lang).some((t) => t.isWord)).join('\n')
+    .replaceAll('ఎక్స్ప్రెస్', `ఎక్స్${ZWNJ}ప్రెస్`) // “express”: boards keep the two halves side by side
 }
 
 // A printed page breaks its lines wherever they fill up. Join those again, keep the short lines

@@ -328,6 +328,11 @@ test('a sign keeps its own words and drops what Sarvam says about the photo', ()
   eq(signText('MEDICAL मेडिकल\nHotel', 'hi-IN'), 'मेडिकल')
   eq(signText('The photo shows "सहारनपुर जं."', 'hi-IN'), '')
   eq(signText('Yellow railway board with black letters that say "सहारनपुर" near a platform', 'hi-IN'), '')
+  eq(signText('A yellow board that says "విజయవాడ"', 'te-IN'), '')
+  eq(signText('Board reads: “విజయవాడ”', 'te-IN'), '')
+  // Boards keep these letters side by side, and Sarvam's reply stacks them
+  eq(signText('గౌతమి ఎక్స్ప్రెస్', 'te-IN'), 'గౌతమి ఎక్స్\u200Cప్రెస్')
+  eq(signText('గౌతమి ఎక్స్\u200Cప్రెస్', 'te-IN'), 'గౌతమి ఎక్స్\u200Cప్రెస్')
 })
 
 test('addak with nothing after it to double', () => {

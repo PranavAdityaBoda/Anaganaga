@@ -149,6 +149,7 @@ LANGS['pa-IN'] = {
     ...hint('ਙਞ', 'nasal; rare on its own'),
     ...hint('ਘਝਢਧਭ', 'said with a change of pitch, and often without the “h”'),
     ੜ: 'a quick flap of the tongue, as in ਸੜਕ', 'ਲ\u0a3c': 'retroflex: tongue curled back',
+    'ਸ\u0a3c': 'but ਸ਼ਹਿਰ is said “shehar”', ਐ: 'but “e” in ਏਟੀਐਮ',
   },
 }
 

@@ -6,11 +6,16 @@ const BY_SA_3 = ['CC BY-SA 3.0', 'https://creativecommons.org/licenses/by-sa/3.0
 const CC0 = ['CC0', 'https://creativecommons.org/publicdomain/zero/1.0/']
 
 // To try on the page where readers add their own. `box` is around the sign: left, top, width and height, from 0 to 1.
+// Any `meanings` or `translation` here are ours, and are shown in place of Sarvam’s.
 export const SAMPLES = {
-  'te-IN': { file: 'te-try.jpg', box: [0.07, 0.43, 0.9, 0.26], by: 'Adityamadhav83', licence: BY_SA_3, page: 'Goutami_Express_Sign_board_in_Telugu_01.jpg' },
+  'te-IN': { file: 'te-try.jpg', box: [0.07, 0.43, 0.9, 0.26], by: 'Adityamadhav83', licence: BY_SA_3, page: 'Goutami_Express_Sign_board_in_Telugu_01.jpg',
+    meanings: { గౌతమి: 'Gautami, a name for the Godavari river' } },
   'ta-IN': { file: 'ta-try.jpg', box: [0.07, 0, 0.86, 0.7], by: 'த*உழவன்', licence: BY_SA_3, page: 'Police_station(NAME_BOARD)TAMILNADU39INDIA.jpg' },
   'hi-IN': { file: 'hi-try.jpg', box: [0.15, 0.17, 0.66, 0.56], by: 'Pareekabhijay', licence: ['CC BY 4.0', 'https://creativecommons.org/licenses/by/4.0'], page: '12205_Nanda_Devi_AC_express_-_Train_board.jpg' },
-  'pa-IN': { file: 'pa-try.jpg', box: [0.34, 0.14, 0.62, 0.72], by: 'D.aspis9394', licence: BY_SA_3, page: 'Aloona_Tola_Sign_board_near_house_of_D.Aspis.JPG' },
+  'pa-IN': { file: 'pa-try.jpg', box: [0.34, 0.14, 0.62, 0.72], by: 'D.aspis9394', licence: BY_SA_3, page: 'Aloona_Tola_Sign_board_near_house_of_D.Aspis.JPG',
+    // All names of places, which Sarvam has little to say about.
+    translation: 'Aloona Tola, Payal, Cheema',
+    meanings: { ਅਲੂਣਾ: 'part of “Aloona Tola”, the name of a place', ਤੋਲਾ: 'part of “Aloona Tola”, the name of a place', ਪਾਇਲ: 'Payal, the name of a place', ਚੀਮਾ: 'Cheema, the name of a place' } },
 }
 
 // The last sign in each language’s practice. Someone typed in the words, so nothing has to read the photo.
