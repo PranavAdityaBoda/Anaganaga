@@ -13,9 +13,9 @@ const PDF_MB = 10
 const PASTE_MOST = 50000 // characters, about 150 pages here
 const ENGLISH_MOST = 600
 const PAGE_MOST = 1500 // characters the server takes for one page
-// In these four, 20 of 25 real signs came back fully right. In Kannada it was 2 of 5, in Marathi 3 of 5,
-// and about half of 8 more in each on 28 December.
-const SIGNS = ['te-IN', 'ta-IN', 'hi-IN', 'pa-IN']
+// Languages where at least 4 of 5 real signs came back fully right. The others: Kannada 2 of 5, then about half of 8,
+// Marathi 3 of 5, then about half of 8, Malayalam and Odia 2 of 5.
+const SIGNS = ['te-IN', 'ta-IN', 'hi-IN', 'pa-IN', 'gu-IN', 'bn-IN']
 
 const busy = new Map() // requests on their way, so that none is sent twice
 const shelf = async () => (await get('own')) ?? {}
@@ -179,7 +179,7 @@ export function addPage(root, state, { add, go }) {
     pen.drawImage(canvas, x * canvas.width, y * canvas.height, w * canvas.width, h * canvas.height, margin, margin, width, height)
     return sheet
   }
-  const noSigns = () => !SIGNS.includes(lang) && `We read signs in Telugu, Tamil, Hindi and Punjabi for now. ${['ml-IN', 'gu-IN', 'or-IN', 'bn-IN'].includes(lang) ? `We haven’t tested ${LANGS[lang].name} signs yet.` : `In our tests, too many ${LANGS[lang].name} signs came back wrong.`} Photos of printed pages work in every language.`
+  const noSigns = () => !SIGNS.includes(lang) && `We read signs in Telugu, Tamil, Hindi, Punjabi, Gujarati and Bengali for now. In our tests, too many ${LANGS[lang].name} signs came back wrong. Photos of printed pages work in every language.`
 
   // For someone with no sign nearby. It is read by Sarvam like any other photo.
   async function trySample(to) {
@@ -350,7 +350,7 @@ export function addPage(root, state, { add, go }) {
   }
 
   work.append(el('div', { class: 'actions' }, ...choices()),
-    el('p', { class: 'note' }, 'Signs work in Telugu, Tamil, Hindi and Punjabi for now. No sign nearby? Try one of these.'),
+    el('p', { class: 'note' }, 'Signs work in Telugu, Tamil, Hindi, Punjabi, Gujarati and Bengali for now. No sign nearby? Try one of these.'),
     el('div', { class: 'samples' }, ...Object.entries(SAMPLES).map(([of, { file }]) => el('button', { type: 'button', onclick: () => trySample(of) },
       el('img', { src: `signs/${file}`, alt: '' }), `${LANGS[of].name} sign`))))
   root.replaceChildren(el('div', { class: 'guide' }, el('section', { class: 'band' },

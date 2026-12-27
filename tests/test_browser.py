@@ -549,9 +549,10 @@ def test_a_language_without_sign_photos_says_so_before_a_photo_is_chosen(page):
     page.get_by_role("button", name="Choose a photo of a sign").click()
     page.get_by_text("too many Kannada signs came back wrong").wait_for()
     assert chosen == []
-    page.get_by_role("button", name="Telugu", exact=True).click()
-    with page.expect_file_chooser():
-        page.get_by_role("button", name="Choose a photo of a sign").click()
+    for language in ("Telugu", "Gujarati", "Bengali"):
+        page.get_by_role("button", name=language, exact=True).click()
+        with page.expect_file_chooser():
+            page.get_by_role("button", name="Choose a photo of a sign").click()
     assert page.errors == []
 
 
