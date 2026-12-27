@@ -1,0 +1,169 @@
+{
+  "blurb": "One fish won't dry, and everyone has someone else to blame. A folk tale many Telugu speakers heard as children.",
+  "level": "Easy",
+  "scenes": [
+    {
+      "kind": "bus",
+      "ask": "Where is this bus going?",
+      "text": "కడప",
+      "meaning": "Kadapa, a city in Andhra Pradesh"
+    },
+    {
+      "kind": "stall",
+      "ask": "What does this stall sell?",
+      "text": "పకోడీ",
+      "meaning": "Pakodi, crisp fritters fried in gram flour batter"
+    },
+    {
+      "kind": "billboard",
+      "ask": "What is this film called?",
+      "text": "పడవ",
+      "meaning": "\"Boat\""
+    }
+  ],
+  "1": {
+    "translation": "Once upon a time there was a king. The king had seven sons. They went hunting and brought back seven fish.",
+    "meanings": {
+      "అనగనగా": "once upon a time",
+      "ఒక": "a, one",
+      "రాజు": "king",
+      "ఆ": "that",
+      "రాజుకు": "to the king",
+      "ఏడుగురు": "seven (people)",
+      "కొడుకులు": "sons",
+      "వాళ్లు": "they",
+      "వేటకు": "to hunt",
+      "వెళ్లి": "having gone",
+      "ఏడు": "seven",
+      "చేపలు": "fish (more than one)",
+      "తెచ్చారు": "brought"
+    },
+    "question": {
+      "q": "How many sons did the king have?",
+      "options": [
+        "Three",
+        "Seven",
+        "Ten"
+      ],
+      "answer": 1,
+      "evidence": "ఆ రాజుకు ఏడుగురు కొడుకులు."
+    }
+  },
+  "2": {
+    "translation": "They put the fish out to dry. One fish didn't dry. \"Fish, fish, why didn't you dry?\" \"The haystack got in the way.\"",
+    "meanings": {
+      "చేపలను": "the fish (as in drying them)",
+      "ఎండబెట్టారు": "put out to dry in the sun",
+      "ఒక": "one",
+      "చేప": "fish",
+      "ఎండలేదు": "didn't dry",
+      "చేపా": "fish! (calling it)",
+      "ఎందుకు": "why",
+      "గడ్డిమేటు": "haystack",
+      "అడ్డం": "in the way",
+      "వచ్చింది": "came"
+    },
+    "question": {
+      "q": "Why didn't the fish dry?",
+      "options": [
+        "It rained",
+        "A cat took it",
+        "A haystack was in the way"
+      ],
+      "answer": 2,
+      "evidence": "గడ్డిమేటు అడ్డం వచ్చింది."
+    }
+  },
+  "3": {
+    "translation": "\"Haystack, why did you get in the way?\" \"The cow didn't eat me.\" \"Cow, why didn't you graze?\" \"The herder didn't take me to graze.\"",
+    "meanings": {
+      "గడ్డిమేటా": "haystack! (calling it)",
+      "ఎందుకు": "why",
+      "అడ్డం": "in the way",
+      "వచ్చావు": "you came",
+      "ఆవు": "cow",
+      "నన్ను": "me",
+      "మేయలేదు": "didn't graze",
+      "ఆవా": "cow! (calling it)",
+      "కాపరి": "herder",
+      "మేపలేదు": "didn't take to graze"
+    },
+    "question": {
+      "q": "Whom does the cow blame?",
+      "options": [
+        "The herder",
+        "The king",
+        "The fish"
+      ],
+      "answer": 0,
+      "evidence": "కాపరి నన్ను మేపలేదు."
+    }
+  },
+  "4": {
+    "translation": "\"Herder, why didn't you take the cow to graze?\" \"Grandmother didn't give me food.\" \"Grandmother, why didn't you give him food?\" \"The little boy cried.\"",
+    "meanings": {
+      "కాపరీ": "herder! (calling)",
+      "ఎందుకు": "why",
+      "మేపలేదు": "didn't take to graze",
+      "అవ్వ": "grandmother, old woman",
+      "అన్నం": "cooked rice, food",
+      "పెట్టలేదు": "didn't serve",
+      "అవ్వా": "grandmother! (calling)",
+      "పిల్లవాడు": "little boy",
+      "ఏడ్చాడు": "cried"
+    },
+    "question": {
+      "q": "What did the herder not get?",
+      "options": [
+        "Money",
+        "Food",
+        "A stick"
+      ],
+      "answer": 1,
+      "evidence": "అవ్వ అన్నం పెట్టలేదు."
+    }
+  },
+  "5": {
+    "translation": "\"Little boy, why did you cry?\" \"An ant bit me.\" \"Ant, why did you bite him?\"",
+    "meanings": {
+      "పిల్లవాడా": "little boy! (calling)",
+      "ఎందుకు": "why",
+      "ఏడ్చావు": "you cried",
+      "చీమ": "ant",
+      "కుట్టింది": "bit, stung",
+      "చీమా": "ant! (calling it)",
+      "కుట్టావు": "you bit"
+    },
+    "question": {
+      "q": "Why did the little boy cry?",
+      "options": [
+        "An ant bit him",
+        "He was hungry",
+        "He lost his fish"
+      ],
+      "answer": 0,
+      "evidence": "చీమ కుట్టింది."
+    }
+  },
+  "6": {
+    "translation": "\"If someone puts a finger in my golden anthill, won't I bite?\"",
+    "meanings": {
+      "నా": "my",
+      "బంగారు": "golden",
+      "పుట్టలో": "in the anthill",
+      "వేలు": "finger",
+      "పెడితే": "if someone puts",
+      "కుట్టనా": "won't I bite?"
+    },
+    "question": {
+      "q": "What made the ant bite?",
+      "options": [
+        "Someone took its food",
+        "Someone stepped on it",
+        "A finger in its anthill"
+      ],
+      "answer": 2,
+      "evidence": "నా బంగారు పుట్టలో వేలు పెడితే కుట్టనా?"
+    }
+  }
+}

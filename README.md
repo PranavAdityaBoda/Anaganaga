@@ -22,7 +22,7 @@ maa amma rojoo naaku oka katha cheppedi
 
 ("My mother used to tell me a story every day.")
 
-The aim is to read real books. Start with a short story, then move on to selections from *Pedda Bala Siksha*, the classic Telugu primer, and Vemana's verses. [SOURCES.md](content/SOURCES.md) says where each text comes from.
+The aim is to read real books. In Telugu, start with a short story, then read the folk tale of the seven fishes and Vemana's verses. [SOURCES.md](content/SOURCES.md) says where each text comes from.
 
 Built for the Read More Books track of the [Sarvam Year-End Hackathon](https://www.sarvam.ai/year-end-hackathon), December 2026.
 
@@ -38,7 +38,7 @@ Built for the Read More Books track of the [Sarvam Year-End Hackathon](https://w
 ## What works now
 
 - **Eighteen books in six languages,** three in each. Every language starts with a short story written for this app. Then:
-  - Telugu: selections from *Pedda Bala Siksha* (1901) and eight of Vemana's verses
+  - Telugu: *ఏడు చేపల కథ*, the folk tale of the seven fishes, and eight of Vemana's verses
   - Kannada (beta): *ಅನ್ನದೇವರ ರೈಲು ಪ್ರಯಾಣ* by Niranjana and three of Sarvajna's verses
   - Tamil (beta): *காக்காய்ப் பார்லிமெண்ட்* and *புதிய கோணங்கி* by Subramania Bharati
   - Hindi: *ठाकुर का कुआँ* by Premchand and *एक टोकरी भर मिट्टी* by Madhavrao Sapre

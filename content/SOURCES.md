@@ -3,7 +3,7 @@
 | Text | Source | Rights | Checked by a reader |
 |---|---|---|---|
 | Sample story, Telugu | Written for this app | Ours | Yes |
-| *Pedda Bala Siksha* selections | "పెద్దబాలశిక్ష 1", 1901, రంగస్వామి మొదలారి, [Internet Archive](https://archive.org/details/in.ernet.dli.2015.372995), retyped | Published in 1901. The scan states no rights, and we did not find the editor's date of death | Yes |
+| *ఏడు చేపల కథ*, the seven fishes | A traditional Telugu folk tale, told in our own words | The tale is traditional and the wording is ours | Yes |
 | Vemana's verses | Telugu Wikisource, modern spelling | The verses are centuries old | Yes |
 | Sample story, Kannada | Adapted from our Telugu story | Ours | Not yet |
 | *ಅನ್ನದೇವರ ರೈಲು ಪ್ರಯಾಣ*, Niranjana | *ನಾಸ್ತಿಕ ಕೊಟ್ಟ ದೇವರು*, 1965, [Kannada Wikisource](https://kn.wikisource.org/wiki/ನಾಸ್ತಿಕ_ಕೊಟ್ಟ_ದೇವರು/ಅನ್ನದೇವರ_ರೈಲು_ಪ್ರಯಾಣ), revision 235076. Shortened by leaving out sentences, with scanning mistakes corrected. Our shortened text, its translation and its audio are under the same licence | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), released by Tejaswini Niranjana ([scan and permission](https://commons.wikimedia.org/wiki/File:ನಾಸ್ತಿಕ_ಕೊಟ್ಟ_ದೇವರು.pdf)). Our shortened text, translation, word meanings, questions and audio of this story are under the same licence | Not yet |

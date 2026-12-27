@@ -60,7 +60,7 @@ The bookshelf is the home screen.
 
 ```
  Continue reading
-   Pedda Bala Siksha    page 4 of 6         [ Continue ]
+   The seven fishes     page 4 of 6         [ Continue ]
 
  Your shelf                       you can read
    Sample story         finished
@@ -82,7 +82,7 @@ Books for the first version:
 |---|---|---|
 | Sample story in each language | about 5 short pages | Written for the app, checked by a reader of that language |
 | Uploaded books | up to 10 pages at a time | The reader's own |
-| Selections from *Pedda Bala Siksha* (1901 edition) | 6 pages, from two-letter words to short sayings | Internet Archive scan, retyped and checked |
+| *ఏడు చేపల కథ*, the seven fishes | 6 short pages | A traditional folk tale, told in our own words and checked |
 | Vemana verses | 8 verses, one per page | Telugu Wikisource |
 | *एक टोकरी भर मिट्टी*, Madhavrao Sapre, 1901 (Hindi) | 15 pages, complete | Hindi Wikisource |
 | *ठाकुर का कुआँ*, Premchand, 1932 (Hindi) | 13 pages, shortened | Hindi Wikisource |
@@ -95,9 +95,9 @@ Books for the first version:
 | *ਸ਼ਹਿਰ ਗਿਆ ਕਾਂ*, Iqbal Singh Hamjapur, 2013 (Punjabi, beta) | 11 pages, shortened | Punjabi Wikisource, CC BY-SA 4.0 |
 | *ਆਲਸੀ ਮਾਣੋ ਬਿੱਲੀ*, Iqbal Singh Hamjapur, 2013 (Punjabi, beta) | 10 pages, shortened | Punjabi Wikisource, CC BY-SA 4.0 |
 
-The order matters. The sample story shows a new visitor how the letters change. *Pedda Bala Siksha* is the primer generations of Telugu children learned from, and it already moves from short words to sayings. Many Telugu speakers know Vemana's verses by ear, so reading them comes as recognition. Sarvajna's vachanas do the same for Kannada. On 26 December the owner asked for modern prose instead of more old verse, so Hindi has two short stories in place of Rahim's couplets, and Kannada has a satire. A shortened story leaves out sentences but does not rewrite them, and the shelf says so. [SOURCES.md](../../../content/SOURCES.md) lists every text.
+The order matters. The sample story shows a new visitor how the letters change. *ఏడు చేపల కథ* is a folk tale many Telugu speakers heard as children, and its words keep coming back, which helps with new letters. On 27 December it replaced selections from *Pedda Bala Siksha*, a 1901 primer, because half of those pages were word lists with no story. Many Telugu speakers know Vemana's verses by ear, so reading them comes as recognition. Sarvajna's vachanas do the same for Kannada. On 26 December the owner asked for modern prose instead of more old verse, so Hindi has two short stories in place of Rahim's couplets, and Kannada has a satire. A shortened story leaves out sentences but does not rewrite them, and the shelf says so. [SOURCES.md](../../../content/SOURCES.md) lists every text.
 
-Only the 1901 text is used, because modern editions may be under copyright. The scan is listed as out of copyright, but the editor's date of death was not found. Vemana's verses are centuries old. Confirm the reuse terms of both sources before publishing.
+Vemana's verses are centuries old.
 
 *Diddubatu* was considered and left for later. Its formal 1910 Telugu and heavy dialect are hard for a new reader, and its subject is a poor fit for a family app.
 
@@ -363,8 +363,7 @@ The [build plan](../plans/2026-12-24-anaganaga-plan.md) has the dates, checks an
 
 - **Demand is not well proven.** We found individual posts and one informal survey, and no reliable percentage. The demo should rely on a real learner.
 - **English-letter spelling varies between people.** We use one simple table, and the learner session will show which spellings confuse people.
-- **Older Telugu is harder.** The 1901 primer has some old words and spellings. The selection keeps familiar words, and tap-for-meaning covers the rest.
-- **Word pages can feel like a drill.** Only three pages are word lists, and the sayings and verses follow.
+- **Older Telugu is harder.** Vemana's verses have some old words, and tap-for-meaning covers them.
 - **The scope is large for one person.** Telugu has to work from start to finish by 26 Dec before other languages are added.
 - **Other reading apps accept page photos.** This one is for people who cannot read the script yet, and the demo should show that first.
 - **Five days cannot prove a reading habit.** We can show pages read and recall in one learner session, and should claim no more.

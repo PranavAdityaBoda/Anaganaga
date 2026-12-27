@@ -209,7 +209,7 @@ test('forgotten letters come back on any page that uses them', () => {
 })
 
 test('every sign uses only letters its story taught, in words the story never used', () => {
-  for (const [id, signs] of [['te-sample', 4], ['hi-sample', 4], ['kn-sample', 4], ['mr-sample', 4], ['hi-tokri', 3], ['hi-kuan', 3], ['kn-railu', 3], ['pa-sample', 4], ['ta-sample', 4], ['pa-kaan', 3], ['ta-kakkai', 3], ['ta-konangi', 3], ['mr-suruvat', 3], ['mr-isap', 3], ['pa-billi', 3]]) {
+  for (const [id, signs] of [['te-sample', 4], ['hi-sample', 4], ['kn-sample', 4], ['mr-sample', 4], ['hi-tokri', 3], ['hi-kuan', 3], ['kn-railu', 3], ['pa-sample', 4], ['ta-sample', 4], ['pa-kaan', 3], ['ta-kakkai', 3], ['ta-konangi', 3], ['mr-suruvat', 3], ['mr-isap', 3], ['pa-billi', 3], ['te-chepalu', 3]]) {
     const book = JSON.parse(readFileSync(new URL(`../web/books/${id}/book.json`, import.meta.url), 'utf8'))
     const known = new Set()
     for (const p of book.pages) for (const s of nextSigns(p.text, known, book.lang)) known.add(s)

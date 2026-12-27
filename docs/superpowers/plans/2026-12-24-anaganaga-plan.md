@@ -496,6 +496,8 @@ eq(streak(['2026-12-26', '2026-12-27'], '2026-12-26').current, 2)               
 
 ### Task 13: *Pedda Bala Siksha*, then Vemana
 
+**Changed on 27 Dec:** the folk tale *ఏడు చేపల కథ* (`te-chepalu`) replaced *Pedda Bala Siksha*, because half of the primer's pages were word lists. *Grandmother's letter* now ends with her storybook.
+
 **Files:** Create `content/te/pedda-bala-siksha.txt`, `content/te/vemana.txt`, `content/SOURCES.md`, `web/books/te-pedda-bala-siksha/`, `web/books/te-vemana/`.
 
 - [x] *Pedda Bala Siksha* (1901 edition, Madras): choose 6 pages. Pages 1 to 3 have about 12 familiar words each, going from two to four letters. Pages 4 to 6 have about 6 short sayings each, from the section that starts on printed page 24. Leave out letter tables, and words or sayings that are obscure or unsuitable.

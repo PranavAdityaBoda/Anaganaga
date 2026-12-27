@@ -1,0 +1,329 @@
+{
+ "id": "te-chepalu",
+ "title": "ఏడు చేపల కథ",
+ "lang": "te-IN",
+ "kind": "builtin",
+ "pages": [
+  {
+   "text": "అనగనగా ఒక రాజు. ఆ రాజుకు ఏడుగురు కొడుకులు. వాళ్లు వేటకు వెళ్లి ఏడు చేపలు తెచ్చారు.",
+   "translation": "Once upon a time there was a king. The king had seven sons. They went hunting and brought back seven fish.",
+   "meanings": {
+    "అనగనగా": "once upon a time",
+    "ఒక": "a, one",
+    "రాజు": "king",
+    "ఆ": "that",
+    "రాజుకు": "to the king",
+    "ఏడుగురు": "seven (people)",
+    "కొడుకులు": "sons",
+    "వాళ్లు": "they",
+    "వేటకు": "to hunt",
+    "వెళ్లి": "having gone",
+    "ఏడు": "seven",
+    "చేపలు": "fish (more than one)",
+    "తెచ్చారు": "brought"
+   },
+   "question": {
+    "q": "How many sons did the king have?",
+    "options": [
+     "Three",
+     "Seven",
+     "Ten"
+    ],
+    "answer": 1,
+    "evidence": "ఆ రాజుకు ఏడుగురు కొడుకులు."
+   },
+   "read": {
+    "clip": "4d8c467fe3a79847.mp3",
+    "starts": [
+     0.08,
+     0.76,
+     0.97,
+     1.65,
+     1.77,
+     2.38,
+     3.09,
+     3.76,
+     4.11,
+     4.51,
+     5.03,
+     5.49,
+     5.89
+    ]
+   }
+  },
+  {
+   "text": "చేపలను ఎండబెట్టారు. ఒక చేప ఎండలేదు.\n“చేపా, చేపా, ఎందుకు ఎండలేదు?”\n“గడ్డిమేటు అడ్డం వచ్చింది.”",
+   "translation": "They put the fish out to dry. One fish didn’t dry. “Fish, fish, why didn’t you dry?” “The haystack got in the way.”",
+   "meanings": {
+    "చేపలను": "the fish (as in drying them)",
+    "ఎండబెట్టారు": "put out to dry in the sun",
+    "ఒక": "one",
+    "చేప": "fish",
+    "ఎండలేదు": "didn’t dry",
+    "చేపా": "fish! (calling it)",
+    "ఎందుకు": "why",
+    "గడ్డిమేటు": "haystack",
+    "అడ్డం": "in the way",
+    "వచ్చింది": "came"
+   },
+   "question": {
+    "q": "Why didn’t the fish dry?",
+    "options": [
+     "It rained",
+     "A cat took it",
+     "A haystack was in the way"
+    ],
+    "answer": 2,
+    "evidence": "గడ్డిమేటు అడ్డం వచ్చింది."
+   },
+   "read": {
+    "clip": "5a850a8b1fd87eba.mp3",
+    "starts": [
+     0.08,
+     0.7,
+     1.69,
+     1.92,
+     2.8,
+     3.93,
+     4.72,
+     5.52,
+     5.88,
+     7.04,
+     7.85,
+     8.15
+    ]
+   }
+  },
+  {
+   "text": "“గడ్డిమేటా, ఎందుకు అడ్డం వచ్చావు?”\n“ఆవు నన్ను మేయలేదు.”\n“ఆవా, ఎందుకు మేయలేదు?”\n“కాపరి నన్ను మేపలేదు.”",
+   "translation": "“Haystack, why did you get in the way?” “The cow didn’t eat me.” “Cow, why didn’t you graze?” “The herder didn’t take me to graze.”",
+   "meanings": {
+    "గడ్డిమేటా": "haystack! (calling it)",
+    "ఎందుకు": "why",
+    "అడ్డం": "in the way",
+    "వచ్చావు": "you came",
+    "ఆవు": "cow",
+    "నన్ను": "me",
+    "మేయలేదు": "didn’t graze",
+    "ఆవా": "cow! (calling it)",
+    "కాపరి": "herder",
+    "మేపలేదు": "didn’t take to graze"
+   },
+   "question": {
+    "q": "Whom does the cow blame?",
+    "options": [
+     "The herder",
+     "The king",
+     "The fish"
+    ],
+    "answer": 0,
+    "evidence": "కాపరి నన్ను మేపలేదు."
+   },
+   "read": {
+    "clip": "5126ed038442d403.mp3",
+    "starts": [
+     0.07,
+     0.94,
+     1.24,
+     1.51,
+     2.56,
+     2.9,
+     3.21,
+     4.32,
+     5.05,
+     5.41,
+     6.58,
+     7.0,
+     7.33
+    ]
+   }
+  },
+  {
+   "text": "“కాపరీ, ఎందుకు మేపలేదు?”\n“అవ్వ అన్నం పెట్టలేదు.”\n“అవ్వా, ఎందుకు పెట్టలేదు?”\n“పిల్లవాడు ఏడ్చాడు.”",
+   "translation": "“Herder, why didn’t you take the cow to graze?” “Grandmother didn’t give me food.” “Grandmother, why didn’t you give him food?” “The little boy cried.”",
+   "meanings": {
+    "కాపరీ": "herder! (calling)",
+    "ఎందుకు": "why",
+    "మేపలేదు": "didn’t take to graze",
+    "అవ్వ": "grandmother, old woman",
+    "అన్నం": "cooked rice, food",
+    "పెట్టలేదు": "didn’t serve",
+    "అవ్వా": "grandmother! (calling)",
+    "పిల్లవాడు": "little boy",
+    "ఏడ్చాడు": "cried"
+   },
+   "question": {
+    "q": "What did the herder not get?",
+    "options": [
+     "Money",
+     "Food",
+     "A stick"
+    ],
+    "answer": 1,
+    "evidence": "అవ్వ అన్నం పెట్టలేదు."
+   },
+   "read": {
+    "clip": "eac9605592367874.mp3",
+    "starts": [
+     0.1,
+     0.89,
+     1.29,
+     2.48,
+     2.9,
+     3.26,
+     4.4,
+     5.14,
+     5.51,
+     6.72,
+     7.19
+    ]
+   }
+  },
+  {
+   "text": "“పిల్లవాడా, ఎందుకు ఏడ్చావు?”\n“చీమ కుట్టింది.”\n“చీమా, ఎందుకు కుట్టావు?”",
+   "translation": "“Little boy, why did you cry?” “An ant bit me.” “Ant, why did you bite him?”",
+   "meanings": {
+    "పిల్లవాడా": "little boy! (calling)",
+    "ఎందుకు": "why",
+    "ఏడ్చావు": "you cried",
+    "చీమ": "ant",
+    "కుట్టింది": "bit, stung",
+    "చీమా": "ant! (calling it)",
+    "కుట్టావు": "you bit"
+   },
+   "question": {
+    "q": "Why did the little boy cry?",
+    "options": [
+     "An ant bit him",
+     "He was hungry",
+     "He lost his fish"
+    ],
+    "answer": 0,
+    "evidence": "చీమ కుట్టింది."
+   },
+   "read": {
+    "clip": "9f54f344d51f0f3a.mp3",
+    "starts": [
+     0.09,
+     1.02,
+     1.33,
+     2.4,
+     2.74,
+     3.68,
+     4.29,
+     4.69
+    ]
+   }
+  },
+  {
+   "text": "“నా బంగారు పుట్టలో వేలు పెడితే కుట్టనా?”",
+   "translation": "“If someone puts a finger in my golden anthill, won’t I bite?”",
+   "meanings": {
+    "నా": "my",
+    "బంగారు": "golden",
+    "పుట్టలో": "in the anthill",
+    "వేలు": "finger",
+    "పెడితే": "if someone puts",
+    "కుట్టనా": "won’t I bite?"
+   },
+   "question": {
+    "q": "What made the ant bite?",
+    "options": [
+     "Someone took its food",
+     "Someone stepped on it",
+     "A finger in its anthill"
+    ],
+    "answer": 2,
+    "evidence": "నా బంగారు పుట్టలో వేలు పెడితే కుట్టనా?"
+   },
+   "read": {
+    "clip": "9f6318d92d7d3241.mp3",
+    "starts": [
+     0.07,
+     0.32,
+     0.8,
+     1.29,
+     1.61,
+     2.1
+    ]
+   }
+  }
+ ],
+ "english": "The seven fishes",
+ "blurb": "One fish won’t dry, and everyone has someone else to blame. A folk tale many Telugu speakers heard as children.",
+ "scenes": [
+  {
+   "kind": "bus",
+   "ask": "Where is this bus going?",
+   "text": "కడప",
+   "meaning": "Kadapa, a city in Andhra Pradesh"
+  },
+  {
+   "kind": "stall",
+   "ask": "What does this stall sell?",
+   "text": "పకోడీ",
+   "meaning": "Pakodi, crisp fritters fried in gram flour batter"
+  },
+  {
+   "kind": "billboard",
+   "ask": "What is this film called?",
+   "text": "పడవ",
+   "meaning": "“Boat”"
+  }
+ ],
+ "level": "Easy",
+ "audio": {
+  "అనగనగా": "aa9145521136812c.mp3",
+  "ఒక": "56f8e8fbf9e6cf45.mp3",
+  "రాజు": "9cbcabf678cd5a48.mp3",
+  "ఆ": "3799e849c78c16d3.mp3",
+  "రాజుకు": "ecf07252353eb67f.mp3",
+  "ఏడుగురు": "e13126876bfa6b2f.mp3",
+  "కొడుకులు": "430b74ee9ccdf494.mp3",
+  "వాళ్లు": "3d21fd7c8bfbccb3.mp3",
+  "వేటకు": "438745dee0cbb390.mp3",
+  "వెళ్లి": "a17a7a5364b48b90.mp3",
+  "ఏడు": "7c7a59ab2eecb993.mp3",
+  "చేపలు": "974bf54b8ea99dcc.mp3",
+  "తెచ్చారు": "2f41c870e0d84d87.mp3",
+  "చేపలను": "70acb6b96ca7b53b.mp3",
+  "ఎండబెట్టారు": "2992d107c2c95b84.mp3",
+  "చేప": "f801d065845a62fb.mp3",
+  "ఎండలేదు": "5eacc06d5e2c1449.mp3",
+  "చేపా": "c6de1f65de070d18.mp3",
+  "ఎందుకు": "de7a361c455baf1b.mp3",
+  "గడ్డిమేటు": "8518a1720ad26796.mp3",
+  "అడ్డం": "63d38480279e75c7.mp3",
+  "వచ్చింది": "5c0565079193b10a.mp3",
+  "గడ్డిమేటా": "4deee2f4dd57b6a7.mp3",
+  "వచ్చావు": "4bef041c4812a0d2.mp3",
+  "ఆవు": "ae700096ef24a70e.mp3",
+  "నన్ను": "10127d01b4ceeee6.mp3",
+  "మేయలేదు": "4af58f1d7c7e3dfb.mp3",
+  "ఆవా": "8ee6fd2c5be60c4d.mp3",
+  "కాపరి": "a2608a8bb876e83c.mp3",
+  "మేపలేదు": "37ce2a028be47e2d.mp3",
+  "కాపరీ": "6f434214bf2eb42c.mp3",
+  "అవ్వ": "030f54ccddffe0a7.mp3",
+  "అన్నం": "7ed07abcc1d0e1e7.mp3",
+  "పెట్టలేదు": "8fa58516a78b37dc.mp3",
+  "అవ్వా": "ee1582becf8b71c8.mp3",
+  "పిల్లవాడు": "c2104091cda94eaf.mp3",
+  "ఏడ్చాడు": "adf8550e1b7895d2.mp3",
+  "పిల్లవాడా": "bdaaf581b50c0768.mp3",
+  "ఏడ్చావు": "774e503ddc6d40c3.mp3",
+  "చీమ": "de50eec05a2151ca.mp3",
+  "కుట్టింది": "8c2b37337dc48c0c.mp3",
+  "చీమా": "bab05358ac37306a.mp3",
+  "కుట్టావు": "4c8511d097e849cd.mp3",
+  "నా": "ce11aa6355b8a6e9.mp3",
+  "బంగారు": "cde40d6e36d79fd1.mp3",
+  "పుట్టలో": "5b34e03e74e0816c.mp3",
+  "వేలు": "a63713c930dec023.mp3",
+  "పెడితే": "81770b6f6b5a3fce.mp3",
+  "కుట్టనా": "54cedcec2cea48ab.mp3",
+  "కడప": "22db26b7f7e0360a.mp3",
+  "పకోడీ": "51e7893e4c685048.mp3",
+  "పడవ": "a02c1a2d3029320e.mp3"
+ }
+}
