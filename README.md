@@ -10,6 +10,8 @@ Watch the two-minute demo:
 https://github.com/user-attachments/assets/084630ea-4a43-44c2-859b-39fc0d719c1d
 
 
+Or see how a story works in [this 38-second clip](https://x.com/Sonic135792/status/2137087929759805928).
+
 Anaganaga helps you read it through stories. A book starts in English letters, and the real script replaces them a few letters at a time. You already know the words, so the letters are the only new part. It works in Telugu, Kannada, Tamil, Hindi, Marathi and Punjabi. The same method can work for other Indian scripts. In Telugu:
 
 ```
@@ -31,7 +33,7 @@ Built for the Read More Books track of the [Sarvam Year-End Hackathon](https://w
 1. Pick a language, open *Grandmother's letter* and read page 1. Press "Show my first letters" and watch them change.
 2. Tap any word to hear it, or press "Listen to this page".
 3. Finish the book, answer the questions about it, and read four street signs in letters you have just learned.
-4. Under Stories, press "Add a page" and take a photo of any printed page in one of the six languages, or add a PDF.
+4. Under Stories, press "Add a page or a sign" and take a photo of any printed page in one of the six languages, or add a PDF. To read a sign without going out, choose one of the sample photos there.
 
 ## What works now
 
@@ -164,6 +166,8 @@ uv run --with playwright pytest tests/test_browser.py
 Set `CHROMIUM` to the path of a Chromium program to use that one instead.
 
 `DAILY_CLIPS` in `.env` limits how many recordings all visitors can send in a day (400 by default). A recording costs Rs 0.25 at most. The counts are kept in memory, so they start again when the server restarts. One address can send 10 a minute and 80 a day. `DAILY_PHOTOS` (100) and `DAILY_PAGES` (500) do the same for photos and for preparing pages, and one address can send 10 photos a day. A photo costs Rs 0.50. `DAILY_PDFS` (10) does it for PDFs, and one address can send 3 a day. A PDF costs up to Rs 5, because each of its ten pages costs as much as a photo. A photo or PDF that our server turns away, such as one locked with a password, doesn't count towards that address's day. `DAILY_READINGS` (40) limits pages read out loud, which cost about Rs 1 each, and `DAILY_WORDS` (2000) limits single words, about Rs 0.02 each. One address can ask for 15 pages and 300 words a day. The browser saves each sound, so playing it again is free.
+
+The live site was also checked on a real phone on 27 December (OnePlus 13, Chrome 159, mobile data). All 148 pages opened with nothing cut off. The first text showed in about 1.4 seconds with nothing saved. Uploads, sample signs, sound and the messages for a lost connection worked too. It has not been tried on an iPhone or in Safari. A browser test checks that text can be enlarged to 200% on the home and upload pages without anything running off the side.
 
 The tests do not call Sarvam or use credits. To check your key, run `uv run --env-file .env python -m scripts.probe page.pdf` with a PDF of a Telugu page. It calls Bulbul, Saaras, Sarvam 105B and Document AI, and uses a small amount of credit.
 
