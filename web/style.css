@@ -461,6 +461,7 @@ figure p { font: 400 1.375rem/1.7 var(--reading); }
   .side, .side:has(.verdict) { min-height: var(--tall); }
   .stage .side { min-height: min(100dvh - 8rem, 40rem); }
   .bar { bottom: 1.5rem; }
+  .margin > .verdict { scroll-margin-bottom: 7rem; }
   .tip { display: none; }
   /* Meanings sit under the story, clear of the panel. */
   .footnote { --side: max(var(--edge), calc((100% - var(--spread)) / 2)); inset-inline: var(--side) calc(var(--side) + 26rem); max-width: 40rem; }
@@ -518,6 +519,7 @@ figure p { font: 400 1.375rem/1.7 var(--reading); }
 .bubble .two .pick:first-child { background: var(--ink); color: var(--paper); }
 .askbox { display: flex; gap: .375rem; margin-top: .625rem; }
 .askbox input { flex: 1; min-width: 0; min-height: 2.75rem; padding: .3rem .75rem 0; border: 1px solid var(--pencil); border-radius: var(--r-s); background: var(--paper); color: inherit; font: inherit; font-size: 1rem; }
+.margin .askbox { max-width: 24rem; margin-block: .875rem; }
 .askbox button { padding: .3rem .875rem 0; border-radius: var(--r-s); background: var(--ink); color: var(--paper); font-weight: 600; }
 .owl { display: block; overflow: visible; }
 .owl g, .owl path, .owl text { transform-box: view-box; }

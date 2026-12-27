@@ -1,5 +1,5 @@
 import { el, twin } from './dom.js'
-import { alphabet, lesson, letterCards, makeQuiz, readableShare, romanise, saidIt, signsOf, soundsIn, splitWord, tokens, without } from './engine.js'
+import { alphabet, lesson, letterCards, makeQuiz, readableShare, romanise, saidIt, signsOf, soundsIn, splitWord, tokens, typedIt, without } from './engine.js'
 import { still, wait, writeIn } from './ink.js'
 import { LANGS } from './languages.js'
 import { pageSound, prepare, wordSound } from './own.js'
@@ -289,7 +289,7 @@ export function openBook(root, book, index, state, { save, go, test }) {
   // A page opened before shows its letters again, unless some of them were forgotten since.
   const before = place.opened[index]
   const forgotten = forgottenSigns(state.stats, lang)
-  const due = lesson(page.text, known, forgotten, lang, before)
+  const due = lesson(page.text, known, forgotten, lang, before, page.teach)
   const lapsed = due.filter((s) => forgotten.has(s))
   const brandNew = due.filter((s) => !forgotten.has(s))
   const sounds = soundsIn(page.text, lang)
@@ -646,7 +646,7 @@ export function openBook(root, book, index, state, { save, go, test }) {
   }
 
   // Signs in words that were never in the book, in letters the reader has met.
-  // There are no choices to pick from, so the only way to know is to read it.
+  // There are no choices to pick from, so the only way to know is to read it, then type it or say it.
   // Opened from the home page, all of them show, and letters not met yet come with their sounds.
   function readySigns() {
     const known = shownSigns(state.stats, lang)
@@ -658,11 +658,11 @@ export function openBook(root, book, index, state, { save, go, test }) {
     const known = shownSigns(state.stats, lang)
     const ready = readySigns()
     const finish = () => {
-      if (!test) return ending(scenes)
-      const title = panel('That’s all the signs', el('p', { class: 'verdict' }, 'Next time you’re out, try a real one.'))
-      act(el('a', { class: 'action', href: '#test' }, 'Back to the home page'))
+      const title = panel('That’s all the signs', el('p', { class: 'verdict' }, `You read ${read} of ${seen} sign${seen === 1 ? '' : 's'}${helped ? `, ${helped === read ? '' : `${helped} of them `}with some sounds shown` : ''}. Next time you’re out, try a real one.`))
+      act(test ? el('a', { class: 'action', href: '#test' }, 'Back to the home page') : button('Continue', () => ending(scenes)))
       arrive(title)
     }
+    let [read, seen, helped] = [0, 0, 0]
     const mic = canRecord()
     if (mic && ready.length) wake()
     const step = (n) => {
@@ -678,6 +678,10 @@ export function openBook(root, book, index, state, { save, go, test }) {
       let answered = false
       const answer = (right) => {
         answered = true
+        seen++
+        if (right) read++
+        if (right && help) helped++
+        form.remove()
         help?.remove() // the answer takes its place
         verdict.replaceChildren(right ? el('p', { class: 'verdict good' }, 'Right') : '',
           el('p', { class: 'spelt' }, ...spelt(() => true)), el('p', {}, meaning))
@@ -690,7 +694,15 @@ export function openBook(root, book, index, state, { save, go, test }) {
         bar.firstChild.focus({ preventScroll: true })
         show(verdict)
       }
-      const check = button(mic ? 'Show the answer' : 'Check my reading', () => answer(false), mic ? 'quiet' : 'action')
+      const typed = el('input', { type: 'text', maxlength: 80, autocomplete: 'off', autocapitalize: 'none', spellcheck: 'false', 'aria-label': 'What the sign says, in English letters', placeholder: 'In English letters' })
+      const form = el('form', { class: 'askbox', onsubmit: (e) => {
+        e.preventDefault()
+        if (!typed.value.trim()) return typed.focus()
+        if (typedIt(text, typed.value, lang)) return answer(true)
+        verdict.replaceChildren(el('p', {}, 'You typed ', el('i', {}, typed.value.trim()), ', which doesn’t match the sign. Type how it sounds, or show the answer.'))
+        show(verdict)
+      } }, typed, el('button', { type: 'submit' }, 'Check'))
+      const check = button('Show the answer', () => answer(false), 'quiet')
       const speak = mic ? button('Say it', () => (take ? take.stop() : listenTo())) : null
       let take = null
       const tell = (...message) => {
@@ -711,11 +723,11 @@ export function openBook(root, book, index, state, { save, go, test }) {
         speak.disabled = false
         speak.textContent = 'Stop'
         speak.classList.add('on')
-        check.hidden = true
+        check.hidden = form.hidden = true
         const clip = await take.clip
         take = null
         if (!speak.isConnected) return // skipped, or on another page
-        check.hidden = false
+        check.hidden = form.hidden = false
         speak.classList.remove('on')
         speak.textContent = 'Checking'
         speak.disabled = true
@@ -735,11 +747,12 @@ export function openBook(root, book, index, state, { save, go, test }) {
         }
       }
       const title = panel(ask,
-        el('p', { class: 'note' }, `${n + 1} of ${ready.length}. ${help ? 'Some letters are new to you, so their sounds are below. Read it out loud.' : n ? 'Read it out loud.' : 'These words weren’t in the story, but you’ve met every letter. Read each one out loud.'}`),
+        el('p', { class: 'note' }, `${n + 1} of ${ready.length}. ${help ? 'Some letters are new to you, so their sounds are below. ' : n ? '' : 'These words weren’t in the story, but you’ve met every letter. '}Type what the sign says${mic ? ', or say it' : ''}.`),
         file ? el('div', { class: 'scene' }, el('img', { src: `signs/${file}`, alt: 'A photo of a real sign', width: 800, height })) : null,
         file ? credit(ready[n]) : null,
         file ? null : el('div', { class: `scene ${kind}` }, el('img', { src: `scenes/${kind}.svg`, alt: '', width: 480, height: 320 }), el('p', { lang: short }, text)),
         help,
+        form,
         mic && !n ? el('p', { class: 'note' }, 'When you press “Say it”, your recording goes to Sarvam to be turned into text. We don’t keep it.') : null,
         verdict)
       act(speak, check, test ? null : button('Skip the rest', () => ending(), 'quiet'))

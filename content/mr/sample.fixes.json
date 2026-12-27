@@ -2,6 +2,7 @@
   "blurb": "Ravi finds a letter from his grandmother in an old box, and teaches himself to read it.",
   "level": "Start here",
   "1": {
+    "teach": ["ल", "त", "ा", "्य"],
     "translation": "Ravi speaks Marathi well. He speaks only Marathi with his mother. But he can't read it. One day he found an old box in the house.",
     "meanings": {
       "रवी": "Ravi", "चांगली": "good; चांगली मराठी बोलतो means \"speaks Marathi well\"", "मराठी": "Marathi", "बोलतो": "speaks",
@@ -12,6 +13,7 @@
     "question": { "q": "With whom does Ravi speak only Marathi?", "options": ["His mother", "His teacher", "His friends"], "answer": 0, "evidence": "आईशी तो मराठीतच बोलतो." }
   },
   "2": {
+    "teach": ["व", "न", "र", "े"],
     "translation": "At the top of the box was a letter. His grandmother had written it. Ravi opened it. But he couldn't read even one word. He thought of asking his mother. But he didn't ask.",
     "meanings": {
       "पेटीत": "in the box", "सगळ्यात": "most; सगळ्यात वर means \"at the very top\"", "वर": "above, on top", "एक": "a, one", "पत्र": "letter you send",
@@ -22,6 +24,7 @@
     "question": { "q": "How much of the letter could Ravi read?", "options": ["Only his name", "All of it", "Not even one word"], "answer": 2, "evidence": "पण त्याला एकही शब्द वाचता आला नाही." }
   },
   "3": {
+    "teach": ["च", "ई", "आ", "ी"],
     "translation": "\"I'll read it myself,\" Ravi decided. Every day he learned a few letters. First he read the word \"aai\", which means mother. Then he read his own name. Ravi was very happy.",
     "meanings": {
       "मी": "I", "स्वतःच": "myself", "वाचीन": "will read", "रवीने": "Ravi (who did it)", "ठरवले": "decided", "तो": "he", "रोज": "every day", "काही": "a few",
@@ -32,6 +35,7 @@
     "question": { "q": "How did Ravi feel after reading his own name?", "options": ["Tired", "Very happy", "Afraid"], "answer": 1, "evidence": "रवीला खूप आनंद झाला." }
   },
   "4": {
+    "teach": ["क", "प", "म", "ह"],
     "translation": "Some months later Ravi opened the letter again. This time he read it slowly. \"Ravi, when you grow up you will read this letter. I have many stories to tell you.\"",
     "meanings": {
       "काही": "some", "महिन्यांनी": "months later", "रवीने": "Ravi (who did it)", "पत्र": "letter you send", "पुन्हा": "again", "उघडले": "opened", "या": "this",
@@ -42,6 +46,7 @@
     "question": { "q": "What does Grandmother say she has for Ravi?", "options": ["Many stories to tell", "A new pair of shoes", "A train ticket"], "answer": 0, "evidence": "तुला सांगायला माझ्याकडे खूप गोष्टी आहेत." }
   },
   "5": {
+    "teach": ["ज", "ट", "ो", "ु"],
     "translation": "\"My book is in this box. I have kept it for you. Read a page every day.\" In those letters he heard his grandmother's voice. At the bottom of the box was a book. Ravi opened the first page.",
     "meanings": {
       "या": "this", "पेटीत": "in the box", "माझे": "my", "पुस्तक": "book", "आहे": "is", "ते": "it, that", "मी": "I", "तुझ्यासाठी": "for you",

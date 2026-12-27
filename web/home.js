@@ -24,7 +24,7 @@ function whenSeen(node, start) {
 function lessons(book) {
   const known = new Set()
   return book.pages.map((page) => {
-    const fresh = nextSigns(page.text, known, book.lang)
+    const fresh = nextSigns(page.text, known, book.lang, 4, page.teach)
     fresh.forEach((s) => known.add(s))
     return { fresh, known: new Set(known) }
   })
@@ -36,7 +36,7 @@ const exampleOf = (sign, text, known, lang) =>
 // The open book in the hero: page 1 of a story, taught while you watch.
 function openSpread(book, number) {
   const { lang, pages: [page] } = book
-  const fresh = nextSigns(page.text, new Set(), lang)
+  const fresh = nextSigns(page.text, new Set(), lang, 4, page.teach)
   const known = new Set(fresh)
   const { nodes, syllables } = mixed(page.text, lang, new Set())
   const text = el('p', { class: 'story' }, ...nodes)

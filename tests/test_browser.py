@@ -343,19 +343,22 @@ def test_a_sample_sign_opens_with_its_box_drawn(page):
 def test_practice_ends_with_a_real_sign(page):
     page.goto("/#/te-sample/signs")
     for _ in range(4):
-        page.get_by_role("button", name="Show the answer").or_(
-            page.get_by_role("button", name="Check my reading")
-        ).click()
+        page.get_by_role("button", name="Show the answer").click()
         page.get_by_role("button", name="Next").click()
     page.get_by_text("What is this place?").wait_for()
     shown = page.locator(".scene img").evaluate("i => i.decode().then(() => i.naturalWidth)")
     assert shown == 800
-    page.get_by_role("button", name="Show the answer").or_(
-        page.get_by_role("button", name="Check my reading")
-    ).click()
+    sign = page.get_by_label("What the sign says, in English letters")
+    sign.fill("vada")
+    sign.press("Enter")
+    page.get_by_text("which doesn’t match the sign").wait_for()
+    sign.fill("rythu bazar")
+    page.get_by_role("button", name="Check", exact=True).click()
+    page.get_by_text("Right", exact=True).wait_for()
     page.get_by_text("Rythu Bazar").wait_for()
     page.get_by_role("button", name="Finish").click()
     page.get_by_text("That’s all the signs").wait_for()
+    page.get_by_text("You read 1 of 5 signs, with some sounds shown.").wait_for()
     assert page.errors == []
 
 
@@ -536,3 +539,29 @@ def test_the_end_of_a_book_counts_the_letters_gained(page):
     page.get_by_text(
         f"You started this book with no Telugu letters. Now you have {met}."
     ).wait_for()
+
+
+def test_a_language_without_sign_photos_says_so_before_a_photo_is_chosen(page):
+    chosen = []
+    page.on("filechooser", chosen.append)
+    page.goto("/#/add")
+    page.get_by_role("button", name="Kannada", exact=True).click()
+    page.get_by_role("button", name="Choose a photo of a sign").click()
+    page.get_by_text("too many Kannada signs came back wrong").wait_for()
+    assert chosen == []
+    page.get_by_role("button", name="Telugu", exact=True).click()
+    with page.expect_file_chooser():
+        page.get_by_role("button", name="Choose a photo of a sign").click()
+    assert page.errors == []
+
+
+def test_the_owl_answers_about_letters_without_the_server(page):
+    asked = []
+    page.route("**/api/ask", lambda r: asked.append(1) or r.fulfill(json={"answer": "No."}))
+    page.goto("/#/te-chepalu/1")
+    page.get_by_role("button", name="I’ll stay here").click()
+    page.get_by_role("button", name="Gooba, the helper owl").click()
+    page.get_by_label("Ask your own question").fill("How is ద different from డ?")
+    page.keyboard.press("Enter")
+    page.get_by_text("డ is “da” (retroflex: tongue curled back).").wait_for()
+    assert asked == [] and page.errors == []

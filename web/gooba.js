@@ -1,6 +1,6 @@
 // Gooba, the owl in the corner. Its ready answers are written here. A typed question goes to the server.
 import { el } from './dom.js'
-import { romanise } from './engine.js'
+import { aboutLetters, romanise } from './engine.js'
 import { wait } from './ink.js'
 import { LANGS } from './languages.js'
 import { ask } from './own.js'
@@ -42,7 +42,7 @@ export function gooba(state, save) {
   const node = el('aside', { class: 'gooba', 'aria-label': 'Help' }, face, bubble)
   document.body.append(node)
 
-  let book, page, turn = 0, dozing, greeting
+  let book, page, last, turn = 0, dozing, greeting
   const mood = (now) => (owl.dataset.mood = now)
   const stir = () => {
     clearTimeout(dozing)
@@ -111,6 +111,11 @@ export function gooba(state, save) {
 
   async function question(text) {
     if (testing()) return menu() // a test opened while the question box was up
+    const known = /\bmean/i.test(text) && Object.keys(page?.meanings ?? {}).some((w) => text.includes(w)) ? null : aboutLetters(text, book?.lang ?? state.lang)
+    if (known) {
+      last = { asked_before: text, answered_before: known.slice(0, 1000) }
+      return reply(known)
+    }
     say('thinking', true, 'Let me think.')
     const mine = ++turn
     const slow = setTimeout(() => mine === turn && say('thinking', false, 'The server is waking up. This can take a minute.'), 6000)
@@ -119,7 +124,8 @@ export function gooba(state, save) {
       .map(([word, meaning]) => [`${word} (${romanise(word, book.lang).join('')})`, meaning]))
     const about = page ? { title: book.english, text: page.text.slice(0, 1500), translation: (page.translation ?? '').slice(0, 3000), meanings } : {}
     try {
-      const { answer } = await ask('ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: text, ...about }) })
+      const { answer } = await ask('ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: text, ...about, ...last }) })
+      last = { asked_before: text, answered_before: answer.slice(0, 1000) }
       if (mine === turn) reply(answer)
     } catch (error) {
       if (mine === turn) reply(error.message)
@@ -168,6 +174,7 @@ export function gooba(state, save) {
     }
     book = nowBook
     page = nowPage
+    last = undefined
     clearTimeout(greeting)
     greeting = setTimeout(offer, 2500)
   }

@@ -13,7 +13,8 @@ const PDF_MB = 10
 const PASTE_MOST = 50000 // characters, about 150 pages here
 const ENGLISH_MOST = 600
 const PAGE_MOST = 1500 // characters the server takes for one page
-// In these four, 20 of 25 real signs came back fully right. In Kannada it was 2 of 5, in Marathi 3 of 5.
+// In these four, 20 of 25 real signs came back fully right. In Kannada it was 2 of 5, in Marathi 3 of 5,
+// and about half of 8 more in each on 28 December.
 const SIGNS = ['te-IN', 'ta-IN', 'hi-IN', 'pa-IN']
 
 const busy = new Map() // requests on their way, so that none is sent twice
@@ -123,7 +124,7 @@ export function addPage(root, state, { add, go }) {
   const say = (...message) => status.replaceChildren(...message.map((m) => el('p', {}, m)))
   const choices = (again, another = 'another', here) => [button(again ? `Choose ${another} photo` : 'Choose a photo', () => photos.click(), again ? 'quiet' : 'action'),
     button(again ? `Choose ${another} PDF` : 'Choose a PDF', () => pdfs.click(), again ? 'quiet' : 'action'),
-    button(again ? `Choose ${another} sign` : 'Choose a photo of a sign', () => signs.click(), again ? 'quiet' : 'action'),
+    button(again ? `Choose ${another} sign` : 'Choose a photo of a sign', () => (noSigns() ? say(noSigns()) : signs.click()), again ? 'quiet' : 'action'),
     here !== paste && button('Paste text', paste, again ? 'quiet' : 'action'),
     here !== write && button('Type in English', write, again ? 'quiet' : 'action')].filter(Boolean)
 
@@ -178,7 +179,7 @@ export function addPage(root, state, { add, go }) {
     pen.drawImage(canvas, x * canvas.width, y * canvas.height, w * canvas.width, h * canvas.height, margin, margin, width, height)
     return sheet
   }
-  const noSigns = () => !SIGNS.includes(lang) && `We read signs in Telugu, Tamil, Hindi and Punjabi for now. ${['ml-IN', 'gu-IN', 'or-IN', 'bn-IN'].includes(lang) ? `We haven’t tested ${LANGS[lang].name} signs yet.` : `In our tests, too many ${LANGS[lang].name} signs came back wrong.`}`
+  const noSigns = () => !SIGNS.includes(lang) && `We read signs in Telugu, Tamil, Hindi and Punjabi for now. ${['ml-IN', 'gu-IN', 'or-IN', 'bn-IN'].includes(lang) ? `We haven’t tested ${LANGS[lang].name} signs yet.` : `In our tests, too many ${LANGS[lang].name} signs came back wrong.`} Photos of printed pages work in every language.`
 
   // For someone with no sign nearby. It is read by Sarvam like any other photo.
   async function trySample(to) {

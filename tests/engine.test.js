@@ -2,7 +2,7 @@ import { deepStrictEqual as eq, ok } from 'node:assert'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import {
-  alphabet, fadeWord, formsOf, lesson, letterCards, makeQuiz, nextSigns, paginate, readableShare, romanise, saidIt, scriptOf, signText, signsOf, soundsIn, splitWord,
+  aboutLetters, alphabet, fadeWord, formsOf, lesson, letterCards, makeQuiz, nextSigns, paginate, readableShare, romanise, saidIt, scriptOf, signText, signsOf, soundsIn, splitWord, typedIt,
   tokens, unwrap, without,
 } from '../web/engine.js'
 import { LANGS, ORDER } from '../web/languages.js'
@@ -141,7 +141,7 @@ test('spells Bengali the way it is said', () => {
 test('the books of a language read in order teach at least nine in ten of its letters', () => {
   const missed = {
     'te-IN': 'ఙఝఞఱ', 'kn-IN': 'ಙಝಱ', 'ta-IN': '', 'hi-IN': 'ङऑ', 'mr-IN': 'ङञ', 'pa-IN': 'ਙਞਲ਼',
-    'ml-IN': 'ഝഋഔ', 'gu-IN': 'ઙઍઑ', 'or-IN': 'ଢୱ', 'bn-IN': 'ঈঊ',
+    'ml-IN': 'ഝഋഔ', 'gu-IN': 'ઙઍઑ', 'or-IN': 'ୱ', 'bn-IN': 'ঈঊ',
   }
   eq(Object.keys(missed), ORDER)
   const books = JSON.parse(readFileSync(new URL('../web/books/index.json', import.meta.url), 'utf8'))
@@ -149,7 +149,7 @@ test('the books of a language read in order teach at least nine in ten of its le
     const known = new Set()
     for (const id of books.filter((b) => b.startsWith(lang.slice(0, 2)))) {
       const { pages } = JSON.parse(readFileSync(new URL(`../web/books/${id}/book.json`, import.meta.url), 'utf8'))
-      for (const p of pages) for (const s of nextSigns(p.text, known, lang)) known.add(s)
+      for (const p of pages) for (const s of nextSigns(p.text, known, lang, 4, p.teach)) known.add(s)
     }
     const { base, consonants, vowels } = LANGS[lang]
     // Marathi shares Hindi's table, but the dotted letters (क़, ज़, ड़) aren't in its alphabet.
@@ -274,7 +274,7 @@ test('every sign uses only letters its story taught, in words the story never us
   for (const [id, signs] of [['te-sample', 4], ['hi-sample', 4], ['kn-sample', 4], ['mr-sample', 4], ['hi-tokri', 3], ['hi-kuan', 3], ['kn-railu', 3], ['pa-sample', 4], ['ta-sample', 4], ['pa-kaan', 3], ['ta-kakkai', 3], ['ta-konangi', 3], ['mr-suruvat', 3], ['mr-isap', 3], ['pa-billi', 3], ['te-chepalu', 3], ['ml-sample', 4], ['ml-mannankatta', 3], ['ml-mothiram', 3], ['gu-sample', 4], ['gu-chako', 3], ['gu-unt', 3], ['or-sample', 4], ['or-mankada', 3], ['or-rebati', 3], ['bn-sample', 4], ['bn-tuntuni', 3], ['bn-tota', 3], ['te-hamsalu', 3], ['kn-rushi', 3], ['ta-avvai', 3], ['hi-dhol', 3], ['mr-chhatri', 3], ['pa-uth', 3]]) {
     const book = JSON.parse(readFileSync(new URL(`../web/books/${id}/book.json`, import.meta.url), 'utf8'))
     const known = new Set()
-    for (const p of book.pages) for (const s of nextSigns(p.text, known, book.lang)) known.add(s)
+    for (const p of book.pages) for (const s of nextSigns(p.text, known, book.lang, 4, p.teach)) known.add(s)
     const words = (text) => tokens(text, book.lang).filter((t) => t.isWord).map((t) => t.text)
     const used = new Set(book.pages.flatMap((p) => words(p.text)))
     eq(book.scenes.length, signs, id)
@@ -285,6 +285,73 @@ test('every sign uses only letters its story taught, in words the story never us
       ok(ask && meaning && existsSync(new URL(`../web/scenes/${kind}.svg`, import.meta.url)), text)
     }
   }
+})
+
+test('a sign can be typed in English letters the way people spell', () => {
+  const right = {
+    'te-IN': { రైతుబజార్: 'Rythu Bazar, raitu bajaar, raithubazaar', కాకినాడ: 'kakinada', వడ: 'vada, wada, వడ' },
+    'kn-IN': { ಮೈಸೂರು: 'mysuru, mysore', ಕಾಫಿ: 'coffee, kaafi', 'ಕೂರ್ಮಗಿರಿ ಕ್ಷೇತ್ರ': 'kurmagiri kshetra' },
+    'ta-IN': { தளபதி: 'thalapathi, dalapathi', கவிதை: 'kavithai, kavidai', சுண்டல்: 'sundal, chundal' },
+    'hi-IN': { 'सवारी गाड़ी': 'savari gadi, sawari gari', नासिक: 'nasik, nashik', दीवार: 'deewar, diwar' },
+    'mr-IN': { 'महाराष्ट्र पोलीस मुख्यालय': 'maharashtra police mukhyalay', छंद: 'chand, chhand' },
+    'pa-IN': { ਪਟਿਆਲਾ: 'patiala, patyala', ਲੱਸੀ: 'lassi, lasi' },
+    'ml-IN': { 'കോഫി ഹൗസ്': 'coffee house, kofi haus', നാറാത്ത്: 'narath' },
+    'gu-IN': { દહીં: 'dahi, daheen', ગાંધીનગર: 'gandhi nagar' },
+    'or-IN': { ଘର: 'ghar, ghara', ବରଗଡ଼: 'bargarh, baragada', କବିତା: 'kavita, kabita' },
+    'bn-IN': { হাওড়া: 'howrah, haora', 'বিশুদ্ধ ঘিয়ের': 'bishuddho ghiyer, vishuddha ghier' },
+  }
+  eq(Object.keys(right), ORDER)
+  for (const [lang, signs] of Object.entries(right)) {
+    for (const [text, ways] of Object.entries(signs)) for (const w of ways.split(', ')) ok(typedIt(text, w, lang), `${text} ${w}`)
+  }
+})
+
+test('a wrong word typed for a sign does not match', () => {
+  const wrong = { వడ: 'vana, pada, kada, a, 123, ,  , 😀', వాన: 'vada, va', కాకినాడ: 'kakinara, kakinada station, vada' }
+  for (const [text, words] of Object.entries(wrong)) for (const w of words.split(',')) ok(!typedIt(text, w, TE), `${text} ${w}`)
+  // No sign passes for another in the same language, nor with its first consonant changed.
+  const books = JSON.parse(readFileSync(new URL('../web/books/index.json', import.meta.url), 'utf8'))
+    .map((id) => JSON.parse(readFileSync(new URL(`../web/books/${id}/book.json`, import.meta.url), 'utf8')))
+  for (const lang of ORDER) {
+    const signs = [...new Set([REAL[lang], ...books.filter((b) => b.lang === lang).flatMap((b) => b.scenes)].map((s) => s.text))]
+    const spelling = (text) => wordsOf(text, lang).map((w) => romanise(w, lang).join('')).join(' ')
+    for (const text of signs) {
+      ok(typedIt(text, spelling(text), lang), text)
+      for (const other of signs) if (other !== text) ok(!typedIt(text, spelling(other), lang), `${text} ${spelling(other)}`)
+      const [changed] = [spelling(text).replace(/[^aeiouhy]+/, (c) => (c[0] === 'm' ? 'k' : 'm'))]
+      ok(!typedIt(text, changed, lang), `${text} ${changed}`)
+    }
+  }
+})
+
+test('“mother” and the commonest late letters are taught by the page that needs them', () => {
+  const by = { 'ta-IN': ['அம்மா', 3], 'hi-IN': ['माँ', 3], 'mr-IN': ['आई', 3], 'pa-IN': ['ਮਾਂ', 3], 'ml-IN': ['അമ്മ', 3], 'gu-IN': ['મા', 3], 'or-IN': ['ମା', 3] }
+  const end = { 'gu-IN': 'છે', 'pa-IN': 'ਪੜ੍ਹਿਆ', 'or-IN': 'ବଡ଼' }
+  for (const [lang, [word, page]] of Object.entries(by)) {
+    const { pages } = JSON.parse(readFileSync(new URL(`../web/books/${lang.slice(0, 2)}-sample/book.json`, import.meta.url), 'utf8'))
+    const known = new Set()
+    pages.forEach((p, i) => {
+      const fresh = nextSigns(p.text, known, lang, 4, p.teach)
+      eq(fresh, p.teach)
+      fresh.forEach((s) => known.add(s))
+      const signs = wordsOf(p.text, lang).flatMap((w) => splitWord(w, lang)).map((s) => signsOf(s, lang))
+      for (const s of fresh) ok(signs.some((x) => x.includes(s) && x.every((y) => known.has(y))), `${lang} page ${i + 1} ${s} can be seen`)
+      if (i + 1 === page) eq(readableShare(word, known, lang), 1, word)
+    })
+    if (end[lang]) eq(readableShare(end[lang], known, lang), 1, end[lang])
+  }
+})
+
+test('the owl answers questions about letters from our own table', () => {
+  eq(aboutLetters('How is ద different from డ?', null), 'ద is “da” (dental: tongue on the teeth). డ is “da” (retroflex: tongue curled back).')
+  eq(aboutLetters('How do I tell the two Telugu da letters apart?', null).match(/[దడ] is/g).length, 2)
+  eq(aboutLetters('What is ద?', 'te-IN'), aboutLetters('How is ద different from డ?', null)) // names its twin too
+  eq(aboutLetters('ર and the number ૨ look the same', 'te-IN'), 'ર is “ra”. ૨ is the number 2.')
+  eq(aboutLetters('What does ৩ mean?', null), '৩ is the number 3.')
+  eq(aboutLetters('What is the Odia letter for ma?', null), 'ମ is “ma”.')
+  eq(aboutLetters('what is ి', TE), 'ి makes the letter before it end in “i”.')
+  ok(aboutLetters('How do I tell the da letters apart?', null).startsWith('Which language?'))
+  for (const other of ['What does అమ్మ mean?', 'How does the app work?', 'How many letters are in Telugu?', 'Who is Ravi?', 'Which letter should I learn first?', 'Is the letter from his grandmother?']) eq(aboutLetters(other, TE), null, other)
 })
 
 test('a word typed with an invisible joiner matches what Saaras writes', () => {

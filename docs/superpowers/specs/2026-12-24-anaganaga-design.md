@@ -178,13 +178,14 @@ The letter test can be skipped with "Next page". A letter missed in the test is 
 
 ### Out on the street
 
-People who speak a language but cannot read it notice this most on signs. So a book ends with a section of its own. The story steps back and the reader answers the questions from memory. Then they read the signs: a bus board, a snack stall, a film billboard and, after the short stories, a book cover. The words never appear in the story, and the reader has met every letter in them. They read each one out loud, then press "Check my reading" to see it syllable by syllable.
+People who speak a language but cannot read it notice this most on signs. So a book ends with a section of its own. The story steps back and the reader answers the questions from memory. Then they read the signs: a bus board, a snack stall, a film billboard and, after the short stories, a book cover. The words never appear in the story, and the reader has met every letter in them. They type what each one says in English letters, or say it, then see it syllable by syllable.
 
-- There are no answers to choose from, because a choice can be guessed. The app does not hear or score the reading, and says nothing about whether it was right.
+- There are no answers to choose from, because a choice can be guessed. The end says how many signs were read, and whether some sounds were shown.
+- Added on 28 December: a typed answer, so signs work without a microphone. Plain code in the browser compares it with the sign. Vowel length, doubled letters, spaces and pairs such as t and th or v and w don't matter. The consonants must match, and about one vowel for every four letters may be off. It can't tell ద from డ, since both are typed "da". The letter test checks that.
 - Signs only, no people talking. The reader already understands the spoken language, so speech would test nothing.
 - A sign is shown only if the reader has met all its letters. If none qualify, the book goes straight to its ending.
 - *Grandmother's letter* has కాకినాడ, వడ, వాన and తెనాలి. A test checks that the story teaches their letters and never uses the words.
-- The reader says the sign into the microphone. Saaras writes down what it heard and plain code compares that with the sign. A wrong or misheard word shows "We heard" with its sounds, and the reader can try again or show the answer. It never changes which letters count as learned.
+- The reader can also say the sign into the microphone. Saaras writes down what it heard and plain code compares that with the sign. A wrong or misheard word shows "We heard" with its sounds, and the reader can try again or show the answer. It never changes which letters count as learned.
 - The length of a final vowel is ignored, because Saaras wrote వడ as వడా. In a test with made-up voices on 26 December, all 12 correct signs matched and 22 of 24 misread ones did not. Saaras corrected the other two misread signs by itself. Real voices are still to be tested.
 - A recording stops after five seconds. A silent one is not sent, because Saaras makes up a sound for it. The server does not save recordings.
 - The home page links straight to the signs in each language. They can be tried before the story, and letters the reader hasn't met come with their sounds.
@@ -253,6 +254,7 @@ Added on 27 December, after someone new to the app opened a hard book first and 
 
 - Common questions have answers written in the app. They work without the server.
 - A typed question goes to Sarvam 105B with the open page's text, English and word meanings. The answer is limited to the app, the page and its language. Nothing is saved.
+- Questions about letters are answered from our own letter table, in the browser. In a trial on 28 December the model gave the wrong letter or number twice in 22 questions. The question before goes along with a new one, so "and the other one?" works.
 - While a letter test, a story question, a sign or a retelling is open, the owl gives a general hint and takes no typed questions, so it can't give the answer away.
 - On a phone it hides while a word's meaning or the letters are open.
 

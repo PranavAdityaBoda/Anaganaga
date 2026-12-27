@@ -38,7 +38,13 @@
       ],
       "answer": 0,
       "evidence": "एक दिन उसे घर में एक पुराना बक्सा मिला।"
-    }
+    },
+    "teach": [
+      "स",
+      "उ",
+      "र",
+      "े"
+    ]
   },
   "2": {
     "translation": "At the top of the box was a letter. It was written by his grandmother. Ravi opened it. But he couldn't read even one word. He thought of asking his mother. But he didn't ask.",
@@ -83,7 +89,13 @@
       ],
       "answer": 1,
       "evidence": "वह नानी की लिखी हुई चिट्ठी थी।"
-    }
+    },
+    "teach": [
+      "ल",
+      "न",
+      "प",
+      "ा"
+    ]
   },
   "3": {
     "translation": "\"I'll read it myself,\" thought Ravi. Every day he began to learn a few letters. First he read the word \"maa\". Then he read his own name. Ravi was very happy.",
@@ -121,7 +133,13 @@
       ],
       "answer": 1,
       "evidence": "वह रोज़ कुछ अक्षर सीखने लगा।"
-    }
+    },
+    "teach": [
+      "ह",
+      "म",
+      "ु",
+      "ँ"
+    ]
   },
   "4": {
     "translation": "A few months later, Ravi opened the letter again. This time he read it slowly. \"Ravi, you will read this letter when you are grown up. I have so many stories to tell you.\"",
@@ -167,7 +185,13 @@
       ],
       "answer": 0,
       "evidence": "इस बार उसने धीरे-धीरे पढ़ा।"
-    }
+    },
+    "teach": [
+      "क",
+      "त",
+      "ब",
+      "ी"
+    ]
   },
   "5": {
     "translation": "\"My book is in this box. I have kept it for you. Read one page every day.\" In those letters, he could hear Grandmother's voice. At the bottom of the box was a book. Ravi opened the first page.",
@@ -211,7 +235,13 @@
       ],
       "answer": 2,
       "evidence": "उन अक्षरों में उसे नानी की आवाज़ सुनाई दी।"
-    }
+    },
+    "teach": [
+      "व",
+      "ए",
+      "ि",
+      "ं"
+    ]
   },
   "scenes": [
     {

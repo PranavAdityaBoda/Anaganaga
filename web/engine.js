@@ -139,12 +139,13 @@ const wordsIn = (text, lang) =>
     .filter((t) => t.isWord)
     .map((t) => splitWord(t.text, lang))
 
-export function nextSigns(text, shown, lang, n = 4) {
+// Up to `n` new signs for a page: the ones chosen for it in `first`, then whichever complete the most words.
+export function nextSigns(text, shown, lang, n = 4, first = []) {
   // Every syllable as its signs, split once here because the loops below read them many times.
   const words = wordsIn(text, lang).map((parts) => parts.map((p) => signsOf(p, lang)))
   const syllables = words.flat()
-  const known = new Set(shown)
-  const picked = []
+  const picked = first.filter((s) => !shown.has(s)).slice(0, n)
+  const known = new Set([...shown, ...picked])
   const missing = (parts) => [...new Set(parts.flat().filter((s) => !known.has(s)))]
   while (picked.length < n) {
     let best = null
@@ -168,13 +169,13 @@ export function nextSigns(text, shown, lang, n = 4) {
 }
 
 // The letters for a page: up to `n` forgotten ones that it uses, even on a page opened before,
-// and up to `n` new ones.
-export function lesson(text, shown, forgotten, lang, opened, n = 4) {
+// and up to 4 new ones, starting with those in `first`.
+export function lesson(text, shown, forgotten, lang, opened, first) {
   const hoped = new Set([...shown, ...forgotten])
   const back = new Set(wordsIn(text, lang).flat().filter((s) => readable(s, hoped, lang)).flatMap((s) => signsOf(s, lang)))
-  const again = [...forgotten].filter((s) => back.has(s)).slice(0, n)
+  const again = [...forgotten].filter((s) => back.has(s)).slice(0, 4)
   if (opened) return again
-  return [...again, ...nextSigns(text, new Set([...shown, ...again]), lang, n)]
+  return [...again, ...nextSigns(text, new Set([...shown, ...again]), lang, 4, first)]
 }
 
 // The language of most of a text, going by its script, or null when it has none of ours.
@@ -299,6 +300,44 @@ export function saidIt(text, said, lang) {
   return heard.length > 0 && [heard.join(''), ...heard].some((w) => plain(w) === want || near(plain(w), want))
 }
 
+// Whether a sign typed in English letters says what the sign does. People spell the same sound in many ways, so
+// long and short vowels, doubled letters, spaces and pairs such as t and th, v and w or s and sh all count as one.
+// After that the consonants must match, and about one vowel for every four letters may be off: “ghar” for ଘର “ghara”.
+export function typedIt(text, typed, lang) {
+  if (saidIt(text, typed, lang)) return true // typed in the script itself
+  const flap = /[\u095c\u0a5c\u0b5c\u09dc]|[\u0921\u0a21\u0b21\u09a1][\u093c\u0a3c\u0b3c\u09bc]/.test(text) // ड़ is typed both “r” and “d”
+  const plain = (spelling) => {
+    let s = spelling.toLowerCase().normalize('NFD').replace(/[^a-z]/g, '')
+    s = s.replace(/c+h+/g, 'C').replace(/h$/, '').replace(/c(?=[eiy])/g, 's').replace(/x/g, 'ks').replace(/[cq]/g, 'k').replace(/zh/g, 'l').replace(/^gn/, 'ny')
+      .replace(/([b-df-gj-np-tvwzC])h+/g, '$1').replace(/z/g, 'j').replace(/f/g, 'p')
+      .replace(/[aeiou]?w(?![aeiouy])/g, 'U').replace(/w/g, 'v')
+      .replace(/a*[aeiou]?y(?![aeiou])|a+[ie]+|e[iea]*|i[ie]*/g, 'I').replace(/a*[ou]+/g, 'U').replace(/a+/g, 'a').replace(/I(?=[aU])/g, 'Iy').replace(/IyI/g, 'I')
+    if (lang === 'ta-IN') s = s.replace(/g/g, 'k').replace(/d/g, 't').replace(/b/g, 'p').replace(/C/g, 's') // one Tamil letter for each pair
+    if (lang === 'bn-IN' || lang === 'or-IN') s = s.replace(/v/g, 'b')
+    if (flap) s = s.replace(/d/g, 'r')
+    return s.replace(/(.)\1+/g, '$1')
+  }
+  const said = tokens(text, lang).filter((t) => t.isWord).map((t) => romanise(t.text, lang).join('')).join('')
+  const got = plain(typed)
+  // How many vowels to add, drop or change, or Infinity when a consonant differs.
+  const off = (want) => {
+    const cost = (c) => ('aIUy'.includes(c) ? 1 : Infinity)
+    let row = [0]
+    for (const c of got) row.push(row.at(-1) + cost(c))
+    for (const w of want) {
+      const next = [row[0] + cost(w)]
+      for (let i = 0; i < got.length; i++) {
+        next.push(Math.min(row[i] + (w === got[i] ? 0 : Math.max(cost(w), cost(got[i]))), row[i + 1] + cost(w), next[i] + cost(got[i])))
+      }
+      row = next
+    }
+    return row.at(-1)
+  }
+  // A nasal sound at the end, as in દહીં, is often left out: “dahi”.
+  const ways = [said, ...(/[\u0a82\u0902\u0a02\u0981]$/.test(text) ? [said.slice(0, -1)] : [])].map(plain)
+  return got !== '' && ways.some((want) => off(want) <= Math.floor(want.length / 4))
+}
+
 // How each syllable of a text sounds in the first word that has it: ఉం is “un” in ఉంది.
 // A word that says a letter in its own way is left out, so वह “voh” does not teach व as “vo”.
 export function soundsIn(text, lang) {
@@ -385,4 +424,35 @@ export function makeQuiz(text, shown, ask, lang, random = Math.random, most = 4)
     items.push({ text: syllable, signs, options: mixed, answer: mixed.findIndex((o) => !o.sign) })
   }
   return items
+}
+
+// The owl’s answer about single letters, numbers or sounds, straight from our letter table. A model mixes these up.
+// null when the question is about something else. `own` is the language the reader is in.
+export function aboutLetters(text, own) {
+  const scripts = [own, ...Object.keys(LANGS)].filter(Boolean) // Hindi and Marathi share a script, so the reader’s own comes first
+  const inScript = (lang) => text.normalize('NFC').match(new RegExp(`[\\u${LANGS[lang].base.toString(16).padStart(4, '0')}-\\u${(LANGS[lang].base + 0x7f).toString(16).padStart(4, '0')}\u200c\u200d]+`, 'g'))
+  const written = scripts.find(inScript)
+  const lang = written ?? scripts.find((l) => new RegExp(`\\b${LANGS[l].name}\\b`, 'i').test(text)) ?? own
+  if (!lang) return /\bletters?\b.*\b(apart|differ|same)|\b(apart|differ|same).*\bletters?\b/i.test(text) ? 'Which language? Ask again with its name, or type the letters in their own script.' : null
+  const { base, consonants, vowels, vowelSigns, notes = {}, inherent = 'a' } = LANGS[lang]
+  const sounds = { ...vowels, ...Object.fromEntries(Object.entries(consonants).map(([sign, sound]) => [sign, sound + inherent])) }
+  const line = (sign) => `${sign} is “${sounds[sign]}”${notes[sign] ? ` (${notes[sign]})` : ''}.`
+  const twins = (sound) => Object.keys(sounds).filter((s) => sounds[s] === sound)
+  if (written) {
+    const signs = [...new Set(inScript(lang))]
+    const say = (sign) => {
+      const number = sign.charCodeAt(0) - base - 0x66
+      if (sign.length === 1 && number >= 0 && number < 10) return `${sign} is the number ${number}.`
+      if (sign in vowelSigns) return `${sign} makes the letter before it end in “${vowelSigns[sign]}”.`
+      return sign in sounds ? line(sign) : null
+    }
+    const answers = signs.map(say)
+    if (answers.includes(null)) return null // a whole word
+    const others = signs.length === 1 && signs[0] in sounds ? twins(sounds[signs[0]]).filter((s) => s !== signs[0]) : []
+    return [...answers, ...others.map(line)].join(' ')
+  }
+  // “the da letters”, “the letter for ma”
+  const asked = [...text.matchAll(/\b([a-z]{1,4})\W* (?:letters?|sounds?)\b/gi), ...text.matchAll(/\bletters? (?:for|is) \W*([a-z]{1,4})\b/gi)]
+  const found = asked.map((m) => twins(m[1].toLowerCase())).find((f) => f.length)
+  return found ? found.map(line).join(' ') : null
 }

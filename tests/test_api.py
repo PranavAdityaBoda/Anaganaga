@@ -619,6 +619,9 @@ def test_the_owl_answers_from_the_page(monkeypatch):
     assert "Ravi knows Telugu well." in seen[0][0] and seen[0][1] == "Who is Ravi?"
     assert ask_gooba().status_code == 200
     assert "The home page." in seen[1][0]
+    before = {"asked_before": "What is ద?", "answered_before": "The letter da."}
+    assert ask_gooba(**before).status_code == 200
+    assert "The letter da." in seen[2][0]
 
 
 @pytest.mark.parametrize(
@@ -626,7 +629,7 @@ def test_the_owl_answers_from_the_page(monkeypatch):
 )
 def test_the_owl_says_what_it_helps_with_only_when_it_has_no_answer(monkeypatch, reply, shown):
     monkeypatch.setattr(sarvam, "chat", lambda *_: reply)
-    assert owl.answer("Is this free?", {}) == shown
+    assert owl.answer("Is this free?", {}, {}) == shown
 
 
 def test_the_owl_turns_down_long_empty_and_too_many_questions(monkeypatch):

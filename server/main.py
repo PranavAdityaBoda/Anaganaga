@@ -431,17 +431,25 @@ class Question(BaseModel):
     text: str = Field("", max_length=1500)
     translation: str = Field("", max_length=3000)
     meanings: dict[str, str] = Field({}, max_length=300)
+    # The question before this one.
+    asked_before: str = Field("", max_length=200)
+    answered_before: str = Field("", max_length=1000)
 
 
 @app.post("/api/ask")
 def ask_owl(asked: Question, request: Request):
     """Gooba's answer to a typed question. Neither is saved."""
     slow_down(visitor(request), "questions")
-    page = asked.model_dump(exclude={"question"}) if asked.text else {}
+    page = (
+        asked.model_dump(include={"title", "text", "translation", "meanings"}) if asked.text else {}
+    )
+    before = (
+        asked.model_dump(include={"asked_before", "answered_before"}) if asked.asked_before else {}
+    )
     if not asked.question.strip() or len(str(page)) > 12_000:
         raise HTTPException(422, "Type a short question.")
     try:
-        return {"answer": counted("questions", answer, asked.question, page)}
+        return {"answer": counted("questions", answer, asked.question, page, before)}
     except SARVAM_DOWN as error:
         raise unavailable("a question", error) from None
 
