@@ -233,6 +233,8 @@ This stays under the 30-second limit of the simple Saaras endpoint, so there are
 
 Built on 26 December: one photo at a time, or up to ten pages of a PDF from a page the reader chooses, steps 2 to 5. A page or a word can be heard. A page is read in parts of about 20 seconds, because Saaras only times the words of clips up to 30 seconds, and the browser saves the result. If Saaras fails, the time is shared out by the length of each word. Text files are not built. Pasting text, added on 28 December, covers them: up to 50,000 characters at a time, with no upload and no Document AI. One address can send 10 photos and 3 PDFs a day. A PDF can be up to 10 MB, and one locked with a password is refused.
 
+Typing in English was added on 28 December, for a reader with nothing to paste. They type up to 600 characters and pick a language, and Sarvam Translate writes it in that language. It then opens like any other added page. Mayura was tried on the same sentences in all ten languages and left words such as "Sunday" in English, so it isn't used. The reader says whether a man or a woman is speaking, because Hindi, Marathi, Punjabi and Gujarati verbs change with it. A reply more than three times as long as the English is refused, because repetitive text can make the model repeat itself. The page says Sarvam did the translation. It costs Rs 2 for 1,000 characters.
+
 A photo of a sign was added on 27 December. Document AI reads documents, so on a whole street photo it often described the scene or returned nothing. The reader drags a box around the sign, and the browser puts that part on a white page before sending it. Plain code then drops descriptions of the photo, long numbers and English words. The cut-out photo is kept with the page in the browser. Four sample photos, in Telugu, Tamil, Hindi and Punjabi, are there for someone with no sign nearby. Each opens with the box already drawn and is read by Sarvam like any other photo. They differ from the practice photos, and each shows its photographer and licence.
 
 1. The reader picks a language and uploads a PDF, a page photo or a text file.
@@ -343,10 +345,12 @@ FastAPI server on another host (holds the Sarvam key)
 | Bulbul v4 Flash | Speaks words in the built-in books |
 | Sarvam 105B | Provides word meanings and recall questions |
 | Document AI | Reads uploaded books |
+| Sarvam 105B Conversations, through Token Factory | Answers questions typed to Gooba |
+| Sarvam Translate | Turns a reader's own English into a page |
 | Sarvam Prism | Checks the meanings and questions made for uploaded books |
 | Dictate | Turns a spoken retelling into clean text |
 
-Sarvam Translate and Mayura were tested for the English of each page and are not used. On our checked story they were less accurate than Sarvam 105B, which does this job.
+Sarvam Translate and Mayura were tested for the English of each page and are not used for that. On our checked story they were less accurate than Sarvam 105B, which does this job.
 
 ## Errors and limits
 

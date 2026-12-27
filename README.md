@@ -33,7 +33,7 @@ Built for the Read More Books track of the [Sarvam Year-End Hackathon](https://w
 1. Pick a language, open *Grandmother's letter* and read page 1. Press "Show my first letters" and watch them change.
 2. Tap any word to hear it, or press "Listen to this page".
 3. Finish the book, answer the questions about it, and read four street signs in letters you have just learned.
-4. Under Stories, press "Add a page or a sign" and take a photo of any printed page in one of the ten languages, add a PDF, or paste some text. To read a sign without going out, choose one of the sample photos there.
+4. Under Stories, press "Add a page or a sign" and take a photo of any printed page in one of the ten languages, add a PDF, paste some text, or type something in English. To read a sign without going out, choose one of the sample photos there.
 5. If you get stuck, tap Gooba, the owl in the corner.
 
 ## What works now
@@ -56,12 +56,13 @@ Built for the Read More Books track of the [Sarvam Year-End Hackathon](https://w
 - **Tap any word** to hear it and see its meaning, or listen to the whole page while the words light up.
 - **Check your progress** by matching letters to their sounds. Letters you miss twice go back to English and are taught again on the next page that uses them, even one you have already read.
 - **Remember what you read.** When you finish a book, you can answer two questions about it, or four for a longer book. After another reading, the questions are about other pages. Coming back on another day starts with one question about the last page you finished.
-- **Stop or keep going at the end.** The last page shows a line from the book as it looked when you started and as it looks now. From there you choose: answer questions, tell the story back, read signs or pick a new story.
+- **Stop or keep going at the end.** The last page shows a line from the book as it looked when you started and as it looks now, and how many letters you had then and have now. From there you choose: answer questions, tell the story back, read signs or pick a new story.
 - **Tell the story back.** At the end of a book you can say what happened in your own words, for up to 30 seconds. The app writes it down and shows it in the letters you know. You can open the story in English, page by page, to see what you left out. If you keep it, you see it again the next day you open the book, with any letters you've learned since. It isn't scored, and you can skip it.
 - **Read real signs.** Bus boards, shop boards, billboards and book covers come with the short stories and the modern ones. The words aren't in the story, but the story teaches all their letters. You can also try them before the story, with help on the letters you haven't met. Say the sign into your microphone and the app tells you whether it heard the right word.
 - **End practice on a real sign.** The last sign in each language's practice is a photo of a real one, such as a farmers' market board or a police station.
 - **Read a sign you saw.** Take a photo of a real sign in Telugu, Tamil, Hindi or Punjabi and drag a box around it. It opens as one short page with your photo above the words. If there's no sign nearby, try one of the four sample photos.
 - **Read pages of your own.** Take a photo of a page in any of the ten languages, choose a PDF and the page to start from, or paste text you already have. The app reads the photo, or up to ten pages of the PDF, you fix anything that looks wrong, and it opens in English letters like the other stories. Every word gets a meaning, except the ones the app isn't sure about. You can listen to the whole page or tap a word to hear it. The page is saved only in your browser.
+- **Start from your own English.** Type up to 600 characters, such as a message to your mother, and pick a language. Sarvam Translate puts it into that language and it opens as a page with sound, meanings and new letters. Nobody checks the translation, and it can sound formal.
 - **A shelf for each language, and a streak.** Each book says how hard it is. See how much of each book you can already read, continue where you stopped, and count the days you read in a row.
 - **Look up a letter** in a guide that shows every letter with each vowel.
 
@@ -112,6 +113,7 @@ Every push to `main` runs the letter and server tests and publishes `web/` on Gi
 | Sarvam 105B Conversations, through Token Factory | Answers questions typed to Gooba, from the page that is open |
 | Document AI | Reads photos of pages and signs, and PDFs, into text |
 | Dictate | Writes down your retelling of a story as clean sentences, without the pauses and repeats |
+| Sarvam Translate | Turns what you type in English into a page in your language |
 | Sarvam Prism | Checks each meaning and question made for your own page. Anything it scores under 0.6 is left out |
 
 ## Project structure
@@ -142,7 +144,7 @@ web/
   signs/           photos of real signs, and how the practice ones sound
   signs.js         what those photos say, and who took them
   speak.js         records the microphone and asks the server what was said
-  own.js           turns a photo, a PDF or pasted text into pages and keeps them in the browser
+  own.js           turns a photo, a PDF, pasted text or typed English into pages and keeps them in the browser
   reader.js        reading page, letter test, closing questions, signs and ending
   story.js         text in mixed letters, and fixed line breaks
   ink.js           the letter-change animation

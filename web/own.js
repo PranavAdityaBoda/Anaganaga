@@ -1,4 +1,4 @@
-// Pages of a reader's own, from a photo, a PDF or pasted text, kept only in this browser.
+// Pages of a reader's own, from a photo, a PDF, pasted text or their own English, kept only in this browser.
 import { el, picker } from './dom.js'
 import { describes, paginate, scriptOf, signText, tokens, unwrap } from './engine.js'
 import { LANGS, ORDER } from './languages.js'
@@ -11,6 +11,7 @@ const LONG_SIDE = 3000 // pixels, enough to read small print
 const PATIENCE = 180000
 const PDF_MB = 10
 const PASTE_MOST = 50000 // characters, about 150 pages here
+const ENGLISH_MOST = 600
 const PAGE_MOST = 1500 // characters the server takes for one page
 // In these four, 20 of 25 real signs came back fully right. In Kannada it was 2 of 5, in Marathi 3 of 5.
 const SIGNS = ['te-IN', 'ta-IN', 'hi-IN', 'pa-IN']
@@ -120,10 +121,11 @@ export function addPage(root, state, { add, go }) {
   const status = el('div', { role: 'status' })
   const work = el('div', { class: 'own' })
   const say = (...message) => status.replaceChildren(...message.map((m) => el('p', {}, m)))
-  const choices = (again, another = 'another') => [button(again ? `Choose ${another} photo` : 'Choose a photo', () => photos.click(), again ? 'quiet' : 'action'),
+  const choices = (again, another = 'another', here) => [button(again ? `Choose ${another} photo` : 'Choose a photo', () => photos.click(), again ? 'quiet' : 'action'),
     button(again ? `Choose ${another} PDF` : 'Choose a PDF', () => pdfs.click(), again ? 'quiet' : 'action'),
     button(again ? `Choose ${another} sign` : 'Choose a photo of a sign', () => signs.click(), again ? 'quiet' : 'action'),
-    button('Paste text', paste, again ? 'quiet' : 'action')]
+    here !== paste && button('Paste text', paste, again ? 'quiet' : 'action'),
+    here !== write && button('Type in English', write, again ? 'quiet' : 'action')].filter(Boolean)
 
   // Drawing the photo again turns it upright, makes it smaller and leaves out where it was taken.
   function draw() {
@@ -245,10 +247,37 @@ export function addPage(root, state, { add, go }) {
         if (!box.value.trim()) return say('Paste some text first.')
         if (box.value.length > PASTE_MOST) return say(`That’s too long. Paste up to ${PASTE_MOST.toLocaleString('en-IN')} characters at a time.`)
         const found = scriptOf(box.value, lang)
-        if (!found) return say('We couldn’t find any text in our ten languages there. Paste it in its own script, not in English letters.')
+        if (!found) return say('We couldn’t find any text in our ten languages there. Paste it in its own script. To start from English, choose “Type in English”.')
         langs.press((lang = found))
         return shelve(box.value, name.value, { from: 'pasted text' })
-      }), ...choices(true, 'a').slice(0, -1)))
+      }), ...choices(true, 'a', paste)))
+    box.focus()
+  }
+
+  // For someone with nothing to paste: their own English, in the language chosen above.
+  function write() {
+    const box = el('textarea', { id: 'own-text', rows: 4, maxlength: ENGLISH_MOST })
+    const who = el('select', { id: 'own-who' }, el('option', { value: 'Female' }, 'A woman'), el('option', { value: 'Male' }, 'A man'))
+    const make = button('Turn it into a page', async () => {
+      const text = box.value.trim()
+      if (!text) return say('Type something first.')
+      const buttons = [...work.querySelectorAll('button'), ...langs.node.querySelectorAll('button')]
+      buttons.forEach((b) => (b.disabled = true))
+      say(`Putting it into ${LANGS[lang].name}.`)
+      try {
+        const made = await ask('translate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, lang, speaker: who.value }) })
+        if (work.isConnected) await shelve(made.text, text.slice(0, 60), { from: 'own English, translated by Sarvam', english: true })
+      } catch (error) {
+        say(error.message)
+        buttons.forEach((b) => (b.disabled = false))
+      }
+    })
+    langs.node.hidden = false
+    say()
+    work.replaceChildren(el('label', { for: 'own-text' }, 'Type in English'), box,
+      el('p', { class: 'note' }, 'A message to your mother, a family joke, anything. Sarvam puts it into the language you picked above, and it can sound a little formal.'),
+      el('label', { for: 'own-who' }, 'Who is speaking? Some languages change the words.'), who,
+      el('div', { class: 'actions' }, make, ...choices(true, 'a', write)))
     box.focus()
   }
 
@@ -308,7 +337,7 @@ export function addPage(root, state, { add, go }) {
     if (pages.some((p) => p.length > PAGE_MOST)) return say(`There’s too much here that isn’t ${LANGS[lang].name}. Take those parts out, then try again.`)
     work.querySelectorAll('button').forEach((b) => (b.disabled = true)) // a second press would add it twice
     const book = {
-      id: `own-${Date.now()}`, own: true, lang,
+      id: `own-${Date.now()}`, own: true, lang, ...(about.english && { translated: true }),
       title: words.slice(0, 3).map((t) => t.text).join(' '),
       english: name.trim() || 'My page',
       blurb: `From your ${about.from}. It’s saved only in this browser.`,
@@ -326,7 +355,7 @@ export function addPage(root, state, { add, go }) {
   root.replaceChildren(el('div', { class: 'guide' }, el('section', { class: 'band' },
     el('div', { class: 'intro' },
       el('h1', {}, 'Read a page or a sign of your own'),
-      el('p', {}, 'Add a page or a street sign, or paste some text. It opens like the stories here, in the letters you know.'),
+      el('p', {}, 'Add a page or a street sign, paste some text, or type something in English. It opens like the stories here, in the letters you know.'),
       el('p', { class: 'note' }, 'Sarvam keeps photos and PDFs for 45 days by default. It also gets the text of each page you open, so don’t add anything private. We don’t save your files or pages. ', el('a', { href: '#/privacy' }, 'What happens to your files'))),
     el('div', {}, langs.node, photos, pdfs, signs, work, status))))
 }

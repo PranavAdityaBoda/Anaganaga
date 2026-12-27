@@ -476,3 +476,63 @@ def test_the_owl_stays_open_while_the_books_load(page):
     held[0].continue_()
     page.locator(".farewell .ending").wait_for()  # added once the books are in
     playwright.expect(page.get_by_label("Ask your own question")).to_be_visible()
+
+
+def test_english_becomes_a_page_in_the_chosen_language(page):
+    asked = []
+
+    def reply(route):
+        asked.append(route.request.post_data_json)
+        if len(asked) == 1:
+            return route.fulfill(status=503, json={"detail": "Try again in a few minutes."})
+        route.fulfill(json={"text": "मैं घर आ रहा हूँ।"})
+
+    page.route("**/api/translate", reply)
+    page.route(
+        "**/api/pages",
+        lambda r: r.fulfill(
+            json={"translation": "I am coming home.", "meanings": {}, "checked": True}
+        ),
+    )
+    page.goto("/#/add")
+    page.get_by_role("button", name="Type in English").click()
+    make = page.get_by_role("button", name="Turn it into a page")
+    make.click()
+    page.get_by_text("Type something first").wait_for()
+    page.locator(".picker").get_by_role("button", name="Hindi").click()
+    page.get_by_label("Type in English").fill("I'm coming home")
+    page.get_by_label("Who is speaking?").select_option("Male")
+    make.click()
+    page.get_by_text("Try again in a few minutes").wait_for()  # and the text is still there
+    make.click()
+    page.get_by_text("Sarvam turned your English into Hindi").wait_for()
+    assert asked[1] == {"text": "I'm coming home", "lang": "hi-IN", "speaker": "Male"}
+    assert page.locator(".story .word").count() == 5
+    page.goto("/#stories")
+    page.get_by_text("I'm coming home").first.wait_for()
+    assert [e for e in page.errors if "503" not in e] == []
+
+
+def test_a_late_translation_does_not_pull_the_reader_back(page):
+    held = []
+    page.route("**/api/translate", held.append)
+    page.goto("/#/add")
+    page.get_by_role("button", name="Type in English").click()
+    page.get_by_label("Type in English").fill("hello")
+    page.get_by_role("button", name="Turn it into a page").click()
+    page.goto("/#/name")
+    held[0].fulfill(json={"text": "నమస్కారం"})
+    page.wait_for_timeout(500)
+    assert page.url.endswith("#/name")
+
+
+def test_the_end_of_a_book_counts_the_letters_gained(page):
+    page.goto("/#/te-sample/1")
+    page.get_by_role("button", name="Show my first letters").click()
+    page.get_by_role("button", name="Test me on these").wait_for()
+    met = page.locator(".opener").inner_text().split("(")[1].rstrip(")")
+    page.goto("/#/te-sample/5")
+    page.get_by_role("button", name="Finish the book").click()
+    page.get_by_text(
+        f"You started this book with no Telugu letters. Now you have {met}."
+    ).wait_for()

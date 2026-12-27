@@ -660,3 +660,33 @@ def test_the_server_splits_words_where_the_browser_does(text):
     lang = "hi-IN" if "न" in text else "bn-IN"
     done = subprocess.run(["node", "-e", split, text, lang], capture_output=True, check=True)
     assert words_of(text, lang) == json.loads(done.stdout)
+
+
+def write_english(**body):
+    message = {"text": "I'm coming home.", "lang": "te-IN", "speaker": "Female"}
+    return client.post("/api/translate", json=message | body)
+
+
+def test_english_is_turned_into_the_chosen_language(monkeypatch):
+    seen = []
+    monkeypatch.setattr(sarvam, "translate", lambda *a: seen.append(a) or "ఇంటికి వస్తున్నాను.")
+    monkeypatch.setitem(main.LIMITS, "translations", (9, 9, 9))
+    r = write_english(speaker="Male")
+    assert (r.status_code, r.json()) == (200, {"text": "ఇంటికి వస్తున్నాను."})
+    assert seen == [("I'm coming home.", "te-IN", "Male")]
+
+
+@pytest.mark.parametrize(
+    "wrong", [{"text": " 7! "}, {"text": "a" * 601}, {"lang": "fr-FR"}, {"speaker": "x"}]
+)
+def test_english_we_cannot_translate_never_reaches_sarvam(monkeypatch, wrong):
+    monkeypatch.setattr(sarvam, "translate", lambda *_: pytest.fail("called"))
+    monkeypatch.setitem(main.LIMITS, "translations", (9, 9, 9))
+    assert write_english(**wrong).status_code == 422
+
+
+@pytest.mark.parametrize("reply", ["", "Coming home.", "ఇంటికి " * 100])
+def test_an_empty_english_or_endless_translation_is_not_shown(monkeypatch, reply):
+    monkeypatch.setattr(sarvam, "translate", lambda *_: reply)
+    monkeypatch.setitem(main.LIMITS, "translations", (9, 9, 9))
+    assert write_english().status_code == 503

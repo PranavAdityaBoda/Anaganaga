@@ -43,7 +43,7 @@ export function openBook(root, book, index, state, { save, go, test }) {
   const last = index === book.pages.length - 1
   const known = shownSigns(state.stats, lang)
   const first = index === 0 && !known.size
-  const place = state.books[book.id] ?? { page: 0, opened: {} }
+  const place = state.books[book.id] ?? { page: 0, opened: {}, knew: alphabet(known, lang).length }
   const tried = new Set() // what the reader has done since finishing the book
   state.lang = lang
   if (!test) { // a test can be taken without starting the book
@@ -212,7 +212,7 @@ export function openBook(root, book, index, state, { save, go, test }) {
     }
     english.lastChild.textContent = page.translation ?? ''
     english.hidden = !page.translation
-    looking.replaceChildren(page.checked ? 'Sarvam wrote the English and the meanings. We left out the ones it doubted.' : 'Sarvam wrote the English and the meanings. Nobody has checked them.')
+    looking.replaceChildren(`${book.translated ? `Sarvam turned your English into ${LANGS[lang].name}, then wrote this English and the meanings from it.` : 'Sarvam wrote the English and the meanings.'} ${page.checked ? 'We left out the ones it doubted.' : 'Nobody has checked them.'}`)
     relabel()
     prepare(book, index + 1).catch(() => {}) // the next page tries again when it opens
   }
@@ -759,6 +759,7 @@ export function openBook(root, book, index, state, { save, go, test }) {
       signs && [scenes, signs === 1 ? 'Read a sign' : `Read ${signs} signs`],
     ].filter((m) => m && !tried.has(m[0]))
     const now = shownSigns(state.stats, lang)
+    const [knew, have] = [place.knew, alphabet(now, lang).length]
     const share = Math.round(100 * readableShare(book.pages.map((p) => p.text).join(' '), now, lang))
     const best = bestLine(book.pages.map((p) => p.text), now, lang)
     const line = (text, letters) => el('figure', {}, el('figcaption', {}, text), el('p', {}, ...mixed(best, lang, letters).nodes))
@@ -766,6 +767,7 @@ export function openBook(root, book, index, state, { save, go, test }) {
       line('A line from the book when you started', new Set()),
       line('The same line now', now),
       el('p', { class: 'verdict' }, `${share}% of this book is now in ${LANGS[lang].name} script for you.`),
+      have > knew ? el('p', { class: 'verdict' }, `You started this book with ${knew || 'no'} ${LANGS[lang].name} letter${knew === 1 ? '' : 's'}. Now you have ${have}.`) : null, // `knew` is missing in books begun before it was counted
       more.length ? el('p', { class: 'question' }, tried.size ? 'Want to do more?' : 'Want to do more with this story?') : null,
       more.length ? el('div', { class: 'options long' }, ...more.map(([start, label]) => button(label, start, ''))) : null)
     act(el('a', { class: 'action', href: '#stories' }, 'Choose a new story'), el('a', { class: 'quiet', href: `#/${book.id}/1` }, 'Read it again'))

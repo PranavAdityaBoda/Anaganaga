@@ -104,7 +104,7 @@ export function gooba(state, save) {
       page ? pick('What do I do on this page?', here) : null,
       pick('What should I read first?', first),
       pick('How does the app work?', () => reply(HOW)),
-      page || own ? null : pick('Can I read my own page?', () => reply('Yes. Add a photo or a PDF, or paste some text, and it becomes a page you can learn from.', link('Add a page', '#/add'))),
+      page || own ? null : pick('Can I read my own page?', () => reply('Yes. Add a photo or a PDF, paste some text, or type something in English, and it becomes a page you can learn from.', link('Add a page', '#/add'))),
       el('div', { class: 'askbox' }, input, el('button', { type: 'button', onclick: send }, 'Ask')),
       el('small', {}, `Your question${page ? ' and this page go' : ' goes'} to Sarvam. We don’t save ${page ? 'them' : 'it'}.`))
   }

@@ -11,7 +11,7 @@ from datetime import datetime, timedelta, timezone
 from functools import lru_cache
 from ipaddress import IPv6Network, ip_address
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Literal
 from urllib.parse import urlsplit
 
 import httpx
@@ -78,6 +78,7 @@ LIMITS = {
     "readings": (4, 15, 100),  # about Rs 1 each
     "words": (30, 300, 2000),  # about Rs 0.02 each
     "questions": (6, 30, 400),  # to the owl, about Rs 0.02 each
+    "translations": (4, 15, 100),  # up to Rs 1.20 each
     "checks": (90, 2000, 0),  # is it read yet? Free and asked every two seconds, so no shared limit
 }
 NOUNS = {
@@ -89,6 +90,7 @@ NOUNS = {
     "readings": "page readings",
     "words": "word sounds",
     "questions": "questions",
+    "translations": "translations",
     "checks": "checks on a page",
 }
 FALLBACK = {
@@ -100,6 +102,7 @@ FALLBACK = {
     "readings": "You can still tap a word to hear it.",
     "words": "You can still read the page.",
     "questions": "You can still use the ready answers.",
+    "translations": "You can still paste text in its own script.",
     "checks": "The books on the shelves still work.",
 }
 recent: dict[tuple[str, str], deque] = defaultdict(deque)
@@ -392,6 +395,33 @@ def say_word(word: Word, request: Request):
         return Response(word_sound(word.text, word.lang), media_type="audio/mpeg")
     except SARVAM_DOWN as error:
         raise unavailable("saying a word", error) from None
+
+
+class English(BaseModel):
+    text: str = Field(max_length=600)
+    lang: str
+    speaker: Literal["Female", "Male"]
+
+
+def translated(text: str, lang: str, speaker: str) -> str:
+    made = sarvam.translate(text, lang, speaker)
+    # Text that repeats itself can make the model go on and on.
+    if not WORD.search(made) or len(made) > 3 * len(text) + 100:
+        raise sarvam.SarvamError("Sarvam sent an unusable translation")
+    return made
+
+
+@app.post("/api/translate")
+def translate_english(english: English, request: Request):
+    """A reader's own English, in the language they want to read. Neither is saved."""
+    slow_down(visitor(request), "translations")
+    if english.lang not in sarvam.VOICES or not re.search(r"[A-Za-z]", english.text):
+        raise HTTPException(422, "Type something in English.")
+    try:
+        text = counted("translations", translated, english.text, english.lang, english.speaker)
+    except SARVAM_DOWN as error:
+        raise unavailable("a translation", error) from None
+    return {"text": text}
 
 
 class Question(BaseModel):

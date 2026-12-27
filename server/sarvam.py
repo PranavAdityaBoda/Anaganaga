@@ -121,6 +121,18 @@ def chat(system: str, question: str) -> str:
     return text
 
 
+def translate(text: str, lang: str, speaker: str) -> str:
+    """English in one of our languages. `speaker` decides endings such as रहा and रही in Hindi."""
+    r = client().text.translate(
+        input=text,
+        source_language_code="en-IN",
+        target_language_code=code(lang),
+        speaker_gender=speaker,
+        model="sarvam-translate:v1",  # Mayura leaves words such as "Sunday" in English
+    )
+    return r.translated_text
+
+
 def sure(text: str, claims: dict[str, str]) -> dict[str, float]:
     """How likely Sarvam Prism thinks each claim about the text is, from 0 to 1."""
     r = client().decisions.create(

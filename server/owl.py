@@ -22,7 +22,7 @@ translation.
 that uses it teaches it again.
 - "Practice" has short tests on your letters and on drawn street signs. You can read a sign out loud with "Say it".
 - After a book you can tell the story back by speaking for up to 30 seconds, then read your own words.
-- "Read your own page" takes a photo or a PDF of a page or a sign, or pasted text, and turns it into a page you can learn from.
+- "Read your own page" takes a photo or a PDF of a page or a sign, pasted text, or something typed in English that Sarvam translates, and turns it into a page you can learn from.
 - No account is needed.
 - Progress is saved only in this browser, on this device. It does not move to another phone, computer or browser. \
 There you start again."""

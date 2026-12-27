@@ -288,7 +288,7 @@ function ownRack(books, state, remove) {
   return el('section', { class: 'rack' },
     el('header', {}, el('h3', {}, 'Your own pages')),
     books.length ? el('ol', { class: 'shelf' }, ...books.map((b) => entry(b, state.books[b.id], shownSigns(state.stats, b.lang), remove))) : null,
-    el('p', {}, 'Take a photo of a page you’ve always wanted to read, or of a sign you pass every day, add a PDF, or paste some text. It opens like the stories above.'),
+    el('p', {}, 'Take a photo of a page you’ve always wanted to read, or of a sign you pass every day, add a PDF, paste some text, or type something in English. It opens like the stories above.'),
     el('a', { class: 'action', href: '#/add' }, books.length ? 'Add another page or sign' : 'Add a page or a sign'))
 }
 
