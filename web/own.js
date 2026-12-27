@@ -1,7 +1,7 @@
 // Pages of a reader's own, from a photo or a PDF: read by Sarvam, and kept only in this browser.
 import { el, picker } from './dom.js'
 import { paginate, scriptOf, tokens, unwrap } from './engine.js'
-import { LANGS } from './languages.js'
+import { LANGS, ORDER } from './languages.js'
 import { API, wake } from './speak.js'
 import { drop, get, put } from './store.js'
 
@@ -91,7 +91,7 @@ export function addPage(root, state, { add, go }) {
   wake()
 
   const button = (text, onclick, kind = 'action') => el('button', { class: kind, type: 'button', onclick }, text)
-  const langs = picker(Object.keys(LANGS), (to) => langs.press((lang = to)))
+  const langs = picker(ORDER, (to) => langs.press((lang = to)))
   langs.press(lang)
   const canvas = el('canvas', { role: 'img', 'aria-label': 'Your photo' })
   // Two inputs, because a phone offers its camera only when photos are all that's asked for.
@@ -164,7 +164,7 @@ export function addPage(root, state, { add, go }) {
     try {
       const result = await send()
       if (!work.isConnected) return
-      const found = scriptOf(result.text)
+      const found = scriptOf(result.text, lang)
       if (!found) throw new Error(`We couldn’t find any ${LANGS[lang].name} there. Try ${about.from === 'PDF' ? 'other pages' : 'a sharper photo'}.`)
       if (found !== lang) langs.press((lang = found))
       check(result, about)

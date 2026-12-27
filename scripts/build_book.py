@@ -21,7 +21,14 @@ from server.voice import word_starts
 
 CACHE = Path(".cache")
 BOOKS = Path("web/books")
-LANGS = {"te": ("te-IN", "Telugu"), "hi": ("hi-IN", "Hindi"), "kn": ("kn-IN", "Kannada")}
+LANGS = {
+    "te": ("te-IN", "Telugu"),
+    "kn": ("kn-IN", "Kannada"),
+    "ta": ("ta-IN", "Tamil"),
+    "hi": ("hi-IN", "Hindi"),
+    "mr": ("mr-IN", "Marathi"),
+    "pa": ("pa-IN", "Punjabi"),
+}
 
 
 def read_pages(source: str) -> list[str]:
@@ -127,6 +134,7 @@ def main(folder: str, name: str, english: str) -> None:
     index = json.loads(index_file.read_text()) if index_file.exists() else []
     if book_id not in index:
         index.append(book_id)
+        index.sort(key=lambda b: list(LANGS).index(b[:2]))
     index_file.write_text(json.dumps(index, indent=1) + "\n")
     for i, page in enumerate(book["pages"], 1):
         absent = set(WORD.findall(page["text"])) - set(page["meanings"])

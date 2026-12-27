@@ -10,8 +10,17 @@ from server import sarvam
 
 log = logging.getLogger(__name__)
 
-NAMES = {"te-IN": "Telugu", "hi-IN": "Hindi", "kn-IN": "Kannada"}
-WORD = re.compile(r"[\u0900-\u0963\u0c00-\u0c65\u0c80-\u0ce5\u200c\u200d]+")
+NAMES = {
+    "te-IN": "Telugu",
+    "kn-IN": "Kannada",
+    "ta-IN": "Tamil",
+    "hi-IN": "Hindi",
+    "mr-IN": "Marathi",
+    "pa-IN": "Punjabi",
+}
+WORD = re.compile(
+    r"[\u0900-\u0963\u0a00-\u0a65\u0a70\u0a71\u0b80-\u0be5\u0c00-\u0c65\u0c80-\u0ce5\u200c\u200d]+"
+)
 SURE = 0.6  # Right Telugu meanings scored 0.92 or more in our test, and wrong ones 0.08 or less.
 
 PROMPT = """You are preparing one page of a {name} story for a reader who understands spoken {name}.
@@ -73,18 +82,23 @@ def checked(page: dict, name: str) -> dict:
     }
 
 
+def says_something(value) -> bool:
+    """105B sometimes sends "..." in place of an answer."""
+    return isinstance(value, str) and any(c.isalnum() for c in value)
+
+
 def prepare(text: str, lang: str) -> dict:
     """Prepare a page nobody will proofread. If Prism is down, the reader is told it wasn't checked."""
     name = NAMES[lang]
     # 105B sometimes leaves the meanings out, so ask up to three times.
     for _ in range(3):
         page = clean(sarvam.ask_json(prompt_for(text, name)), text)
-        page["meanings"] = {w: m for w, m in page["meanings"].items() if isinstance(m, str) and m}
+        page["meanings"] = {w: m for w, m in page["meanings"].items() if says_something(m)}
         if page["meanings"]:
             break
     else:
         raise sarvam.SarvamError("Sarvam 105B gave no meanings")
-    if not isinstance(page["translation"], str):
+    if not says_something(page["translation"]):
         page["translation"] = None
     question = page["question"]
     if question:

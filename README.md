@@ -10,7 +10,7 @@ Watch the two-minute demo:
 
 https://github.com/user-attachments/assets/da7acc2f-6f8b-4840-acf4-e3636389ef8a
 
-Anaganaga helps you read it through stories. A book starts in English letters, and the real script replaces them a few letters at a time. You already know the words, so the letters are the only new part. Telugu comes first, then Hindi, then Kannada as a beta. The same method can work for other Indian scripts. In Telugu:
+Anaganaga helps you read it through stories. A book starts in English letters, and the real script replaces them a few letters at a time. You already know the words, so the letters are the only new part. It works in Telugu, Kannada, Tamil, Hindi, Marathi and Punjabi. The same method can work for other Indian scripts. In Telugu:
 
 ```
 maa amma rojoo naaku oka katha cheppedi
@@ -24,31 +24,38 @@ The aim is to read real books. Start with a short story, then move on to selecti
 
 Built for the Read More Books track of the [Sarvam Year-End Hackathon](https://www.sarvam.ai/year-end-hackathon), December 2026.
 
-> **Status: in progress, 26 December 2026.** Three books each in Telugu, Hindi and Kannada (beta) work from start to finish.
+> **Status: in progress, 27 December 2026.** Three books each in Telugu, Kannada (beta), Tamil (beta), Hindi, Marathi (beta) and Punjabi (beta) work from start to finish.
 
 ## What to try
 
-1. Pick Telugu, Hindi or Kannada, open *Grandmother's letter* and read page 1. Press "Show my first letters" and watch them change.
+1. Pick a language, open *Grandmother's letter* and read page 1. Press "Show my first letters" and watch them change.
 2. Tap any word to hear it, or press "Listen to this page".
 3. Finish the book, answer the questions about it, and read four street signs in letters you have just learned.
-4. Under Stories, press "Add a page" and take a photo of any printed page in one of the three languages, or add a PDF.
+4. Under Stories, press "Add a page" and take a photo of any printed page in one of the six languages, or add a PDF.
 
 ## What works now
 
-- **Books in three languages:** a short story in Telugu, Hindi and Kannada, *Pedda Bala Siksha* (1901), eight of Vemana's verses and three of Sarvajna's. Modern stories: *एक टोकरी भर मिट्टी* by Madhavrao Sapre and *ठाकुर का कुआँ* by Premchand in Hindi, and *ಅನ್ನದೇವರ ರೈಲು ಪ್ರಯಾಣ* by Niranjana in Kannada. Kannada is a beta: nobody who reads it has checked the text yet. Each page introduces up to four new letters. No account is needed.
+- **Eighteen books in six languages,** three in each. Every language starts with a short story written for this app. Then:
+  - Telugu: selections from *Pedda Bala Siksha* (1901) and eight of Vemana's verses
+  - Kannada (beta): *ಅನ್ನದೇವರ ರೈಲು ಪ್ರಯಾಣ* by Niranjana and three of Sarvajna's verses
+  - Tamil (beta): *காக்காய்ப் பார்லிமெண்ட்* and *புதிய கோணங்கி* by Subramania Bharati
+  - Hindi: *ठाकुर का कुआँ* by Premchand and *एक टोकरी भर मिट्टी* by Madhavrao Sapre
+  - Marathi (beta): *उलटीकडून सुरुवात* and *ईसाप* by Hari Narayan Apte
+  - Punjabi (beta): *ਸ਼ਹਿਰ ਗਿਆ ਕਾਂ* and *ਆਲਸੀ ਮਾਣੋ ਬਿੱਲੀ* by Iqbal Singh Hamjapur
+
+  "Beta" means nobody who reads that language has checked the text yet. Letters learned in Hindi count in Marathi too, because both use the same script. Each page introduces up to four new letters. No account is needed.
 - **Tap any word** to hear it and see its meaning, or listen to the whole page while the words light up.
 - **Check your progress** by matching letters to their sounds. Letters you miss twice go back to English and are taught again on the next page that uses them, even one you have already read.
 - **Remember what you read.** Finishing a book asks two questions about it, or four for a longer book. Reading it again asks about other pages. Coming back on another day starts with one question about the last page you finished.
 - **Read real signs.** Bus boards, shop boards, billboards and book covers follow the short stories and the modern ones. The words aren't in the story, but the story teaches all their letters. You can also try them before the story, with help on the letters you haven't met. Say the sign into your microphone and the app tells you whether it heard the right word.
-- **Read pages of your own.** Take a photo of a page in Telugu, Hindi or Kannada, or choose a PDF and the page to start from. The app reads the photo, or up to ten pages of the PDF, you fix anything that looks wrong, and it opens in English letters like the other stories. Every word gets a meaning, except the ones the app isn't sure about. You can listen to the whole page or tap a word to hear it. The page is saved only in your browser.
+- **Read pages of your own.** Take a photo of a page in any of the six languages, or choose a PDF and the page to start from. The app reads the photo, or up to ten pages of the PDF, you fix anything that looks wrong, and it opens in English letters like the other stories. Every word gets a meaning, except the ones the app isn't sure about. You can listen to the whole page or tap a word to hear it. The page is saved only in your browser.
 - **A shelf for each language, and a streak.** Each book says how hard it is. See how much of each book you can already read, continue where you stopped, and count the days you read in a row.
 - **Look up a letter** in a guide that shows every letter with each vowel.
 
 ## Coming next
 
-- A check of the Kannada books by someone who reads Kannada.
-- Pasting text.
-- Reading a line aloud, with the words that were heard lighting up (Saaras).
+- A check of the Kannada, Tamil, Marathi and Punjabi books by people who read them.
+- Reading a photo of a real sign (Document AI).
 - Telling the story back in your own words, then reading them in the letters you know (Dictate).
 
 ## Quick start
@@ -88,12 +95,9 @@ server/
   voice.py         reads a page out loud and times its words
   pdf.py           cuts pages out of a PDF, in a process with time and memory limits
   counts.py        how much everyone has used today, in memory
-scripts/
-  probe.py         calls each Sarvam product once
-  build_book.py    turns a checked text into a finished book
-content/           source texts and where they came from
 web/
-  index.html       page shell, header and footer
+  index.html       page shell, header, footer and the opening words of the home page
+  start.js         hides those words when the link goes to a book or another page
   languages.js     one spelling table per language
   engine.js        syllables, spelling, letter choice and coverage
   progress.js      letters learned, streak and recall
@@ -109,14 +113,14 @@ web/
   story.js         text in mixed letters, and fixed line breaks
   ink.js           the letter-change animation
   dom.js           small helper for building the page
-  fonts/           Tiro Telugu and Anek Telugu, with their licences
+  fonts/           Tiro and Anek for each script, with their licences
   style.css        design values at the top, then each part of the site
   icon.svg, icon-180.png   the logo, also used as the tab and phone icon
   books/           built-in books with questions, meanings and audio
 scripts/
   build_book.py    turns a checked text into a book, with meanings, questions and audio
-  probe.py         checks an API key against all four products
-content/           book texts and corrections, before they are built
+  probe.py         checks an API key with Bulbul, Saaras, Sarvam 105B and Document AI
+content/           book texts, corrections and where the texts came from
 .github/workflows/ tests and publishes the website
 tests/
   engine.test.js   letter logic
@@ -129,9 +133,10 @@ docs/superpowers/specs/   design document
 
 - **Plain code controls the letters.** A language model does not decide which letters to show or whether an answer is correct.
 - **A syllable changes to the script only when the reader has been introduced to every sign in it.** This includes consonants written below another letter, which look different and are taught separately.
-- **Uploaded books stay in the reader's browser.** Our server passes pages and voice clips to Sarvam for processing and does not store them.
+- **Our server stores no uploads.** It passes pages and voice clips to Sarvam for processing, and the finished book is saved only in the reader's browser. Limits, below, says how long Sarvam keeps a file.
 - **Reading aloud never decides which letters you know.** Speech recognition can correct a mistake by itself, so the letter test decides that.
 - **No book is locked.** Letters you do not know yet appear in English, so you can open any book.
+- **The opening words are in the page itself,** so they show before the stories have loaded. The larger fonts load after the stories.
 - **Built-in books include their audio,** so they work when the API is unavailable.
 
 The full reasoning is in the [design document](docs/superpowers/specs/2026-12-24-anaganaga-design.md). The [build plan](docs/superpowers/plans/2026-12-24-anaganaga-plan.md) lists the steps and checks.
@@ -155,18 +160,19 @@ Set `CHROMIUM` to the path of a Chromium program to use that one instead.
 
 `DAILY_CLIPS` in `.env` limits how many recordings all visitors can send in a day (400 by default). A recording costs Rs 0.25 at most. The counts are kept in memory, so they start again when the server restarts. One address can send 10 a minute and 80 a day. `DAILY_PHOTOS` (100) and `DAILY_PAGES` (500) do the same for photos and for preparing pages, and one address can send 10 photos a day. A photo costs Rs 0.50. `DAILY_PDFS` (10) does it for PDFs, and one address can send 3 a day. A PDF costs up to Rs 5, because each of its ten pages costs as much as a photo. A photo or PDF that our server turns away, such as one locked with a password, doesn't count towards that address's day. `DAILY_READINGS` (40) limits pages read out loud, which cost about Rs 1 each, and `DAILY_WORDS` (2000) limits single words, about Rs 0.02 each. One address can ask for 15 pages and 300 words a day. The browser saves each sound, so playing it again is free.
 
-The tests do not call Sarvam or use credits. To check your key, run `uv run --env-file .env python -m scripts.probe page.pdf` with a PDF of a Telugu page. It calls all four products and uses a small amount of credit.
+The tests do not call Sarvam or use credits. To check your key, run `uv run --env-file .env python -m scripts.probe page.pdf` with a PDF of a Telugu page. It calls Bulbul, Saaras, Sarvam 105B and Document AI, and uses a small amount of credit.
 
 ## Limits
 
 - It helps people who already understand the language when spoken. It does not teach a language from the beginning.
 - Your own pages are saved only in your browser and cannot be shared. Nobody proofreads them.
 - A photo or PDF passes through our server to Sarvam, and we don't store it. Sarvam's Document AI [keeps files, and the text it reads from them, for 45 days by default](https://docs.sarvam.ai/doc-ai/resources/data-retention), so don't send private documents.
-- Speech recognition can mishear, especially with strong dialects, so a line that isn't recognised doesn't mean you read it wrongly.
-- Progress is saved in one browser and does not move between devices. Clearing browser data deletes it. The GitHub Pages and Render copies keep separate progress, so share the GitHub Pages address.
+- Speech recognition can mishear, especially with strong dialects, so a sign that isn't recognised doesn't mean you read it wrongly.
+- Progress is saved in one browser and does not move between devices. Clearing browser data deletes it. The site also has a copy on GitHub Pages, which keeps separate progress, so share the address at the top of this page.
 
 ## Later
 
 - More books, and new stories written for the reader's level
-- Tamil, Malayalam, Bengali and other Indian scripts
+- Malayalam, Bengali and other Indian scripts
+- Pasting text
 - More meaning and listening support for people who understand only a little of the language

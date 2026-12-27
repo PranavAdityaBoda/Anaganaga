@@ -13,7 +13,14 @@ from server.prepare import WORD
 
 log = logging.getLogger(__name__)
 
-BLOCKS = {"hi-IN": 0x900, "te-IN": 0xC00, "kn-IN": 0xC80}
+BLOCKS = {
+    "te-IN": 0xC00,
+    "kn-IN": 0xC80,
+    "ta-IN": 0xB80,
+    "hi-IN": 0x900,
+    "mr-IN": 0x900,
+    "pa-IN": 0xA00,
+}
 PART = 220  # characters, about 20 seconds. Saaras times the words of clips up to 30 seconds.
 BYTES_PER_SECOND = 16_000  # Bulbul's MP3s are always 128 kbit/s
 

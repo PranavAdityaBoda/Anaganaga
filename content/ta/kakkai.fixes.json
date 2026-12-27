@@ -1,0 +1,390 @@
+{
+  "blurb": "A man learns the language of crows and listens in on their parliament. A satire by Subramania Bharati, who died in 1921. Shortened.",
+  "level": "Harder",
+  "credit": [
+    [
+      "Source on Wikisource",
+      "https://ta.wikisource.org/wiki/பாரதியார்_கதைகள்/காக்காய்ப்_பார்லிமெண்ட்"
+    ]
+  ],
+  "1": {
+    "translation": "Yesterday evening a holy man from Udupi came to see me. \"What is your name?\" I asked. \"Narayana Parama Hamsar,\" he said.",
+    "meanings": {
+      "நேற்று": "yesterday",
+      "சாயங்காலம்": "evening",
+      "என்னைப்": "me",
+      "பார்க்கும்": "to see",
+      "பொருட்டாக": "in order to",
+      "உடுப்பியிலிருந்து": "from Udupi",
+      "ஒரு": "a, one",
+      "சாமியார்": "holy man",
+      "வந்தார்": "came",
+      "உம்முடைய": "your",
+      "பெயரென்ன": "what is the name",
+      "என்று": "(ends what was said or thought)",
+      "கேட்டேன்": "I asked",
+      "நாராயண": "Narayana, a name",
+      "பரம": "supreme, part of the name",
+      "ஹம்ஸர்": "Hamsar, part of the name",
+      "சொன்னார்": "said"
+    },
+    "question": {
+      "q": "Who came to see the storyteller?",
+      "options": [
+        "A holy man",
+        "A doctor",
+        "A king"
+      ],
+      "answer": 0,
+      "evidence": "நேற்று சாயங்காலம் என்னைப் பார்க்கும் பொருட்டாக உடுப்பியிலிருந்து ஒரு சாமியார் வந்தார்."
+    }
+  },
+  "2": {
+    "translation": "\"Why have you come?\" I asked. \"To teach you the language of animals. The Uzhakku Pillaiyar of Udupi sent me,\" he said. \"All right, teach me,\" I said. And so he did.",
+    "meanings": {
+      "நீர்": "you",
+      "எங்கே": "where; here, \"why\"",
+      "வந்தீர்": "did you come",
+      "என்று": "(ends what was said or thought)",
+      "கேட்டேன்": "I asked",
+      "உமக்கு": "to you",
+      "ஜந்துக்களின்": "of animals",
+      "பாஷையைக்": "language",
+      "கற்பிக்கும்": "to teach",
+      "பொருட்டாக": "in order to",
+      "வந்தேன்": "I came",
+      "என்னை": "me",
+      "உடுப்பியிலிருக்கும்": "who is in Udupi",
+      "உழக்குப்": "Uzhakku, part of the god's name here",
+      "பிள்ளையார்": "Pillaiyar, the god Ganesha",
+      "அனுப்பினார்": "sent",
+      "சொன்னார்": "said",
+      "சரி": "all right",
+      "கற்றுக்": "learn; கற்றுக் கொடு means \"teach\"",
+      "கொடும்": "give (asking politely)",
+      "என்றேன்": "I said",
+      "அப்படியே": "just so",
+      "கொடுத்தார்": "gave"
+    },
+    "question": {
+      "q": "What had the visitor come to teach?",
+      "options": [
+        "A song",
+        "The language of animals",
+        "Cooking"
+      ],
+      "answer": 1,
+      "evidence": "உமக்கு ஜந்துக்களின் பாஷையைக் கற்பிக்கும் பொருட்டாக வந்தேன்."
+    }
+  },
+  "3": {
+    "translation": "Crow language is very easy. You can learn it in two hours. \"Kaa\" means \"I want rice.\" \"Kakkaa\" means \"Don't come for a share of my rice.\"",
+    "meanings": {
+      "காக்காய்ப்": "crow",
+      "பாஷை": "language",
+      "மிகவும்": "very",
+      "சுலபம்": "easy",
+      "இரண்டு": "two",
+      "மணி": "hour",
+      "நேரத்திற்குள்": "within the time",
+      "படித்து": "learn; படித்து விடலாம் means \"can be learned\"",
+      "விடலாம்": "can finish",
+      "கா": "caw",
+      "என்றால்": "if you say, means",
+      "சோறு": "cooked rice",
+      "வேண்டும்": "want, must",
+      "என்றர்த்தம்": "that is the meaning",
+      "கக்கா": "ka-kaa, a crow's call",
+      "என்னுடைய": "my",
+      "சோற்றில்": "in the rice",
+      "நீ": "you (close, as to a child)",
+      "பங்குக்கு": "for a share",
+      "வராதே": "don't come"
+    },
+    "question": {
+      "q": "In crow language, what does \"kaa\" mean?",
+      "options": [
+        "I want rice",
+        "Good morning",
+        "Fly away"
+      ],
+      "answer": 0,
+      "evidence": "'கா' என்றால் 'சோறு வேண்டும்' என்றர்த்தம்."
+    }
+  },
+  "4": {
+    "translation": "\"Kaahakaa\" means \"Let's fight.\" \"Haakaa\" means \"I'll kick you.\" There is no time now to tell others all of it.",
+    "meanings": {
+      "காஹகா": "kaa-ha-kaa, a crow's call",
+      "என்றால்": "if you say, means",
+      "சண்டை": "fight",
+      "போடுவோம்": "let's do; சண்டை போடுவோம் means \"let's fight\"",
+      "என்றர்த்தம்": "that is the meaning",
+      "ஹாகா": "haa-kaa, a crow's call",
+      "உதைப்பேன்": "I will kick",
+      "அதை": "it, that",
+      "முழுதும்": "fully",
+      "மற்றவர்களுக்குச்": "to others",
+      "சொல்ல": "to tell",
+      "இப்போது": "now",
+      "சாவகாசமில்லை": "there is no time"
+    },
+    "question": {
+      "q": "What does \"haakaa\" mean?",
+      "options": [
+        "Let's fight",
+        "I'll kick you",
+        "Come here"
+      ],
+      "answer": 1,
+      "evidence": "'ஹாகா' என்றால் 'உதைப்பேன்' என்றர்த்தம்."
+    }
+  },
+  "5": {
+    "translation": "This evening, to test the language, I went and sat on the open terrace. Forty crows were sitting on the terrace wall of the house next door. One old crow among the forty was the king.",
+    "meanings": {
+      "இன்று": "today",
+      "சாயங்காலம்": "evening",
+      "அந்தப்": "that",
+      "பாஷையைப்": "language",
+      "பரீட்சை": "test",
+      "செய்து": "do",
+      "பார்க்கும்": "to see",
+      "பொருட்டாக": "in order to",
+      "மேல்": "upper, on top",
+      "மாடத்து": "of the upper floor",
+      "முற்ற": "courtyard, open space",
+      "வெளியிலே": "in the open",
+      "போய்": "go",
+      "உட்கார்ந்து": "sit",
+      "பார்த்தேன்": "I looked",
+      "பக்கத்து": "next, neighbouring",
+      "வீட்டு": "of the house",
+      "மெத்தைச்": "terrace",
+      "சுவரின்": "of the wall",
+      "நாற்பது": "forty",
+      "காக்கை": "crow",
+      "உட்கார்ந்திருக்கிறது": "is sitting",
+      "அந்த": "that, those",
+      "நாற்பதில்": "among the forty",
+      "ஒரு": "a, one",
+      "கிழக்": "old",
+      "ராஜா": "king"
+    },
+    "question": {
+      "q": "How many crows were on the wall?",
+      "options": [
+        "Four",
+        "Fourteen",
+        "Forty"
+      ],
+      "answer": 2,
+      "evidence": "பக்கத்து வீட்டு மெத்தைச் சுவரின் மேல் நாற்பது காக்கை உட்கார்ந்திருக்கிறது."
+    }
+  },
+  "6": {
+    "translation": "The king said, \"When you quarrel, you come to me to settle it. Do I get a salary for this? Not a thing. I work for nothing.\"",
+    "meanings": {
+      "அந்த": "that, those",
+      "ராஜா": "king",
+      "சொல்லுகிறது": "says",
+      "ஏதாவது": "any",
+      "சண்டைகள்": "fights",
+      "நேரிட்டால்": "if they happen",
+      "என்னிடம்": "with me; என்னிடம் இருக்கின்றன means \"I have\"",
+      "மத்தியஸ்தம்": "settling a quarrel",
+      "தீர்க்க": "to settle",
+      "வருகிறீர்கள்": "you come",
+      "இதற்கெல்லாம்": "for all this",
+      "சம்பளமா": "is there a salary?",
+      "ஒரு": "a, one",
+      "இழவும்": "a thing (a rude word); ஒரு இழவும் கிடையாது means \"not a thing\"",
+      "கிடையாது": "there isn't",
+      "தண்டத்துக்கு": "for nothing",
+      "உழைக்கிறேன்": "I work"
+    },
+    "question": {
+      "q": "What is the king's complaint?",
+      "options": [
+        "He gets nothing for settling quarrels",
+        "The crows sing too loudly",
+        "His wall is too small"
+      ],
+      "answer": 0,
+      "evidence": "தண்டத்துக்கு உழைக்கிறேன்."
+    }
+  },
+  "7": {
+    "translation": "\"Like everyone, I have to run about and toil all day to fill my stomach. From now on my subjects must give me one share in six,\" he said.",
+    "meanings": {
+      "எல்லாரையும்": "everyone",
+      "போலே": "like",
+      "நானும்": "I too",
+      "வயிற்றுக்காக": "for the stomach",
+      "நாள்": "day",
+      "முழுவதும்": "whole",
+      "ஓடி": "run",
+      "உழன்று": "toil",
+      "பாடுபட்டுத்தான்": "only by working hard",
+      "தின்ன": "to eat",
+      "வேண்டியிருக்கிறது": "have to",
+      "இனிமேல்": "from now on",
+      "எனக்குப்": "to me",
+      "பிரஜைகள்": "subjects of a king",
+      "ஆறில்": "out of six",
+      "ஒரு": "a, one",
+      "பங்கு": "share",
+      "கொடுத்துவிட": "to give",
+      "வேண்டும்": "want, must",
+      "என்று": "(ends what was said or thought)",
+      "சொல்லிற்று": "said"
+    },
+    "question": {
+      "q": "What does the king ask for?",
+      "options": [
+        "A new house",
+        "One share in six",
+        "A crown"
+      ],
+      "answer": 1,
+      "evidence": "இனிமேல் எனக்குப் பிரஜைகள் ஆறில் ஒரு பங்கு கொடுத்துவிட வேண்டும்"
+    }
+  },
+  "8": {
+    "translation": "Hearing this, an old crow said, \"Your Majesty! It is not fair to bring in a new custom that never existed before.\"",
+    "meanings": {
+      "இதைக்": "this",
+      "கேட்டவுடன்": "as soon as it heard",
+      "ஒரு": "a, one",
+      "கிழக்காகம்": "old crow",
+      "சொல்லுகிறது": "says",
+      "மகாராஜா": "Your Majesty",
+      "தாங்கள்": "you (very respectful)",
+      "இதுவரையில்லாத": "that never was until now",
+      "புதிய": "new",
+      "வழக்கம்": "custom",
+      "ஏற்படுத்துவது": "to bring in",
+      "நியாயமில்லை": "is not fair"
+    },
+    "question": {
+      "q": "What does the old crow say about the king's idea?",
+      "options": [
+        "It's not fair",
+        "It's very wise",
+        "It's too late"
+      ],
+      "answer": 0,
+      "evidence": "தாங்கள் இதுவரையில்லாத புதிய வழக்கம் ஏற்படுத்துவது நியாயமில்லை."
+    }
+  },
+  "9": {
+    "translation": "Then a raven got up. \"Kakkahaa kakkahaa, both your parties are scoundrels. I'll kick you,\" it said. Another crow got up and calmed them down.",
+    "meanings": {
+      "அப்பொழுது": "then",
+      "ஒரு": "a, one",
+      "அண்டங்காக்கை": "raven",
+      "எழுந்து": "got up",
+      "கக்கஹா": "kak-ka-haa, a crow's call",
+      "நீங்கள்": "you (all)",
+      "இரண்டு": "two",
+      "கட்சியாரும்": "and the people of a party",
+      "அயோக்கியர்கள்": "scoundrels",
+      "உங்களை": "you (all)",
+      "உதைப்பேன்": "I will kick",
+      "என்றது": "said",
+      "வேறொரு": "another",
+      "காகம்": "crow",
+      "சமாதானப்படுத்திற்று": "calmed them"
+    },
+    "question": {
+      "q": "What does the raven call both sides?",
+      "options": [
+        "Heroes",
+        "Scoundrels",
+        "Children"
+      ],
+      "answer": 1,
+      "evidence": "நீங்கள் இரண்டு கட்சியாரும் அயோக்கியர்கள்."
+    }
+  },
+  "10": {
+    "translation": "Meanwhile another crow pointed at me. \"That man there understands what we are saying. So we must not talk here. Let's go somewhere else,\" it said.",
+    "meanings": {
+      "இதற்குள்": "meanwhile",
+      "மற்றொரு": "another",
+      "காகம்": "crow",
+      "என்னைச்": "me",
+      "சுட்டிக்காட்டி": "pointing at",
+      "அதோ": "over there",
+      "அந்த": "that, those",
+      "மனுஷ்யனுக்கு": "to the man",
+      "நாம்": "we",
+      "பேசுகிற": "that we speak",
+      "விஷயம்": "matter",
+      "அர்த்தமாகிறது": "is understood",
+      "ஆதலால்": "so",
+      "இங்கே": "here",
+      "பேசக்கூடாது": "must not speak",
+      "வேறிடத்துக்குப்": "to another place",
+      "போவோம்": "let's go",
+      "என்றது": "said"
+    },
+    "question": {
+      "q": "Why do the crows want to leave?",
+      "options": [
+        "It is raining",
+        "They are hungry",
+        "The man understands them"
+      ],
+      "answer": 2,
+      "evidence": "அதோ அந்த மனுஷ்யனுக்கு நாம் பேசுகிற விஷயம் அர்த்தமாகிறது."
+    }
+  },
+  "11": {
+    "translation": "At once all the crows got up and flew away. This did not really happen. It is an imaginary story.",
+    "meanings": {
+      "உடனே": "at once",
+      "எல்லாக்": "all",
+      "காகங்களும்": "crows",
+      "எழுந்து": "got up",
+      "பறந்து": "fly",
+      "போய்விட்டன": "went away",
+      "இது": "this",
+      "நிஜமாக": "really",
+      "நடந்த": "that happened",
+      "விஷயமில்லை": "not a thing",
+      "கற்பனைக்": "imaginary",
+      "கதை": "story"
+    },
+    "question": {
+      "q": "Did this really happen?",
+      "options": [
+        "No, it's an imaginary story",
+        "Yes, last year",
+        "Yes, in Udupi"
+      ],
+      "answer": 0,
+      "evidence": "கற்பனைக் கதை."
+    }
+  },
+  "scenes": [
+    {
+      "kind": "bus",
+      "ask": "Where is this bus going?",
+      "text": "மதுரை",
+      "meaning": "Madurai, a city in Tamil Nadu"
+    },
+    {
+      "kind": "stall",
+      "ask": "What does this stall sell?",
+      "text": "இட்லி",
+      "meaning": "Idli, a steamed rice cake"
+    },
+    {
+      "kind": "billboard",
+      "ask": "What is this film called?",
+      "text": "நாயகன்",
+      "meaning": "\"Nayakan\" (Hero), a 1987 Tamil film"
+    }
+  ]
+}

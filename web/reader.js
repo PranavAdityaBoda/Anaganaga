@@ -12,17 +12,18 @@ const today = () => new Date().toLocaleDateString('en-CA') // YYYY-MM-DD, local 
 // A vowel sign or a lower letter means nothing alone, so it is shown in a syllable.
 // `sounds` says how syllables are spelled on the page, so a card and its page agree.
 export function describe(sign, example, lang, sounds) {
-  const { base, consonants, vowels, vowelSigns, joined, arkavattu, notes = {} } = LANGS[lang]
+  const { base, consonants, vowels, vowelSigns, joined, dot, arkavattu, endings, notes = {} } = LANGS[lang]
   if (sign in consonants) return [sign, `${consonants[sign]}a`, notes[sign] ?? '']
   if (sign in vowels) return [sign, vowels[sign], notes[sign] ?? '']
   const sound = sounds?.get(example)?.right ?? romanise(example, lang)[0]
   const before = without(example, sign, lang)
+  if (endings && sign in endings) return [example, sound, `${before} with a mark that ${endings[sign]}`]
   if (sign in vowelSigns) return [example, sound, `${before} ending in “${vowelSigns[sign]}”`]
   if (sign.length > 1 && joined) return [example, sound, `joined to “${consonants[sign.slice(1)]}”, with no “a” between them`]
   if (sign.length > 1 && arkavattu && example.startsWith(arkavattu)) return [example, sound, '“r” is said first but written last']
   if (sign.length > 1) return [example, sound, `${before} with a small “${consonants[sign.at(-1)]}” underneath`]
   if (sign.charCodeAt(0) - base === 1) return [example, sound, `${before} said through the nose`]
-  if (sign.charCodeAt(0) - base === 2) return [example, sound, `${before} with a ${joined ? 'dot' : 'circle'}, which adds “n” or “m”`]
+  if (sign.charCodeAt(0) - base === 2) return [example, sound, `${before} with a ${dot ? 'dot' : 'circle'}, which adds “n” or “m”`]
   return [example, sound, `${before} without the “a”`]
 }
 
@@ -55,6 +56,7 @@ export function openBook(root, book, index, state, { save, go, test }) {
   function note(...content) {
     footnote.hidden = false
     footnote.classList.remove('idle')
+    footnote.style.translate = ''
     footnote.replaceChildren(...content)
     sheet.style.setProperty('--foot', `${footnote.offsetHeight + 16}px`)
   }
@@ -164,15 +166,23 @@ export function openBook(root, book, index, state, { save, go, test }) {
       el('i', {}, spelling),
       page.meanings?.[text] ?? (!book.own ? 'No meaning saved for this word' : page.meanings ? 'We aren’t sure what this word means here' : 'We’re still looking this word up'),
     )
+    // On a phone the English can be in view where the meaning opens. Then the meaning goes just above it.
+    const beside = getComputedStyle(footnote).position === 'absolute' // on a computer it has its own place
+    const spot = footnote.getBoundingClientRect()
+    const translation = english.lastChild.getBoundingClientRect()
+    if (!beside && english.open && translation.top < spot.bottom && translation.bottom > spot.top) footnote.style.translate = `0 ${translation.top - spot.bottom - 8}px`
     // On a small phone the meaning can land on the word itself.
     const under = word.getBoundingClientRect().bottom - footnote.getBoundingClientRect().top
-    if (under > 0) scrollBy({ top: under + 8, behavior: still() ? 'auto' : 'smooth' })
+    if (under > 0) (beside ? paper : window).scrollBy({ top: under + 8, behavior: still() ? 'auto' : 'smooth' })
   }
 
   const label = el('summary', {}, '')
   const english = el('details', { class: 'english', open: state.english ?? first }, label, el('p', {}, page.translation ?? ''))
   english.hidden = !page.translation
-  const relabel = () => (label.textContent = english.open ? 'Hide English' : 'Show in English')
+  const relabel = () => {
+    label.textContent = english.open ? 'Hide English' : 'Show in English'
+    footnote.style.setProperty('--row', `${english.offsetTop + label.offsetHeight}px`) // where the button ends, for style.css
+  }
   relabel()
   label.addEventListener('click', () => {
     state.english = !english.open
@@ -193,6 +203,7 @@ export function openBook(root, book, index, state, { save, go, test }) {
     english.lastChild.textContent = page.translation ?? ''
     english.hidden = !page.translation
     looking.replaceChildren(page.checked ? 'Sarvam wrote the English and the meanings. We left out the ones it doubted.' : 'Sarvam wrote the English and the meanings. Nobody has checked them.')
+    relabel()
     prepare(book, index + 1).catch(() => {}) // the next page tries again when it opens
   }
   if (book.own) lookUp()
@@ -242,7 +253,7 @@ export function openBook(root, book, index, state, { save, go, test }) {
       listen, story, el('p', { class: 'note tip' }, hint))
   const sheet = el('div', { class: 'page' },
     el('div', { class: 'sheet' }, paper, el('div', { class: 'after' }, looking, english,
-      index ? el('a', { class: 'quiet', href: `#/${book.id}/${index}` }, 'Previous page') : null)),
+      index ? el('a', { class: 'quiet', href: `#/${book.id}/${index}` }, 'Previous page') : null, footnote)),
     el('div', { class: 'side' }, margin, opener, mine, bar))
   // Scroll the white box to the first of these, unless one is already in view. On a phone
   // the box is as long as its text, so nothing moves.
@@ -261,7 +272,6 @@ export function openBook(root, book, index, state, { save, go, test }) {
       el('span', { class: 'at' }, test ? 'Practice' : `Page ${index + 1} of ${book.pages.length}`),
       test ? null : el('ol', { class: 'progress', 'aria-hidden': 'true' }, ...book.pages.map((_, i) => el('li', { class: i <= index ? 'on' : '' })))),
     sheet,
-    footnote,
   )
 
   // A page opened before shows its letters again, unless some of them were forgotten since.

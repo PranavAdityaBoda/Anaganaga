@@ -95,6 +95,8 @@ Token Factory, Voice Agents, Content Studio and Cowork have no job here. A produ
 - [ ] A Kannada reader checks the story and the 3 verses. The beta label stays until then.
 - [ ] Build the Rahim couplets the same way.
 
+**Added on 27 Dec: Punjabi and Tamil (beta),** and **Marathi (beta),** three books each, with signs, guides and uploads. *अळणी भाजी* was left out because its US copyright may last to 2031; two stories by Hari Narayan Apte (d. 1919) took its place.
+
 ### Task 27: Read a real sign
 
 - [ ] Test first: photograph 5 real boards and read them with Document AI. Build this only if at least 4 come back right.

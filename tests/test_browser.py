@@ -116,3 +116,29 @@ def test_what_was_read_is_shown_from_the_top(page):
     read.wait_for()
     assert 64 <= read.bounding_box()["y"] < 200
     assert page.errors == []
+
+
+@pytest.mark.parametrize("width", [360, 1280])
+def test_the_meaning_of_a_word_does_not_cover_the_english(page, width):
+    page.set_viewport_size({"width": width, "height": 720})
+    page.goto("/#/hi-kuan/2")
+    english = page.locator(".english")
+    if english.get_attribute("open") is None:
+        english.locator("summary").click()
+    page.locator(".story .word").last.click()
+    meaning = page.locator(".footnote:not(.idle)").bounding_box()
+    text = english.locator("p").bounding_box()
+    assert (
+        meaning["y"] + meaning["height"] <= text["y"] + 1
+        or meaning["y"] >= text["y"] + text["height"]
+    )
+    assert page.errors == []
+
+
+def test_the_opening_words_show_before_the_books_load(page):
+    page.route("**/book.json", lambda route: None)  # the books never arrive
+    page.goto("/")
+    playwright.expect(page.locator("h1")).to_be_visible()
+    page.goto("/#/te-sample/1")
+    page.reload()
+    playwright.expect(page.locator("h1")).to_be_hidden()

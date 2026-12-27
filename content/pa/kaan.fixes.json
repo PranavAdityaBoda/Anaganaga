@@ -1,0 +1,527 @@
+{
+  "blurb": "A crow leaves his farm for the city and looks for a place to sleep. A children's story by Iqbal Singh Hamjapur, 2013. This shortened version, its translation and its audio share its licence.",
+  "level": "Medium",
+  "credit": [
+    [
+      "Source on Wikisource",
+      "https://pa.wikisource.org/wiki/ਸ਼ਹਿਰ_ਗਿਆ_ਕਾਂ/ਸ਼ਹਿਰ_ਗਿਆ_ਕਾਂ"
+    ],
+    [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ]
+  ],
+  "1": {
+    "translation": "A crow lived in a farmer's field. He had built his nest on an acacia there. He had no troubles there.",
+    "meanings": {
+      "ਕਾਂ": "crow",
+      "ਇੱਕ": "a, one",
+      "ਕਿਸਾਨ": "farmer",
+      "ਦੇ": "of",
+      "ਖੇਤ": "field",
+      "ਵਿੱਚ": "in",
+      "ਰਹਿੰਦਾ": "lives, keeps on",
+      "ਸੀ": "was",
+      "ਉਸਨੇ": "he (who did it)",
+      "ਖੜ੍ਹੀ": "standing",
+      "ਕਿੱਕਰ": "acacia tree",
+      "ਉੱਪਰ": "on, on top",
+      "ਆਪਣੇ": "his own",
+      "ਰਹਿਣ": "to live",
+      "ਲਈ": "for, to",
+      "ਆਲ੍ਹਣਾ": "nest",
+      "ਬਣਾਇਆ": "built",
+      "ਹੋਇਆ": "been; ਬਣਾਇਆ ਹੋਇਆ means \"built\"",
+      "ਇੱਥੇ": "here",
+      "ਉਸਨੂੰ": "to him",
+      "ਕੋਈ": "any",
+      "ਤੰਗੀ": "trouble",
+      "ਨਹੀਂ": "not"
+    },
+    "question": {
+      "q": "Where did the crow live?",
+      "options": [
+        "In a farmer's field",
+        "In a house",
+        "By the river"
+      ],
+      "answer": 0,
+      "evidence": "ਕਾਂ ਇੱਕ ਕਿਸਾਨ ਦੇ ਖੇਤ ਵਿੱਚ ਰਹਿੰਦਾ ਸੀ।"
+    }
+  },
+  "2": {
+    "translation": "\"In the city I'll eat golgappas, chow mein, burgers and other spicy things every evening. I'll watch a film every day too,\" the crow would think.",
+    "meanings": {
+      "ਸ਼ਹਿਰ": "city",
+      "ਜਾ": "go",
+      "ਕੇ": "after; ਜਾ ਕੇ means \"having gone\"",
+      "ਮੈਂ": "I",
+      "ਵੀ": "also, even",
+      "ਰੋਜ਼ਾਨਾ": "every day",
+      "ਸ਼ਾਮ": "evening",
+      "ਨੂੰ": "to, in",
+      "ਗੋਲਗੱਪੇ": "golgappas, a crisp snack filled with spicy water",
+      "ਚਾਉਮਿਨ": "chow mein",
+      "ਬਰਗਰ": "burger",
+      "ਤੇ": "and",
+      "ਹੋਰ": "other, more",
+      "ਚਟਪਟਾ": "spicy, tasty",
+      "ਖਾਇਆ": "eat; ਖਾਇਆ ਕਰੂੰਗਾ means \"will eat often\"",
+      "ਕਰੂੰਗਾ": "will do",
+      "ਫ਼ਿਲਮ": "film",
+      "ਵੇਖਿਆ": "watch; ਵੇਖਿਆ ਕਰੂੰਗਾ means \"will watch often\"",
+      "ਕਾਂ": "crow",
+      "ਸੋਚਦਾ": "would think"
+    },
+    "question": {
+      "q": "What does the crow want to do in the city?",
+      "options": [
+        "Find his brother",
+        "Eat snacks and watch films",
+        "Work in a shop"
+      ],
+      "answer": 1,
+      "evidence": "ਮੈਂ ਵੀ ਰੋਜ਼ਾਨਾ ਫ਼ਿਲਮ ਵੇਖਿਆ ਕਰੂੰਗਾ।"
+    }
+  },
+  "3": {
+    "translation": "A parrot lived on the same tree. Again and again he advised the crow not to go to the city. \"Brother crow! We should never leave our family home without a reason.\" But the crow didn't listen. Then one day he went off to the city.",
+    "meanings": {
+      "ਜਿਸ": "which",
+      "ਕਿੱਕਰ": "acacia tree",
+      "ਉੱਪਰ": "on, on top",
+      "ਕਾਂ": "crow",
+      "ਰਹਿੰਦਾ": "lives, keeps on",
+      "ਸੀ": "was",
+      "ਉਸ": "that",
+      "ਇੱਕ": "a, one",
+      "ਤੋਤਾ": "parrot",
+      "ਵੀ": "also, even",
+      "ਨੂੰ": "to, in",
+      "ਵਾਰ": "time; ਵਾਰ-ਵਾਰ means \"again and again\"",
+      "ਸ਼ਹਿਰ": "city",
+      "ਨਾ": "not",
+      "ਜਾਣ": "to go",
+      "ਦੀ": "of",
+      "ਸਲਾਹ": "advice",
+      "ਦਿੰਦਾ": "would give",
+      "ਭਰਾਵਾ": "O brother",
+      "ਬਿਨਾਂ": "without",
+      "ਕਿਸੇ": "any, some",
+      "ਕਾਰਣ": "reason",
+      "ਦੇ": "of",
+      "ਸਾਨੂੰ": "us, to us",
+      "ਆਪਣਾ": "our own",
+      "ਜੱਦੀ": "of the family, ancestral",
+      "ਘਰ": "house",
+      "ਕਦੇ": "ever; ਕਦੇ ਵੀ ਨਹੀਂ means \"never\"",
+      "ਨਹੀਂ": "not",
+      "ਛੱਡਣਾ": "to leave",
+      "ਚਾਹੀਦਾ": "should",
+      "ਪਰ": "but",
+      "ਮੰਨਿਆ": "agreed, listened",
+      "ਫਿਰ": "then, again",
+      "ਦਿਨ": "day",
+      "ਉਹ": "he, that",
+      "ਚਲਾ": "went off",
+      "ਹੀ": "only, just (stresses the word before it)",
+      "ਗਿਆ": "went"
+    },
+    "question": {
+      "q": "What did the parrot tell the crow?",
+      "options": [
+        "Not to go to the city",
+        "To bring back a burger",
+        "To build a new nest"
+      ],
+      "answer": 0,
+      "evidence": "ਤੋਤਾ, ਕਾਂ ਨੂੰ ਵਾਰ-ਵਾਰ ਸ਼ਹਿਰ ਨਾ ਜਾਣ ਦੀ ਸਲਾਹ ਦਿੰਦਾ।"
+    }
+  },
+  "4": {
+    "translation": "In the city the crow built a nest on a rosewood tree by the road. He began to eat golgappas, chow mein and burgers every evening. But he couldn't sleep all night.",
+    "meanings": {
+      "ਸ਼ਹਿਰ": "city",
+      "ਆ": "come",
+      "ਕੇ": "after; ਆ ਕੇ means \"having come\"",
+      "ਕਾਂ": "crow",
+      "ਨੇ": "(marks who did it)",
+      "ਸੜਕ": "road",
+      "ਕੰਢੇ": "beside, at the edge",
+      "ਇੱਕ": "a, one",
+      "ਟਾਹਲੀ": "rosewood tree",
+      "ਉੱਪਰ": "on, on top",
+      "ਆਪਣਾ": "his own",
+      "ਆਲ੍ਹਣਾ": "nest",
+      "ਬਣਾ": "build",
+      "ਲਿਆ": "took (shows it was done)",
+      "ਇੱਥੇ": "here",
+      "ਰੋਜ਼ਾਨਾ": "every day",
+      "ਸ਼ਾਮ": "evening",
+      "ਨੂੰ": "to, in",
+      "ਗੋਲਗੱਪੇ": "golgappas, a crisp snack filled with spicy water",
+      "ਚਾਉਮਿਨ": "chow mein",
+      "ਤੇ": "and",
+      "ਬਰਗਰ": "burger",
+      "ਖਾਣ": "to eat",
+      "ਲੱਗ": "start",
+      "ਪਿਆ": "fell; ਲੱਗ ਪਿਆ means \"began\"",
+      "ਸੀ": "was",
+      "ਪਰ": "but",
+      "ਉਸਨੂੰ": "to him",
+      "ਸਾਰੀ": "whole",
+      "ਰਾਤ": "night",
+      "ਨੀਂਦ": "sleep",
+      "ਨਹੀਂ": "not",
+      "ਆਉਂਦੀ": "comes"
+    },
+    "question": {
+      "q": "What was wrong with his first home in the city?",
+      "options": [
+        "There was no food",
+        "It was too cold",
+        "He couldn't sleep"
+      ],
+      "answer": 2,
+      "evidence": "ਪਰ ਉਸਨੂੰ ਸਾਰੀ ਰਾਤ ਨੀਂਦ ਨਹੀਂ ਆਉਂਦੀ ਸੀ।"
+    }
+  },
+  "5": {
+    "translation": "All night the fumes of the traffic went to his head. Worn out, he decided to move somewhere else in the city.",
+    "meanings": {
+      "ਮੋਟਰ": "motor",
+      "ਗੱਡੀਆਂ": "vehicles",
+      "ਦਾ": "of",
+      "ਧੂੰਆਂ": "smoke",
+      "ਸਾਰੀ": "whole",
+      "ਰਾਤ": "night",
+      "ਕਾਂ": "crow",
+      "ਦੇ": "of",
+      "ਸਿਰ": "head",
+      "ਨੂੰ": "to, in",
+      "ਚੜ੍ਹਦਾ": "climbs; ਸਿਰ ਨੂੰ ਚੜ੍ਹਦਾ means \"goes to the head\"",
+      "ਰਹਿੰਦਾ": "lives, keeps on",
+      "ਹਾਰ": "lose; ਹਾਰ ਕੇ means \"worn out\"",
+      "ਕੇ": "after doing",
+      "ਨੇ": "(marks who did it)",
+      "ਇੱਥੋਂ": "from here",
+      "ਸ਼ਹਿਰ": "city",
+      "ਵਿੱਚ": "in",
+      "ਕਿਸੇ": "any, some",
+      "ਹੋਰ": "other, more",
+      "ਥਾਂ": "place",
+      "ਜਾਣ": "to go",
+      "ਫ਼ੈਸਲਾ": "decision",
+      "ਕਰ": "do, make",
+      "ਲਿਆ": "took (shows it was done)"
+    },
+    "question": {
+      "q": "What troubled the crow all night?",
+      "options": [
+        "Smoke from the traffic",
+        "Barking dogs",
+        "Heavy rain"
+      ],
+      "answer": 0,
+      "evidence": "ਮੋਟਰ-ਗੱਡੀਆਂ ਦਾ ਧੂੰਆਂ ਸਾਰੀ ਰਾਤ ਕਾਂ ਦੇ ਸਿਰ ਨੂੰ ਚੜ੍ਹਦਾ ਰਹਿੰਦਾ।"
+    }
+  },
+  "6": {
+    "translation": "The crow flew and flew, and found a neem tree for his nest. Next to that neem was an ATM.",
+    "meanings": {
+      "ਕਾਂ": "crow",
+      "ਉਡਦਾ": "flying",
+      "ਗਿਆ": "went",
+      "ਤੇ": "and",
+      "ਉਸਨੇ": "he (who did it)",
+      "ਆਲ੍ਹਣਾ": "nest",
+      "ਬਣਾਉਣ": "to build",
+      "ਲਈ": "for, to",
+      "ਸ਼ਹਿਰ": "city",
+      "ਵਿੱਚ": "in",
+      "ਇੱਕ": "a, one",
+      "ਨਿੰਮ": "neem tree",
+      "ਲੱਭ": "find",
+      "ਜਿੱਥੇ": "where",
+      "ਨੇ": "(marks who did it)",
+      "ਹੁਣ": "now",
+      "ਬਣਾਇਆ": "built",
+      "ਸੀ": "was",
+      "ਉੱਥੇ": "there",
+      "ਦੇ": "of",
+      "ਕੋਲ": "near, with",
+      "ਏਟੀਐਮ": "ATM, a cash machine",
+      "ਲੱਗਾ": "fixed, installed",
+      "ਹੋਇਆ": "been; ਲੱਗਾ ਹੋਇਆ means \"installed\""
+    },
+    "question": {
+      "q": "What was next to the neem tree?",
+      "options": [
+        "A school",
+        "An ATM",
+        "A cinema"
+      ],
+      "answer": 1,
+      "evidence": "ਉੱਥੇ ਨਿੰਮ ਦੇ ਕੋਲ ਏਟੀਐਮ ਲੱਗਾ ਹੋਇਆ ਸੀ।"
+    }
+  },
+  "7": {
+    "translation": "A man with a gun stood outside the ATM day and night. He wasn't going to say anything to the crow. Even so, the crow was afraid of him and lay awake all night.",
+    "meanings": {
+      "ਏਟੀਐਮ": "ATM, a cash machine",
+      "ਦੇ": "of",
+      "ਬਾਹਰ": "outside",
+      "ਚੌਵੀਂ": "twenty-four",
+      "ਘੰਟੇ": "hours",
+      "ਇੱਕ": "a, one",
+      "ਬੰਦੂਕ": "gun",
+      "ਵਾਲਾ": "the one with",
+      "ਆਦਮੀ": "man",
+      "ਤਾਇਨਾਤ": "on duty",
+      "ਰਹਿੰਦਾ": "lives, keeps on",
+      "ਸੀ": "was",
+      "ਲੈ": "take",
+      "ਕੇ": "after doing; ਲੈ ਕੇ means \"carrying\"",
+      "ਪਹਿਰਾ": "guard",
+      "ਦਿੰਦੇ": "giving; ਪਹਿਰਾ ਦਿੰਦੇ means \"standing guard\"",
+      "ਨੇ": "(marks who did it)",
+      "ਕਾਂ": "crow",
+      "ਨੂੰ": "to, in",
+      "ਕੁਝ": "some, a few",
+      "ਨਹੀਂ": "not",
+      "ਆਖਣਾ": "to say",
+      "ਫਿਰ": "then; ਫਿਰ ਵੀ means \"even so\"",
+      "ਵੀ": "also, even",
+      "ਵਾਲੇ": "the one with",
+      "ਇਸ": "this",
+      "ਤੋਂ": "from, than",
+      "ਡਰਦਾ": "afraid",
+      "ਤੇ": "and",
+      "ਉਹ": "he, that",
+      "ਸਾਰੀ": "whole",
+      "ਰਾਤ": "night",
+      "ਜਾਗਦਾ": "awake"
+    },
+    "question": {
+      "q": "Why did the crow stay awake all night?",
+      "options": [
+        "He was hungry",
+        "He was afraid of the man with the gun",
+        "The ATM was noisy"
+      ],
+      "answer": 1,
+      "evidence": "ਫਿਰ ਵੀ ਕਾਂ ਬੰਦੂਕ ਵਾਲੇ ਇਸ ਆਦਮੀ ਤੋਂ ਡਰਦਾ ਰਹਿੰਦਾ ਤੇ ਉਹ ਸਾਰੀ ਰਾਤ ਜਾਗਦਾ ਰਹਿੰਦਾ।"
+    }
+  },
+  "8": {
+    "translation": "Now the crow decided to live near the houses, away from the roads. He looked around and found a park between the houses. In one corner stood a mulberry tree. He built his nest on it. He was very happy in this park.",
+    "meanings": {
+      "ਹੁਣ": "now",
+      "ਕਾਂ": "crow",
+      "ਨੇ": "(marks who did it)",
+      "ਸ਼ਹਿਰ": "city",
+      "ਵਿੱਚ": "in",
+      "ਸੜਕਾਂ": "roads",
+      "ਤੋਂ": "from, than",
+      "ਪਿੱਛੇ": "behind",
+      "ਘਰਾਂ": "houses",
+      "ਕੋਲ": "near, with",
+      "ਰਹਿਣ": "to live",
+      "ਦਾ": "of",
+      "ਫ਼ੈਸਲਾ": "decision",
+      "ਕਰ": "do, make",
+      "ਲਿਆ": "took (shows it was done)",
+      "ਘੁੰਮ": "go around",
+      "ਫਿਰ": "wander; ਘੁੰਮ-ਫਿਰ ਕੇ means \"after looking around\"",
+      "ਕੇ": "after doing",
+      "ਵਿਚਾਲੇ": "between",
+      "ਇੱਕ": "a, one",
+      "ਪਾਰਕ": "park",
+      "ਲੱਭ": "find",
+      "ਦੀ": "of",
+      "ਨੁੱਕਰ": "corner",
+      "ਸ਼ਹਿਤੂਤ": "mulberry tree",
+      "ਖੜ੍ਹਾ": "standing",
+      "ਸੀ": "was",
+      "ਉੱਪਰ": "on, on top",
+      "ਆਪਣਾ": "his own",
+      "ਆਲ੍ਹਣਾ": "nest",
+      "ਬਣਾ": "build",
+      "ਇਸ": "this",
+      "ਆ": "come",
+      "ਬੇਹੱਦ": "extremely",
+      "ਖ਼ੁਸ਼": "happy"
+    },
+    "question": {
+      "q": "Where did the crow build his nest this time?",
+      "options": [
+        "On a roof",
+        "On a mulberry tree in a park",
+        "On an electric pole"
+      ],
+      "answer": 1,
+      "evidence": "ਕਾਂ ਨੇ ਸ਼ਹਿਤੂਤ ਉੱਪਰ ਆਪਣਾ ਆਲ੍ਹਣਾ ਬਣਾ ਲਿਆ।"
+    }
+  },
+  "9": {
+    "translation": "Children came to the park to play every day. When they played gilli-danda the crow was terrified. He was afraid the gilli would hit him in the eye. Worn out, he decided to leave this park too.",
+    "meanings": {
+      "ਪਾਰਕ": "park",
+      "ਵਿੱਚ": "in",
+      "ਬੱਚੇ": "children",
+      "ਰੋਜ਼ਾਨਾ": "every day",
+      "ਖੇਡਣ": "to play",
+      "ਆਉਂਦੇ": "come",
+      "ਸਨ": "were",
+      "ਜਦੋਂ": "when",
+      "ਗੁੱਲੀ": "the small stick in gilli-danda",
+      "ਡੰਡਾ": "stick; ਗੁੱਲੀ-ਡੰਡਾ is a street game",
+      "ਖੇਡਦੇ": "play",
+      "ਕਾਂ": "crow",
+      "ਨੂੰ": "to, in",
+      "ਬੇਹੱਦ": "extremely",
+      "ਡਰ": "fear",
+      "ਲੱਗਦਾ": "feels; ਡਰ ਲੱਗਦਾ means \"gets scared\"",
+      "ਡਰਦਾ": "afraid",
+      "ਰਹਿੰਦਾ": "lives, keeps on",
+      "ਕਿ": "that",
+      "ਕਿਧਰੇ": "somewhere, anywhere",
+      "ਉਸਦੀ": "his",
+      "ਅੱਖ": "eye",
+      "ਨਾ": "not",
+      "ਵੱਜ": "hit",
+      "ਜਾਵੇ": "may go",
+      "ਹਾਰ": "lose; ਹਾਰ ਕੇ means \"worn out\"",
+      "ਕੇ": "after doing",
+      "ਨੇ": "(marks who did it)",
+      "ਇਸ": "this",
+      "ਵਿੱਚੋਂ": "out of",
+      "ਵੀ": "also, even",
+      "ਹੋਰ": "other, more",
+      "ਜਾਣ": "to go",
+      "ਦਾ": "of",
+      "ਫ਼ੈਸਲਾ": "decision",
+      "ਕਰ": "do, make",
+      "ਲਿਆ": "took (shows it was done)"
+    },
+    "question": {
+      "q": "What was the crow afraid of in the park?",
+      "options": [
+        "A cat",
+        "Loud music",
+        "Being hit in the eye"
+      ],
+      "answer": 2,
+      "evidence": "ਕਾਂ ਡਰਦਾ ਰਹਿੰਦਾ ਕਿ ਗੁੱਲੀ ਕਿਧਰੇ ਉਸਦੀ ਅੱਖ ਵਿੱਚ ਨਾ ਵੱਜ ਜਾਵੇ।"
+    }
+  },
+  "10": {
+    "translation": "The crow built a nest on an acacia outside the city. But he stayed only one night there too. In one night the stinking water from the city made him remember his grandmother.",
+    "meanings": {
+      "ਕਾਂ": "crow",
+      "ਨੇ": "(marks who did it)",
+      "ਸ਼ਹਿਰ": "city",
+      "ਤੋਂ": "from, than",
+      "ਬਾਹਰ": "outside",
+      "ਇੱਕ": "a, one",
+      "ਕਿੱਕਰ": "acacia tree",
+      "ਉੱਪਰ": "on, on top",
+      "ਆਲ੍ਹਣਾ": "nest",
+      "ਬਣਾ": "build",
+      "ਲਿਆ": "took (shows it was done)",
+      "ਪਰ": "but",
+      "ਇੱਥੇ": "here",
+      "ਵੀ": "also, even",
+      "ਰਾਤ": "night",
+      "ਹੀ": "only, just (stresses the word before it)",
+      "ਰਿਹਾ": "stayed",
+      "ਵਿੱਚੋਂ": "out of",
+      "ਨਿਕਲਦੇ": "coming out",
+      "ਸੜਿਆਂਦ": "stink",
+      "ਮਾਰਦੇ": "giving off",
+      "ਪਾਣੀ": "water",
+      "ਵਿੱਚ": "in",
+      "ਨੂੰ": "to, in",
+      "ਨਾਨੀ": "grandmother (mother's mother)",
+      "ਚੇਤੇ": "in memory",
+      "ਕਰਵਾ": "make someone do",
+      "ਦਿੱਤੀ": "gave; ਨਾਨੀ ਚੇਤੇ ਕਰਵਾ ਦਿੱਤੀ, \"reminded him of his grandmother\", is a saying for a very hard time"
+    },
+    "question": {
+      "q": "How long did the crow stay outside the city?",
+      "options": [
+        "One night",
+        "One week",
+        "One year"
+      ],
+      "answer": 0,
+      "evidence": "ਪਰ ਕਾਂ ਇੱਥੇ ਵੀ ਇੱਕ ਰਾਤ ਹੀ ਰਿਹਾ।"
+    }
+  },
+  "11": {
+    "translation": "At once the crow began getting ready to go back to the acacia in the farmer's field. He had understood that the comfort and joy of that field were nowhere in the city.",
+    "meanings": {
+      "ਕਾਂ": "crow",
+      "ਉਸੇ": "that very",
+      "ਵਕਤ": "time",
+      "ਵਾਪਸ": "back",
+      "ਕਿਸਾਨ": "farmer",
+      "ਦੇ": "of",
+      "ਖੇਤ": "field",
+      "ਵਿਚਲੀ": "the one in",
+      "ਕਿੱਕਰ": "acacia tree",
+      "ਉੱਪਰ": "on, on top",
+      "ਜਾਣ": "to go",
+      "ਦੀ": "of",
+      "ਤਿਆਰੀ": "preparation",
+      "ਕਰਨ": "to do",
+      "ਲੱਗ": "start",
+      "ਪਿਆ": "fell; ਲੱਗ ਪਿਆ means \"began\"",
+      "ਉਹ": "he, that",
+      "ਸਮਝ": "understand",
+      "ਗਿਆ": "went",
+      "ਸੀ": "was",
+      "ਕਿ": "that",
+      "ਵਾਲਾ": "the one with",
+      "ਸੁੱਖ": "comfort",
+      "ਤੇ": "and",
+      "ਮੌਜ": "joy",
+      "ਸ਼ਹਿਰ": "city",
+      "ਵਿੱਚ": "in",
+      "ਕਿਧਰੇ": "somewhere, anywhere",
+      "ਵੀ": "also, even",
+      "ਨਹੀਂ": "not",
+      "ਹੈ": "is"
+    },
+    "question": {
+      "q": "What did the crow decide in the end?",
+      "options": [
+        "To go back to the farmer's field",
+        "To move to another city",
+        "To live in the park"
+      ],
+      "answer": 0,
+      "evidence": "ਕਾਂ ਉਸੇ ਵਕਤ ਵਾਪਸ ਕਿਸਾਨ ਦੇ ਖੇਤ ਵਿਚਲੀ ਕਿੱਕਰ ਉੱਪਰ ਜਾਣ ਦੀ ਤਿਆਰੀ ਕਰਨ ਲੱਗ ਪਿਆ।"
+    }
+  },
+  "scenes": [
+    {
+      "kind": "bus",
+      "ask": "Where is this bus going?",
+      "text": "ਮੋਗਾ",
+      "meaning": "Moga, a town in Punjab"
+    },
+    {
+      "kind": "stall",
+      "ask": "What does this stall sell?",
+      "text": "ਸਮੋਸਾ",
+      "meaning": "Samosa"
+    },
+    {
+      "kind": "billboard",
+      "ask": "What is this film called?",
+      "text": "ਕਿਸਮਤ",
+      "meaning": "\"Qismat\" (Fate), a Punjabi film"
+    }
+  ]
+}

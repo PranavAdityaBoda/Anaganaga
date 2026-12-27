@@ -1,0 +1,242 @@
+{
+  "blurb": "Ravi finds a letter from his grandmother in an old box, and teaches himself to read it.",
+  "level": "Start here",
+  "1": {
+    "translation": "Ravi speaks Punjabi well. He speaks only Punjabi with his mother. But he can't read it. One day he found an old box in the house.",
+    "meanings": {
+      "ਰਵੀ": "Ravi",
+      "ਪੰਜਾਬੀ": "Punjabi",
+      "ਚੰਗੀ": "good",
+      "ਤਰ੍ਹਾਂ": "way; ਚੰਗੀ ਤਰ੍ਹਾਂ means \"well\"",
+      "ਬੋਲਦਾ": "speaks",
+      "ਹੈ": "is",
+      "ਮਾਂ": "mother",
+      "ਨਾਲ": "with",
+      "ਉਹ": "he, that",
+      "ਵਿੱਚ": "in",
+      "ਹੀ": "only, just (stresses the word before it)",
+      "ਗੱਲ": "talk",
+      "ਕਰਦਾ": "does",
+      "ਪਰ": "but",
+      "ਉਸਨੂੰ": "to him",
+      "ਪੜ੍ਹਨੀ": "to read",
+      "ਨਹੀਂ": "not",
+      "ਆਉਂਦੀ": "comes; ਪੜ੍ਹਨੀ ਨਹੀਂ ਆਉਂਦੀ means \"can't read\"",
+      "ਇੱਕ": "a, one",
+      "ਦਿਨ": "day",
+      "ਘਰ": "house",
+      "ਪੁਰਾਣਾ": "old",
+      "ਡੱਬਾ": "box",
+      "ਮਿਲਿਆ": "was found"
+    },
+    "question": {
+      "q": "What can't Ravi do?",
+      "options": [
+        "Speak Punjabi",
+        "Read Punjabi",
+        "Talk to his mother"
+      ],
+      "answer": 1,
+      "evidence": "ਪਰ ਉਸਨੂੰ ਪੰਜਾਬੀ ਪੜ੍ਹਨੀ ਨਹੀਂ ਆਉਂਦੀ।"
+    }
+  },
+  "2": {
+    "translation": "At the top of the box was a letter. His grandmother had written it. Ravi opened it. But he couldn't read even one word. He thought of asking his mother. But he didn't ask.",
+    "meanings": {
+      "ਡੱਬੇ": "box",
+      "ਵਿੱਚ": "in",
+      "ਸਭ": "all; ਸਭ ਤੋਂ ਉੱਪਰ means \"at the very top\"",
+      "ਤੋਂ": "from, than",
+      "ਉੱਪਰ": "on, on top",
+      "ਇੱਕ": "a, one",
+      "ਚਿੱਠੀ": "letter you send",
+      "ਸੀ": "was",
+      "ਉਹ": "he, that",
+      "ਨਾਨੀ": "grandmother (mother's mother)",
+      "ਦੀ": "of",
+      "ਲਿਖੀ": "written",
+      "ਹੋਈ": "been; ਲਿਖੀ ਹੋਈ means \"written\"",
+      "ਰਵੀ": "Ravi",
+      "ਨੇ": "(marks who did it)",
+      "ਖੋਲ੍ਹੀ": "opened",
+      "ਪਰ": "but",
+      "ਸ਼ਬਦ": "word",
+      "ਵੀ": "also, even",
+      "ਨਹੀਂ": "not",
+      "ਪੜ੍ਹ": "read",
+      "ਸਕਿਆ": "could",
+      "ਉਸਨੇ": "he (who did it)",
+      "ਸੋਚਿਆ": "thought",
+      "ਕਿ": "that",
+      "ਮਾਂ": "mother",
+      "ਪੁੱਛ": "ask",
+      "ਲਵੇ": "should take; ਪੁੱਛ ਲਵੇ means \"should ask\"",
+      "ਪੁੱਛਿਆ": "asked"
+    },
+    "question": {
+      "q": "Who wrote the letter?",
+      "options": [
+        "Ravi's grandmother",
+        "Ravi's mother",
+        "Ravi's teacher"
+      ],
+      "answer": 0,
+      "evidence": "ਉਹ ਨਾਨੀ ਦੀ ਲਿਖੀ ਹੋਈ ਚਿੱਠੀ ਸੀ।"
+    }
+  },
+  "3": {
+    "translation": "\"I'll read it myself,\" Ravi thought. Every day he learned a few letters. First he read the word for \"mother\". Then he read his own name. Ravi was very happy.",
+    "meanings": {
+      "ਮੈਂ": "I",
+      "ਆਪ": "myself",
+      "ਪੜ੍ਹਾਂਗਾ": "will read",
+      "ਰਵੀ": "Ravi",
+      "ਨੇ": "(marks who did it)",
+      "ਸੋਚਿਆ": "thought",
+      "ਉਹ": "he, that",
+      "ਰੋਜ਼": "every day",
+      "ਕੁਝ": "some, a few",
+      "ਅੱਖਰ": "letters of the alphabet",
+      "ਸਿੱਖਣ": "to learn",
+      "ਲੱਗਾ": "began",
+      "ਪਹਿਲਾਂ": "first",
+      "ਉਸਨੇ": "he (who did it)",
+      "ਮਾਂ": "mother",
+      "ਸ਼ਬਦ": "word",
+      "ਪੜ੍ਹਿਆ": "read",
+      "ਫਿਰ": "then, again",
+      "ਆਪਣਾ": "his own",
+      "ਨਾਂ": "name",
+      "ਬਹੁਤ": "very, many",
+      "ਖ਼ੁਸ਼": "happy",
+      "ਹੋਇਆ": "became"
+    },
+    "question": {
+      "q": "Which word did Ravi read first?",
+      "options": [
+        "Ravi",
+        "Punjabi",
+        "Mother"
+      ],
+      "answer": 2,
+      "evidence": "ਪਹਿਲਾਂ ਉਸਨੇ \"ਮਾਂ\" ਸ਼ਬਦ ਪੜ੍ਹਿਆ।"
+    }
+  },
+  "4": {
+    "translation": "Some months later Ravi opened the letter again. This time he read it slowly. \"Ravi, when you grow up you will read this letter. I have many stories to tell you.\"",
+    "meanings": {
+      "ਕੁਝ": "some, a few",
+      "ਮਹੀਨਿਆਂ": "months",
+      "ਬਾਅਦ": "after",
+      "ਰਵੀ": "Ravi",
+      "ਨੇ": "(marks who did it)",
+      "ਚਿੱਠੀ": "letter you send",
+      "ਫਿਰ": "then, again",
+      "ਖੋਲ੍ਹੀ": "opened",
+      "ਇਸ": "this",
+      "ਵਾਰ": "time (this time, next time)",
+      "ਉਸਨੇ": "he (who did it)",
+      "ਹੌਲੀ": "slow; ਹੌਲੀ-ਹੌਲੀ means \"slowly\"",
+      "ਪੜ੍ਹਿਆ": "read",
+      "ਜਦੋਂ": "when",
+      "ਤੂੰ": "you (very close, as to a child)",
+      "ਵੱਡਾ": "big, grown up",
+      "ਹੋ": "be",
+      "ਜਾਵੇਂਗਾ": "will go; ਹੋ ਜਾਵੇਂਗਾ means \"will become\"",
+      "ਤਾਂ": "then",
+      "ਇਹ": "this",
+      "ਪੜ੍ਹੇਂਗਾ": "you will read",
+      "ਤੈਨੂੰ": "to you",
+      "ਸੁਣਾਉਣ": "to tell",
+      "ਲਈ": "for, to",
+      "ਮੇਰੇ": "my; ਮੇਰੇ ਕੋਲ means \"I have\"",
+      "ਕੋਲ": "near, with",
+      "ਬਹੁਤ": "very, many",
+      "ਸਾਰੀਆਂ": "all; ਬਹੁਤ ਸਾਰੀਆਂ means \"many\"",
+      "ਕਹਾਣੀਆਂ": "stories",
+      "ਹਨ": "are"
+    },
+    "question": {
+      "q": "What does Grandmother say she has for Ravi?",
+      "options": [
+        "Many stories to tell",
+        "A new pair of shoes",
+        "A train ticket"
+      ],
+      "answer": 0,
+      "evidence": "ਤੈਨੂੰ ਸੁਣਾਉਣ ਲਈ ਮੇਰੇ ਕੋਲ ਬਹੁਤ ਸਾਰੀਆਂ ਕਹਾਣੀਆਂ ਹਨ।"
+    }
+  },
+  "5": {
+    "translation": "\"My book is in this box. I have kept it for you. Read a page every day.\" In those letters he heard his grandmother's voice. At the bottom of the box was a book. Ravi opened the first page.",
+    "meanings": {
+      "ਇਸ": "this",
+      "ਡੱਬੇ": "box",
+      "ਵਿੱਚ": "in",
+      "ਮੇਰੀ": "my",
+      "ਕਿਤਾਬ": "book",
+      "ਹੈ": "is",
+      "ਮੈਂ": "I",
+      "ਉਹ": "he, that",
+      "ਤੇਰੇ": "your; ਤੇਰੇ ਲਈ means \"for you\"",
+      "ਲਈ": "for, to",
+      "ਰੱਖੀ": "kept",
+      "ਰੋਜ਼": "every day",
+      "ਇੱਕ": "a, one",
+      "ਪੰਨਾ": "page",
+      "ਪੜ੍ਹੀਂ": "read (telling a child to)",
+      "ਉਨ੍ਹਾਂ": "those",
+      "ਅੱਖਰਾਂ": "letters of the alphabet",
+      "ਉਸਨੂੰ": "to him",
+      "ਨਾਨੀ": "grandmother (mother's mother)",
+      "ਦੀ": "of",
+      "ਆਵਾਜ਼": "voice",
+      "ਸੁਣਾਈ": "heard; ਸੁਣਾਈ ਦਿੱਤੀ means \"was heard\"",
+      "ਦਿੱਤੀ": "gave",
+      "ਸਭ": "all; ਸਭ ਤੋਂ ਹੇਠਾਂ means \"at the very bottom\"",
+      "ਤੋਂ": "from, than",
+      "ਹੇਠਾਂ": "below",
+      "ਸੀ": "was",
+      "ਰਵੀ": "Ravi",
+      "ਨੇ": "(marks who did it)",
+      "ਪਹਿਲਾ": "first",
+      "ਖੋਲ੍ਹਿਆ": "opened"
+    },
+    "question": {
+      "q": "What was at the bottom of the box?",
+      "options": [
+        "Some coins",
+        "A book",
+        "A photograph"
+      ],
+      "answer": 1,
+      "evidence": "ਡੱਬੇ ਵਿੱਚ ਸਭ ਤੋਂ ਹੇਠਾਂ ਇੱਕ ਕਿਤਾਬ ਸੀ।"
+    }
+  },
+  "scenes": [
+    {
+      "kind": "bus",
+      "ask": "Where is this bus going?",
+      "text": "ਮਾਨਸਾ",
+      "meaning": "Mansa, a town in Punjab"
+    },
+    {
+      "kind": "stall",
+      "ask": "What does this stall sell?",
+      "text": "ਪਨੀਰ",
+      "meaning": "Paneer, a fresh cheese"
+    },
+    {
+      "kind": "billboard",
+      "ask": "What is this poster for?",
+      "text": "ਮੇਲਾ",
+      "meaning": "A fair"
+    },
+    {
+      "kind": "book",
+      "ask": "What does the book cover say?",
+      "text": "ਹੀਰ",
+      "meaning": "\"Heer\", the love story Waris Shah told in verse"
+    }
+  ]
+}

@@ -1,10 +1,11 @@
 import { deepStrictEqual as eq, ok } from 'node:assert'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import {
   alphabet, fadeWord, formsOf, lesson, letterCards, makeQuiz, nextSigns, paginate, readableShare, romanise, saidIt, scriptOf, signsOf, soundsIn, splitWord,
   tokens, unwrap, without,
 } from '../web/engine.js'
+import { LANGS, ORDER } from '../web/languages.js'
 
 const TE = 'te-IN'
 const story = readFileSync(new URL('./fixtures/te-story.txt', import.meta.url), 'utf8')
@@ -59,9 +60,48 @@ test('spells Hindi as it is said, with the silent "a" left out', () => {
   }
 })
 
+test('spells Marathi as it is said, which differs from Hindi', () => {
+  const cases = {
+    मराठी: 'maraathee', शब्द: 'shabda', पत्र: 'patra', पुस्तक: 'pustak', उघडले: 'ughadle', सगळ्यात: 'sagalyaat',
+    हळूहळू: 'haloohaloo', एकही: 'ekahee', झालास: 'zaalaas', आज्ञा: 'aadnyaa', कृपा: 'krupaa', साऱ्या: 'saaryaa', अक्षरांत: 'aksharaant',
+  }
+  for (const [w, want] of Object.entries(cases)) eq(romanise(w, 'mr-IN').join(''), want)
+})
+
+test('spells Punjabi, where one mark doubles the next letter and another adds “n” or “m”', () => {
+  const cases = {
+    ਪੰਜਾਬੀ: 'panjaabee', ਇੱਕ: 'ikk', ਚਿੱਠੀ: 'chitthee', ਬੱਚੇ: 'bacche', ਅੱਖਰ: 'akkhar', ਨਿੰਮ: 'nimm', ਨਹੀਂ: 'naheen', ਤੂੰ: 'toon',
+    ਪੜ੍ਹਨੀ: 'padhnee', ਪੜ੍ਹ: 'padh', ਆਲ੍ਹਣਾ: 'aalhnaa', ਕਰਦਾ: 'kardaa', ਸ਼ਬਦ: 'shabad', ਰੋਜ਼: 'roz', ਉੱਪਰ: 'uppar', ਬਰਗਰ: 'bargar', ਉਹ: 'oh',
+  }
+  for (const [w, want] of Object.entries(cases)) eq(romanise(w, 'pa-IN').join(''), want)
+})
+
+test('spells Tamil, where a letter’s sound depends on its neighbours', () => {
+  const cases = {
+    தமிழ்: 'thamizh', அம்மா: 'ammaa', பாட்டி: 'paatti', கடிதம்: 'kadidham', பேசுவான்: 'pesuvaan', நன்றாக: 'nandraaga', என்று: 'endru',
+    ஒரு: 'oru', வந்தது: 'vandhadhu', புத்தகம்: 'putthagam', பக்கம்: 'pakkam', எங்கே: 'enge', காற்று: 'kaatru', பஞ்சு: 'panju',
+    மகிழ்ச்சி: 'magizhcchi', சொல்ல: 'solla', அன்பு: 'anbu', தம்பி: 'thambi', கேட்கலாம்: 'ketkalaam', கற்பனை: 'karpanai', மீண்டும்: 'meendum',
+  }
+  for (const [w, want] of Object.entries(cases)) eq(romanise(w, 'ta-IN').join(''), want)
+  eq(splitWord('பக்கம்', 'ta-IN'), ['ப', 'க்', 'க', 'ம்']) // Tamil writes its letters side by side
+  eq(signsOf('க்', 'ta-IN'), ['க', '்'])
+})
+
+test('a Tamil quiz never offers the letter’s other sound as a wrong answer', () => {
+  const [item] = makeQuiz('தகவல்', new Set(['க', 'வ', 'த', 'ம', 'ட']), ['க'], 'ta-IN', () => 0)
+  eq(item.options[item.answer].roman, 'ga')
+  ok(!item.options.some((o) => o.roman === 'ka'))
+})
+
 test('spells Kannada in English letters', () => {
   const cases = { ಅಮ್ಮ: 'amma', ಕಥೆ: 'kathe', ಕನ್ನಡ: 'kannada', ಬೆಂಗಳೂರು: 'bengalooru', ಅಜ್ಜಿ: 'ajji' }
   for (const [w, want] of Object.entries(cases)) eq(romanise(w, 'kn-IN').join(''), want)
+})
+
+test('every language has three books, in the agreed order', () => {
+  const ids = JSON.parse(readFileSync(new URL('../web/books/index.json', import.meta.url), 'utf8'))
+  eq(ids.map((id) => id.slice(0, 2)), ORDER.flatMap((l) => Array(3).fill(l.slice(0, 2))))
+  eq([...ORDER].sort(), Object.keys(LANGS).sort())
 })
 
 test('every word in every built-in book has a spelling, a clip and a meaning', () => {
@@ -168,7 +208,7 @@ test('forgotten letters come back on any page that uses them', () => {
 })
 
 test('every sign uses only letters its story taught, in words the story never used', () => {
-  for (const [id, signs] of [['te-sample', 4], ['hi-sample', 4], ['kn-sample', 4], ['hi-tokri', 3], ['hi-kuan', 3], ['kn-railu', 3]]) {
+  for (const [id, signs] of [['te-sample', 4], ['hi-sample', 4], ['kn-sample', 4], ['mr-sample', 4], ['hi-tokri', 3], ['hi-kuan', 3], ['kn-railu', 3], ['pa-sample', 4], ['ta-sample', 4], ['pa-kaan', 3], ['ta-kakkai', 3], ['ta-konangi', 3], ['mr-suruvat', 3], ['mr-isap', 3], ['pa-billi', 3]]) {
     const book = JSON.parse(readFileSync(new URL(`../web/books/${id}/book.json`, import.meta.url), 'utf8'))
     const known = new Set()
     for (const p of book.pages) for (const s of nextSigns(p.text, known, book.lang)) known.add(s)
@@ -223,6 +263,12 @@ test('checks a spoken sign against what Saaras heard', () => {
 test('a text in another script is noticed', () => {
   eq(scriptOf('అమ్మ కథ చెప్పింది. 12'), 'te-IN')
   eq(scriptOf('Page 12 माँ ने कहानी सुनाई।'), 'hi-IN')
+  eq(scriptOf('आईने पत्र वाचले.', 'mr-IN'), 'mr-IN') // the reader chose Marathi, which shares its script with Hindi
+  eq(scriptOf('माँ ने कहानी सुनाई।', 'hi-IN'), 'hi-IN')
+  eq(scriptOf('हे माझे पुस्तक आहे.', 'te-IN'), 'mr-IN') // only Marathi has these words
+  eq(scriptOf('అమ్మ కథ చెప్పింది.', 'mr-IN'), 'te-IN')
+  eq(scriptOf('ਮਾਂ ਨੇ ਕਹਾਣੀ ਸੁਣਾਈ।', 'hi-IN'), 'pa-IN')
+  eq(scriptOf('அம்மா கதை சொன்னாள்.', 'hi-IN'), 'ta-IN')
   eq(scriptOf('only English, 12'), null)
 })
 
@@ -248,4 +294,10 @@ test('lines broken by the printer are joined, and verses and page numbers are ha
   eq(unwrap('रवि घर आया। उसने एक\nपुराना बक्सा देखा।\nमाँ ने पूछा, “क्या\nहै?”'), 'रवि घर आया। उसने एक पुराना बक्सा देखा।\nमाँ ने पूछा, “क्या है?”')
   eq(unwrap('ఉప్పు కప్పురంబు\nనొక్క పోలికనుండు'), 'ఉప్పు కప్పురంబు\nనొక్క పోలికనుండు')
   eq(unwrap('जब कभी उसे अपनी पूर्वस्थिति की याद आती, फूट-\nफूटकर रोती।\n४७'), 'जब कभी उसे अपनी पूर्वस्थिति की याद आती, फूट-फूटकर रोती।')
+})
+
+test('index.html loads every script at once', () => {
+  const page = readFileSync(new URL('../web/index.html', import.meta.url), 'utf8')
+  const scripts = readdirSync(new URL('../web/', import.meta.url)).filter((f) => f.endsWith('.js') && f !== 'start.js')
+  eq([...page.matchAll(/modulepreload" href="([^"]+)"/g)].map((m) => m[1]).sort(), scripts.sort())
 })

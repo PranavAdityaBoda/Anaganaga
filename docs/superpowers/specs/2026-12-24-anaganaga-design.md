@@ -8,7 +8,7 @@ Hackathon: Sarvam Year-End Hackathon, 25 to 30 Dec 2026. Track: Read More Books.
 
 Many people can speak or understand a language like Telugu or Kannada because they grew up with it or live around it, but cannot quite read it. They meet it every day on bus boards, shop signs and billboards. They already know the words and sounds. The script is what stops them from reading its signs, messages and books.
 
-The first version supports Telugu and Hindi, with Kannada as a beta. Telugu is the most complete and is used in the demo.
+The first version supports Telugu and Hindi, with Kannada, Tamil, Marathi and Punjabi as betas. Every list of languages, in the app and the docs, runs Telugu, Kannada, Tamil, Hindi, Marathi, Punjabi. Telugu is the most complete and is used in the demo.
 
 Anaganaga (అనగనగా, "once upon a time") starts a story in English letters and replaces them with the real script a few letters at a time. The story can be one we provide or a book the reader uploads. The examples below use Telugu.
 
@@ -30,7 +30,7 @@ Promise: "Learn to read the language you already speak."
 ## Non-goals
 
 - Teaching a language to someone who does not understand it
-- Languages other than Telugu, Kannada and Hindi in the first version
+- Languages other than Telugu, Kannada, Tamil, Hindi, Marathi and Punjabi in the first version
 - Stories generated for the reader's level
 - Recording stories told by family or friends. This was planned and dropped on 25 December in favour of reading aloud
 - Accounts, sharing links or syncing between devices
@@ -88,6 +88,12 @@ Books for the first version:
 | *ठाकुर का कुआँ*, Premchand, 1932 (Hindi) | 13 pages, shortened | Hindi Wikisource |
 | *ಅನ್ನದೇವರ ರೈಲು ಪ್ರಯಾಣ*, Niranjana (Kannada, beta) | 12 pages, shortened | Kannada Wikisource, CC BY-SA 4.0 |
 | Sarvajna's vachanas (Kannada, beta) | 3 verses, one per page | Kannada Wikisource |
+| *காக்காய்ப் பார்லிமெண்ட்*, Subramania Bharati (Tamil, beta) | 11 pages, shortened | Tamil Wikisource |
+| *புதிய கோணங்கி*, Subramania Bharati (Tamil, beta) | 10 pages, shortened | Tamil Wikisource |
+| *उलटीकडून सुरुवात*, Hari Narayan Apte, 1915 (Marathi, beta) | 9 pages, shortened | Marathi Wikisource |
+| *ईसाप*, Hari Narayan Apte (Marathi, beta) | 10 pages, shortened | Marathi Wikisource |
+| *ਸ਼ਹਿਰ ਗਿਆ ਕਾਂ*, Iqbal Singh Hamjapur, 2013 (Punjabi, beta) | 11 pages, shortened | Punjabi Wikisource, CC BY-SA 4.0 |
+| *ਆਲਸੀ ਮਾਣੋ ਬਿੱਲੀ*, Iqbal Singh Hamjapur, 2013 (Punjabi, beta) | 10 pages, shortened | Punjabi Wikisource, CC BY-SA 4.0 |
 
 The order matters. The sample story shows a new visitor how the letters change. *Pedda Bala Siksha* is the primer generations of Telugu children learned from, and it already moves from short words to sayings. Many Telugu speakers know Vemana's verses by ear, so reading them comes as recognition. Sarvajna's vachanas do the same for Kannada. On 26 December the owner asked for modern prose instead of more old verse, so Hindi has two short stories in place of Rahim's couplets, and Kannada has a satire. A shortened story leaves out sentences but does not rewrite them, and the shelf says so. [SOURCES.md](../../../content/SOURCES.md) lists every text.
 
@@ -254,7 +260,7 @@ The same splitting and fading code ran on 671 to 1,259 words of Wikipedia text i
 | Tamil | 68% | 88% | Needs rules, because one letter can have several sounds |
 | Malayalam | 47% | 66% | Needs rules for some joined letters |
 
-Telugu comes first and Hindi second, because the project owner can check both. Hindi needs a few extra spelling rules. Kannada needs little extra work but has no checker yet, so it is labelled "beta". Tamil, Malayalam and Bengali wait until their spelling is right, since a wrong spelling teaches the wrong sound.
+Telugu and Hindi were built first, because the project owner can check both. Hindi needs a few extra spelling rules. Kannada needs little extra work but has no checker yet, so it is labelled "beta". Marathi, added on 27 December, uses the Hindi table with ळ, ऱ and its own spelling rules (शब्द is "shabda", ज्ञ is "dnya"), and is a beta for the same reason. Progress is stored by script, so letters learned in Hindi count in Marathi. When an uploaded page is in this script, the language the reader chose decides which one it is. Punjabi and Tamil were added the same day. Punjabi drops the final "a" as Hindi does, and has two marks of its own: tippi adds "n" or "m", and addak doubles the next letter. Tamil writes joined letters side by side, so each one is its own syllable, and க, ச, ட, த, ப and ற change sound with their neighbours. One function (`tamilSound`) decides that, and the letter notes tell the reader. Malayalam and Bengali wait until their spelling is right, since a wrong spelling teaches the wrong sound.
 
 ## Approaches considered
 

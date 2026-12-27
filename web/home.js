@@ -73,15 +73,17 @@ function openSpread(book, number) {
   return { node, play }
 }
 
-// The first story of each language, one after another. Choosing a language stops the tour.
-function openBooks(firsts, onTurn, choose) {
+// The first story of each language, one after another, starting at the reader's own.
+// Choosing a language stops the tour.
+function openBooks(firsts, from, onTurn, choose) {
+  const all = firsts.map((_, i) => (from + i) % firsts.length)
   const spreads = firsts.map((book, i) => openSpread(book, i + 1))
   const stack = el('div', { class: 'spreads' }, ...spreads.map((s) => s.node))
   const pick = picker(firsts.map((b) => b.lang), (lang) => {
     start([firsts.findIndex((b) => b.lang === lang)])
     choose(lang)
   })
-  const stop = el('button', { class: 'quiet stop', type: 'button', onclick: () => (playing ? end() : start(firsts.map((_, i) => i))) })
+  const stop = el('button', { class: 'quiet stop', type: 'button', onclick: () => (playing ? end() : start(all)) })
   let run = 0
   let playing = false
   function end() {
@@ -113,15 +115,18 @@ function openBooks(firsts, onTurn, choose) {
     end()
   }
   pick.node.append(stop)
-  return { node: el('div', { class: 'opened' }, stack, pick.node), tour: () => start(firsts.map((_, i) => i)) }
+  return { node: el('div', { class: 'opened' }, stack, pick.node), tour: () => start(all) }
 }
 
 // One sentence going from English letters to the script, a few letters at a time,
 // picked by the same code as the stories. It plays once it is on screen.
 const LINES = {
   'te-IN': { text: 'చిరిగిన చొక్కా అయినా తొడుక్కో, కానీ ఒక మంచి పుస్తకం కొనుక్కో.', meaning: 'Wear a torn shirt if you must, but buy a good book.' },
-  'hi-IN': { text: 'पढ़ोगे लिखोगे तो बनोगे नवाब।', meaning: 'Read and write, and you’ll be a nawab.' },
   'kn-IN': { text: 'ದೇಶ ಸುತ್ತು, ಕೋಶ ಓದು.', meaning: 'Travel the country, read books.' },
+  'ta-IN': { text: 'ஓதுவது ஒழியேல்.', meaning: 'Never stop reading. From Avvaiyar’s Aathichoodi.' },
+  'hi-IN': { text: 'पढ़ोगे लिखोगे तो बनोगे नवाब।', meaning: 'Read and write, and you’ll be a nawab.' },
+  'mr-IN': { text: 'वाचाल तर वाचाल.', meaning: 'If you read, you’ll be saved. वाचाल means both.' },
+  'pa-IN': { text: 'ਕਿਤਾਬਾਂ ਸਾਡੀਆਂ ਸਭ ਤੋਂ ਚੰਗੀਆਂ ਦੋਸਤ ਹਨ।', meaning: 'Books are our best friends.' },
 }
 
 function growth(lang, again, stop) {
@@ -303,7 +308,10 @@ const QUESTIONS = [
 ]
 
 // Pictures of a letter's shapes, and of "bus", for the practice cards.
-const SAMPLES = { 'te-IN': ['క కి కా', 'బస్సు'], 'hi-IN': ['क कि का', 'बस'], 'kn-IN': ['ಕ ಕಿ ಕಾ', 'ಬಸ್ಸು'] }
+const SAMPLES = { 'te-IN': ['క కి కా', 'బస్సు'], 'kn-IN': ['ಕ ಕಿ ಕಾ', 'ಬಸ್ಸು'], 'ta-IN': ['க கி கா', 'பேருந்து'], 'hi-IN': ['क कि का', 'बस'], 'mr-IN': ['क कि का', 'बस'], 'pa-IN': ['ਕ ਕਿ ਕਾ', 'ਬੱਸ'] }
+
+// The opening words are in index.html, so they show before the books have loaded.
+const opening = [...document.querySelectorAll('.hero-text > *')]
 
 export function home(root, books, state, { save, saves, today, remove }) {
   const langs = [...new Set(books.map((b) => b.lang))]
@@ -356,13 +364,12 @@ export function home(root, books, state, { save, saves, today, remove }) {
   }
   fill(lang)
 
-  const order = [lang, ...langs.filter((l) => l !== lang)]
   const hero = el('section', { class: 'hero' })
-  const opened = openBooks(order.map(firstIn), (l) => (hero.dataset.letter = Object.keys(LANGS[l].vowels)[0]), choose)
+  const waiting = opening[0].isConnected // already on screen, so it doesn't rise a second time
+  const opened = openBooks(langs.map(firstIn), langs.indexOf(lang), (l) => (hero.dataset.letter = Object.keys(LANGS[l].vowels)[0]), choose)
   hero.append(
-    el('div', { class: 'hero-text' },
-      el('h1', {}, 'Learn to read the language you already speak'),
-      el('p', { class: 'pitch' }, 'You understand every word when you hear it, but the bus board and the billboard are still just shapes. Read a story that starts in English letters and turns into the real script, a few letters on every page.'),
+    el('div', { class: waiting ? 'hero-text settled' : 'hero-text' },
+      ...opening,
       el('div', { class: 'actions' },
         ...(target ? [el('a', { class: 'action', href }, label)] : langs.map((l) => el('a', { class: 'action', href: `#/${firstIn(l).id}/1` }, `Read in ${LANGS[l].name}`))),
         el('a', { class: 'quiet', href: '#how' }, 'See how it works'))),

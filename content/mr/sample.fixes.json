@@ -1,0 +1,60 @@
+{
+  "blurb": "Ravi finds a letter from his grandmother in an old box, and teaches himself to read it.",
+  "level": "Start here",
+  "1": {
+    "translation": "Ravi speaks Marathi well. He speaks only Marathi with his mother. But he can't read it. One day he found an old box in the house.",
+    "meanings": {
+      "रवी": "Ravi", "चांगली": "good; चांगली मराठी बोलतो means \"speaks Marathi well\"", "मराठी": "Marathi", "बोलतो": "speaks",
+      "आईशी": "with his mother", "तो": "he", "मराठीतच": "only in Marathi", "पण": "but", "त्याला": "to him", "वाचता": "to read; वाचता येत नाही means \"can't read\"",
+      "येत": "comes; here, \"is able to\"", "नाही": "not", "एके": "one, a", "दिवशी": "on a day; एके दिवशी means \"one day\"", "घरात": "in the house",
+      "एक": "a, one", "जुनी": "old", "पेटी": "box", "सापडली": "was found"
+    },
+    "question": { "q": "What did Ravi find in the house?", "options": ["An old box", "A new book", "A photograph"], "answer": 0, "evidence": "एके दिवशी त्याला घरात एक जुनी पेटी सापडली." }
+  },
+  "2": {
+    "translation": "At the top of the box was a letter. His grandmother had written it. Ravi opened it. But he couldn't read even one word. He thought of asking his mother. But he didn't ask.",
+    "meanings": {
+      "पेटीत": "in the box", "सगळ्यात": "most; सगळ्यात वर means \"at the very top\"", "वर": "above, on top", "एक": "a, one", "पत्र": "letter you send",
+      "होते": "was", "ते": "it, that", "आजीने": "by Grandmother", "लिहिलेले": "written", "रवीने": "Ravi (who did it)", "उघडले": "opened", "पण": "but",
+      "त्याला": "to him", "एकही": "even one", "शब्द": "word", "वाचता": "to read; वाचता आला नाही means \"couldn't read\"", "आला": "came; here, \"was able to\"",
+      "नाही": "not", "आईला": "his mother", "विचारावे": "should ask", "असे": "so, like this", "वाटले": "felt, thought", "त्याने": "he (who did it)", "विचारले": "asked"
+    },
+    "question": { "q": "Who wrote the letter?", "options": ["Ravi's mother", "Ravi's grandmother", "Ravi's teacher"], "answer": 1, "evidence": "ते आजीने लिहिलेले पत्र होते." }
+  },
+  "3": {
+    "translation": "\"I'll read it myself,\" Ravi decided. Every day he learned a few letters. First he read the word \"aai\", which means mother. Then he read his own name. Ravi was very happy.",
+    "meanings": {
+      "मी": "I", "स्वतःच": "myself", "वाचीन": "will read", "रवीने": "Ravi (who did it)", "ठरवले": "decided", "तो": "he", "रोज": "every day", "काही": "a few",
+      "अक्षरे": "letters of the alphabet", "शिकू": "to learn; शिकू लागला means \"began to learn\"", "लागला": "began", "आधी": "first", "त्याने": "he (who did it)",
+      "आई": "mother", "हा": "this", "शब्द": "word", "वाचला": "read", "मग": "then", "स्वतःचे": "his own", "नाव": "name", "वाचले": "read", "रवीला": "to Ravi",
+      "खूप": "very, a lot", "आनंद": "joy; आनंद झाला means \"was happy\"", "झाला": "happened, became"
+    },
+    "question": { "q": "Which word did Ravi read first?", "options": ["Ravi", "Marathi", "Aai"], "answer": 2, "evidence": "आधी त्याने \"आई\" हा शब्द वाचला." }
+  },
+  "4": {
+    "translation": "Some months later Ravi opened the letter again. This time he read it slowly. \"Ravi, when you grow up you will read this letter. I have many stories to tell you.\"",
+    "meanings": {
+      "काही": "some", "महिन्यांनी": "months later", "रवीने": "Ravi (who did it)", "पत्र": "letter you send", "पुन्हा": "again", "उघडले": "opened", "या": "this",
+      "वेळी": "at a time; या वेळी means \"this time\"", "त्याने": "he (who did it)", "हळूहळू": "slowly", "वाचले": "read", "रवी": "Ravi", "तू": "you (very close, as to a child)",
+      "मोठा": "big, grown up", "झालास": "you have become", "की": "when, once", "हे": "this", "वाचशील": "you will read", "तुला": "to you", "सांगायला": "to tell",
+      "माझ्याकडे": "with me; माझ्याकडे आहेत means \"I have\"", "खूप": "many", "गोष्टी": "stories", "आहेत": "are"
+    },
+    "question": { "q": "What does Grandmother say she has for Ravi?", "options": ["Many stories to tell", "A new pair of shoes", "A train ticket"], "answer": 0, "evidence": "तुला सांगायला माझ्याकडे खूप गोष्टी आहेत." }
+  },
+  "5": {
+    "translation": "\"My book is in this box. I have kept it for you. Read a page every day.\" In those letters he heard his grandmother's voice. At the bottom of the box was a book. Ravi opened the first page.",
+    "meanings": {
+      "या": "this", "पेटीत": "in the box", "माझे": "my", "पुस्तक": "book", "आहे": "is", "ते": "it, that", "मी": "I", "तुझ्यासाठी": "for you",
+      "ठेवले": "kept", "रोज": "every day", "एक": "a, one", "पान": "page", "वाच": "read (telling a child to)", "त्या": "those", "अक्षरांत": "in the letters",
+      "त्याला": "to him", "आजीचा": "Grandmother's", "आवाज": "voice", "ऐकू": "to hear; ऐकू आला means \"was heard\"", "आला": "came",
+      "सगळ्यात": "most; सगळ्यात खाली means \"at the very bottom\"", "खाली": "below", "होते": "was", "रवीने": "Ravi (who did it)", "पहिले": "first", "उघडले": "opened"
+    },
+    "question": { "q": "What was at the bottom of the box?", "options": ["Some coins", "A book", "A photograph"], "answer": 1, "evidence": "पेटीत सगळ्यात खाली एक पुस्तक होते." }
+  },
+  "scenes": [
+    { "kind": "bus", "ask": "Where is this bus going?", "text": "रोहा", "meaning": "Roha, a town in Maharashtra" },
+    { "kind": "stall", "ask": "What does this stall sell?", "text": "चहा", "meaning": "Tea" },
+    { "kind": "billboard", "ask": "What is this film called?", "text": "वजीर", "meaning": "\"Vazir\", which means minister" },
+    { "kind": "book", "ask": "What does the book cover say?", "text": "नाटक", "meaning": "A play" }
+  ]
+}

@@ -1,0 +1,342 @@
+{
+  "blurb": "A hard-working young man opens a cloth shop and fails within a year. His mother knows why. Hari Narayan Apte, 1915, shortened and in today's spelling.",
+  "level": "Medium",
+  "credit": [
+    [
+      "Source on Wikisource",
+      "https://mr.wikisource.org/wiki/स्फुट_गोष्टी_भाग_४_था/उलटीकडून_सुरुवात"
+    ]
+  ],
+  "scenes": [
+    {
+      "kind": "bus",
+      "ask": "Where is this bus going?",
+      "text": "लातूर",
+      "meaning": "Latur, a city in Maharashtra"
+    },
+    {
+      "kind": "stall",
+      "ask": "What does this stall sell?",
+      "text": "वडापाव",
+      "meaning": "Vada pav, a spiced potato fritter in a bun"
+    },
+    {
+      "kind": "billboard",
+      "ask": "What is this film called?",
+      "text": "पिंजरा",
+      "meaning": "\"Pinjra\" (The cage), a 1972 Marathi film"
+    }
+  ],
+  "1": {
+    "translation": "A husband and wife lived in a village. When the husband started in trade, he did not have a single paisa. But with hard work and thrift he slowly set up a shop.",
+    "meanings": {
+      "एका": "a, one",
+      "गावी": "in a village",
+      "दोघे": "two people",
+      "नवरा": "husband",
+      "बायको": "wife",
+      "राहत": "living",
+      "होते": "were",
+      "नवऱ्याने": "the husband",
+      "व्यापाराला": "trade, business",
+      "सुरुवात": "start",
+      "केली": "did, made",
+      "तेव्हा": "then, when",
+      "त्याच्याजवळ": "with him",
+      "एक": "a, one",
+      "पैसाही": "even a paisa",
+      "नव्हता": "was not",
+      "पण": "but",
+      "उद्योगाने": "by hard work",
+      "आणि": "and",
+      "काटकसरीने": "by thrift",
+      "त्याने": "he",
+      "हळूहळू": "slowly",
+      "दुकान": "shop",
+      "थाटले": "set up"
+    },
+    "question": {
+      "q": "How did the husband set up his shop?",
+      "options": [
+        "With hard work and thrift",
+        "With a loan from a friend",
+        "With his father's money"
+      ],
+      "answer": 0,
+      "evidence": "पण उद्योगाने आणि काटकसरीने त्याने हळूहळू दुकान थाटले."
+    }
+  },
+  "2": {
+    "translation": "Their shop grew big. Their goods began to sell all over the village. Later they had a son. His name was Yallappa.",
+    "meanings": {
+      "त्यांचे": "their",
+      "दुकान": "shop",
+      "मोठे": "big",
+      "झाले": "became, happened",
+      "सगळ्या": "all",
+      "गावात": "in the village",
+      "त्यांचा": "their",
+      "माल": "goods",
+      "खपू": "to sell",
+      "लागला": "began",
+      "पुढे": "later",
+      "त्यांना": "to them",
+      "एक": "a, one",
+      "मुलगा": "son",
+      "झाला": "was born",
+      "त्याचे": "his",
+      "नाव": "name",
+      "यल्लाप्पा": "Yallappa, a name"
+    },
+    "question": {
+      "q": "Who is Yallappa?",
+      "options": [
+        "A customer",
+        "Their son",
+        "A rival shopkeeper"
+      ],
+      "answer": 1,
+      "evidence": "पुढे त्यांना एक मुलगा झाला."
+    }
+  },
+  "3": {
+    "translation": "Yallappa said, \"I will open a cloth shop in the city.\" His parents did not like the idea. But why go against the wishes of an only son? His father found him a good shop.",
+    "meanings": {
+      "यल्लाप्पा": "Yallappa, a name",
+      "म्हणाला": "said",
+      "मी": "I",
+      "शहरात": "in the city",
+      "कापडाचे": "of cloth",
+      "दुकान": "shop",
+      "घालतो": "will set up",
+      "आईबापांना": "to his parents",
+      "ते": "it, that",
+      "रुचले": "pleased",
+      "नाही": "not",
+      "पण": "but",
+      "एकुलत्या": "only (child)",
+      "एका": "a, one",
+      "मुलाची": "of a son",
+      "मर्जी": "wish",
+      "कशाला": "why",
+      "मोडावी": "should break",
+      "वडिलांनी": "his father",
+      "त्याला": "to him",
+      "चांगले": "good",
+      "पाहून": "having found",
+      "दिले": "gave"
+    },
+    "question": {
+      "q": "What did Yallappa want to sell?",
+      "options": [
+        "Sweets",
+        "Books",
+        "Cloth"
+      ],
+      "answer": 2,
+      "evidence": "यल्लाप्पा म्हणाला, \"मी शहरात कापडाचे दुकान घालतो.\""
+    }
+  },
+  "4": {
+    "translation": "Yallappa was hard-working. He had no bad habits. His goods were genuine and cheap. Customers soon gathered.",
+    "meanings": {
+      "यल्लाप्पा": "Yallappa, a name",
+      "उद्योगी": "hard-working",
+      "होता": "was",
+      "त्याला": "to him",
+      "कसलेही": "any kind of",
+      "व्यसन": "bad habit",
+      "नव्हते": "was not",
+      "त्याचा": "his",
+      "माल": "goods",
+      "चोख": "genuine",
+      "आणि": "and",
+      "स्वस्त": "cheap",
+      "गिऱ्हाइके": "customers",
+      "लवकर": "soon",
+      "जमली": "gathered"
+    },
+    "question": {
+      "q": "What were Yallappa's goods like?",
+      "options": [
+        "Genuine and cheap",
+        "Old and torn",
+        "Good but costly"
+      ],
+      "answer": 0,
+      "evidence": "त्याचा माल चोख आणि स्वस्त होता."
+    }
+  },
+  "5": {
+    "translation": "But see how strange! Hardly a year after it was set up, the shop had to be closed. People said, \"What can anyone do against fate!\"",
+    "meanings": {
+      "पण": "but",
+      "काय": "what",
+      "चमत्कार": "strange thing, wonder",
+      "पहा": "see",
+      "दुकान": "shop",
+      "थाटून": "after setting up",
+      "वर्ष": "year",
+      "झाले": "became, happened",
+      "नाही": "not",
+      "तोच": "just then",
+      "ते": "it, that",
+      "बंद": "closed",
+      "करावे": "to be done",
+      "लागले": "had to; began",
+      "लोक": "people",
+      "म्हणाले": "said",
+      "नशिबापुढे": "against fate",
+      "कोणाचे": "anyone's",
+      "चालणार": "will work"
+    },
+    "question": {
+      "q": "What did people blame?",
+      "options": [
+        "The goods",
+        "Fate",
+        "The city"
+      ],
+      "answer": 1,
+      "evidence": "लोक म्हणाले, \"नशिबापुढे कोणाचे काय चालणार!\""
+    }
+  },
+  "6": {
+    "translation": "A few days later a friend of his mother came to see her. She asked, \"Why did the shop fail?\" The mother said, \"He started from the wrong end!\"",
+    "meanings": {
+      "थोड्या": "a few",
+      "दिवसांनी": "days later",
+      "आईची": "the mother's",
+      "एक": "a, one",
+      "मैत्रीण": "friend (a woman)",
+      "तिला": "to her",
+      "भेटायला": "to meet",
+      "आली": "came",
+      "तिने": "she",
+      "विचारले": "asked",
+      "दुकान": "shop",
+      "का": "why",
+      "बुडाले": "sank, failed",
+      "आई": "mother",
+      "म्हणाली": "said",
+      "त्याने": "he",
+      "उलटीकडून": "from the wrong end",
+      "सुरुवात": "start",
+      "केली": "did, made"
+    },
+    "question": {
+      "q": "What reason did the mother give?",
+      "options": [
+        "He was lazy",
+        "He was unlucky",
+        "He started from the wrong end"
+      ],
+      "answer": 2,
+      "evidence": "आई म्हणाली, \"त्याने उलटीकडून सुरुवात केली!\""
+    }
+  },
+  "7": {
+    "translation": "The friend did not understand what this meant. Then the mother said, \"When I got married, we had nothing at all. If we got only bhakri, we ate just bhakri.\"",
+    "meanings": {
+      "मैत्रिणीला": "to the friend",
+      "याचा": "of this",
+      "अर्थ": "meaning",
+      "समजला": "was understood",
+      "नाही": "not",
+      "तेव्हा": "then, when",
+      "आई": "mother",
+      "म्हणाली": "said",
+      "माझे": "my",
+      "लग्न": "wedding",
+      "झाले": "became, happened",
+      "आमच्याजवळ": "with us",
+      "काहीच": "anything at all",
+      "नव्हते": "was not",
+      "नुसती": "only, plain",
+      "भाकरी": "bhakri, a flat millet bread",
+      "मिळाली": "was got",
+      "तर": "then",
+      "भाकरीच": "just bhakri",
+      "खाल्ली": "ate"
+    },
+    "question": {
+      "q": "What did the parents have when they married?",
+      "options": [
+        "Nothing at all",
+        "A cart and a horse",
+        "A big shop"
+      ],
+      "answer": 0,
+      "evidence": "तेव्हा आई म्हणाली, \"माझे लग्न झाले, तेव्हा आमच्याजवळ काहीच नव्हते."
+    }
+  },
+  "8": {
+    "translation": "\"Later we began to earn a little, and then we ate bhakri with curry. When things got better still, we began to call a few friends on festival days and eat sweets.\"",
+    "meanings": {
+      "पुढे": "later",
+      "थोडे": "a little",
+      "मिळू": "to be got",
+      "लागले": "had to; began",
+      "तेव्हा": "then, when",
+      "कालवण": "curry",
+      "आणि": "and",
+      "भाकरी": "bhakri, a flat millet bread",
+      "खाऊ": "to eat",
+      "लागलो": "we began",
+      "आणखी": "even more",
+      "चांगली": "good",
+      "स्थिती": "condition",
+      "आली": "came",
+      "सणाच्या": "of a festival",
+      "दिवशी": "on the day",
+      "चार": "four, a few",
+      "मित्र": "friends",
+      "जमवून": "gathering",
+      "गोड": "sweet things"
+    },
+    "question": {
+      "q": "When did the parents begin to eat sweets?",
+      "options": [
+        "Every morning",
+        "On festival days, when things got better",
+        "On their wedding day"
+      ],
+      "answer": 1,
+      "evidence": "आणखी चांगली स्थिती आली, तेव्हा सणाच्या दिवशी चार मित्र जमवून गोड खाऊ लागलो.\""
+    }
+  },
+  "9": {
+    "translation": "\"But Yallappa started with the sweets! The horse and carriage came before he could afford a horse and carriage!\" So many young people start from the wrong end like this, and sink!",
+    "meanings": {
+      "पण": "but",
+      "यल्लाप्पाने": "Yallappa",
+      "आरंभीच": "right at the start",
+      "गोडाला": "with sweets",
+      "सुरुवात": "start",
+      "केली": "did, made",
+      "गाडीघोडा": "horse and carriage",
+      "घेण्याची": "of buying",
+      "ऐपत": "means, money for it",
+      "येण्याच्या": "of coming",
+      "आधीच": "even before",
+      "आला": "came",
+      "किती": "how many",
+      "तरी": "so (many)",
+      "तरुण": "young people",
+      "असेच": "just like this",
+      "उलटीकडून": "from the wrong end",
+      "करून": "having done",
+      "बुडतात": "sink"
+    },
+    "question": {
+      "q": "What did Yallappa buy too early?",
+      "options": [
+        "A second shop",
+        "A new house",
+        "A horse and carriage"
+      ],
+      "answer": 2,
+      "evidence": "गाडीघोडा घेण्याची ऐपत येण्याच्या आधीच गाडीघोडा आला!\""
+    }
+  }
+}

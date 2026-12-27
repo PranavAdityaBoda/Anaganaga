@@ -1,0 +1,406 @@
+{
+  "blurb": "A cat is brought home to catch mice and makes a deal with them instead. A children's story by Iqbal Singh Hamjapur, 2013. This shortened version, its translation and its audio share its licence.",
+  "level": "Medium",
+  "credit": [
+    [
+      "Source on Wikisource",
+      "https://pa.wikisource.org/wiki/ਸ਼ਹਿਰ_ਗਿਆ_ਕਾਂ/ਆਲਸੀ_ਮਾਣੋ_ਬਿੱਲੀ"
+    ],
+    [
+      "CC BY-SA 4.0",
+      "https://creativecommons.org/licenses/by-sa/4.0/"
+    ]
+  ],
+  "scenes": [
+    {
+      "kind": "bus",
+      "ask": "Where is this bus going?",
+      "text": "ਪਟਿਆਲਾ",
+      "meaning": "Patiala, a city in Punjab"
+    },
+    {
+      "kind": "stall",
+      "ask": "What does this stall sell?",
+      "text": "ਲੱਸੀ",
+      "meaning": "Lassi, a cold yoghurt drink"
+    },
+    {
+      "kind": "billboard",
+      "ask": "What is this film called?",
+      "text": "ਬੰਬੂਕਾਟ",
+      "meaning": "\"Bambukat\" (Motorbike), a 2016 Punjabi film"
+    }
+  ],
+  "1": {
+    "translation": "The mice in the house were growing in number. To get rid of the mice, the owner brought home Mano the cat. But Mano was extremely cunning.",
+    "meanings": {
+      "ਘਰ": "house",
+      "ਵਿੱਚ": "in",
+      "ਚੂਹੇ": "mice",
+      "ਵਧਦੇ": "growing in number",
+      "ਜਾ": "going (goes on)",
+      "ਰਹੇ": "(goes on)",
+      "ਸਨ": "were",
+      "ਚੂਹਿਆਂ": "mice",
+      "ਨੂੰ": "to",
+      "ਮੁਕਾਉਣ": "to finish off",
+      "ਲਈ": "for",
+      "ਮਾਲਕ": "owner",
+      "ਮਾਣੋ": "Mano, the cat's name",
+      "ਬਿੱਲੀ": "cat",
+      "ਲੈ": "taking",
+      "ਆਇਆ": "came",
+      "ਪਰ": "but",
+      "ਬੇਹੱਦ": "extremely",
+      "ਚਲਾਕ": "cunning",
+      "ਸੀ": "was"
+    },
+    "question": {
+      "q": "Why did the owner bring the cat home?",
+      "options": [
+        "To get rid of the mice",
+        "To play with the children",
+        "To guard the door"
+      ],
+      "answer": 0,
+      "evidence": "ਚੂਹਿਆਂ ਨੂੰ ਮੁਕਾਉਣ ਲਈ ਮਾਲਕ ਮਾਣੋ ਬਿੱਲੀ ਨੂੰ ਲੈ ਆਇਆ।"
+    }
+  },
+  "2": {
+    "translation": "Mano thought, \"Once the mice are gone, the owner won't let me stay in the house.\" She gathered all the mice together.",
+    "meanings": {
+      "ਮਾਣੋ": "Mano, the cat's name",
+      "ਨੇ": "(marks who did it)",
+      "ਸੋਚਿਆ": "thought",
+      "ਜਦੋਂ": "when",
+      "ਚੂਹੇ": "mice",
+      "ਮੁੱਕ": "finished",
+      "ਗਏ": "went, were",
+      "ਮਾਲਕ": "owner",
+      "ਮੈਨੂੰ": "me",
+      "ਘਰ": "house",
+      "ਵਿੱਚ": "in",
+      "ਨਹੀਂ": "not",
+      "ਰਹਿਣ": "to stay",
+      "ਦੇਵੇਗਾ": "will let",
+      "ਉਸਨੇ": "she, he",
+      "ਸਾਰੇ": "all",
+      "ਚੂਹਿਆਂ": "mice",
+      "ਨੂੰ": "to",
+      "ਇਕੱਠੇ": "together",
+      "ਕਰ": "do",
+      "ਲਿਆ": "took (finished doing)"
+    },
+    "question": {
+      "q": "What was Mano afraid of?",
+      "options": [
+        "The mice would bite her",
+        "She would lose her home",
+        "The house was too cold"
+      ],
+      "answer": 1,
+      "evidence": "ਮਾਣੋ ਨੇ ਸੋਚਿਆ, \"ਜਦੋਂ ਚੂਹੇ ਮੁੱਕ ਗਏ, ਮਾਲਕ ਮੈਨੂੰ ਘਰ ਵਿੱਚ ਨਹੀਂ ਰਹਿਣ ਦੇਵੇਗਾ।\""
+    }
+  },
+  "3": {
+    "translation": "\"Brother mice! I won't do anything to you. Just don't damage the owner's things.\" All the mice liked Mano's advice.",
+    "meanings": {
+      "ਚੂਹੇ": "mice",
+      "ਭਰਾਵੋ": "brothers",
+      "ਮੈਂ": "I",
+      "ਤੁਹਾਨੂੰ": "to you",
+      "ਕੁਝ": "anything",
+      "ਨਹੀਂ": "not",
+      "ਆਖਦੀ": "say",
+      "ਬਸ": "just",
+      "ਤੁਸੀਂ": "you",
+      "ਮਾਲਕ": "owner",
+      "ਦਾ": "of",
+      "ਨੁਕਸਾਨ": "damage",
+      "ਨਾ": "not, don't",
+      "ਕਰਿਓ": "do (please)",
+      "ਮਾਣੋ": "Mano, the cat's name",
+      "ਦੀ": "of",
+      "ਸਲਾਹ": "advice",
+      "ਸਾਰੇ": "all",
+      "ਚੂਹਿਆਂ": "mice",
+      "ਨੂੰ": "to",
+      "ਪਸੰਦ": "liking",
+      "ਆਈ": "came"
+    },
+    "question": {
+      "q": "What did Mano ask of the mice?",
+      "options": [
+        "To leave the house",
+        "To bring her food",
+        "Not to damage the owner's things"
+      ],
+      "answer": 2,
+      "evidence": "ਬਸ ਤੁਸੀਂ ਮਾਲਕ ਦਾ ਨੁਕਸਾਨ ਨਾ ਕਰਿਓ।\""
+    }
+  },
+  "4": {
+    "translation": "Now the mice ate fruit peels, and Mano slept all day. She got up only to eat and drink.",
+    "meanings": {
+      "ਹੁਣ": "now",
+      "ਚੂਹੇ": "mice",
+      "ਫਲਾਂ": "fruits",
+      "ਦੀਆਂ": "of",
+      "ਛਿੱਲੜਾਂ": "peels",
+      "ਖਾਂਦੇ": "eating",
+      "ਸਨ": "were",
+      "ਤੇ": "and",
+      "ਮਾਣੋ": "Mano, the cat's name",
+      "ਸਾਰਾ": "whole",
+      "ਦਿਨ": "day",
+      "ਸੁੱਤੀ": "asleep",
+      "ਰਹਿੰਦੀ": "staying",
+      "ਸੀ": "was",
+      "ਉਹ": "she",
+      "ਸਿਰਫ਼": "only",
+      "ਖਾਣ": "eating",
+      "ਪੀਣ": "drinking",
+      "ਵੇਲੇ": "at the time of",
+      "ਹੀ": "only",
+      "ਉਠਦੀ": "getting up"
+    },
+    "question": {
+      "q": "When did Mano get up?",
+      "options": [
+        "Only to eat and drink",
+        "To chase the mice",
+        "To go for a walk"
+      ],
+      "answer": 0,
+      "evidence": "ਉਹ ਸਿਰਫ਼ ਖਾਣ-ਪੀਣ ਵੇਲੇ ਹੀ ਉਠਦੀ ਸੀ।"
+    }
+  },
+  "5": {
+    "translation": "A mouse named Chinku was very sensible. He said, \"Sister Mano! If you sleep all day, you lose your quickness.\"",
+    "meanings": {
+      "ਚਿੰਕੂ": "Chinku, a mouse's name",
+      "ਨਾਂ": "name",
+      "ਦਾ": "of",
+      "ਇੱਕ": "one, a",
+      "ਚੂਹਾ": "mouse",
+      "ਬੇਹੱਦ": "extremely",
+      "ਸਮਝਦਾਰ": "sensible",
+      "ਸੀ": "was",
+      "ਉਸਨੇ": "she, he",
+      "ਆਖਿਆ": "said",
+      "ਮਾਣੋ": "Mano, the cat's name",
+      "ਭੈਣ": "sister",
+      "ਸਾਰਾ": "whole",
+      "ਦਿਨ": "day",
+      "ਸੁੱਤੇ": "asleep",
+      "ਰਹਿਣ": "to stay",
+      "ਨਾਲ": "with, by",
+      "ਫੁਰਤੀਲਾਪਨ": "quickness",
+      "ਸਮਾਪਤ": "finished",
+      "ਹੋ": "become",
+      "ਜਾਂਦਾ": "goes, gets",
+      "ਹੈ": "is"
+    },
+    "question": {
+      "q": "What did Chinku warn her about?",
+      "options": [
+        "Eating too fast",
+        "Sleeping all day",
+        "Going outside"
+      ],
+      "answer": 1,
+      "evidence": "ਸਾਰਾ ਦਿਨ ਸੁੱਤੇ ਰਹਿਣ ਨਾਲ ਫੁਰਤੀਲਾਪਨ ਸਮਾਪਤ ਹੋ ਜਾਂਦਾ ਹੈ।\""
+    }
+  },
+  "6": {
+    "translation": "Mano heard what Chinku said with one ear and let it out through the other. \"Chinku! Instead of worrying about me, look after yourself.\"",
+    "meanings": {
+      "ਮਾਣੋ": "Mano, the cat's name",
+      "ਨੇ": "(marks who did it)",
+      "ਚਿੰਕੂ": "Chinku, a mouse's name",
+      "ਦੀ": "of",
+      "ਗੱਲ": "what was said",
+      "ਇੱਕ": "one, a",
+      "ਕੰਨੋਂ": "from the ear",
+      "ਸੁਣ": "hear",
+      "ਕੇ": "having (done)",
+      "ਦੂਸਰੇ": "other",
+      "ਕੰਨ": "ear",
+      "ਥਾਣੀਂ": "through",
+      "ਕੱਢ": "take out, turn out",
+      "ਦਿੱਤੀ": "gave (finished doing)",
+      "ਮੇਰੀ": "my",
+      "ਫ਼ਿਕਰ": "worry",
+      "ਕਰਨ": "doing",
+      "ਥਾਂ": "place (instead)",
+      "ਤੂੰ": "you",
+      "ਆਪਣਾ": "your own",
+      "ਧਿਆਨ": "attention, care",
+      "ਰੱਖਿਆ": "keep",
+      "ਕਰ": "do"
+    },
+    "question": {
+      "q": "What did Mano do with Chinku's advice?",
+      "options": [
+        "She followed it",
+        "She told the owner",
+        "She ignored it"
+      ],
+      "answer": 2,
+      "evidence": "ਮਾਣੋ ਨੇ ਚਿੰਕੂ ਦੀ ਗੱਲ ਇੱਕ ਕੰਨੋਂ ਸੁਣ ਕੇ ਦੂਸਰੇ ਕੰਨ ਥਾਣੀਂ ਕੱਢ ਦਿੱਤੀ।"
+    }
+  },
+  "7": {
+    "translation": "Time went by. Mano the cat grew extremely fat. Her eyesight grew weak and her teeth were falling out.",
+    "meanings": {
+      "ਸਮਾਂ": "time",
+      "ਬੀਤਦਾ": "passing",
+      "ਗਿਆ": "went",
+      "ਮਾਣੋ": "Mano, the cat's name",
+      "ਬਿੱਲੀ": "cat",
+      "ਬੇਹੱਦ": "extremely",
+      "ਮੋਟੀ": "fat",
+      "ਹੋ": "become",
+      "ਗਈ": "went, became",
+      "ਉਸਦੀ": "her",
+      "ਨਿਗ੍ਹਾ": "eyesight",
+      "ਕਮਜ਼ੋਰ": "weak",
+      "ਤੇ": "and",
+      "ਉਸਦੇ": "her",
+      "ਦੰਦ": "teeth",
+      "ਡਿੱਗਦੇ": "falling",
+      "ਜਾ": "going (goes on)",
+      "ਰਹੇ": "(goes on)",
+      "ਸਨ": "were"
+    },
+    "question": {
+      "q": "What happened to Mano's teeth?",
+      "options": [
+        "They were falling out",
+        "They grew longer",
+        "They turned blue"
+      ],
+      "answer": 0,
+      "evidence": "ਉਸਦੀ ਨਿਗ੍ਹਾ ਕਮਜ਼ੋਰ ਹੋ ਗਈ ਤੇ ਉਸਦੇ ਦੰਦ ਡਿੱਗਦੇ ਜਾ ਰਹੇ ਸਨ।"
+    }
+  },
+  "8": {
+    "translation": "Then one day the owner turned Mano out of the house. She tried many times to get in, but the owner would come after her with a stick.",
+    "meanings": {
+      "ਫਿਰ": "then",
+      "ਇੱਕ": "one, a",
+      "ਦਿਨ": "day",
+      "ਮਾਲਕ": "owner",
+      "ਨੇ": "(marks who did it)",
+      "ਮਾਣੋ": "Mano, the cat's name",
+      "ਨੂੰ": "to",
+      "ਘਰੋਂ": "from the house",
+      "ਕੱਢ": "take out, turn out",
+      "ਦਿੱਤਾ": "gave (finished doing), let",
+      "ਉਸਨੇ": "she, he",
+      "ਕਈ": "many",
+      "ਵਾਰ": "times",
+      "ਅੰਦਰ": "inside",
+      "ਵੜਨ": "to enter",
+      "ਦੀ": "of",
+      "ਕੋਸ਼ਿਸ਼": "try",
+      "ਕੀਤੀ": "did",
+      "ਪਰ": "but",
+      "ਡਾਂਗ": "stick",
+      "ਲੈ": "taking",
+      "ਕੇ": "having (done)",
+      "ਉਸਦੇ": "her",
+      "ਪਿੱਛੇ": "behind, after",
+      "ਪੈ": "fall, set (upon)",
+      "ਜਾਂਦਾ": "goes, gets",
+      "ਸੀ": "was"
+    },
+    "question": {
+      "q": "What did the owner do when Mano tried to get in?",
+      "options": [
+        "He fed her",
+        "He came after her with a stick",
+        "He called a doctor"
+      ],
+      "answer": 1,
+      "evidence": "ਉਸਨੇ ਕਈ ਵਾਰ ਅੰਦਰ ਵੜਨ ਦੀ ਕੋਸ਼ਿਸ਼ ਕੀਤੀ, ਪਰ ਮਾਲਕ ਡਾਂਗ ਲੈ ਕੇ ਉਸਦੇ ਪਿੱਛੇ ਪੈ ਜਾਂਦਾ ਸੀ।"
+    }
+  },
+  "9": {
+    "translation": "In the end Mano got glasses from an eye doctor. She got new teeth from a dentist too. She kept exercising, morning and evening.",
+    "meanings": {
+      "ਹਾਰ": "giving up",
+      "ਕੇ": "having (done)",
+      "ਮਾਣੋ": "Mano, the cat's name",
+      "ਨੇ": "(marks who did it)",
+      "ਅੱਖਾਂ": "eyes",
+      "ਦੇ": "of",
+      "ਡਾਕਟਰ": "doctor",
+      "ਤੋਂ": "from",
+      "ਐਨਕ": "glasses",
+      "ਲਗਵਾਈ": "got fitted",
+      "ਉਸਨੇ": "she, he",
+      "ਦੰਦਾਂ": "teeth",
+      "ਨਵੇਂ": "new",
+      "ਦੰਦ": "teeth",
+      "ਵੀ": "too",
+      "ਲਗਵਾਏ": "got fitted",
+      "ਉਹ": "she",
+      "ਸਵੇਰ": "morning",
+      "ਸ਼ਾਮ": "evening",
+      "ਕਸਰਤ": "exercise",
+      "ਕਰਦੀ": "doing",
+      "ਰਹੀ": "kept (on)"
+    },
+    "question": {
+      "q": "What did Mano get from the eye doctor?",
+      "options": [
+        "Medicine",
+        "New teeth",
+        "Glasses"
+      ],
+      "answer": 2,
+      "evidence": "ਹਾਰ ਕੇ ਮਾਣੋ ਨੇ ਅੱਖਾਂ ਦੇ ਡਾਕਟਰ ਤੋਂ ਐਨਕ ਲਗਵਾਈ।"
+    }
+  },
+  "10": {
+    "translation": "After many days the owner let her into the house. Now Mano took full care of her body. She had learned the lesson not to be lazy.",
+    "meanings": {
+      "ਕਈ": "many",
+      "ਦਿਨਾਂ": "days",
+      "ਬਾਅਦ": "after",
+      "ਮਾਲਕ": "owner",
+      "ਨੇ": "(marks who did it)",
+      "ਉਸਨੂੰ": "her, to her",
+      "ਘਰ": "house",
+      "ਵੜਨ": "to enter",
+      "ਦਿੱਤਾ": "gave (finished doing), let",
+      "ਹੁਣ": "now",
+      "ਮਾਣੋ": "Mano, the cat's name",
+      "ਆਪਣੇ": "her own",
+      "ਸਰੀਰ": "body",
+      "ਦੀ": "of",
+      "ਪੂਰੀ": "full",
+      "ਸਾਂਭ": "care",
+      "ਸੰਭਾਲ": "looking after",
+      "ਕਰਦੀ": "doing",
+      "ਸੀ": "was",
+      "ਆਲਸ": "laziness",
+      "ਨਾ": "not, don't",
+      "ਕਰਨ": "doing",
+      "ਨਸੀਹਤ": "lesson",
+      "ਮਿਲ": "was given, got",
+      "ਗਈ": "went, became"
+    },
+    "question": {
+      "q": "What did Mano learn?",
+      "options": [
+        "Not to be lazy",
+        "Not to trust mice",
+        "Not to see doctors"
+      ],
+      "answer": 0,
+      "evidence": "ਉਸਨੂੰ ਆਲਸ ਨਾ ਕਰਨ ਦੀ ਨਸੀਹਤ ਮਿਲ ਗਈ ਸੀ।"
+    }
+  }
+}

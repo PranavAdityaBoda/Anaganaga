@@ -6,6 +6,9 @@ const consonants = (chars, spellings) =>
 
 const hint = (chars, note) => Object.fromEntries([...chars].map((c) => [c, note]))
 
+// The order languages are listed in, everywhere.
+export const ORDER = ['te-IN', 'kn-IN', 'ta-IN', 'hi-IN', 'mr-IN', 'pa-IN']
+
 export const LANGS = {
   'te-IN': {
     name: 'Telugu',
@@ -46,6 +49,8 @@ export const LANGS = {
     base: 0x0900,
     beta: false,
     silentA: true, // राम is said "raam", not "raama"
+    gya: 'gy', // ज्ञ is said “gya”
+    dot: true, // its “n” sign is a dot, not a circle
     joined: true, // consonants join side by side, not one below the other
     consonants: {
       ...consonants(
@@ -82,6 +87,66 @@ export const LANGS = {
 LANGS['te-IN'].native = 'తెలుగు'
 LANGS['hi-IN'].native = 'हिंदी'
 
+// Marathi is written in the same script as Hindi, with a few letters and sounds of its own.
+const hi = LANGS['hi-IN']
+LANGS['mr-IN'] = {
+  ...hi,
+  name: 'Marathi',
+  native: 'मराठी',
+  title: 'मराठी अक्षरे',
+  beta: true,
+  gya: 'dny', // ज्ञ is said “dnya”
+  keepsA: true, // शब्द is said "shabda"
+  consonants: { ...hi.consonants, ळ: 'l', ऱ: 'r' },
+  vowels: { ...hi.vowels, ऋ: 'ru' },
+  vowelSigns: { ...hi.vowelSigns, 'ृ': 'ru' },
+  words: { झाला: ['zaa', 'laa'], झाली: ['zaa', 'lee'], झाले: ['zaa', 'le'], झालास: ['zaa', 'laa', 's'], एकही: ['e', 'ka', 'hee'], हळूहळू: ['ha', 'loo', 'ha', 'loo'] },
+  joins: 'क्क ग्य च्च च्या ज्य ट्ट त्त त्या द्ध न्न न्ह प्प ब्द म्ह ल्ल ळ्य व्य श्व ष्ट स्त स्थ',
+  changed: { ...hi.changed, 'ज्ञ': 'ज and ञ, said “dnya”', 'ऱ्य': '“r” first: a curl before य' },
+  notes: {
+    ...hi.notes,
+    ...hint('चजझ', 'in some words the tongue is on the teeth: “ts”, “dz” or “z”'),
+    ळ: 'retroflex: tongue curled back', ऱ: 'only before य or ह, as in साऱ्या',
+  },
+}
+
+LANGS['pa-IN'] = {
+  name: 'Punjabi',
+  native: 'ਪੰਜਾਬੀ',
+  title: 'ਪੰਜਾਬੀ ਅੱਖਰ',
+  base: 0x0a00,
+  beta: true,
+  silentA: true,
+  dot: true,
+  extra: '\u0a70\u0a71', // tippi and addak, which only this script has
+  consonants: {
+    ...consonants(
+      'ਸਹਕਖਗਘਙਚਛਜਝਞਟਠਡਢਣਤਥਦਧਨਪਫਬਭਮਯਰਲਵੜ',
+      's h k kh g gh ng ch chh j jh ny t th d dh n t th d dh n p ph b bh m y r l v d',
+    ),
+    // A dot below makes another letter: ਸ਼ ਖ਼ ਗ਼ ਜ਼ ਫ਼ ਲ਼
+    'ਸ\u0a3c': 'sh', 'ਖ\u0a3c': 'kh', 'ਗ\u0a3c': 'g', 'ਜ\u0a3c': 'z', 'ਫ\u0a3c': 'f', 'ਲ\u0a3c': 'l',
+  },
+  vowels: { ਅ: 'a', ਆ: 'aa', ਇ: 'i', ਈ: 'ee', ਉ: 'u', ਊ: 'oo', ਏ: 'e', ਐ: 'ai', ਓ: 'o', ਔ: 'au' },
+  vowelSigns: { 'ਾ': 'aa', 'ਿ': 'i', 'ੀ': 'ee', 'ੁ': 'u', 'ੂ': 'oo', 'ੇ': 'e', 'ੈ': 'ai', 'ੋ': 'o', 'ੌ': 'au' },
+  // An “h” after a short vowel changes how that vowel is said.
+  words: {
+    ਮਾਂ: ['maa'], ਉਹ: ['o', 'h'], ਇਹ: ['e', 'h'], ਬਾਅਦ: ['ba', 'a', 'd'], ਪਹਿਲਾਂ: ['pe', 'h', 'laan'], ਪਹਿਲਾ: ['pe', 'h', 'laa'], ਪਹਿਰਾ: ['pe', 'h', 'raa'],
+    ਸ਼ਹਿਰ: ['she', 'ha', 'r'], ਸ਼ਹਿਤੂਤ: ['she', 'h', 'too', 't'], ਰਹਿੰਦਾ: ['re', 'hn', 'daa'], ਰਹਿਣ: ['re', 'h', 'n'],
+    ਦੋਸਤ: ['do', 's', 't'], ਏਟੀਐਮ: ['e', 'tee', 'e', 'm'], ਪਾਰਕ: ['paa', 'r', 'k'], ਚਟਪਟਾ: ['cha', 't', 'pa', 'taa'], ਫ਼ਿਲਮ: ['fi', 'l', 'm'],
+  },
+  joins: 'ੜ੍ਹ ਨ੍ਹ ਲ੍ਹ ਮ੍ਹ ਰ੍ਹ ਪ੍ਰ ਕ੍ਰ ਗ੍ਰ ਤ੍ਰ ਦ੍ਰ ਸ੍ਰ ਸ੍ਵ',
+  endings: { 'ੰ': 'adds “n” or “m”', 'ੱ': 'doubles the next letter', 'ਂ': 'makes the vowel nasal' },
+  notes: {
+    ...hint('ਤਥਦਧ', 'dental: tongue on the teeth'),
+    ...hint('ਟਠਡਢ', 'retroflex: tongue curled back'),
+    ...hint('ਣ', 'retroflex nasal: tongue curled back'),
+    ...hint('ਙਞ', 'nasal; rare on its own'),
+    ...hint('ਘਝਢਧਭ', 'said with a change of pitch, and often without the “h”'),
+    ੜ: 'a quick flap of the tongue, as in ਸੜਕ', 'ਲ\u0a3c': 'retroflex: tongue curled back',
+  },
+}
+
 // Kannada has the same letters as Telugu in the same order, 128 places later.
 const shift = (text) => text.replace(/[\u0c00-\u0c7f]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 0x80))
 const kannada = (table) => Object.fromEntries(Object.entries(table).map(([k, v]) => [shift(k), v]))
@@ -102,5 +167,48 @@ LANGS['kn-IN'] = {
   notes: {
     ...kannada(te.notes),
     ಶ: 'front of the mouth', ಷ: 'retroflex: tongue curled back', ಱ: 'an old letter, now usually written ರ',
+  },
+}
+
+// A Tamil letter covers several sounds. These six are hard at the start of a word and when doubled,
+// and soft between vowels or after a nasal letter: தம்பி is “thambi”, அது is “adhu”.
+const HARD = 'கசடதபறஸஷ'
+function tamilSound(letter, before, next, dead) {
+  const usual = LANGS['ta-IN'].consonants[letter]
+  const after = before?.endsWith('்') ? before[0] : ''
+  if (dead) {
+    if (letter === next?.[0]) return { ச: 'c', த: 't', ற: 't' }[letter] ?? usual
+    return { ங: next ? 'n' : 'ng', ஞ: 'n', ச: 'ch' }[letter] ?? usual
+  }
+  if (letter === 'ற') return after === 'ன' ? 'dr' : 'r'
+  if (after && HARD.includes(after)) return letter === 'ச' ? 'ch' : usual
+  if (!before) return usual
+  return { க: 'g', ச: after === 'ஞ' ? 'j' : 's', ட: 'd', த: 'dh', ப: 'b' }[letter] ?? usual
+}
+
+LANGS['ta-IN'] = {
+  name: 'Tamil',
+  native: 'தமிழ்',
+  title: 'தமிழ் எழுத்துகள்',
+  base: 0x0b80,
+  beta: true,
+  separate: true, // a dot takes away the “a”, and the letters stay side by side
+  sound: tamilSound,
+  consonants: consonants('கஙசஞடணதநபமயரலவழளறனஜஷஸஹ', 'k ng s ny t n th n p m y r l v zh l r n j sh s h'),
+  vowels: { அ: 'a', ஆ: 'aa', இ: 'i', ஈ: 'ee', உ: 'u', ஊ: 'oo', எ: 'e', ஏ: 'e', ஐ: 'ai', ஒ: 'o', ஓ: 'o', ஔ: 'au' },
+  vowelSigns: { 'ா': 'aa', 'ி': 'i', 'ீ': 'ee', 'ு': 'u', 'ூ': 'oo', 'ெ': 'e', 'ே': 'e', 'ை': 'ai', 'ொ': 'o', 'ோ': 'o', 'ௌ': 'au' },
+  words: { இட்லி: ['i', 'd', 'li'], சென்னை: ['che', 'n', 'nai'], மத்தியஸ்தம்: ['ma', 'dh', 'dhi', 'ya', 's', 'tha', 'm'],
+    தர்மம்: ['dha', 'r', 'ma', 'm'], பயம்: ['ba', 'ya', 'm'], துரை: ['dhu', 'rai'], கம்பெனியிலே: ['ka', 'm', 'pe', 'ni', 'yi', 'le'] },
+  joins: 'க்க ங்க ச்ச ஞ்ச ட்ட ண்ட த்த ந்த ப்ப ம்ப ற்ற ன்ற',
+  endings: {},
+  notes: {
+    க: '“g” inside a word, unless doubled', ச: '“ch” when doubled, “j” after ஞ்', ட: 'tongue curled back, “d” inside a word',
+    த: 'tongue on the teeth, “dh” inside a word', ப: '“b” inside a word, unless doubled',
+    ற: 'a rolled “r”, “tr” when doubled, “dr” after ன்', ர: 'a light “r”',
+    ந: 'tongue on the teeth, mostly starts a word', ன: 'tongue behind the teeth, never starts a word', ண: 'tongue curled back',
+    ல: 'like the English “l”', ள: 'tongue curled back', ழ: 'tongue curled back without touching, as in தமிழ்',
+    ங: 'nasal, almost always before க', ஞ: 'nasal, mostly before ச',
+    ...hint('ஜஷஸஹ', 'for words from other languages'),
+    ...hint('எஒெொ', 'short'), ...hint('ஏஓேோ', 'long'),
   },
 }

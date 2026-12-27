@@ -22,6 +22,6 @@ export function namePage(root, href) {
       el('p', {}, 'One children’s story that many Telugu families know starts like this:'),
       written('అనగనగా ఒక రాజు. ఆ రాజుకి ఏడుగురు కొడుకులు.', { class: 'story' }),
       el('p', { class: 'meaning' }, 'Once upon a time there was a king. The king had seven sons.'),
-      el('p', {}, 'If you grew up with Telugu, you may have heard that word long before you could read it. The stories here start the same way, with words you know by ear, and then teach you their letters. There are stories in Hindi and Kannada too, for people who grew up with those.'),
+      el('p', {}, 'If you grew up with Telugu, you may have heard that word long before you could read it. The stories here start the same way, with words you know by ear, and then teach you their letters. There are stories in Kannada, Tamil, Hindi, Marathi and Punjabi too, for people who grew up with those.'),
       el('a', { class: 'action', href }, 'Read a story'))))
 }

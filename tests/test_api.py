@@ -330,6 +330,16 @@ def test_missing_meanings_are_asked_for_again(reader):
     assert r.status_code == 503
 
 
+def test_dots_do_not_count_as_meanings(reader):
+    """105B once answered a Punjabi page with "..." for every word, and Prism agreed."""
+    good = reader["reply"]
+    dots = {"translation": "...", "meanings": {"అమ్మ": "...", "కథ": "..."}}
+    reader["reply"] = [dots, good | {"translation": "..."}]
+    page = prepared()
+    assert page["meanings"] == {"అమ్మ": "mother", "కథ": "tale"}
+    assert page["translation"] is None
+
+
 def test_pages_that_cannot_be_prepared(reader):
     def ask(text):
         return client.post("/api/pages", json={"text": text, "lang": "te-IN"}).status_code

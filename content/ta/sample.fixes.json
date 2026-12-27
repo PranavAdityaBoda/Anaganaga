@@ -1,0 +1,211 @@
+{
+  "blurb": "Ravi finds a letter from his grandmother in an old box, and teaches himself to read it.",
+  "level": "Start here",
+  "1": {
+    "translation": "Ravi speaks Tamil well. He speaks only Tamil with his mother. But he can't read it. One day he found an old box in the house.",
+    "meanings": {
+      "ரவி": "Ravi",
+      "தமிழ்": "Tamil",
+      "நன்றாகப்": "well",
+      "பேசுவான்": "speaks",
+      "அம்மாவிடம்": "to his mother",
+      "தமிழில்தான்": "only in Tamil",
+      "ஆனால்": "but",
+      "அவனுக்குத்": "to him",
+      "படிக்கத்": "to read",
+      "தெரியாது": "doesn't know",
+      "ஒரு": "a, one",
+      "நாள்": "day",
+      "அவனுக்கு": "to him",
+      "வீட்டில்": "in the house",
+      "பழைய": "old",
+      "பெட்டி": "box",
+      "கிடைத்தது": "was found"
+    },
+    "question": {
+      "q": "What did Ravi find in the house?",
+      "options": [
+        "An old box",
+        "A new book",
+        "A toy car"
+      ],
+      "answer": 0,
+      "evidence": "ஒரு நாள் அவனுக்கு வீட்டில் ஒரு பழைய பெட்டி கிடைத்தது."
+    }
+  },
+  "2": {
+    "translation": "At the top of the box was a letter. His grandmother had written it. Ravi opened it. But he couldn't read even one word. He thought of asking his mother. But he didn't ask.",
+    "meanings": {
+      "பெட்டியில்": "in the box",
+      "எல்லாவற்றுக்கும்": "than everything; எல்லாவற்றுக்கும் மேலே means \"at the very top\"",
+      "மேலே": "above, on top",
+      "ஒரு": "a, one",
+      "கடிதம்": "letter you send",
+      "இருந்தது": "was there",
+      "அது": "it, that",
+      "பாட்டி": "grandmother",
+      "எழுதிய": "written by",
+      "ரவி": "Ravi",
+      "கடிதத்தைப்": "the letter",
+      "பிரித்தான்": "unfolded, opened",
+      "ஆனால்": "but",
+      "சொல்லைக்கூடப்": "even a word",
+      "படிக்க": "to read",
+      "முடியவில்லை": "could not",
+      "அம்மாவிடம்": "to his mother",
+      "கேட்கலாம்": "could ask",
+      "என்று": "(ends what was said or thought)",
+      "நினைத்தான்": "thought",
+      "கேட்கவில்லை": "didn't ask"
+    },
+    "question": {
+      "q": "Who wrote the letter?",
+      "options": [
+        "Ravi's mother",
+        "Ravi's grandmother",
+        "Ravi's teacher"
+      ],
+      "answer": 1,
+      "evidence": "அது பாட்டி எழுதிய கடிதம்."
+    }
+  },
+  "3": {
+    "translation": "\"I'll read it myself,\" Ravi thought. Every day he learned a few letters. First he read the word for \"mother\". Then he read his own name. Ravi was very happy.",
+    "meanings": {
+      "நானே": "I myself",
+      "படிப்பேன்": "will read",
+      "என்று": "(ends what was said or thought)",
+      "ரவி": "Ravi",
+      "நினைத்தான்": "thought",
+      "தினமும்": "every day",
+      "சில": "some, a few",
+      "எழுத்துகளைக்": "letters of the alphabet",
+      "கற்றுக்கொண்டான்": "learned",
+      "முதலில்": "first",
+      "அம்மா": "mother",
+      "என்ற": "that says",
+      "சொல்லைப்": "word",
+      "படித்தான்": "read",
+      "பிறகு": "then, after",
+      "தன்": "his own",
+      "பெயரைப்": "name",
+      "ரவிக்கு": "to Ravi",
+      "மிகவும்": "very",
+      "மகிழ்ச்சி": "happiness"
+    },
+    "question": {
+      "q": "Which word did Ravi read first?",
+      "options": [
+        "Ravi",
+        "Tamil",
+        "Mother"
+      ],
+      "answer": 2,
+      "evidence": "முதலில் \"அம்மா\" என்ற சொல்லைப் படித்தான்."
+    }
+  },
+  "4": {
+    "translation": "Some months later Ravi opened the letter again. This time he read it slowly. \"Ravi, when you grow up you will read this letter. I have many stories to tell you.\"",
+    "meanings": {
+      "சில": "some, a few",
+      "மாதங்களுக்குப்": "months; மாதங்களுக்குப் பிறகு means \"months later\"",
+      "பிறகு": "then, after",
+      "ரவி": "Ravi",
+      "கடிதத்தை": "the letter",
+      "மீண்டும்": "again",
+      "பிரித்தான்": "opened",
+      "இந்த": "this",
+      "முறை": "time (this time, next time)",
+      "மெதுவாகப்": "slowly",
+      "படித்தான்": "read",
+      "நீ": "you (close, as to a child)",
+      "பெரியவன்": "grown-up",
+      "ஆனதும்": "once you become",
+      "இந்தக்": "this",
+      "கடிதத்தைப்": "the letter",
+      "படிப்பாய்": "you will read",
+      "உனக்குச்": "to you",
+      "சொல்ல": "to tell",
+      "என்னிடம்": "with me; என்னிடம் இருக்கின்றன means \"I have\"",
+      "நிறைய": "many",
+      "கதைகள்": "stories",
+      "இருக்கின்றன": "there are"
+    },
+    "question": {
+      "q": "What does Grandmother say she has for Ravi?",
+      "options": [
+        "Many stories to tell",
+        "A new pair of shoes",
+        "A train ticket"
+      ],
+      "answer": 0,
+      "evidence": "உனக்குச் சொல்ல என்னிடம் நிறைய கதைகள் இருக்கின்றன."
+    }
+  },
+  "5": {
+    "translation": "\"My book is in this box. I have kept it for you. Read a page every day.\" In those letters he heard his grandmother's voice. At the bottom of the box was a book. Ravi opened the first page.",
+    "meanings": {
+      "இந்தப்": "this",
+      "பெட்டியில்": "in the box",
+      "என்": "my",
+      "புத்தகம்": "book",
+      "இருக்கிறது": "is there",
+      "அதை": "it, that",
+      "உனக்காக": "for you",
+      "வைத்திருக்கிறேன்": "I have kept",
+      "தினமும்": "every day",
+      "ஒரு": "a, one",
+      "பக்கம்": "page",
+      "படி": "read (telling a child to)",
+      "அந்த": "that, those",
+      "எழுத்துகளில்": "in the letters",
+      "அவனுக்குப்": "to him",
+      "பாட்டியின்": "grandmother's",
+      "குரல்": "voice",
+      "கேட்டது": "was heard",
+      "பெட்டிக்குள்": "inside the box",
+      "அடியில்": "at the bottom",
+      "இருந்தது": "was there",
+      "ரவி": "Ravi",
+      "முதல்": "first",
+      "பக்கத்தைத்": "page",
+      "திறந்தான்": "opened"
+    },
+    "question": {
+      "q": "What was at the bottom of the box?",
+      "options": [
+        "Some coins",
+        "A photograph",
+        "A book"
+      ],
+      "answer": 2,
+      "evidence": "பெட்டிக்குள் அடியில் ஒரு புத்தகம் இருந்தது."
+    }
+  },
+  "scenes": [
+    {
+      "kind": "bus",
+      "ask": "Where is this bus going?",
+      "text": "மதுரை",
+      "meaning": "Madurai, a city in Tamil Nadu"
+    },
+    {
+      "kind": "stall",
+      "ask": "What does this stall sell?",
+      "text": "வடை",
+      "meaning": "Vada, a fried lentil snack"
+    },
+    {
+      "kind": "billboard",
+      "ask": "What is this film called?",
+      "text": "இந்தியன்",
+      "meaning": "\"Indian\", a 1996 Tamil film"
+    },
+    {
+      "kind": "book",
+      "ask": "What does the book cover say?",
+      "text": "கவிதை",
+      "meaning": "Poetry"
+    }
+  ]
+}

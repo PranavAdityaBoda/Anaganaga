@@ -15,8 +15,11 @@ from sarvamai import SarvamAI
 VOICE_MODEL = "bulbul:v4-flash"
 VOICES = {
     "te-IN": "tarun_te_narration",
-    "hi-IN": "roopa_hi_narration",
     "kn-IN": "chaitra_kn_narration",
+    "ta-IN": "gokul_ta_narration",
+    "hi-IN": "roopa_hi_narration",
+    "mr-IN": "mrunal_mr_narration",
+    "pa-IN": "harpreet_pa_narration",
 }
 
 
@@ -118,7 +121,12 @@ def zip_text(data: bytes) -> str:
     text = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", text)
     # Sarvam describes each picture in its own words ("In this picture..."). That is not the book.
     # ponytail: matches the openings seen so far; the reader can still delete others by hand.
-    text = re.sub(r"^\*(ఈ చిత్ర|इस चित्र|ಈ ಚಿತ್ರ)[^*]*\*$", "", text, flags=re.MULTILINE)
+    text = re.sub(
+        r"^\*(ఈ చిత్ర|इस चित्र|या चित्रा|ਇਸ ਤਸਵੀਰ|இந்தப் படம்|இந்த படம்|ಈ ಚಿತ್ರ)[^*]*\*$",
+        "",
+        text,
+        flags=re.MULTILINE,
+    )
     text = re.sub(r"<table>.*?</table>", table_text, text, flags=re.DOTALL)
     text = re.sub(r"^#+\s*|\*+|`", "", text, flags=re.MULTILINE)
     return re.sub(r"\n{3,}", "\n\n", text).strip()

@@ -1,0 +1,338 @@
+{
+  "blurb": "A street fortune-teller with a strange new song has seen Europe and read many books. Subramania Bharati, who died in 1921. Shortened.",
+  "level": "Harder",
+  "credit": [
+    [
+      "Source on Wikisource",
+      "https://ta.wikisource.org/wiki/பாரதியார்_கதைகள்/புதிய_கோணங்கி"
+    ]
+  ],
+  "scenes": [
+    {
+      "kind": "bus",
+      "ask": "Where is this bus going?",
+      "text": "கோவை",
+      "meaning": "Kovai, the short name of Coimbatore"
+    },
+    {
+      "kind": "stall",
+      "ask": "What does this stall sell?",
+      "text": "தோசை",
+      "meaning": "Dosa, a thin crisp pancake"
+    },
+    {
+      "kind": "billboard",
+      "ask": "What is this film called?",
+      "text": "தளபதி",
+      "meaning": "\"Thalapathi\" (The commander), a 1991 Tamil film"
+    }
+  ],
+  "1": {
+    "translation": "A new kind of fortune-teller has set out in Vedapuram. He wears a good white dhoti and a white shirt. On his head he has tied a big turban of red cloth.",
+    "meanings": {
+      "வேதபுரத்தில்": "in Vedapuram, a town",
+      "ஒரு": "a, one",
+      "புது": "new",
+      "மாதிரிக்": "kind, type",
+      "குடுகுடுப்பைக்காரன்": "fortune-teller with a small drum",
+      "புறப்பட்டிருக்கிறான்": "has set out",
+      "நல்ல": "good",
+      "வெள்ளை": "white",
+      "வேஷ்டி": "dhoti",
+      "உடுத்தி": "wearing",
+      "வெள்ளைச்": "white",
+      "சட்டை": "shirt",
+      "போட்டுக்": "putting on",
+      "கொண்டிருக்கிறான்": "is (wearing)",
+      "தலையிலே": "on the head",
+      "சிவப்புத்": "red",
+      "துணியால்": "with cloth",
+      "பெரிய": "big",
+      "பாகை": "turban",
+      "கட்டியிருக்கிறான்": "has tied"
+    },
+    "question": {
+      "q": "What colour is his turban?",
+      "options": [
+        "Red",
+        "White",
+        "Green"
+      ],
+      "answer": 0,
+      "evidence": "தலையிலே சிவப்புத் துணியால் பெரிய பாகை கட்டியிருக்கிறான்."
+    }
+  },
+  "2": {
+    "translation": "On his forehead is a big kumkum dot. On his feet he wears Hyderabad shoes. Yesterday morning he came along our street.",
+    "meanings": {
+      "நெற்றியிலே": "on the forehead",
+      "பெரிய": "big",
+      "குங்குமப்": "of kumkum",
+      "பொட்டு": "dot",
+      "காலிலே": "on the feet",
+      "ஹைதராபாது": "Hyderabad",
+      "ஜோடு": "shoes",
+      "மாட்டியிருக்கிறான்": "has put on",
+      "நேற்றுக்": "yesterday",
+      "காலையிலே": "in the morning",
+      "இவன்": "he, this man",
+      "நம்முடைய": "our",
+      "வீதி": "street",
+      "வழியாக": "along, by way of",
+      "வந்தான்": "came"
+    },
+    "question": {
+      "q": "When did he come along the street?",
+      "options": [
+        "Last year",
+        "Yesterday morning",
+        "At midnight"
+      ],
+      "answer": 1,
+      "evidence": "நேற்றுக் காலையிலே, இவன் நம்முடைய வீதி வழியாக வந்தான்."
+    }
+  },
+  "3": {
+    "translation": "He said: \"Kudu-kudu, kudu-kudu! Good times are coming, good times are coming! Quarrels are ending. Learning is growing, sin is ending!\"",
+    "meanings": {
+      "அவன்": "he; his",
+      "சொன்னான்": "said",
+      "குடுகுடு": "the sound of the little drum",
+      "நல்ல": "good",
+      "காலம்": "time",
+      "வருகுது": "is coming",
+      "சண்டைகள்": "quarrels",
+      "தொலையுது": "is ending, going away",
+      "படிப்பு": "learning",
+      "வளருது": "is growing",
+      "பாவம்": "sin"
+    },
+    "question": {
+      "q": "What did he say is coming?",
+      "options": [
+        "Rain",
+        "A king",
+        "Good times"
+      ],
+      "answer": 2,
+      "evidence": "நல்ல காலம் வருகுது; நல்ல காலம் வருகுது!"
+    }
+  },
+  "4": {
+    "translation": "Surprised, I told him to stop. \"Which town are you from?\" I asked. \"Sir, what town or country does a fortune-teller have? I was born somewhere, I grew up somewhere,\" he said.",
+    "meanings": {
+      "ஆச்சரியத்துடன்": "with surprise",
+      "அவனை": "him",
+      "நிற்கச்": "to stop",
+      "சொன்னேன்": "I told",
+      "எந்த": "which",
+      "ஊர்": "town",
+      "என்று": "(ends what was said)",
+      "கேட்டேன்": "I asked",
+      "சாமி": "sir",
+      "குடுகுடுக்காரனுக்கு": "for a fortune-teller",
+      "ஊரேது": "what town",
+      "நாடேது": "what country",
+      "எங்கேயோ": "somewhere",
+      "பிறந்தேன்": "I was born",
+      "வளர்ந்தேன்": "I grew up",
+      "என்றான்": "he said"
+    },
+    "question": {
+      "q": "What did the storyteller ask him?",
+      "options": [
+        "Which town he was from",
+        "What he was selling",
+        "How old he was"
+      ],
+      "answer": 0,
+      "evidence": "\"எந்த ஊர்?\""
+    }
+  },
+  "5": {
+    "translation": "\"You look like something new. Tell me your story. I will give you a fine dhoti with a gold border,\" I said.",
+    "meanings": {
+      "உன்னைப்": "you",
+      "பார்த்தால்": "if one looks at",
+      "புதுமையாகத்": "new, unusual",
+      "தெரிகிறது": "seems",
+      "உன்": "your",
+      "கதையைச்": "story",
+      "சொல்லு": "tell",
+      "உனக்கு": "to you",
+      "நேர்த்தியான": "fine",
+      "சரிகை": "gold thread, gold border",
+      "வேஷ்டி": "dhoti",
+      "கொடுக்கிறேன்": "I will give",
+      "என்றேன்": "I said"
+    },
+    "question": {
+      "q": "What did the storyteller offer him?",
+      "options": [
+        "A meal",
+        "A dhoti with a gold border",
+        "A pair of shoes"
+      ],
+      "answer": 1,
+      "evidence": "உனக்கு நேர்த்தியான சரிகை வேஷ்டி கொடுக்கிறேன்\" என்றேன்."
+    }
+  },
+  "6": {
+    "translation": "He said: \"I never knew my mother's face. This was my father's trade too. He died when I was ten years old.\"",
+    "meanings": {
+      "அவன்": "he; his",
+      "சொன்னான்": "said",
+      "என்னுடைய": "my",
+      "தாயார்": "mother",
+      "முகம்": "face",
+      "தெரியாது": "(I) don't know",
+      "தகப்பனாருக்கு": "for my father",
+      "இதுவே": "this itself",
+      "தொழில்": "trade, work",
+      "எனக்குப்": "to me",
+      "பத்து": "ten",
+      "வயதாக": "years old",
+      "இருக்கும்போது": "when (I) was",
+      "அவர்": "he",
+      "செத்துப்": "dying",
+      "போய்விட்டார்": "went away (died)"
+    },
+    "question": {
+      "q": "What was his father's trade?",
+      "options": [
+        "Farming",
+        "Weaving",
+        "The same as his"
+      ],
+      "answer": 2,
+      "evidence": "எனக்குப் பத்து வயதாக இருக்கும்போது அவர் செத்துப் போய்விட்டார்.\""
+    }
+  },
+  "7": {
+    "translation": "\"Then I wandered through many lands and reached Hyderabad. There I joined Mr Johnson's company. I have been to England, France and America.\"",
+    "meanings": {
+      "பிறகு": "then, later",
+      "பல": "many",
+      "தேசங்கள்": "lands",
+      "சுற்றி": "wandering through",
+      "ஹைதராபாத்துக்குப்": "to Hyderabad",
+      "போய்ச்": "going",
+      "சேர்ந்தேன்": "I reached; I joined",
+      "அங்கே": "there",
+      "ஜான்ஸன்": "Johnson, a name",
+      "துரை": "Mr (used for a European man)",
+      "கம்பெனியிலே": "in the company",
+      "இங்கிலாந்து": "England",
+      "பிரான்ஸ்": "France",
+      "அமெரிக்காவுக்குப்": "to America",
+      "போயிருக்கிறேன்": "I have been"
+    },
+    "question": {
+      "q": "Whose company did he join?",
+      "options": [
+        "Mr Johnson's",
+        "His father's",
+        "The storyteller's"
+      ],
+      "answer": 0,
+      "evidence": "அங்கே ஜான்ஸன் துரை கம்பெனியிலே சேர்ந்தேன்."
+    }
+  },
+  "8": {
+    "translation": "\"I did not waste my time. I studied the languages of those places. I know English well. I have read many books.\"",
+    "meanings": {
+      "வீண்": "wasted, useless",
+      "பொழுது": "time",
+      "போக்காமல்": "without spending",
+      "அவ்விடத்துப்": "of that place",
+      "பாஷைகளைப்": "languages",
+      "படித்து": "studying",
+      "வந்தேன்": "I kept (doing)",
+      "எனக்கு": "to me",
+      "இங்கிலீஷ்": "English",
+      "நன்றாகத்": "well",
+      "தெரியும்": "(I) know",
+      "அனேக": "many",
+      "புஸ்தகங்கள்": "books",
+      "வாசித்திருக்கிறேன்": "I have read"
+    },
+    "question": {
+      "q": "What did he do with his time there?",
+      "options": [
+        "He slept",
+        "He studied languages and read books",
+        "He built houses"
+      ],
+      "answer": 1,
+      "evidence": "அனேக புஸ்தகங்கள் வாசித்திருக்கிறேன்.\""
+    }
+  },
+  "9": {
+    "translation": "\"I have set out to go from town to town and tell people what is right,\" he said. I went to get the dhoti and give it to him. \"Sir, there is no need,\" he said.",
+    "meanings": {
+      "ஊரூராகப்": "from town to town",
+      "போய்": "going",
+      "ஜனங்களுக்கு": "to people",
+      "நியாயங்கள்": "what is right",
+      "சொல்லிக்": "telling",
+      "கொண்டு": "while (doing)",
+      "வரலாமென்று": "thinking I might go about",
+      "புறப்பட்டிருக்கிறேன்": "I have set out",
+      "என்றான்": "he said",
+      "ஒரு": "a, one",
+      "சரிகை": "gold thread, gold border",
+      "வேஷ்டி": "dhoti",
+      "எடுத்துக்": "taking out",
+      "கொடுக்கப்": "to give",
+      "போனேன்": "I went",
+      "சாமி": "sir",
+      "வேண்டியதில்லை": "there is no need",
+      "என்று": "(ends what was said)",
+      "சொல்லிவிட்டான்": "he said (and was done)"
+    },
+    "question": {
+      "q": "What did he do about the dhoti?",
+      "options": [
+        "He sold it",
+        "He wore it",
+        "He said there was no need"
+      ],
+      "answer": 2,
+      "evidence": "\"சாமி, வேண்டியதில்லை\" என்று சொல்லிவிட்டான்."
+    }
+  },
+  "10": {
+    "translation": "He went off beating his little drum again. \"Kudu-kudu, kudu-kudu! Fear is ending! Justice can be seen! Goodness is growing!\" I looked at his back as he went, and joined my hands to him.",
+    "meanings": {
+      "அவன்": "he; his",
+      "மறுபடி": "again",
+      "உடுக்கை": "small hand drum",
+      "அடித்துக்": "beating",
+      "கொண்டு": "while (doing)",
+      "போனான்": "he went",
+      "குடுகுடு": "the sound of the little drum",
+      "பயம்": "fear",
+      "தொலையுது": "is ending, going away",
+      "நியாயம்": "justice, what is right",
+      "தெரியுது": "can be seen",
+      "தர்மம்": "goodness, dharma",
+      "பெருகுது": "is growing",
+      "முதுகுப்": "of the back",
+      "புறத்தை": "side",
+      "நோக்கி": "looking towards",
+      "ஒரு": "a, one",
+      "கும்பிடு": "greeting with joined hands",
+      "போட்டேன்": "I made, gave"
+    },
+    "question": {
+      "q": "What did he say is ending?",
+      "options": [
+        "Fear",
+        "Summer",
+        "The song"
+      ],
+      "answer": 0,
+      "evidence": "பயம் தொலையுது!"
+    }
+  }
+}

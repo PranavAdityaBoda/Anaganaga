@@ -1,0 +1,388 @@
+{
+  "blurb": "How Aesop, born a slave, out-thinks his master and everyone else. From the life of Aesop by Hari Narayan Apte, who died in 1919. Shortened and in today's spelling.",
+  "level": "Medium",
+  "credit": [
+    [
+      "Source on Wikisource",
+      "https://mr.wikisource.org/wiki/स्फुट_गोष्टी_भाग_तिसरा/ईसाप"
+    ]
+  ],
+  "scenes": [
+    {
+      "kind": "bus",
+      "ask": "Where is this bus going?",
+      "text": "सांगली",
+      "meaning": "Sangli, a city in Maharashtra"
+    },
+    {
+      "kind": "stall",
+      "ask": "What does this stall sell?",
+      "text": "मिसळ",
+      "meaning": "Misal, a spicy curry of sprouted beans"
+    },
+    {
+      "kind": "billboard",
+      "ask": "What is this film called?",
+      "text": "सैराट",
+      "meaning": "\"Sairat\" (Wild), a 2016 Marathi film"
+    }
+  ],
+  "1": {
+    "translation": "Everyone knows Aesop's stories. But very few know his own story. Aesop was a slave from birth. He was ugly to look at, but very clever.",
+    "meanings": {
+      "ईसापाच्या": "Aesop's",
+      "गोष्टी": "stories",
+      "सगळ्यांना": "to everyone",
+      "माहीत": "known",
+      "आहेत": "are, is",
+      "पण": "but",
+      "त्याची": "his",
+      "स्वतःची": "own",
+      "गोष्ट": "story",
+      "फार": "very",
+      "थोड्यांना": "to a few",
+      "असते": "is",
+      "ईसाप": "Aesop",
+      "जन्मापासून": "from birth",
+      "गुलाम": "slave",
+      "होता": "was",
+      "तो": "he",
+      "दिसायला": "to look at",
+      "कुरूप": "ugly",
+      "चतुर": "clever"
+    },
+    "question": {
+      "q": "What was Aesop from birth?",
+      "options": [
+        "A slave",
+        "A king",
+        "A priest"
+      ],
+      "answer": 0,
+      "evidence": "ईसाप जन्मापासून गुलाम होता."
+    }
+  },
+  "2": {
+    "translation": "One day a philosopher named Xanthus came to the market to buy a slave. Three slaves were standing there. \"What kinds of work can you do?\" he asked.",
+    "meanings": {
+      "एके": "one",
+      "दिवशी": "on a day",
+      "झांथस": "Xanthus, a name",
+      "नावाचा": "named",
+      "तत्त्ववेत्ता": "philosopher",
+      "बाजारात": "in the market",
+      "गुलाम": "slave",
+      "विकत": "for a price",
+      "घ्यायला": "to take (to buy)",
+      "आला": "came",
+      "तिथे": "there",
+      "तीन": "three",
+      "उभे": "standing",
+      "होते": "were",
+      "तुम्हाला": "to you",
+      "काय": "what",
+      "कामे": "tasks, work",
+      "येतात": "(you) know how to do",
+      "असे": "this, like this",
+      "त्याने": "he",
+      "विचारले": "asked"
+    },
+    "question": {
+      "q": "How many slaves were standing in the market?",
+      "options": [
+        "Ten",
+        "Three",
+        "One"
+      ],
+      "answer": 1,
+      "evidence": "तिथे तीन गुलाम उभे होते."
+    }
+  },
+  "3": {
+    "translation": "Two of them answered, \"We can do everything.\" Then Xanthus asked Aesop, \"What can you do?\" Aesop said, \"If these two do all the work, what will be left for my share?\"",
+    "meanings": {
+      "दोघांनी": "the two of them",
+      "उत्तर": "answer",
+      "दिले": "gave",
+      "आम्हाला": "to us",
+      "सगळे": "all, everything",
+      "येते": "(I, we) know how to do",
+      "मग": "then",
+      "झांथसने": "Xanthus",
+      "ईसापाला": "to Aesop",
+      "विचारले": "asked",
+      "तुला": "to you",
+      "काय": "what",
+      "ईसाप": "Aesop",
+      "म्हणाला": "said",
+      "यांनी": "these people",
+      "सगळीच": "all of the",
+      "कामे": "tasks, work",
+      "केली": "did",
+      "तर": "then, if",
+      "माझ्या": "my",
+      "वाटणीला": "for the share",
+      "राहणार": "will remain"
+    },
+    "question": {
+      "q": "What did the other two slaves say?",
+      "options": [
+        "They were tired",
+        "They could cook",
+        "They could do everything"
+      ],
+      "answer": 2,
+      "evidence": "दोघांनी उत्तर दिले, \"आम्हाला सगळे येते.\""
+    }
+  },
+  "4": {
+    "translation": "Xanthus said to himself, \"This slave looks very clever.\" And it was Aesop he bought.",
+    "meanings": {
+      "झांथस": "Xanthus, a name",
+      "मनात": "in his mind",
+      "म्हणाला": "said",
+      "हा": "this",
+      "गुलाम": "slave",
+      "मोठा": "very, big",
+      "चतुर": "clever",
+      "दिसतो": "looks",
+      "आणि": "and",
+      "त्याने": "he",
+      "ईसापालाच": "Aesop himself",
+      "विकत": "for a price",
+      "घेतले": "took (bought)"
+    },
+    "question": {
+      "q": "Why did Xanthus buy Aesop?",
+      "options": [
+        "He looked clever",
+        "He looked strong",
+        "He was cheap"
+      ],
+      "answer": 0,
+      "evidence": "आणि त्याने ईसापालाच विकत घेतले."
+    }
+  },
+  "5": {
+    "translation": "One day Xanthus invited his friends to a meal. He said to Aesop, \"Make a meal of the best things in the world.\" The guests sat down to eat. And what did they see? Every dish was made of tongues!",
+    "meanings": {
+      "एके": "one",
+      "दिवशी": "on a day",
+      "झांथसने": "Xanthus",
+      "मित्रांना": "to friends",
+      "जेवायला": "to eat a meal",
+      "बोलावले": "invited",
+      "तो": "he",
+      "ईसापाला": "to Aesop",
+      "म्हणाला": "said",
+      "जगातल्या": "in the world",
+      "सगळ्यात": "most of all",
+      "उत्तम": "best",
+      "वस्तूंचे": "of things",
+      "जेवण": "meal",
+      "कर": "make, do",
+      "मंडळी": "guests",
+      "बसली": "sat",
+      "पाहतात": "they see",
+      "तर": "then, if",
+      "काय": "what",
+      "सगळे": "all, everything",
+      "पदार्थ": "dishes",
+      "जिभांचे": "of tongues"
+    },
+    "question": {
+      "q": "What was every dish made of?",
+      "options": [
+        "Fish",
+        "Tongues",
+        "Fruit"
+      ],
+      "answer": 1,
+      "evidence": "पाहतात तर काय, सगळे पदार्थ जिभांचे!"
+    }
+  },
+  "6": {
+    "translation": "\"Why did you do this?\" asked Xanthus. Aesop said, \"There is nothing in the world as good as the tongue. It speaks sweetly and sings the praises of good people.\"",
+    "meanings": {
+      "असे": "this, like this",
+      "का": "why",
+      "केले": "did",
+      "झांथसने": "Xanthus",
+      "विचारले": "asked",
+      "ईसाप": "Aesop",
+      "म्हणाला": "said",
+      "जिभेसारखी": "like the tongue",
+      "उत्तम": "best",
+      "वस्तू": "thing",
+      "जगात": "in the world",
+      "नाही": "is not, not",
+      "ती": "it",
+      "गोड": "sweetly",
+      "बोलते": "speaks",
+      "आणि": "and",
+      "चांगल्या": "good",
+      "माणसांचे": "of people",
+      "गुण": "good qualities",
+      "गाते": "sings"
+    },
+    "question": {
+      "q": "Why did Aesop call the tongue the best thing?",
+      "options": [
+        "It tastes good",
+        "It is easy to cook",
+        "It speaks sweetly"
+      ],
+      "answer": 2,
+      "evidence": "ती गोड बोलते आणि चांगल्या माणसांचे गुण गाते.\""
+    }
+  },
+  "7": {
+    "translation": "\"All right, tomorrow make a meal of the worst things,\" said Xanthus. The next day he looked, and again every dish was tongues! Aesop said, \"Nobody can have lit as many fires as the tongue has.\"",
+    "meanings": {
+      "बरे": "all right",
+      "उद्या": "tomorrow",
+      "सगळ्यात": "most of all",
+      "वाईट": "bad",
+      "वस्तूंचे": "of things",
+      "जेवण": "meal",
+      "कर": "make, do",
+      "झांथस": "Xanthus, a name",
+      "म्हणाला": "said",
+      "दुसऱ्या": "next",
+      "दिवशी": "on a day",
+      "पाहतो": "he sees",
+      "तर": "then, if",
+      "पुन्हा": "again",
+      "सगळे": "all, everything",
+      "पदार्थ": "dishes",
+      "जिभांचेच": "of tongues, again",
+      "ईसाप": "Aesop",
+      "जिभेने": "the tongue",
+      "जितक्या": "as many",
+      "आगी": "fires",
+      "लावल्या": "lit",
+      "तितक्या": "so many",
+      "कोणीच": "nobody",
+      "नसतील": "must not have"
+    },
+    "question": {
+      "q": "What did Aesop cook when asked for the worst things?",
+      "options": [
+        "Tongues again",
+        "Nothing",
+        "Bitter leaves"
+      ],
+      "answer": 0,
+      "evidence": "ईसाप म्हणाला, \"जिभेने जितक्या आगी लावल्या, तितक्या कोणीच लावल्या नसतील.\""
+    }
+  },
+  "8": {
+    "translation": "Once, after drinking wine, Xanthus made a bet: \"I will drink up the sea. If I don't, I'll give you my house!\" In the morning he felt very bad. What was he to do now?",
+    "meanings": {
+      "एकदा": "once",
+      "दारू": "wine",
+      "पिऊन": "having drunk",
+      "झांथसने": "Xanthus",
+      "पैज": "bet",
+      "मारली": "made (a bet)",
+      "मी": "I",
+      "समुद्र": "sea",
+      "टाकतो": "will finish off",
+      "नाही": "is not, not",
+      "तर": "then, if",
+      "माझे": "my",
+      "घर": "house",
+      "तुला": "to you",
+      "देतो": "will give",
+      "सकाळी": "in the morning",
+      "त्याला": "to him",
+      "फार": "very",
+      "वाईट": "bad",
+      "वाटले": "felt",
+      "आता": "now",
+      "काय": "what",
+      "करावे": "should do"
+    },
+    "question": {
+      "q": "What did Xanthus bet he could do?",
+      "options": [
+        "Swim across the sea",
+        "Drink up the sea",
+        "Build a house in a day"
+      ],
+      "answer": 1,
+      "evidence": "एकदा दारू पिऊन झांथसने पैज मारली, \"मी समुद्र पिऊन टाकतो."
+    }
+  },
+  "9": {
+    "translation": "Aesop said to the people, \"My master is ready to drink the sea. But first stop the rivers that flow into it. The bet is about the sea, not the rivers!\"",
+    "meanings": {
+      "ईसाप": "Aesop",
+      "लोकांना": "to the people",
+      "म्हणाला": "said",
+      "माझे": "my",
+      "धनी": "master",
+      "समुद्र": "sea",
+      "प्यायला": "to drink",
+      "तयार": "ready",
+      "आहेत": "are, is",
+      "पण": "but",
+      "समुद्राला": "to the sea",
+      "मिळणाऱ्या": "joining",
+      "नद्या": "rivers",
+      "आधी": "first",
+      "बंद": "closed",
+      "करा": "make, do",
+      "पैज": "bet",
+      "समुद्राची": "of the sea",
+      "आहे": "is",
+      "नद्यांची": "of the rivers",
+      "नाही": "is not, not"
+    },
+    "question": {
+      "q": "What did Aesop ask the people to stop?",
+      "options": [
+        "The boats",
+        "The rain",
+        "The rivers"
+      ],
+      "answer": 2,
+      "evidence": "पैज समुद्राची आहे, नद्यांची नाही!\""
+    }
+  },
+  "10": {
+    "translation": "Who could stop the rivers? Xanthus got out of the bet, and the people went home praising him. Later Xanthus freed Aesop from slavery.",
+    "meanings": {
+      "नद्या": "rivers",
+      "कोण": "who",
+      "बंद": "closed",
+      "करणार": "will do",
+      "झांथस": "Xanthus, a name",
+      "पैजेतून": "out of the bet",
+      "सुटला": "got free",
+      "आणि": "and",
+      "लोक": "people",
+      "त्याची": "his",
+      "तारीफ": "praise",
+      "करत": "doing",
+      "घरी": "home",
+      "गेले": "went",
+      "पुढे": "later",
+      "झांथसने": "Xanthus",
+      "ईसापाला": "to Aesop",
+      "गुलामगिरीतून": "from slavery",
+      "मुक्त": "free",
+      "केले": "did"
+    },
+    "question": {
+      "q": "What did Xanthus do for Aesop later?",
+      "options": [
+        "He freed him",
+        "He sold him",
+        "He gave him his house"
+      ],
+      "answer": 0,
+      "evidence": "पुढे झांथसने ईसापाला गुलामगिरीतून मुक्त केले."
+    }
+  }
+}

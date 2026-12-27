@@ -6,7 +6,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://anaganaga.onrender.com; img-src 'self' data:; media-src 'self' blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Anaganaga: learn to read the language you already speak</title>
-  <meta name="description" content="For people who understand a language like Telugu, Hindi or Kannada but can’t read it. Stories start in English letters and turn into the real script, a few letters on every page. In Telugu, Hindi and Kannada.">
+  <meta name="description" content="For people who understand a language like Telugu, Kannada, Tamil, Hindi, Marathi or Punjabi but can’t read it. Stories start in English letters and turn into the real script, a few letters on every page.">
   <meta name="theme-color" content="#ffffff">
   <meta property="og:title" content="Anaganaga: learn to read the language you already speak">
   <meta property="og:description" content="Stories that start in English letters and turn into the real script, a few letters on every page.">
@@ -19,8 +19,25 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon-180.png">
   <link rel="preload" href="fonts/anek-telugu-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/anek-telugu-telugu-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <script src="start.js"></script>
+  <!-- Every script app.js needs, so they load together. A test keeps this list complete. -->
+  <link rel="modulepreload" href="app.js">
+  <link rel="modulepreload" href="dom.js">
+  <link rel="modulepreload" href="engine.js">
+  <link rel="modulepreload" href="guide.js">
+  <link rel="modulepreload" href="header.js">
+  <link rel="modulepreload" href="home.js">
+  <link rel="modulepreload" href="ink.js">
+  <link rel="modulepreload" href="languages.js">
+  <link rel="modulepreload" href="name.js">
+  <link rel="modulepreload" href="own.js">
+  <link rel="modulepreload" href="progress.js">
+  <link rel="modulepreload" href="reader.js">
+  <link rel="modulepreload" href="speak.js">
+  <link rel="modulepreload" href="store.js">
+  <link rel="modulepreload" href="story.js">
+  <link rel="preload" href="books/index.json" as="fetch" crossorigin>
 </head>
 <body>
   <header class="site">
@@ -40,6 +57,13 @@
     <a class="action" id="start" href="#stories">Start reading</a>
   </header>
   <main id="app" tabindex="-1">
+    <!-- Shown while the books load. home.js keeps these words and adds the rest. -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Learn to read the language you already speak</h1>
+        <p class="pitch">You understand every word when you hear it, but the bus board and the billboard are still just shapes. Read a story that starts in English letters and turns into the real script, a few letters on every page.</p>
+      </div>
+    </section>
     <noscript><p class="failed">The letters change as you read, which needs JavaScript. Turn it on to open the stories.</p></noscript>
   </main>
   <footer class="site-foot">
@@ -54,8 +78,11 @@
         <a href="#letters">Letters</a>
         <a href="#faq">FAQ</a>
         <a href="#/guide/te-IN">Telugu letters</a>
-        <a href="#/guide/hi-IN">Hindi letters</a>
         <a href="#/guide/kn-IN">Kannada letters</a>
+        <a href="#/guide/ta-IN">Tamil letters</a>
+        <a href="#/guide/hi-IN">Hindi letters</a>
+        <a href="#/guide/mr-IN">Marathi letters</a>
+        <a href="#/guide/pa-IN">Punjabi letters</a>
         <a href="#/name">About</a>
       </nav>
       <p>Built for the Sarvam Year-End Hackathon, December 2026. Set in Anek and Tiro.</p>
