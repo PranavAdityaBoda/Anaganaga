@@ -167,7 +167,8 @@ test('Marathi leaves out the dotted letters of Hindi, but can still spell them',
   ok(chartConsonants('mr-IN').includes('ऱ'))
   eq(romanise('ज़रा', 'mr-IN').join(''), 'zaraa')
   ok(!aboutLetters('What is the Marathi letter for da?', null).includes('ड\u093c'))
-  ok(!aboutLetters('What is ड़?', 'mr-IN').includes('लड़का'.normalize('NFC')))
+  eq(aboutLetters('How is ड different from ड़?', 'mr-IN'), 'ड is “da” (retroflex: tongue curled back). ड\u093c is “da” (a quick flap of the tongue).')
+  eq(aboutLetters('How is ढ different from ढ़?', 'mr-IN'), 'ढ is “dha” (retroflex: tongue curled back). ढ\u093c is “dha” (a quick flap with a breath).')
 })
 
 test('every language has its books, in the agreed order', () => {

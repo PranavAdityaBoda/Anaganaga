@@ -124,7 +124,8 @@ LANGS['mr-IN'] = {
     ...hi.notes,
     ...hint('चज', 'in some words the tongue is on the teeth: “ts”, “dz” or “z”'),
     झ: 'often “z”, as in झाला, said “zaalaa”', ...hint('ॲॅ', 'as in “app”, for English words'),
-    व: undefined, य: undefined, 'ड\u093c': undefined, 'ढ\u093c': undefined, // the Hindi words these explain aren't Marathi
+    व: undefined, य: undefined, // the Hindi words these explain aren't Marathi
+    'ड\u093c': 'a quick flap of the tongue', 'ढ\u093c': 'a quick flap with a breath',
     ळ: 'retroflex: tongue curled back', ऱ: 'only before य or ह, as in साऱ्या',
   },
 }
