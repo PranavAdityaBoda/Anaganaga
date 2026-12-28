@@ -105,6 +105,8 @@ LANGS['mr-IN'] = {
   extraVowel: 'ॲ', // stands apart from the other vowels in Unicode
   dropsAfterN: true, // चांगली is said "chaanglee"
   consonants: { ...hi.consonants, ळ: 'l', ऱ: 'r' },
+  // Hindi's dotted letters aren't in the Marathi alphabet. They keep a sound for names and Hindi words on a reader's own page.
+  loans: Object.keys(hi.consonants).filter((c) => c.endsWith('\u093c')),
   vowels: { ...hi.vowels, ऋ: 'ru', ॲ: 'a' },
   vowelSigns: { ...hi.vowelSigns, 'ृ': 'ru', 'ॅ': 'a' },
   words: {
@@ -122,7 +124,7 @@ LANGS['mr-IN'] = {
     ...hi.notes,
     ...hint('चज', 'in some words the tongue is on the teeth: “ts”, “dz” or “z”'),
     झ: 'often “z”, as in झाला, said “zaalaa”', ...hint('ॲॅ', 'as in “app”, for English words'),
-    व: undefined, य: undefined, // the Hindi words these explain aren't Marathi
+    व: undefined, य: undefined, 'ड\u093c': undefined, 'ढ\u093c': undefined, // the Hindi words these explain aren't Marathi
     ळ: 'retroflex: tongue curled back', ऱ: 'only before य or ह, as in साऱ्या',
   },
 }
@@ -292,7 +294,7 @@ LANGS['ml-IN'] = {
     ശ: 'front of the mouth', ഷ: 'retroflex: tongue curled back',
     ങ: 'nasal, like “ng” in “song”', ഞ: 'nasal, like “ny” in “canyon”',
     ...hint('എഒെൊ', 'short'), ...hint('ഏഓേോ', 'long'),
-    'ൌ': 'the older shape', ൿ: 'rare',
+    'ൌ': 'the older shape', ൿ: 'rare', '\u0d4d': 'a very short “u” at the end of a word',
   },
 }
 

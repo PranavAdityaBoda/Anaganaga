@@ -2,7 +2,7 @@ import { deepStrictEqual as eq, ok } from 'node:assert'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import {
-  aboutLetters, alphabet, fadeWord, formsOf, lesson, letterCards, makeQuiz, nextSigns, paginate, readableShare, romanise, saidIt, scriptOf, signText, signsOf, soundsIn, splitWord, typedIt,
+  aboutLetters, alphabet, chartConsonants, fadeWord, formsOf, lesson, letterCards, makeQuiz, nextSigns, paginate, readableShare, romanise, saidIt, scriptOf, signText, signsOf, soundsIn, splitWord, typedIt,
   tokens, unwrap, without,
 } from '../web/engine.js'
 import { LANGS, ORDER } from '../web/languages.js'
@@ -151,14 +151,23 @@ test('the books of a language read in order teach at least nine in ten of its le
       const { pages } = JSON.parse(readFileSync(new URL(`../web/books/${id}/book.json`, import.meta.url), 'utf8'))
       for (const p of pages) for (const s of nextSigns(p.text, known, lang, 4, p.teach)) known.add(s)
     }
-    const { base, consonants, vowels } = LANGS[lang]
-    // Marathi shares Hindi's table, but the dotted letters (क़, ज़, ड़) aren't in its alphabet.
-    const letters = [...Object.keys(consonants), ...Object.keys(vowels)].filter((c) => lang !== 'mr-IN' || !c.normalize('NFD').includes('़') || c === 'ऱ')
+    const { base, vowels } = LANGS[lang]
+    const letters = [...chartConsonants(lang), ...Object.keys(vowels)]
     // A letter met only as part of a joined one counts, as ઞ in જ્ઞ.
     const missing = letters.filter((c) => !known.has(c) && !known.has(String.fromCharCode(base + 0x4d) + c))
     eq(missing.join(''), left)
     ok(missing.length <= letters.length / 10, lang)
   }
+})
+
+test('Marathi leaves out the dotted letters of Hindi, but can still spell them', () => {
+  const dotted = ['क़', 'ख़', 'ग़', 'ज़', 'ड़', 'ढ़', 'फ़'].map((c) => c.normalize('NFC'))
+  eq(chartConsonants('hi-IN').filter((c) => dotted.includes(c)), dotted)
+  eq(chartConsonants('mr-IN').filter((c) => dotted.includes(c)), [])
+  ok(chartConsonants('mr-IN').includes('ऱ'))
+  eq(romanise('ज़रा', 'mr-IN').join(''), 'zaraa')
+  ok(!aboutLetters('What is the Marathi letter for da?', null).includes('ड\u093c'))
+  ok(!aboutLetters('What is ड़?', 'mr-IN').includes('लड़का'.normalize('NFC')))
 })
 
 test('every language has its books, in the agreed order', () => {

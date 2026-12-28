@@ -100,13 +100,14 @@ export function gooba(state, save) {
     const send = () => input.value.trim() && question(input.value.trim())
     input.addEventListener('keydown', (e) => e.key === 'Enter' && send())
     const own = location.hash.startsWith('#/add')
+    const sent = ['Your question', last && 'your last one with its answer', page && 'this page'].filter(Boolean)
     say('listening', true, 'What would you like to know?',
       page ? pick('What do I do on this page?', here) : null,
       pick('What should I read first?', first),
       pick('How does the app work?', () => reply(HOW)),
       page || own ? null : pick('Can I read my own page?', () => reply('Yes. Add a photo or a PDF, paste some text, or type something in English, and it becomes a page you can learn from.', link('Add a page', '#/add'))),
       el('div', { class: 'askbox' }, input, el('button', { type: 'button', onclick: send }, 'Ask')),
-      el('small', {}, `Your question${page ? ' and this page go' : ' goes'} to Sarvam. We don’t save ${page ? 'them' : 'it'}.`))
+      el('small', {}, `${new Intl.ListFormat('en-GB').format(sent)} ${sent.length > 1 ? 'go' : 'goes'} to Sarvam. We don’t save ${sent.length > 1 ? 'them' : 'it'}.`))
   }
 
   async function question(text) {

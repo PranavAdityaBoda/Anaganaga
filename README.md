@@ -83,7 +83,7 @@ Each count covers consonants and stand-alone vowels, after reading a language's 
 | Odia | 47 of 48 | 98% | ୱ |
 | Bengali | 44 of 46 | 96% | ঈ ঊ |
 
-The dotted letters क़ ख़ ग़ ज़ ड़ ढ़ फ़ aren't in the Marathi alphabet, so Marathi's count leaves them out. Hindi's includes them.
+The dotted letters क़ ख़ ग़ ज़ ड़ ढ़ फ़ aren't in the Marathi alphabet, so Marathi's count and letter guide leave them out. Hindi's include them.
 
 ## Coming next
 

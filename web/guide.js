@@ -1,28 +1,29 @@
 import { el, twin } from './dom.js'
-import { romanise, signsOf } from './engine.js'
+import { chartConsonants, romanise, signsOf } from './engine.js'
 import { LANGS } from './languages.js'
 import { shownSigns } from './progress.js'
 
 // Every letter of a script, in all its shapes, built from the same table the stories use.
 export function guide(root, lang, state, books) {
-  const { name, title, base, consonants, vowels, vowelSigns, notes, joined, beta, joins, changed = {}, endings, separate, chillu, inherent = 'a', arkavattu } = LANGS[lang]
+  const { name, title, base, vowels, vowelSigns, notes, joined, beta, joins, changed = {}, endings, separate, chillu, inherent = 'a', arkavattu } = LANGS[lang]
   const short = lang.slice(0, 2)
   const met = shownSigns(state.stats, lang)
   const at = (n) => String.fromCharCode(base + n)
   const [nasal, anusvara, visarga, virama] = [at(1), at(2), at(3), at(0x4d)]
-  const [first] = Object.keys(consonants)
+  const consonants = chartConsonants(lang)
+  const [first] = consonants
   const sound = (text) => romanise(text, lang).join('')
   const cell = (tag, props, glyph, note, sign) => el(tag, { ...props, class: met.has(sign) ? 'met' : '' },
     el('b', { lang: short }, glyph), el('i', {}, sound(glyph)), note ? el('small', {}, note) : null)
 
   const forms = el('div', { class: 'says', role: 'status' })
-  const letters = Object.keys(consonants).map((c) => {
+  const letters = consonants.map((c) => {
     const tile = cell('button', { type: 'button', 'aria-pressed': 'false', onclick: () => pick(c) }, c, notes[c], c)
     return [c, tile]
   })
   function pick(c) {
     letters.forEach(([other, tile]) => tile.setAttribute('aria-pressed', other === c))
-    const row = [[c, ''], ...Object.keys(vowelSigns).map((m) => [c + m, notes[m], m]), ...(lang === 'pa-IN' ? [] : [[c + virama, 'no vowel', virama]])]
+    const row = [[c, ''], ...Object.keys(vowelSigns).map((m) => [c + m, notes[m], m]), ...(lang === 'pa-IN' ? [] : [[c + virama, notes[virama] ?? 'no vowel', virama]])]
     forms.replaceChildren(
       el('h3', {}, el('span', { lang: short }, c), ' with each vowel'),
       el('ul', { class: 'cells' }, ...row.map(([glyph, note, sign]) => cell('li', {}, glyph, note, sign ?? c))))

@@ -433,6 +433,9 @@ export function makeQuiz(text, shown, ask, lang, random = Math.random, most = 4)
   return items
 }
 
+// The consonants of a language's own alphabet, without the ones it only borrows.
+export const chartConsonants = (lang) => Object.keys(LANGS[lang].consonants).filter((c) => !LANGS[lang].loans?.includes(c))
+
 // The owl’s answer about single letters, numbers or sounds, straight from our letter table. A model mixes these up.
 // null when the question is about something else. `own` is the language the reader is in.
 export function aboutLetters(text, own) {
@@ -444,7 +447,7 @@ export function aboutLetters(text, own) {
   const { base, consonants, vowels, vowelSigns, notes = {}, inherent = 'a' } = LANGS[lang]
   const sounds = { ...vowels, ...Object.fromEntries(Object.entries(consonants).map(([sign, sound]) => [sign, sound + inherent])) }
   const line = (sign) => `${sign} is “${sounds[sign]}”${notes[sign] ? ` (${notes[sign]})` : ''}.`
-  const twins = (sound) => Object.keys(sounds).filter((s) => sounds[s] === sound)
+  const twins = (sound) => [...Object.keys(vowels), ...chartConsonants(lang)].filter((s) => sounds[s] === sound)
   if (written) {
     const signs = [...new Set(inScript(lang))]
     const say = (sign) => {

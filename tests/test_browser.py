@@ -362,6 +362,16 @@ def test_practice_ends_with_a_real_sign(page):
     assert page.errors == []
 
 
+@pytest.mark.parametrize("size", [(360, 596), (360, 640), (375, 600), (390, 664), (390, 780)])
+def test_the_owl_never_covers_the_check_button(page, size):
+    page.set_viewport_size({"width": size[0], "height": size[1]})
+    page.goto("/#/te-sample/signs")
+    check = page.get_by_role("button", name="Check", exact=True).bounding_box()
+    owl = page.get_by_role("button", name="Gooba, the helper owl").bounding_box()
+    assert check["x"] + check["width"] <= owl["x"]  # side by side, so no scroll position can overlap them
+    assert page.evaluate("document.documentElement.scrollWidth") <= size[0]
+
+
 def test_the_owl_greets_once_answers_and_only_hints_in_a_test(page):
     asked = []
 
@@ -379,6 +389,8 @@ def test_the_owl_greets_once_answers_and_only_hints_in_a_test(page):
     page.keyboard.press("Enter")
     page.get_by_text("It means king.").wait_for()
     assert asked[0]["meanings"]["రాజు (raaju)"] == "king"
+    page.get_by_role("button", name="Ask something else").click()
+    page.get_by_text("Your question, your last one with its answer and this page go to Sarvam.").wait_for()
     page.keyboard.press("Escape")
     assert owl.get_attribute("aria-expanded") == "false"
     page.get_by_role("button", name="Show my first letters").click()

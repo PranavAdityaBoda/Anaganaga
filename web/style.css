@@ -598,6 +598,7 @@ figure p { font: 400 1.375rem/1.7 var(--reading); }
 
   /* The owl sits above the next step, and steps aside for a word's meaning or the letters. */
   .gooba > button { width: 3.5rem; }
+  .margin .askbox { margin-right: 3.5rem; } /* room for the owl beside "Check" */
   .reading .gooba { bottom: calc(var(--bar, 4.75rem) + .5rem); }
   body:has(.footnote:not(.idle, [hidden]), [popover]:popover-open) .gooba { display: none; }
 }
