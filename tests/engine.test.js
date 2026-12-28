@@ -307,7 +307,7 @@ test('a sign can be typed in English letters the way people spell', () => {
 })
 
 test('a wrong word typed for a sign does not match', () => {
-  const wrong = { వడ: 'vana, pada, kada, a, 123, ,  , 😀', వాన: 'vada, va', కాకినాడ: 'kakinara, kakinada station, vada' }
+  const wrong = { వడ: 'vida, voda, veda, vana, pada, kada, a, 123, ,  , 😀', వాన: 'vina, vada, va', కాకినాడ: 'kakinara, kakinada station, vada' }
   for (const [text, words] of Object.entries(wrong)) for (const w of words.split(',')) ok(!typedIt(text, w, TE), `${text} ${w}`)
   // No sign passes for another in the same language, nor with its first consonant changed.
   const books = JSON.parse(readFileSync(new URL('../web/books/index.json', import.meta.url), 'utf8'))
@@ -342,6 +342,18 @@ test('“mother” and the commonest late letters are taught by the page that ne
   }
 })
 
+test('someone who skipped the earlier letters still gets letters that show', () => {
+  for (const lang of ORDER) {
+    const { pages } = JSON.parse(readFileSync(new URL(`../web/books/${lang.slice(0, 2)}-sample/book.json`, import.meta.url), 'utf8'))
+    pages.forEach((p, i) => {
+      const fresh = nextSigns(p.text, new Set(), lang, 4, p.teach)
+      const signs = wordsOf(p.text, lang).flatMap((w) => splitWord(w, lang)).map((s) => signsOf(s, lang))
+      ok(fresh.length > 0, `${lang} page ${i + 1}`)
+      for (const s of fresh) ok(signs.some((x) => x.includes(s) && x.every((y) => fresh.includes(y))), `${lang} page ${i + 1} ${s}`)
+    })
+  }
+})
+
 test('the owl answers questions about letters from our own table', () => {
   eq(aboutLetters('How is ద different from డ?', null), 'ద is “da” (dental: tongue on the teeth). డ is “da” (retroflex: tongue curled back).')
   eq(aboutLetters('How do I tell the two Telugu da letters apart?', null).match(/[దడ] is/g).length, 2)
@@ -350,8 +362,12 @@ test('the owl answers questions about letters from our own table', () => {
   eq(aboutLetters('What does ৩ mean?', null), '৩ is the number 3.')
   eq(aboutLetters('What is the Odia letter for ma?', null), 'ମ is “ma”.')
   eq(aboutLetters('what is ి', TE), 'ి makes the letter before it end in “i”.')
+  eq(aboutLetters('What is the “a” letter?', TE), 'అ is “a”.')
+  eq(aboutLetters('What is the letter for a?', TE), 'అ is “a”.')
+  eq(aboutLetters('How do letters change?', 'bn-IN'), null)
+  for (const [ask, lang, sound] of [['What is क्ष?', 'hi-IN', 'ksha'], ['What is ൻ?', 'ml-IN', 'n'], ['How does కా sound?', TE, 'kaa']]) ok(aboutLetters(ask, lang).includes(`is “${sound}”`), ask)
   ok(aboutLetters('How do I tell the da letters apart?', null).startsWith('Which language?'))
-  for (const other of ['What does అమ్మ mean?', 'How does the app work?', 'How many letters are in Telugu?', 'Who is Ravi?', 'Which letter should I learn first?', 'Is the letter from his grandmother?']) eq(aboutLetters(other, TE), null, other)
+  for (const other of ['What does అమ్మ mean?', 'How does the app work?', 'How many letters are in Telugu?', 'Who is Ravi?', 'Which letter should I learn first?', 'Is the letter from his grandmother?', 'Who wrote a letter to Ravi?', 'What happens when I miss a letter twice?', 'Which letter is a good start?', 'What does మా mean?', 'What is అమ్మ?']) eq(aboutLetters(other, TE), null, other)
 })
 
 test('a word typed with an invisible joiner matches what Saaras writes', () => {

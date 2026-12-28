@@ -30,6 +30,7 @@ There you start again."""
 
 HELP = "I can help with the stories and the app."
 UNKNOWN = "I can't find that on this page."
+LETTERS = "The letter guide shows how each letter looks and sounds."
 
 PROMPT = """\
 You are Gooba, a small friendly owl who helps people use Anaganaga, a reading app.
@@ -41,7 +42,7 @@ Rules:
 Never guess what happens later in a story: tell the reader to keep reading to find out.
 - You can't see which letters or words a page teaches, so never say which ones it does. The reader sees them under \
 "New letters".
-- You don't know how letters sound or look. If asked, say to type the letter in its own script.
+- You don't know how letters sound or look. If the question is about that, reply only "{letters}"
 - "The question before" is what this reader asked last, and what you said. When the new question is short, such as \
 "and the other one?", answer it from there.
 - For the meaning of a word, use the page's word list. If the word isn't there, say it isn't on this page.
@@ -64,6 +65,7 @@ def answer(question: str, page: dict, before: dict) -> str:
             about=ABOUT,
             help=HELP,
             unknown=UNKNOWN,
+            letters=LETTERS,
             before=json.dumps(before, ensure_ascii=False) if before else "None.",
             page=json.dumps(page, ensure_ascii=False) if page else "The home page.",
         ),
@@ -71,6 +73,6 @@ def answer(question: str, page: dict, before: dict) -> str:
     )
     text = " ".join(text.replace("*", "").split())
     # The model can end a good answer with one of these lines, which are meant to stand alone.
-    for line in (HELP, UNKNOWN):
+    for line in (HELP, UNKNOWN, LETTERS):
         text = text.removesuffix(line).strip() or line
     return text

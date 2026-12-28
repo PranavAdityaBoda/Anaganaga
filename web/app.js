@@ -44,8 +44,14 @@ async function remove(book) {
   books = books.filter((b) => b !== book)
   delete state.books[book.id]
   save()
-  route()
+  if (!root.querySelector('.hero')) return // they’ve left the home page meanwhile
+  const top = scrollY
+  drawHome()
+  scrollTo(0, top)
+  root.focus({ preventScroll: true })
 }
+
+const drawHome = () => home(root, books, state, { save, saves, remove, today: new Date().toLocaleDateString('en-CA') })
 
 function route() {
   const [, id, page] = location.hash.split('/')
@@ -80,7 +86,7 @@ function route() {
   // "#stories" is a place on the home page, "#/te-sample/1" is a page of a book.
   const section = /^#\w+$/.test(location.hash) && location.hash
   document.title = title
-  if (!section || !root.querySelector('.hero')) home(root, books, state, { save, saves, remove, today: new Date().toLocaleDateString('en-CA') })
+  if (!section || !root.querySelector('.hero')) drawHome()
   if (section) document.getElementById(section.slice(1))?.scrollIntoView()
   else {
     scrollTo(0, 0)

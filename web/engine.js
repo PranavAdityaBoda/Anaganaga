@@ -144,7 +144,9 @@ export function nextSigns(text, shown, lang, n = 4, first = []) {
   // Every syllable as its signs, split once here because the loops below read them many times.
   const words = wordsIn(text, lang).map((parts) => parts.map((p) => signsOf(p, lang)))
   const syllables = words.flat()
-  const picked = first.filter((s) => !shown.has(s)).slice(0, n)
+  // Someone who skipped the earlier letters may not know enough for one of the chosen ones to show, so it waits.
+  const hoped = new Set([...shown, ...first])
+  const picked = first.filter((s) => !shown.has(s) && syllables.some((x) => x.includes(s) && x.every((y) => hoped.has(y)))).slice(0, n)
   const known = new Set([...shown, ...picked])
   const missing = (parts) => [...new Set(parts.flat().filter((s) => !known.has(s)))]
   while (picked.length < n) {
@@ -303,6 +305,8 @@ export function saidIt(text, said, lang) {
 // Whether a sign typed in English letters says what the sign does. People spell the same sound in many ways, so
 // long and short vowels, doubled letters, spaces and pairs such as t and th, v and w or s and sh all count as one.
 // After that the consonants must match, and about one vowel for every four letters may be off: “ghar” for ଘର “ghara”.
+// In a sign that short a vowel may be missing or extra, but not a different one: “nidi” isn’t ನದಿ “nadi”.
+// An English “o” for a long “aa” is fine, as in “coffee” for ಕಾಫಿ “kaafi”.
 export function typedIt(text, typed, lang) {
   if (saidIt(text, typed, lang)) return true // typed in the script itself
   const flap = /[\u095c\u0a5c\u0b5c\u09dc]|[\u0921\u0a21\u0b21\u09a1][\u093c\u0a3c\u0b3c\u09bc]/.test(text) // ड़ is typed both “r” and “d”
@@ -321,13 +325,14 @@ export function typedIt(text, typed, lang) {
   const got = plain(typed)
   // How many vowels to add, drop or change, or Infinity when a consonant differs.
   const off = (want) => {
+    const swap = (w, g) => (want.length > 4 || (w === 'a' && g === 'U' && said.includes('aa')) ? 1 : 2)
     const cost = (c) => ('aIUy'.includes(c) ? 1 : Infinity)
     let row = [0]
     for (const c of got) row.push(row.at(-1) + cost(c))
     for (const w of want) {
       const next = [row[0] + cost(w)]
       for (let i = 0; i < got.length; i++) {
-        next.push(Math.min(row[i] + (w === got[i] ? 0 : Math.max(cost(w), cost(got[i]))), row[i + 1] + cost(w), next[i] + cost(got[i])))
+        next.push(Math.min(row[i] + (w === got[i] ? 0 : swap(w, got[i]) * Math.max(cost(w), cost(got[i]))), row[i + 1] + cost(w), next[i] + cost(got[i])))
       }
       row = next
     }
@@ -444,15 +449,23 @@ export function aboutLetters(text, own) {
       const number = sign.charCodeAt(0) - base - 0x66
       if (sign.length === 1 && number >= 0 && number < 10) return `${sign} is the number ${number}.`
       if (sign in vowelSigns) return `${sign} makes the letter before it end in “${vowelSigns[sign]}”.`
-      return sign in sounds ? line(sign) : null
+      if (sign in sounds) return line(sign)
+      // One syllable, such as కా or क्ष, unless the question is what it means as a word.
+      const single = splitWord(sign, lang).length === 1 && isLetter(signsOf(sign, lang)[0], lang) && !/\b(mean|translat|word|english)/i.test(text)
+      const spelt = single && romanise(sign, lang)[0]
+      return spelt ? `${sign} is “${spelt}”${notes[sign] ? ` (${notes[sign]})` : ''}.` : null
     }
     const answers = signs.map(say)
     if (answers.includes(null)) return null // a whole word
     const others = signs.length === 1 && signs[0] in sounds ? twins(sounds[signs[0]]).filter((s) => s !== signs[0]) : []
     return [...answers, ...others.map(line)].join(' ')
   }
-  // “the da letters”, “the letter for ma”
-  const asked = [...text.matchAll(/\b([a-z]{1,4})\W* (?:letters?|sounds?)\b/gi), ...text.matchAll(/\bletters? (?:for|is) \W*([a-z]{1,4})\b/gi)]
-  const found = asked.map((m) => twins(m[1].toLowerCase())).find((f) => f.length)
+  // “the da letters”, “the letter for ma”. Sounds that are also English words need more: “the a letter”, not “a letter”.
+  const english = /^(a|i|to|no|do|go)$/i
+  const asked = [
+    ...[...text.matchAll(/(\bthe |["“‘'])?\b([a-z]{1,4})\W* (?:letters?|sounds?)\b/gi)].filter((m) => m[1] || !english.test(m[2])).map((m) => m[2]),
+    ...[...text.matchAll(/\bletters? (?:for|is) (\W*)([a-z]{1,4})\b(\W*$)?/gi)].filter((m) => m[1] || m[3] !== undefined || !english.test(m[2])).map((m) => m[2]),
+  ]
+  const found = asked.map((sound) => twins(sound.toLowerCase())).find((f) => f.length)
   return found ? found.map(line).join(' ') : null
 }

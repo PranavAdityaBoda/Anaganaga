@@ -125,8 +125,9 @@ export function gooba(state, save) {
     const about = page ? { title: book.english, text: page.text.slice(0, 1500), translation: (page.translation ?? '').slice(0, 3000), meanings } : {}
     try {
       const { answer } = await ask('ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: text, ...about, ...last }) })
+      if (mine !== turn) return // they’ve moved on, perhaps to another book
       last = { asked_before: text, answered_before: answer.slice(0, 1000) }
-      if (mine === turn) reply(answer)
+      reply(answer)
     } catch (error) {
       if (mine === turn) reply(error.message)
     } finally {

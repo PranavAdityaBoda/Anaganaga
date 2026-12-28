@@ -124,7 +124,11 @@ export function addPage(root, state, { add, go }) {
   const say = (...message) => status.replaceChildren(...message.map((m) => el('p', {}, m)))
   const choices = (again, another = 'another', here) => [button(again ? `Choose ${another} photo` : 'Choose a photo', () => photos.click(), again ? 'quiet' : 'action'),
     button(again ? `Choose ${another} PDF` : 'Choose a PDF', () => pdfs.click(), again ? 'quiet' : 'action'),
-    button(again ? `Choose ${another} sign` : 'Choose a photo of a sign', () => (noSigns() ? say(noSigns()) : signs.click()), again ? 'quiet' : 'action'),
+    button(again ? `Choose ${another} sign` : 'Choose a photo of a sign', () => {
+      if (!noSigns()) return signs.click()
+      langs.node.hidden = false // to choose another language
+      say(noSigns())
+    }, again ? 'quiet' : 'action'),
     here !== paste && button('Paste text', paste, again ? 'quiet' : 'action'),
     here !== write && button('Type in English', write, again ? 'quiet' : 'action')].filter(Boolean)
 
@@ -200,6 +204,7 @@ export function addPage(root, state, { add, go }) {
     } catch {
       return say('This browser can’t open that photo. Try a JPEG or a PNG.')
     }
+    langs.node.hidden = false
     turns = 0
     sign = ofSign
     cutter.classList.toggle('sign', sign)
@@ -225,6 +230,7 @@ export function addPage(root, state, { add, go }) {
   function openPdf(chosen) {
     if (chosen.size > PDF_MB * 1e6) return say(`That PDF is over ${PDF_MB} MB. Try a smaller one.`)
     const first = el('input', { id: 'own-first', type: 'number', min: 1, value: 1, inputmode: 'numeric' })
+    langs.node.hidden = false
     say()
     work.replaceChildren(el('p', {}, el('b', {}, chosen.name)),
       el('label', { for: 'own-first' }, 'Start from which page of the PDF?'), first,
@@ -267,6 +273,7 @@ export function addPage(root, state, { add, go }) {
       say(`Putting it into ${LANGS[lang].name}.`)
       try {
         const made = await ask('translate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, lang, speaker: who.value }) })
+        buttons.forEach((b) => (b.disabled = false)) // the shelf may turn the text down
         if (work.isConnected) await shelve(made.text, text.slice(0, 60), { from: 'own English, translated by Sarvam', english: true })
       } catch (error) {
         say(error.message)
@@ -310,7 +317,8 @@ export function addPage(root, state, { add, go }) {
 
   // Nobody else will proofread it, so the reader can fix the text before it goes on the shelf.
   function check({ text, partial, first, last, of }, about) {
-    const short = lang.slice(0, 2)
+    const read = lang // the picker can come back for the next photo, but this text stays in its own language
+    const short = read.slice(0, 2)
     const box = el('textarea', { id: 'own-text', lang: short, rows: about.photo ? 4 : 12, spellcheck: 'false' }, about.photo ? text : unwrap(text))
     const name = el('input', { id: 'own-name', type: 'text', maxlength: 60, value: about.name })
     langs.node.hidden = true
@@ -319,13 +327,16 @@ export function addPage(root, state, { add, go }) {
     const note = el('p', { tabindex: '-1' }, `Here’s what we read${part}. ${partial ? 'Some pages couldn’t be read, so they’re missing. ' : ''}${about.photo ? 'If a word sounds wrong, the photo may have been misread. Take out any line you don’t need.' : 'Fix anything that looks wrong, and take out what isn’t part of the story.'}`)
     // Someone who can't read the script can still tell from the sound that a word is wrong.
     const sounds = about.photo ? el('p', { class: 'story' }) : null
-    const spell = () => sounds?.replaceChildren(...mixed(box.value, lang, new Set()).nodes)
+    const spell = () => sounds?.replaceChildren(...mixed(box.value, read, new Set()).nodes)
     box.addEventListener('input', spell)
     spell()
     work.replaceChildren(...[note, about.photo ? el('img', { src: about.photo, alt: 'The photo of the sign' }) : null, about.sample ? credit(SAMPLES[about.sample]) : null, sounds].filter(Boolean),
       el('label', { for: 'own-text' }, about.photo ? 'The sign' : part ? 'The pages' : 'The page'), box,
       el('label', { for: 'own-name' }, 'What should we call it?'), name,
-      el('div', { class: 'actions' }, button('Start reading', () => shelve(box.value, name.value, about)), ...choices(true)))
+      el('div', { class: 'actions' }, button('Start reading', () => {
+        langs.press((lang = read))
+        return shelve(box.value, name.value, about)
+      }), ...choices(true)))
     note.focus({ preventScroll: true })
     note.scrollIntoView({ block: 'start' }) // the page may be scrolled down to the button
   }

@@ -394,7 +394,7 @@ def test_the_owl_greets_once_answers_and_only_hints_in_a_test(page):
     assert page.errors == []
 
 
-def test_pressing_start_twice_adds_one_book(page):
+def test_pressing_start_twice_adds_one_book_and_remove_takes_it_away(page):
     page.route("**/api/pages", lambda r: r.fulfill(status=503, json={"detail": "Off"}))
     page.goto("/#/add")
     page.get_by_role("button", name="Paste text").click()
@@ -403,6 +403,13 @@ def test_pressing_start_twice_adds_one_book(page):
     page.locator(".story .word").first.wait_for()
     page.goto("/#stories")
     playwright.expect(page.get_by_role("button", name="Remove", exact=True)).to_have_count(1)
+    # Removing it redraws the shelf, even on a link to a place on the home page.
+    page.get_by_role("button", name="Remove", exact=True).click()
+    page.get_by_role("button", name="Remove it for good?").click()
+    playwright.expect(page.get_by_text("Remove it for good?")).to_have_count(0)
+    playwright.expect(
+        page.get_by_role("link", name="Add a page or a sign", exact=True)
+    ).to_be_in_viewport()
 
 
 def test_the_letter_test_uses_a_book_that_has_the_letters(page):
@@ -442,6 +449,27 @@ def test_the_owl_waits_for_a_slow_answer(page):
     page.clock.run_for(50_000)  # the free server takes about this long to wake up
     late[0].fulfill(json={"answer": "A reading app."})
     playwright.expect(page.get_by_text("A reading app.")).to_be_visible()
+
+
+def test_a_late_answer_does_not_follow_the_reader_to_another_page(page):
+    held = []
+    page.route("**/api/ask", held.append)
+    page.goto("/#/te-chepalu/1")
+    page.get_by_role("button", name="I’ll stay here").click()
+
+    def ask(question):
+        page.get_by_role("button", name="Gooba, the helper owl").click()
+        page.get_by_label("Ask your own question").fill(question)
+        with page.expect_request("**/api/ask"):
+            page.keyboard.press("Enter")
+
+    ask("Who is this?")
+    page.goto("/#/te-chepalu/2")
+    page.wait_for_timeout(300)
+    held[0].fulfill(json={"answer": "A king."})
+    page.wait_for_timeout(300)
+    ask("And the other one?")
+    assert "asked_before" not in held[1].request.post_data_json
 
 
 def test_the_owl_takes_no_question_once_a_test_is_open(page):
@@ -514,6 +542,37 @@ def test_english_becomes_a_page_in_the_chosen_language(page):
     page.goto("/#stories")
     page.get_by_text("I'm coming home").first.wait_for()
     assert [e for e in page.errors if "503" not in e] == []
+
+
+def test_a_translation_in_the_wrong_script_can_be_tried_again(page):
+    page.route("**/api/translate", lambda r: r.fulfill(json={"text": "मैं घर आ रहा हूँ।"}))
+    page.goto("/#/add")
+    page.get_by_role("button", name="Type in English").click()
+    page.get_by_label("Type in English").fill("I'm coming home")
+    page.get_by_role("button", name="Turn it into a page").click()
+    page.get_by_text("There’s no Telugu here to read").wait_for()
+    playwright.expect(page.get_by_role("button", name="Turn it into a page")).to_be_enabled()
+    playwright.expect(page.locator(".picker").get_by_role("button", name="Hindi")).to_be_enabled()
+
+
+def test_the_language_can_be_changed_after_a_page_is_read(page):
+    text = "నమ్మ కథ"
+    page.route("**/api/photos?*", lambda r: r.fulfill(json={"job": "job-12345678"}))
+    page.route(
+        "**/api/photos/*", lambda r: r.fulfill(json={"done": True, "text": text, "partial": False})
+    )
+    page.route("**/api/pages", lambda r: r.fulfill(status=503, json={"detail": "Off"}))
+    page.goto("/#/add")
+    photo = "web/signs/te-try.jpg"
+    page.locator("input[type=file]").first.set_input_files(photo)
+    page.get_by_role("button", name="Read this page").click()
+    page.get_by_text("Here’s what we read").wait_for()
+    page.locator("input[type=file]").first.set_input_files(photo)
+    hindi = page.locator(".picker").get_by_role("button", name="Hindi")
+    playwright.expect(hindi).to_be_visible()
+    hindi.click()
+    with page.expect_request("**/api/photos?lang=hi-IN"):
+        page.get_by_role("button", name="Read this page").click()
 
 
 def test_a_late_translation_does_not_pull_the_reader_back(page):
