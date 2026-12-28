@@ -40,7 +40,7 @@ export async function ask(path, options, patience = 90000) {
   }
   if (reply.ok && reply.headers.get('content-type') === 'audio/mpeg') return reply.blob()
   const data = await reply.json().catch(() => ({}))
-  if (!reply.ok) throw new Error(typeof data.detail === 'string' ? data.detail : 'That didn’t work. Try again.')
+  if (!reply.ok) throw Object.assign(new Error(typeof data.detail === 'string' ? data.detail : 'That didn’t work. Try again.'), { status: reply.status })
   return data
 }
 
@@ -85,12 +85,20 @@ export function prepare(book, index) {
 // Send a photo or a PDF, then wait for its text.
 async function readFile(path, type, file) {
   const { job, ...pages } = await ask(path, { method: 'POST', headers: { 'Content-Type': type }, body: file }, PATIENCE)
+  let trouble
   for (const end = Date.now() + PATIENCE; Date.now() < end;) {
     await new Promise((done) => setTimeout(done, 2000))
-    const { done, ...result } = await ask(`photos/${job}`)
-    if (done) return { ...result, ...pages }
+    try {
+      const { done, ...result } = await ask(`photos/${job}`, {}, 30000)
+      if (done) return { ...result, ...pages }
+      trouble = null
+    } catch (error) {
+      // A lost connection or a busy server passes, and the file is already being read. Other answers are final.
+      if (error.status < 500 && error.status !== 429) throw error
+      trouble = error
+    }
   }
-  throw new Error('This is taking too long. Try again in a few minutes.')
+  throw trouble ?? new Error('This is taking too long. Try again in a few minutes.')
 }
 
 export function addPage(root, state, { add, go }) {
@@ -192,12 +200,13 @@ export function addPage(root, state, { add, go }) {
       if (!reply.ok) throw new Error()
       const photo = await reply.blob()
       langs.press((lang = to))
-      await load(photo, true, SAMPLES[to])
+      await load(photo, true, to)
     } catch {
       say('The photo didn’t load. Check your connection, then try again.')
     }
   }
 
+  // `sample` is the language of one of our sample signs.
   async function load(chosen, ofSign, sample) {
     try {
       picture = await createImageBitmap(chosen)
@@ -209,16 +218,17 @@ export function addPage(root, state, { add, go }) {
     sign = ofSign
     cutter.classList.toggle('sign', sign)
     draw()
-    if (sample) mark(sample.box)
+    if (sample) mark(SAMPLES[sample].box)
     say()
     const how = sample ? 'We’ve drawn a box around the sign. Drag to draw your own, or read it as it is.' : 'Drag a box around the sign, as close as you can. It reads best with nothing else in the box.'
-    work.replaceChildren(sign ? el('p', { tabindex: '-1' }, how) : '', cutter, sample ? credit(sample) : '', el('div', { class: 'actions' },
+    work.replaceChildren(sign ? el('p', { tabindex: '-1' }, how) : '', cutter, sample ? credit(SAMPLES[sample]) : '', el('div', { class: 'actions' },
       button(sign ? 'Read this sign' : 'Read this page', () => {
+        if (sample) langs.press((lang = sample)) // another may have been picked since
         if (sign && noSigns()) return say(noSigns())
         read(async () => {
           const photo = await new Promise((done) => (sign ? signOnly(1400, 150) : canvas).toBlob(done, 'image/jpeg', 0.85))
           return readFile(`photos?lang=${lang}`, 'image/jpeg', photo)
-        }, sign ? { from: sample ? 'sample sign' : 'photo of a sign', name: sample ? 'A sample sign' : 'A sign I saw', sample: sample && lang, photo: signOnly(900, 0).toDataURL('image/jpeg', 0.8) } : { from: 'photo', name: 'My page' })
+        }, sign ? { from: sample ? 'sample sign' : 'photo of a sign', name: sample ? 'A sample sign' : 'A sign I saw', sample, photo: signOnly(900, 0).toDataURL('image/jpeg', 0.8) } : { from: 'photo', name: 'My page' })
       }),
       button('Turn the photo', () => {
         turns++

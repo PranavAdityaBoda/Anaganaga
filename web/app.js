@@ -106,7 +106,8 @@ function turn() {
 const shelves = async () => Promise.all((await load('books/index.json')).map((id) => load(`books/${id}/book.json`)))
 try {
   books = await shelves()
-  books.push(...await ownBooks()) // after ours, so the first book of a language is always a story
+  // After ours, so the first book of a language is always a story. The stories open even if the browser can't read these.
+  books.push(...await ownBooks().catch(() => []))
 } catch {
   root.replaceChildren(el('div', { class: 'failed' },
     el('p', {}, 'The books didn’t load. Check your connection, then try again.'),

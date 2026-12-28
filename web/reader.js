@@ -28,6 +28,7 @@ export function describe(sign, example, lang, sounds) {
   if (sign.length > 1) return [example, sound, `${before} with a small “${consonants[sign.at(-1)]}” underneath`]
   if (sign.charCodeAt(0) - base === 1) return [example, sound, `${before} said through the nose`]
   if (sign.charCodeAt(0) - base === 2) return [example, sound, `${before} with a ${dot ? 'dot' : 'circle'}, which adds “n” or “m”`]
+  if (sign.charCodeAt(0) - base === 3) return [example, sound, `${before} with a light “h” after it`]
   return [example, sound, `${before} without the “${inherent}”`]
 }
 

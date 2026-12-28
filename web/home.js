@@ -237,7 +237,7 @@ function board(book, taught, met, books) {
       says.replaceChildren(
         el('b', { lang: short }, glyph),
         el('p', {}, el('i', {}, sound), note ? `${note[0].toUpperCase()}${note.slice(1)}` : ''),
-        el('p', {}, `${page < 0 ? 'You met it in another book' : `You meet it on page ${page + 1}`}, in ${word.textContent}, ${meaning(shelf, word.dataset.native)}.`),
+        el('p', {}, `${page < 0 ? 'You met it in another book' : `You meet it on page ${page + 1}`}${word ? `, in ${word.textContent}, ${meaning(shelf, word.dataset.native)}` : ''}.`),
         forms.length ? pairs(forms, book.lang) : '')
     } }, glyph)
     return tile

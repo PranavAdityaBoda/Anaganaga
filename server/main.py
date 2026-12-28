@@ -6,7 +6,7 @@ import re
 import threading
 import time
 from collections import defaultdict, deque
-from contextlib import asynccontextmanager, contextmanager
+from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 from functools import lru_cache
 from ipaddress import IPv6Network, ip_address
@@ -24,6 +24,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, ValidationError
 from sarvamai.core.api_error import ApiError
+from starlette.requests import ClientDisconnect
 
 from server import counts, pdf, sarvam
 from server.owl import answer
@@ -35,6 +36,37 @@ log = logging.getLogger(__name__)
 
 OUR_SITE = "https://pranavadityaboda.github.io"
 OUR_COMPUTERS = r"http://(localhost|127\.0\.0\.1)(:\d+)?"
+
+JSON_BYTES = 100_000  # the longest question to Gooba, with its page, is well under this
+UPLOADS = {"/api/photos", "/api/pdfs", "/api/hear", "/api/retell"}  # these check their own size
+
+
+class SmallRequests:
+    """Refuse a huge request while it arrives. FastAPI would hold all of it in memory first."""
+
+    def __init__(self, app):
+        self.app = app
+
+    async def __call__(self, scope, receive, send):
+        path = scope.get("path", "")
+        if scope.get("method") != "POST" or not path.startswith("/api/") or path in UPLOADS:
+            return await self.app(scope, receive, send)
+        try:
+            data = await body(Request(scope, receive), JSON_BYTES, "That’s too long.")
+        except HTTPException as error:
+            refusal = JSONResponse({"detail": error.detail}, error.status_code)
+            return await refusal(scope, receive, send)
+        except ClientDisconnect:
+            return None
+        whole = [{"type": "http.request", "body": data, "more_body": False}]
+
+        async def again():
+            return whole.pop() if whole else await receive()
+
+        return await self.app(scope, again, send)
+
+
+app.add_middleware(SmallRequests)  # first, so that its refusals get the headers added below
 
 # This stops other websites, not scripts. The daily limits protect the credit from those.
 app.add_middleware(
@@ -156,19 +188,19 @@ def slow_down(who: str, kind: str) -> list:
 
 
 # A file is held in memory while it is checked, and Render's free server has little. Others wait.
-two_at_a_time = {"photos": asyncio.Semaphore(2), "pdfs": asyncio.Semaphore(2)}
+# ponytail: enough stalled uploads still block the rest for UPLOAD_SECONDS. Limit them per address if that happens.
+at_a_time = {"photos": asyncio.Semaphore(6), "pdfs": asyncio.Semaphore(3)}
 
 
-@asynccontextmanager
-async def upload(request: Request, kind: str):
-    """Limit uploads. A file we turn away doesn't count towards the visitor's day."""
+@contextmanager
+def upload(request: Request, kind: str):
+    """Limit uploads. One that we turn away or Sarvam can't take doesn't count towards the visitor's day."""
     entry = slow_down(visitor(request), kind)
-    async with two_at_a_time[kind]:
-        try:
-            yield
-        except HTTPException:
-            entry[1] = False
-            raise
+    try:
+        yield
+    except HTTPException:
+        entry[1] = False
+        raise
 
 
 def take(kind: str) -> None:
@@ -281,15 +313,16 @@ SARVAM_DOWN = (ApiError, httpx.HTTPError, sarvam.SarvamError, KeyError)  # KeyEr
 @app.post("/api/photos")
 async def read_photo(request: Request, lang: str):
     """Start reading a photo of a page. The photo is passed on and not saved here."""
-    async with upload(request, "photos"):
-        if lang not in sarvam.VOICES:
-            raise HTTPException(422, "We can’t read that language yet.")
-        if content_type(request) != "image/jpeg":  # the app always sends a JPEG
-            raise HTTPException(415, "We can’t use this kind of photo.")
-        photo = await body(request, PHOTO_BYTES, "That photo is too big. Try a smaller one.")
-        if not photo.startswith(b"\xff\xd8\xff"):
-            raise HTTPException(415, "We can’t use this kind of photo.")
-    return {"job": await start(photo, "page.jpg", "image/jpeg", lang, "photo")}
+    with upload(request, "photos"):
+        async with at_a_time["photos"]:
+            if lang not in sarvam.VOICES:
+                raise HTTPException(422, "We can’t read that language yet.")
+            if content_type(request) != "image/jpeg":  # the app always sends a JPEG
+                raise HTTPException(415, "We can’t use this kind of photo.")
+            photo = await body(request, PHOTO_BYTES, "That photo is too big. Try a smaller one.")
+            if not photo.startswith(b"\xff\xd8\xff"):
+                raise HTTPException(415, "We can’t use this kind of photo.")
+        return {"job": await start(photo, "page.jpg", "image/jpeg", lang, "photo")}
 
 
 async def start(data: bytes, name: str, kind: str, lang: str, what: str) -> str:
@@ -306,24 +339,26 @@ async def start(data: bytes, name: str, kind: str, lang: str, what: str) -> str:
 @app.post("/api/pdfs")
 async def read_pdf(request: Request, lang: str, first: Annotated[int, Query(ge=1)] = 1):
     """Start reading up to ten pages of a PDF. The rest of it goes nowhere, and none is saved."""
-    async with upload(request, "pdfs"):
-        if lang not in sarvam.VOICES:
-            raise HTTPException(422, "We can’t read that language yet.")
-        if content_type(request) != "application/pdf":
-            raise HTTPException(415, "That file isn’t a PDF.")
-        data = await body(request, PDF_BYTES, "That PDF is too big. The most we can take is 10 MB.")
-        if b"%PDF-" not in data[:1024]:
-            raise HTTPException(415, "That file isn’t a PDF.")
-        try:
-            part, last, total = await run_in_threadpool(pdf.cut, data, first)
-        except pdf.Unreadable as problem:
-            raise HTTPException(422, str(problem)) from None
-        except pdf.Busy:
-            raise HTTPException(
-                503, "We’re busy with another PDF. Try again in a minute."
-            ) from None
-    job = await start(part, "book.pdf", "application/pdf", lang, "PDF")
-    return {"job": job, "first": first, "last": last, "of": total}
+    with upload(request, "pdfs"):
+        async with at_a_time["pdfs"]:
+            if lang not in sarvam.VOICES:
+                raise HTTPException(422, "We can’t read that language yet.")
+            if content_type(request) != "application/pdf":
+                raise HTTPException(415, "That file isn’t a PDF.")
+            too_big = "That PDF is too big. The most we can take is 10 MB."
+            data = await body(request, PDF_BYTES, too_big)
+            if b"%PDF-" not in data[:1024]:
+                raise HTTPException(415, "That file isn’t a PDF.")
+            try:
+                part, last, total = await run_in_threadpool(pdf.cut, data, first)
+            except pdf.Unreadable as problem:
+                raise HTTPException(422, str(problem)) from None
+            except pdf.Busy:
+                raise HTTPException(
+                    503, "We’re busy with another PDF. Try again in a minute."
+                ) from None
+        job = await start(part, "book.pdf", "application/pdf", lang, "PDF")
+        return {"job": job, "first": first, "last": last, "of": total}
 
 
 @app.get("/api/photos/{job}")

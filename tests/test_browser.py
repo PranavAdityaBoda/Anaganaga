@@ -368,7 +368,8 @@ def test_the_owl_never_covers_the_check_button(page, size):
     page.goto("/#/te-sample/signs")
     check = page.get_by_role("button", name="Check", exact=True).bounding_box()
     owl = page.get_by_role("button", name="Gooba, the helper owl").bounding_box()
-    assert check["x"] + check["width"] <= owl["x"]  # side by side, so no scroll position can overlap them
+    # Side by side, so no scroll position can overlap them.
+    assert check["x"] + check["width"] <= owl["x"]
     assert page.evaluate("document.documentElement.scrollWidth") <= size[0]
 
 
@@ -390,7 +391,9 @@ def test_the_owl_greets_once_answers_and_only_hints_in_a_test(page):
     page.get_by_text("It means king.").wait_for()
     assert asked[0]["meanings"]["రాజు (raaju)"] == "king"
     page.get_by_role("button", name="Ask something else").click()
-    page.get_by_text("Your question, your last one with its answer and this page go to Sarvam.").wait_for()
+    page.get_by_text(
+        "Your question, your last one with its answer and this page go to Sarvam."
+    ).wait_for()
     page.keyboard.press("Escape")
     assert owl.get_attribute("aria-expanded") == "false"
     page.get_by_role("button", name="Show my first letters").click()
@@ -638,3 +641,110 @@ def test_the_owl_answers_about_letters_without_the_server(page):
     page.keyboard.press("Enter")
     page.get_by_text("డ is “da” (retroflex: tongue curled back).").wait_for()
     assert asked == [] and page.errors == []
+
+
+def test_a_lost_connection_does_not_lose_a_photo(page):
+    checks = []
+
+    def check(route):
+        checks.append(1)
+        if len(checks) == 1:
+            return route.abort()
+        if len(checks) == 2:
+            return route.fulfill(status=503, json={"detail": "We’re busy right now."})
+        route.fulfill(json={"done": True, "text": "అమ్మ కథ చెప్పింది.", "partial": False})
+
+    sent = []
+    page.route(
+        "**/api/photos?*", lambda r: (sent.append(1), r.fulfill(json={"job": "job-12345678"}))
+    )
+    page.route("**/api/photos/*", check)
+    page.goto("/#/add")
+    page.locator("input[type=file]").nth(0).set_input_files("web/icon-180.png")
+    page.get_by_role("button", name="Read this page").click()
+    box = page.get_by_label("The page", exact=True)
+    playwright.expect(box).to_have_value("అమ్మ కథ చెప్పింది.", timeout=12000)
+    assert (len(sent), len(checks)) == (1, 3)
+
+
+def test_a_photo_that_cannot_be_read_is_not_checked_again(page):
+    checks = []
+    page.route("**/api/photos?*", lambda r: r.fulfill(json={"job": "job-12345678"}))
+    page.route(
+        "**/api/photos/*",
+        lambda r: (checks.append(1), r.fulfill(status=422, json={"detail": "Try a sharper copy."})),
+    )
+    page.goto("/#/add")
+    page.locator("input[type=file]").nth(0).set_input_files("web/icon-180.png")
+    page.get_by_role("button", name="Read this page").click()
+    page.get_by_text("Try a sharper copy.").wait_for()
+    assert len(checks) == 1
+
+
+def test_a_sample_sign_keeps_its_own_language_and_meaning(page):
+    asked = []
+    page.route(
+        "**/api/photos?*",
+        lambda r: (asked.append(r.request.url), r.fulfill(json={"job": "job-12345678"})),
+    )
+    page.route(
+        "**/api/photos/*",
+        lambda r: r.fulfill(json={"done": True, "text": "గౌతమి", "partial": False}),
+    )
+    page.route("**/api/pages", lambda r: r.fulfill(json=PAGE))
+    page.route("**/api/say", lambda r: r.fulfill(body=b"", content_type="audio/mpeg"))
+    page.goto("/#/add")
+    page.get_by_role("button", name="Telugu sign").click()
+    page.locator(".frame").wait_for()
+    page.get_by_role("button", name="Punjabi", exact=True).click()
+    page.get_by_role("button", name="Read this sign").click()
+    page.get_by_label("The sign", exact=True).wait_for()
+    assert "lang=te-IN" in asked[0]
+    playwright.expect(page.locator(".credit")).to_contain_text("Adityamadhav83")
+    page.get_by_role("button", name="Start reading").click()
+    page.locator(".story .word").click()
+    page.get_by_text("a name for the Godavari river").wait_for()
+    assert page.errors == []
+
+
+def test_the_stories_open_when_saved_pages_cannot_be_read(page):
+    page.add_init_script("""
+        const get = IDBObjectStore.prototype.get
+        IDBObjectStore.prototype.get = function (key) {
+          if (key === 'own') throw new DOMException('lost', 'UnknownError')
+          return get.call(this, key)
+        }
+        const every = window.setInterval
+        window.retries = 0
+        window.setInterval = (f, ms) => (ms === 10000 && window.retries++, every(f, ms))""")
+    page.goto("/#/te-sample/1")
+    page.locator(".story .word").first.wait_for()
+    assert page.evaluate("window.retries") == 0
+
+
+def test_a_letter_with_no_example_word_can_be_tapped(page):
+    page.goto("/#/")
+    page.locator(".board").wait_for()
+    page.evaluate("""async () => {
+      const { put } = await import('./store.js')
+      const met = { shown: true, pages: [], misses: 0 }
+      await put('state', { stats: { ऑ: met, क: met }, lang: 'hi-IN' })
+    }""")
+    page.reload()
+    page.locator(".board button", has_text="ऑ").click()
+    page.get_by_text("You met it in another book.").wait_for()
+    assert page.errors == []
+
+
+def test_the_h_sign_is_not_said_to_remove_a_vowel(page):
+    page.goto("/#/")
+    page.locator("#stories").wait_for()
+    notes = page.evaluate("""async () => {
+      const { describe } = await import('./reader.js')
+      return [describe('ः', 'दुः', 'hi-IN')[2], describe('ః', 'దుః', 'te-IN')[2], describe('्', 'क्', 'hi-IN')[2]]
+    }""")
+    assert notes == [
+        "दु with a light “h” after it",
+        "దు with a light “h” after it",
+        "क without the “a”",
+    ]

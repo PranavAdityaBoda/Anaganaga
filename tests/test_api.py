@@ -693,3 +693,51 @@ def test_an_empty_english_or_endless_translation_is_not_shown(monkeypatch, reply
     monkeypatch.setattr(sarvam, "translate", lambda *_: reply)
     monkeypatch.setitem(main.LIMITS, "translations", (9, 9, 9))
     assert write_english().status_code == 503
+
+
+@pytest.mark.parametrize("route", ["ask", "pages", "read", "say", "translate"])
+def test_a_huge_request_is_refused_before_it_has_all_arrived(route):
+    arrived = []
+
+    async def parts():
+        for _ in range(1000):
+            arrived.append(1)
+            yield b"x" * 10_000
+
+    async def go():
+        transport = httpx.ASGITransport(app)
+        async with httpx.AsyncClient(transport=transport, base_url="http://testserver") as c:
+            headers = {"Content-Type": "application/json", "Origin": main.OUR_SITE}
+            return await c.post(f"/api/{route}", content=parts(), headers=headers)
+
+    r = asyncio.run(go())
+    assert r.status_code == 413 and "too long" in r.json()["detail"]
+    assert r.headers["access-control-allow-origin"] == main.OUR_SITE  # so the reader sees why
+    assert len(arrived) < 20
+
+
+def test_the_longest_question_the_app_sends_still_fits(monkeypatch):
+    main.recent.clear()
+    monkeypatch.setattr(main, "answer", lambda *args: "Yes.")
+    page = {"title": "క" * 200, "text": "క" * 1500, "translation": "క" * 3000}
+    body = {"question": "క" * 200, "asked_before": "క" * 200, "answered_before": "క" * 1000}
+    assert client.post("/api/ask", json=body | page).json() == {"answer": "Yes."}
+
+
+@pytest.mark.parametrize("send_file, kind", [(photo, "photos"), (lambda: pdf(a_pdf(1)), "pdfs")])
+def test_a_sarvam_outage_does_not_use_up_a_readers_day(reader, monkeypatch, send_file, kind):
+    monkeypatch.setitem(main.LIMITS, kind, (99, 2, 99))
+    reader["job"] = ApiError(status_code=500)
+    assert [send_file().status_code for _ in range(3)] == [503] * 3
+    reader["job"] = "job-12345678"
+    assert [send_file().status_code for _ in range(3)] == [200, 200, 429]
+
+
+@pytest.mark.parametrize("kind", ["photos", "pdfs"])
+def test_two_stalled_uploads_leave_room_for_another(kind):
+    async def go():
+        slots = main.at_a_time[kind]
+        async with slots, slots:
+            return slots.locked()
+
+    assert asyncio.run(go()) is False
