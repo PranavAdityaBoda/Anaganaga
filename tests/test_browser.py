@@ -573,6 +573,7 @@ def test_the_language_can_be_changed_after_a_page_is_read(page):
     hindi.click()
     with page.expect_request("**/api/photos?lang=hi-IN"):
         page.get_by_role("button", name="Read this page").click()
+    page.get_by_text("It’s in Telugu, so we’ve switched to that.").wait_for()
 
 
 def test_a_late_translation_does_not_pull_the_reader_back(page):

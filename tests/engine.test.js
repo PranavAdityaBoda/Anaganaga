@@ -354,6 +354,12 @@ test('someone who skipped the earlier letters still gets letters that show', () 
   }
 })
 
+test('the wrong choices for a letter sound close to it', () => {
+  const shown = new Set(['త'])
+  const [{ options }] = makeQuiz('త', shown, ['త'], TE, () => 0.99)
+  eq(options.map((o) => o.roman).sort(), ['na', 'ta', 'tha']) // ణ, త and థ are neighbours
+})
+
 test('the owl answers questions about letters from our own table', () => {
   eq(aboutLetters('How is ద different from డ?', null), 'ద is “da” (dental: tongue on the teeth). డ is “da” (retroflex: tongue curled back).')
   eq(aboutLetters('How do I tell the two Telugu da letters apart?', null).match(/[దడ] is/g).length, 2)

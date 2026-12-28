@@ -274,7 +274,7 @@ export function addPage(root, state, { add, go }) {
       try {
         const made = await ask('translate', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, lang, speaker: who.value }) })
         buttons.forEach((b) => (b.disabled = false)) // the shelf may turn the text down
-        if (work.isConnected) await shelve(made.text, text.slice(0, 60), { from: 'own English, translated by Sarvam', english: true })
+        if (work.isConnected) await shelve(made.text, text.length > 60 ? `${text.slice(0, 59).replace(/\s+\S*$/, '')}…` : text, { from: 'own English, translated by Sarvam', english: true })
       } catch (error) {
         say(error.message)
         buttons.forEach((b) => (b.disabled = false))
@@ -305,7 +305,10 @@ export function addPage(root, state, { add, go }) {
         result.text = words
       }
       if (!found) throw new Error(`We couldn’t find any ${LANGS[lang].name} there. Try ${about.from === 'PDF' ? 'other pages' : 'another photo'}.`)
-      if (found !== lang) langs.press((lang = found))
+      if (found !== lang) {
+        langs.press((lang = found))
+        about = { ...about, switched: true }
+      }
       if (about.photo && noSigns()) throw new Error(noSigns())
       check(result, about)
     } catch (error) {
@@ -324,7 +327,7 @@ export function addPage(root, state, { add, go }) {
     langs.node.hidden = true
     say()
     const part = of > 1 ? ` from page${last > first ? 's' : ''} ${first}${last > first ? ` to ${last}` : ''} of ${of}` : ''
-    const note = el('p', { tabindex: '-1' }, `Here’s what we read${part}. ${partial ? 'Some pages couldn’t be read, so they’re missing. ' : ''}${about.photo ? 'If a word sounds wrong, the photo may have been misread. Take out any line you don’t need.' : 'Fix anything that looks wrong, and take out what isn’t part of the story.'}`)
+    const note = el('p', { tabindex: '-1' }, `Here’s what we read${part}. ${about.switched ? `It’s in ${LANGS[lang].name}, so we’ve switched to that. ` : ''}${partial ? 'Some pages couldn’t be read, so they’re missing. ' : ''}${about.photo ? 'If a word sounds wrong, the photo may have been misread. Take out any line you don’t need.' : 'Fix anything that looks wrong, and take out what isn’t part of the story.'}`)
     // Someone who can't read the script can still tell from the sound that a word is wrong.
     const sounds = about.photo ? el('p', { class: 'story' }) : null
     const spell = () => sounds?.replaceChildren(...mixed(box.value, read, new Set()).nodes)

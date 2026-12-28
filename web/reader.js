@@ -19,9 +19,11 @@ export function describe(sign, example, lang, sounds) {
   if (chillu && sign in chillu) return [sign, chillu[sign], 'has no vowel after it']
   const sound = sounds?.get(example)?.right ?? romanise(example, lang)[0]
   const before = without(example, sign, lang)
-  if (endings && sign in endings) return [example, sound, `${before} with a mark that ${endings[sign]}`]
+  if (endings && sign in endings) return [example, sound, `${before} with a sign that ${endings[sign]}`]
   if (sign in vowelSigns) return [example, sound, `${before} ending in “${vowelSigns[sign]}”`]
-  if (sign.length > 1 && (joined || chillu)) return [example, sound, `joined to “${consonants[sign.slice(1)]}”, with no “${inherent}” between them`]
+  // A joined letter can change its sound, like the “s” in Bengali ক্সে “kse”. Then the note shows the letter.
+  const lower = consonants[sign.slice(1)]
+  if (sign.length > 1 && (joined || chillu)) return [example, sound, `joined to ${sound?.includes(lower) ? `“${lower}”` : sign.slice(1)}, with no “${inherent}” between them`]
   if (sign.length > 1 && arkavattu && example.startsWith(arkavattu)) return [example, sound, '“r” is said first but written last']
   if (sign.length > 1) return [example, sound, `${before} with a small “${consonants[sign.at(-1)]}” underneath`]
   if (sign.charCodeAt(0) - base === 1) return [example, sound, `${before} said through the nose`]

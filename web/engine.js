@@ -385,7 +385,9 @@ function lookalikes(syllable, next, before, target, shown, lang) {
       const under = sign.length > 1 && sign[0] === virama
       const kind = under || sign in consonants ? consonants : sign in vowels ? vowels : sign in chillu ? chillu : vowelSigns
       if (!under && !(sign in kind)) continue
-      const swaps = Object.keys(kind).map((k) => (under ? virama + k : k))
+      // The nearest letters in the alphabet first, because they sound the most alike: ka and kha, da and dha.
+      const far = (k) => Math.abs(k.codePointAt(0) - (under ? sign[1] : sign).codePointAt(0))
+      const swaps = Object.keys(kind).sort((a, b) => far(a) - far(b)).map((k) => (under ? virama + k : k))
       if (kind === vowelSigns) swaps.unshift('')
       for (const swap of swaps) {
         if (swap === sign || same.some((s) => s.includes(sign.at(-1)) && s.includes(swap.at(-1))) || (swap !== '' && shown.has(swap) !== known)) continue

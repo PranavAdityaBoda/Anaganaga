@@ -335,7 +335,7 @@ export function home(root, books, state, { save, saves, today, remove }) {
   const target = started ?? shelf.find((b) => !state.books[b.id]) ?? shelf[0]
   const page = started ? state.books[started.id].page : 0
   const href = target ? `#/${target.id}/${page + 1}` : '#stories'
-  const label = page ? `Continue from page ${page + 1}` : target && (state.books[target.id]?.done ? 'Read the story again' : `Read ${target.english}`)
+  const label = page ? `Continue from page ${page + 1}` : target && (state.books[target.id]?.done ? 'Read the story again' : target.own ? 'Go back to your page' : `Read ${target.english}`)
   Object.assign(document.querySelector('#start'), { href, textContent: page ? 'Continue' : 'Start reading' })
 
   // These parts of the page follow the language chosen in any of the pickers.
