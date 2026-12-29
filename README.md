@@ -7,7 +7,8 @@ Many of us can speak or understand a language like Telugu or Kannada but can't q
 **Try it: https://anaganaga.onrender.com/** (no account needed)
 
 Watch the two-minute demo:
-https://github.com/user-attachments/assets/084630ea-4a43-44c2-859b-39fc0d719c1d
+https://github.com/user-attachments/assets/676a4a3b-1022-4d1e-9970-e2eacb38f2c9
+
 
 
 Or see how a story works in [this 38-second clip](https://x.com/Sonic135792/status/2137087929759805928).
