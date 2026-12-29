@@ -475,16 +475,16 @@ def test_a_late_answer_does_not_follow_the_reader_to_another_page(page):
     def ask(question):
         page.get_by_role("button", name="Gooba, the helper owl").click()
         page.get_by_label("Ask your own question").fill(question)
-        with page.expect_request("**/api/ask"):
+        with page.expect_request("**/api/ask") as sent:
             page.keyboard.press("Enter")
+        return sent.value.post_data_json
 
     ask("Who is this?")
     page.goto("/#/te-chepalu/2")
     page.wait_for_timeout(300)
     held[0].fulfill(json={"answer": "A king."})
     page.wait_for_timeout(300)
-    ask("And the other one?")
-    assert "asked_before" not in held[1].request.post_data_json
+    assert "asked_before" not in ask("And the other one?")
 
 
 def test_the_owl_takes_no_question_once_a_test_is_open(page):

@@ -6,10 +6,8 @@ Many of us can speak or understand a language like Telugu or Kannada but can't q
 
 **Try it: https://anaganaga.onrender.com/** (no account needed)
 
-Watch the two-minute demo:
+Watch the demo (1 min 42 s):
 https://github.com/user-attachments/assets/676a4a3b-1022-4d1e-9970-e2eacb38f2c9
-
-
 
 Or see how a story works in [this 38-second clip](https://x.com/Sonic135792/status/2137087929759805928).
 
@@ -27,7 +25,7 @@ The aim is to read real books. In Telugu, start with a short story, then read th
 
 Built for the Read More Books track of the [Sarvam Year-End Hackathon](https://www.sarvam.ai/year-end-hackathon), December 2026.
 
-> **Status: in progress, 28 December 2026.** Three books each in Telugu, Kannada (beta), Tamil (beta), Hindi, Marathi (beta), Punjabi (beta), Malayalam (beta), Gujarati (beta), Odia (beta) and Bengali (beta) work from start to finish.
+> **Status: ready to use, 29 December 2026.** Three or four books each in Telugu, Kannada (beta), Tamil (beta), Hindi, Marathi (beta), Punjabi (beta), Malayalam (beta), Gujarati (beta), Odia (beta) and Bengali (beta) work from start to finish.
 
 ## What to try
 
@@ -219,7 +217,7 @@ The tests do not call Sarvam or use credits. To check your key, run `uv run --en
 
 - More books, and new stories written for the reader's level
 - Other Indian scripts
-- Pasting text
+- Showing which letter you misread on a sign
 - More meaning and listening support for people who understand only a little of the language
 
 ## Licence
